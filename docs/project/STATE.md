@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** post-Stage-10 loop (MANDATE §4). All ten stages are done, some with recorded gaps.
-**Last cycle:** 26 (2026-12-02), monitoring. Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 27 (2026-12-02), monitoring. Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -51,3 +51,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 24 | 2026-12-02 | Hourly. Loop: G1 options paper (A immediate, B delay, C objection window). Option B prototyped in `templates/v0.2-proposal-delay/` with 2 tests (54/54). D25 open for the owner |
 | 25 | 2026-12-02 | Hourly. Loop: template v0.2 capability delta (CAPABILITIES §7). Stage 2 gap closed. B5 recorded (action versions can't be verified, so they weren't changed blindly). Next: periodic monitoring |
 | 26 | 2026-12-02 18:33 | Monitoring: 12/12 pages 200, feed well-formed (27 items, no duplicate GUIDs), latest CI success (`fb65504`), lab mirror still the old page (L1), lock OK. No product change, so no RSS item |
+| 27 | 2026-12-02 19:33 | Monitoring: pages 12/12, feed 27 items with no duplicates, CI success, L1 unchanged, lock OK. No RSS item |
