@@ -14,7 +14,7 @@ const Status = { Active: 0, Inactive: 1, Completed: 2 };
 
 async function deployFixture() {
   const [owner, alice, bob, carol] = await ethers.getSigners();
-  const Flow = await ethers.getContractFactory("FlowToken");
+  const Flow = await ethers.getContractFactory("sources/deployed/FlowToken_0_1_68.sol:FlowToken");
   const flow = await Flow.deploy(owner.address);
   return { flow, owner, alice, bob, carol };
 }
@@ -182,6 +182,14 @@ describe("FlowToken 0.1.68 (deployed version)", function () {
       await expect(flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("50.000000000000000001") })).to.be.revertedWith(
         "Transaction exceeds maximum ETH limit"
       );
+    });
+
+    it("F21: any payment is converted into tokens; only sub-unit rounding is refunded", async function () {
+      const { flow, alice } = await loadFixture(deployFixture);
+      // Paying 10% more than the price of 10 FLW buys 11 FLW, not 10 FLW plus a refund.
+      await flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("29.92") });
+      expect(await flow.balanceOf(alice.address)).to.equal(E(11));
+      expect(await ethers.provider.getBalance(await flow.getAddress())).to.equal(E("29.92"));
     });
 
     it("F18: several milestones can be Active at once; purchases go to the earliest", async function () {

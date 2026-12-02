@@ -1,5 +1,5 @@
 {
-  "cycle": 5,
+  "cycle": 6,
   "current_stage": 5,
   "stages": [
     {
@@ -62,7 +62,8 @@
       "outputs": [
         "Local test toolchain (Hardhat, solc-js 0.8.29) with CI on every contract change",
         "Provenance: the repository source compiles to the live contract's bytecode, byte for byte except the metadata hash",
-        "22 automated tests: every public function, plus one test per contract finding"
+        "22 automated tests: every public function, plus one test per contract finding",
+        "Corrected a public claim: only sub-unit rounding is refunded, the rest of a payment buys tokens"
       ],
       "conclusions": [
         "Every source-level finding was confirmed in execution: raised funds have no exit, the investor takeover can't be triggered by investors and can pick a former holder, the project can't be completed, and purchases continue while it's paused.",
@@ -75,9 +76,16 @@
       "n": 5,
       "name": "Entrepreneur flow: polish and accessibility",
       "status": "in progress",
-      "cycles": 0,
-      "outputs": [],
-      "conclusions": []
+      "cycles": 1,
+      "outputs": [
+        "Entrepreneur journey: 9 steps, today vs. target",
+        "Template 0.2.0 (testing only): per-milestone funds release and withdrawal, project completion, supply check, correct activity countdown",
+        "32 automated tests passing (deployed version and template)"
+      ],
+      "conclusions": [
+        "The template fixes the two missing capabilities with small, isolated changes. The live contract is untouched.",
+        "Remaining for this stage: a human-readable configuration table and pre-flight checklist, and a runnable walkthrough."
+      ]
     },
     {
       "n": 6,

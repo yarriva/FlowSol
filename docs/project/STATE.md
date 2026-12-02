@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 5 (entrepreneur flow). Stages 1–4 done (2 and 3 with recorded gaps).
-**Last cycle:** 5 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 6 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -17,7 +17,8 @@
 ## Next actions (in order)
 1. **Continuity check (first scheduled cycle):** confirm that the scheduled session has the repository, acquires the cycle lock, publishes and verifies. Record the result here and close or update B3.
 2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
-3. **Stage 5 (next):** write `docs/product/ENTREPRENEUR_JOURNEY.md` (steps, today's friction, target). Then specify and test-first a template version in a new file, e.g. `templates/v0.2/FlowSol.sol` (never `contracts/flow.sol`, D14). It addresses F1 (per-milestone release of raised funds to the owner, rules stated explicitly), F12 (project completion), F19 (supply check) and F13 (status math), all with the smallest change. Tests go in `testing/test/template-v0.2.test.js`. Local network only.
+3. **Stage 5 (cycle 2 of max 5):** add the configuration table (human values → constants, correct names) and the pre-flight checklist (incl. F17 purchase-size check) to `docs/product/ENTREPRENEUR_JOURNEY.md`. Add a runnable local walkthrough script (`testing/scripts/walkthrough-v0.2.js`) that runs steps 3–9 on the template and prints a readable trace. Show its trace on the page.
+4. **Then Stage 6 (investor flow):** journey doc. Template fixes for F2/F3 (investor-triggerable safeguard, live holder ranking), F16 (no purchases while paused), F5 (refund via call), F18 (one active milestone).
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -28,3 +29,4 @@
 | 3 | 2026-12-02 | Fast chain started (D18, lock script). Stage 3: FAQ, audit archive links, mobile and basic a11y pass |
 | 4 | 2026-12-02 | Stage 4: test toolchain (`testing/`, CI). Bytecode provenance verified. 17/17 tests confirm F1–F6, F12–F18. Page limitations updated |
 | 5 | 2026-12-02 | Stage 4 closed: tests for every public function, 22/22. New F19, F20. Stage 3 closed after the review pass. Next: Stage 5 |
+| 6 | 2026-12-02 | Stage 5: entrepreneur journey. Template v0.2.0 (F1, F12, F19, F13, F6 fixed), tests first, 32/32 total. New F21 (refund claim) with the page corrected. New "Next template version" section on the page |

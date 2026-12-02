@@ -1,7 +1,7 @@
 # Flow.Sol capability map
 
 **Scope:** the **deployed** contract FlowToken 0.1.68 (`contracts/flow.sol`, Polygon `0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432`), the functions in its deployed ABI (`.deploys/pinned-contracts/137/…json`), and the guide on the source site.
-This map describes what exists. Future template versions are mapped separately when they exist (DECISIONS D14).
+This map describes what exists in the deployed version. Template v0.2 changes are listed in `templates/README.md` and `docs/product/ENTREPRENEUR_JOURNEY.md` (DECISIONS D14, D19).
 **Basis:** 📖 read from the source and ABI (Stage 2, cycle 2). **Cycle 4: findings F1–F6 and F12–F18 confirmed by tests** (`testing/test/deployed-0.1.68.test.js`).
 
 Status vs. the vision: **works** · **partial** (exists but limited or inconsistent) · **missing** (promised by the vision or guide, absent in code)

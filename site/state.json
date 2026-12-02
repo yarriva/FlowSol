@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 5,
+  "cycle": 6,
   "current_stage": 5,
-  "updated_at": "2026-12-02T08:35:47Z",
-  "latest_news_guid": "flowsol-cycle-5",
+  "updated_at": "2026-12-02T08:41:46Z",
+  "latest_news_guid": "flowsol-cycle-6",
   "stages": [
     {
       "n": 1,
@@ -33,7 +33,7 @@
       "n": 5,
       "name": "Entrepreneur flow: polish and accessibility",
       "status": "in progress",
-      "cycles": 0
+      "cycles": 1
     },
     {
       "n": 6,

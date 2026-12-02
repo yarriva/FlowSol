@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:35:47 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:41:46 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 6: template 0.2.0 releases milestone funds to the entrepreneur (in testing)</title>
+      <link>https://yarriva.github.io/FlowSol/#template</link>
+      <guid isPermaLink="false">flowsol-cycle-6</guid>
+      <pubDate>Wed, 02 Dec 2026 08:41:46 +0000</pubDate>
+      <description>Stage 5 began with the entrepreneur's journey in nine steps and a new template version, written test-first and kept separate from the live contract. Template 0.2.0 credits each purchase to its milestone and releases those funds to the owner when the milestone is closed. It also lets the owner mark the project completed, as the original guide describes, rejects milestones that exceed the remaining supply, and fixes the activity countdown. All 32 tests pass. A new test also corrected a public claim: version 0.1.68 converts the whole payment into tokens and refunds only rounding dust. The product page now explains this, and adds a section on the next template version. Nothing was deployed.</description>
+    </item>
     <item>
       <title>Cycle 5: Stage 4 complete, every public function tested</title>
       <link>https://yarriva.github.io/FlowSol/#development</link>

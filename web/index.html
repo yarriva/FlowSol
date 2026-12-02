@@ -23,6 +23,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="#journeys">For entrepreneurs &amp; investors</a>
         <a href="#limitations">Limitations</a>
+        <a href="#template">Next version</a>
         <a href="#faq">FAQ</a>
         <a href="#development">Development</a>
       </nav>
@@ -101,7 +102,7 @@
         </figure>
         <ol class="steps">
           <li><h3>Create the contract and issue tokens</h3><p>The entrepreneur sets the total supply and the first milestone (allocation, price, title, description) and deploys the contract. The full supply is minted to the contract itself, and no more can ever be minted.</p></li>
-          <li><h3>Sell tokens to supporters</h3><p>Anyone can buy tokens of the active milestone at its fixed price. Tokens go straight to the buyer's wallet, and any overpayment is refunded in the same transaction.</p></li>
+          <li><h3>Sell tokens to supporters</h3><p>Anyone can buy tokens of the active milestone at its fixed price. Tokens go straight to the buyer's wallet. The whole payment is converted into tokens, and only a sub-unit rounding remainder is returned.</p></li>
           <li><h3>Complete the milestone</h3><p>When the work is done, the owner closes the milestone on-chain. Unsold tokens of that milestone transfer to the owner, so the reward depends on finishing the work.</p></li>
           <li><h3>Continue the project</h3><p>The owner publishes the next milestone with its own goals and price and activates it. A new funding round builds on the record of the previous ones.</p></li>
         </ol>
@@ -117,7 +118,7 @@
             <h3>For supporters</h3>
             <ul>
               <li>Buy tokens of the current milestone at a fixed on-chain price</li>
-              <li>Automatic refund of any overpayment</li>
+              <li>The whole payment buys tokens. Only rounding dust is returned</li>
               <li>Per-transaction limits: 0.1 to 10,000 tokens</li>
               <li>Read every milestone's allocation, price, sales and status</li>
               <li>Standard ERC-20 token: hold, transfer or trade it</li>
@@ -146,7 +147,7 @@
         </div>
         <h3 class="map-h">Where the deployed version stands</h3>
         <div class="map" role="table" aria-label="Capability status of version 0.1.68">
-          <div class="map-row" role="row"><span role="cell" class="pill pill-done">works</span><span role="cell">Fixed supply · buying at the milestone price with refunds · adding and closing milestones · all read functions · standard ERC-20 holding and transfers</span></div>
+          <div class="map-row" role="row"><span role="cell" class="pill pill-done">works</span><span role="cell">Fixed supply · buying at the milestone price · adding and closing milestones · all read functions · standard ERC-20 holding and transfers</span></div>
           <div class="map-row" role="row"><span role="cell" class="pill pill-active">partial</span><span role="cell">Milestone activation (several can be active at once) · purchases while paused · status and activity texts · guide steps that need Remix and raw wei values</span></div>
           <div class="map-row" role="row"><span role="cell" class="pill pill-warn">missing</span><span role="cell">Releasing raised funds to the entrepreneur · marking the project completed · an inactivity safeguard investors can actually trigger</span></div>
         </div>
@@ -204,7 +205,7 @@
         <h2 id="lim-h">Known limitations of version 0.1.68</h2>
         <p class="sub">Each limitation is confirmed by an automated test against the exact code running on Polygon. We verified that the published source compiles to the live contract's bytecode. The deployed contract will not be changed. Fixes are being prepared for future versions of the template.</p>
         <ul class="limits">
-          <li><strong>Raised funds stay in the contract.</strong> The contract has no function that pays purchase proceeds out to the entrepreneur. The only outgoing payment is the refund of overpayment.</li>
+          <li><strong>Raised funds stay in the contract.</strong> The contract has no function that pays purchase proceeds out to the entrepreneur. The only outgoing payment returns sub-unit rounding to the buyer.</li>
           <li><strong>Investors can't trigger the inactivity safeguard.</strong> The 180-day transfer of ownership to the top holder runs only inside owner-only functions, so only the inactive owner could set it off.</li>
           <li><strong>The top-holder list can be stale.</strong> It updates on purchases, not on token transfers or sales.</li>
           <li><strong>"Completed" doesn't mean "sold out".</strong> Closing a milestone marks its full allocation as purchased, including unsold tokens moved to the owner.</li>
@@ -218,12 +219,39 @@
       </div>
     </section>
 
-    <section class="band" id="faq" aria-labelledby="faq-h">
+    <section class="band" id="template" aria-labelledby="tpl-h">
+      <div class="wrap">
+        <h2 id="tpl-h">Next template version, in testing</h2>
+        <p class="sub">Template 0.2.0 is a new, separate contract file that fixes the main gaps with the smallest possible changes. It runs only in automated tests on a local chain. It isn't deployed, and the live contract above is not affected.</p>
+        <div class="cols2">
+          <article>
+            <h3>What changes for the entrepreneur</h3>
+            <ul>
+              <li><strong>Funds per milestone.</strong> Each purchase is credited to the active milestone. When the owner closes it, that milestone's funds are released and can be withdrawn.</li>
+              <li><strong>Project completion.</strong> After the last milestone is closed, the owner can mark the project Completed or Archived, as the original guide describes.</li>
+              <li><strong>Supply check.</strong> A milestone can't allocate more tokens than remain.</li>
+              <li><strong>Correct activity countdown.</strong> The owner-status text counts down to the real 180-day threshold.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>What it means for supporters</h3>
+            <ul>
+              <li>Money raised for a milestone stays in the contract until that milestone is closed.</li>
+              <li>Once a project is completed, no milestone can be reopened.</li>
+              <li>Still open: closing a milestone remains the owner's decision, and the investor safeguards are the next stage of work.</li>
+            </ul>
+            <p class="gap-note"><a href="https://github.com/yarriva/FlowSol/tree/main/templates">Template source</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/testing/test/template-v0.2.test.js">its tests</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/ENTREPRENEUR_JOURNEY.md">entrepreneur journey</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
       <div class="wrap">
         <h2 id="faq-h">Frequently asked questions</h2>
         <div class="faq">
           <details><summary>What exactly do supporters buy?</summary><p>FLW, the project's own ERC-20 token, at the fixed price of the currently active milestone. Tokens go straight to the buyer's wallet. They're standard tokens, so they can be held, transferred or traded, for example on QuickSwap at a market price.</p></details>
-          <details><summary>Where does the money go?</summary><p>In version 0.1.68, purchase payments stay in the contract. The contract has no function that pays them out to the entrepreneur. This is the most important known limitation, and a fix is planned for future template versions. The deployed contract itself won't be changed.</p></details>
+          <details><summary>Where does the money go?</summary><p>In version 0.1.68, purchase payments stay in the contract. The contract has no function that pays them out to the entrepreneur. This is the most important known limitation. Template 0.2.0, now in testing, releases each milestone's funds to the owner when that milestone is closed. The deployed contract itself won't be changed.</p></details>
           <details><summary>What happens when a milestone is completed?</summary><p>The owner closes the active milestone on-chain. Its unsold tokens move to the owner, and the milestone is marked Completed. Closing records the owner's decision. It doesn't prove the work was delivered, and the milestone's counter then shows the full allocation, whether or not it sold out.</p></details>
           <details><summary>Can the entrepreneur create more tokens later?</summary><p>No. The total supply (360,000 FLW for the live deployment) is minted once at deployment, and no more can ever be minted. New milestones allocate tokens from that fixed supply.</p></details>
           <details><summary>What if the entrepreneur disappears?</summary><p>The contract tracks owner activity and is designed to hand ownership to the largest holder after 180 days without activity. In version 0.1.68 that check runs only when the owner calls certain functions, so investors can't set it off. Treat it as not available.</p></details>

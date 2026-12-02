@@ -62,6 +62,7 @@ Project funding usually depends on platforms and intermediaries, and supporters 
 | F18 | *(cycle 4, tested)* Several milestones can be Active at once. Purchases go to the earliest. | Ambiguous buyer intent |
 | F19 | *(cycle 5, tested)* `addMilestone` doesn't check that the allocation fits the remaining supply. | Over-allocated milestones can be published |
 | F20 | *(cycle 5, tested)* `transferOwnership` doesn't refresh the activity timestamp. | A new owner may inherit an almost-expired inactivity clock |
+| F21 | *(cycle 6, tested)* The whole payment is converted into tokens (`msg.value × 10^18 / price`). The "refund of excess" returns only sub-unit rounding remainder. The source README and site describe excess refunds | Claims of "overpayment refunds" are misleading. Buyers get more tokens instead |
 | F11 | Investors buy via MetaMask and the source-site button, or via a DEX. Price and units are in POL with wei-level contract inputs. | Accessibility gap for investors (Stage 6) |
 | F12 | *(Stage 2, cycle 2)* **No function sets the project to Completed or Archived.** The source guide's step 5 calls `setProjectStatus`, which does not exist in the source or the deployed ABI. | The project lifecycle can't be closed on-chain. The guide and the code disagree |
 | F13 | *(cycle 2)* `getOwnerStatus()` labels inactivity after 90 days and counts down `90 + 180 − elapsed` days, inconsistent with the 180-day rule. After 270 days the subtraction underflows and the call reverts. | Misleading status display, then a broken read |
@@ -112,6 +113,11 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 | `updateMilestoneStatus` | ✅ Toggles Active and Inactive, refuses Completed, and works while the project is Inactive, unlike `setMilestoneStatus` |
 | `updateOwnerLastActivity` | ✅ Refreshes the timestamp and reactivates an Inactive project |
 | Constant getters | ✅ Return the configured values |
+
+## Stage 5: Entrepreneur flow (cycle 6, 2026-12-02)
+- `docs/product/ENTREPRENEUR_JOURNEY.md`: 9 steps, today vs. target.
+- Template **v0.2.0** (`templates/v0.2/FlowSol.sol`, testing only): fixes F1 (per-milestone release and withdrawal), F12 (`setProjectStatus`), F19 (supply check), F13 (countdown) and F6 (guard used). Tests: `testing/test/template-v0.2.test.js`, 9 of 9 passing. Whole suite: **32 of 32 passing**.
+- New **F21** (tested on 0.1.68): only rounding dust is ever refunded. The page text was corrected.
 
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |

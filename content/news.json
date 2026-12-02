@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-6",
+      "time": "2026-12-02T08:41:46Z",
+      "title": "Cycle 6: template 0.2.0 releases milestone funds to the entrepreneur (in testing)",
+      "description": "Stage 5 began with the entrepreneur's journey in nine steps and a new template version, written test-first and kept separate from the live contract. Template 0.2.0 credits each purchase to its milestone and releases those funds to the owner when the milestone is closed. It also lets the owner mark the project completed, as the original guide describes, rejects milestones that exceed the remaining supply, and fixes the activity countdown. All 32 tests pass. A new test also corrected a public claim: version 0.1.68 converts the whole payment into tokens and refunds only rounding dust. The product page now explains this, and adds a section on the next template version. Nothing was deployed.",
+      "link": "https://yarriva.github.io/FlowSol/#template"
+    },
+    {
       "guid": "flowsol-cycle-5",
       "time": "2026-12-02T08:35:47Z",
       "title": "Cycle 5: Stage 4 complete, every public function tested",

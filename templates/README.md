@@ -1,0 +1,10 @@
+# Flow.Sol template versions (for testing only)
+
+These are **future template versions** of the Flow.Sol contract. They are compiled and tested on a local network only, and are **never deployed** by this project (MANDATE §7).
+The deployed contract is `contracts/flow.sol` (0.1.68, Polygon `0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432`). It stays byte-for-byte unchanged (DECISIONS D14, D17).
+
+| Version | File | Changes vs. 0.1.68 | Tests |
+|---|---|---|---|
+| 0.2.0 | `v0.2/FlowSol.sol` | F1 per-milestone funds release and withdrawal · F12 `setProjectStatus` (Completed / Archived) · F19 supply check · F13 status math · F6 guard used | `testing/test/template-v0.2.test.js` |
+
+Every change is marked `v0.2` in the source, with the finding it fixes.
