@@ -40,7 +40,7 @@ An interactive cloud session may run cycles back to back instead of waiting for 
 - The hourly task stays active and unchanged as the continuity and recovery mechanism.
 - Record chain results in `STATE.md` (cycle log) and in DECISIONS D18.
 
-If a cycle fails midway, leave the repository consistent. Revert uncommitted partial work, release the lock, and record the failure in `STATE.md`.
+If a cycle fails midway, leave the repository consistent. Chain the edit, release, build and commit steps with `&&` (or `set -e`), so a failed step never releases the lock or commits partial work. Revert uncommitted partial work, release the lock, and record the failure in `STATE.md`.
 
 ## Standing rules
 - Work only in `yarriva/FlowSol` on `main`. Never touch yarriva.com, the deployed contract, permissions, branch protection or other repositories.

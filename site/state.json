@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 9,
-  "current_stage": 3,
-  "updated_at": "2026-12-02T08:51:28Z",
-  "latest_news_guid": "flowsol-cycle-9",
+  "cycle": 10,
+  "current_stage": 7,
+  "updated_at": "2026-12-02T08:52:58Z",
+  "latest_news_guid": "flowsol-cycle-10",
   "stages": [
     {
       "n": 1,
@@ -38,13 +38,13 @@
     {
       "n": 6,
       "name": "Investor flow: polish and accessibility",
-      "status": "in progress",
-      "cycles": 1
+      "status": "done (gaps)",
+      "cycles": 2
     },
     {
       "n": 7,
       "name": "Code quality, reliability and security",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0
     },
     {

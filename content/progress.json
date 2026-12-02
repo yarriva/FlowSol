@@ -1,6 +1,6 @@
 {
-  "cycle": 9,
-  "current_stage": 3,
+  "cycle": 10,
+  "current_stage": 7,
   "stages": [
     {
       "n": 1,
@@ -90,22 +90,24 @@
     {
       "n": 6,
       "name": "Investor flow: polish and accessibility",
-      "status": "in progress",
-      "cycles": 1,
+      "status": "done (gaps)",
+      "cycles": 2,
       "outputs": [
         "Investor journey: 8 steps, today vs. target, with the remaining risks stated",
         "Template 0.2.0: a takeover anyone can trigger, a holder ranking that follows transfers, no buying into a paused project, one open milestone, and refunds that work for contract wallets",
-        "37 automated tests passing"
+        "37 automated tests passing",
+        "A recorded scenario where the creator goes silent: supporters hand control to the largest holder, buying pauses, and the new owner restarts"
       ],
       "conclusions": [
         "The safeguard the original design promised now works in the template: after 180 days of owner inactivity, any supporter can hand ownership to the largest current holder.",
-        "What code can't solve stays disclosed: closing a milestone is the owner's decision, and nothing on-chain proves delivery."
+        "What code can't solve stays disclosed: closing a milestone is the owner's decision, and nothing on-chain proves delivery.",
+        "A handover has a consequence supporters should know: the new owner decides when the open milestone is done and receives its money. This is now disclosed."
       ]
     },
     {
       "n": 7,
       "name": "Code quality, reliability and security",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0,
       "outputs": [],
       "conclusions": []

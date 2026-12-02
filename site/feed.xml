@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:51:28 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:52:58 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 10: what happens when a creator goes silent, recorded on a test chain</title>
+      <link>https://yarriva.github.io/FlowSol/#walkthrough</link>
+      <guid isPermaLink="false">flowsol-cycle-10</guid>
+      <pubDate>Wed, 02 Dec 2026 08:52:58 +0000</pubDate>
+      <description>Stage 6 closed with a second recorded scenario on template 0.2.0. Two supporters back a milestone, one resells, and the creator then goes silent. An early handover is refused. After 181 days any supporter can hand control to the largest current holder, new purchases pause, and the new owner restarts the project. The run also made a consequence visible: after a handover, the new owner decides when the open milestone is done and receives its money. The page and the supporter guide now say so. Next is Stage 7, code quality and security.</description>
+    </item>
     <item>
       <title>Cycle 9: try Flow.Sol yourself in the new interactive simulator</title>
       <link>https://yarriva.github.io/FlowSol/#try</link>

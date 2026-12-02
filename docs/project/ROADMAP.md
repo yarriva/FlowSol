@@ -13,8 +13,8 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 3 | End-to-end product page | in progress (experience v2, MANDATE §12) | 3 |
 | 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
-| 6 | Investor flow: polish and accessibility | in progress | 1 |
-| 7 | Code quality, reliability, security | not started | 0 |
+| 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
+| 7 | Code quality, reliability, security | in progress | 0 |
 | 8 | Documentation, guides, illustrations | not started | 0 |
 | 9 | Full project lifecycle simulation | not started | 0 |
 | 10 | Polish the whole, close gaps | not started | 0 |
@@ -78,6 +78,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Outputs:** Investor guide. Read-only project view design.
 - **Completion criteria:** Each journey step has a documented, tested way to do it, with risks disclosed.
 - **Progress (cycle 8):** Journey documented. Template fixes for F2, F3, F16, F5 and F18 tested. Remaining: a plain-language guide to reading milestone data (Stage 8), and investor-side steps in the walkthrough (Stage 9).
+- **Status (cycle 10):** Done with gaps. Recorded scenario B (silent creator) on the page. T1 disclosed. Gap: the guide to reading milestone data moves to Stage 8.
 
 ## Stage 7: Code quality, reliability, security
 - **Tasks:** Test coverage for the template. Static analysis. Fix F5 and F6. Consistent OpenZeppelin version. Review against common vulnerability classes.
