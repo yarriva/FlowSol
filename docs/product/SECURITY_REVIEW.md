@@ -26,9 +26,21 @@ Run: `slither . --compile-force-framework hardhat --filter-paths "node_modules|s
 | First purchase | 198,974 | 228,229 |
 | Token transfer to a new holder | 51,580 | 196,986 |
 
-**T2:** the ranking hook (F3 fix) makes a transfer to a new holder about 3.8× more expensive, mostly because the bubble sort rewrites the 10-entry list. This matters for secondary trading. Next: replace the full re-sort with a single insertion step and cache the array length, then re-measure.
+**T2 (cycle 11):** the first version of the ranking hook (F3 fix) made a transfer to a new holder about 3.8× more expensive, because the bubble sort rewrote the 10-entry list.
+
+**T2 optimization (cycle 12):** the first attempt, an incremental sorted insertion, measured 404,140 gas because new entries climbed past empty slots, so it was rejected. Final design: an **unsorted list packed into one storage slot per entry** (`address` + `uint96` balance). A member's balance is updated in place, a newcomer replaces the smallest entry only if larger, and the largest holder is found by a view scan only at takeover time. A randomized test (5 seeds, 14 holders, 25 transfers each) confirms that the takeover still picks the largest current holder.
+
+| Operation | 0.1.68 | v0.2.0 before | v0.2.0 after |
+|---|---|---|---|
+| First purchase | 198,974 | 228,229 | **159,804** |
+| Transfer to a new holder | 51,580 | 196,986 | **107,759** |
+| Transfer between listed holders | 34,480 | — | **52,359** |
+
+Accepted cost: a transfer to a new holder costs about 2.1× the 0.1.68 figure, the price of a safeguard that follows transfers (F3). CI budgets are 120k for a new holder and 60k between listed holders.
+
+## CI gates (cycle 12)
+- `Contract tests` workflow: the test suite plus a **Slither gate** on template versions (`--fail-medium`, informational, low and optimization excluded). The deployed source is excluded from the gate because it is reviewed, not changed. Local run: 0 results. The intentional rounding in the purchase is annotated with `slither-disable-next-line divide-before-multiply`.
+- Coverage (`npm run coverage`) for template v0.2: **87.7% statements, 67.8% branches, 75.8% functions, 89.6% lines**. The deployed file's figure is dominated by the OpenZeppelin code embedded in the flattened source. Provenance and gas tests are skipped under coverage (instrumented bytecode).
 
 ## Open
-- T2 optimization.
-- Slither in CI.
-- Coverage report.
+- Branch coverage of the template (67.8%): add tests for the remaining revert paths (Stage 10 polish).

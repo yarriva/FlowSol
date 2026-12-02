@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:55:10 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:01:41 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 12: safeguard cost cut almost in half; security checks now run on every change</title>
+      <link>https://yarriva.github.io/FlowSol/#details</link>
+      <guid isPermaLink="false">flowsol-cycle-12</guid>
+      <pubDate>Wed, 02 Dec 2026 09:01:41 +0000</pubDate>
+      <description>Stage 7 closed. The holder list behind the next version's safeguard was redesigned: a transfer to a new holder now costs about 108k gas instead of 197k, and buying is cheaper than in the live contract. A first attempt made things worse and was dropped. A randomized test confirms that a handover still reaches the largest current holder. Every change now runs 41 tests and a security scanner that blocks new medium- or high-severity issues in the next version. Test coverage of the next version is 88% of statements. Next is Stage 8: plain-language guides.</description>
+    </item>
     <item>
       <title>Cycle 11: security scan finds no actionable issues; next version hardened</title>
       <link>https://yarriva.github.io/FlowSol/#details</link>

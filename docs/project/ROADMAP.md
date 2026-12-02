@@ -14,7 +14,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
-| 7 | Code quality, reliability, security | in progress | 1 |
+| 7 | Code quality, reliability, security | done (gaps) | 2 |
 | 8 | Documentation, guides, illustrations | not started | 0 |
 | 9 | Full project lifecycle simulation | not started | 0 |
 | 10 | Polish the whole, close gaps | not started | 0 |
@@ -84,6 +84,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Tasks:** Test coverage for the template. Static analysis. Fix F5 and F6. Consistent OpenZeppelin version. Review against common vulnerability classes.
 - **Completion criteria:** All tests pass in CI. No high-severity analysis findings remain open.
 - **Progress (cycle 11):** Slither triaged (no actionable high or medium issue). F14, F15 and the `uint2str` cleanup done in the template. Gas measured, T2 open. Remaining: T2 optimization, Slither in CI, coverage report.
+- **Status (cycle 12):** Done with gaps. T2 optimized (accepted cost), Slither gate and tests in CI, coverage measured. Gap: template branch coverage 67.8%, moved to Stage 10.
 
 ## Stage 8: Documentation, guides, illustrations
 - **Tasks:** Rewrite the source-site guide steps 1–6 into maintained docs. Replace deprecated networks (F8). Diagrams.

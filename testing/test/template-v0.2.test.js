@@ -180,6 +180,7 @@ describe("Template v0.2.0 (testing only)", function () {
     });
 
     it("measures the gas cost of the ranking hook on token transfers", async function () {
+      if (require("hardhat").__SOLIDITY_COVERAGE_RUNNING) this.skip(); // instrumented gas differs
       const [owner, alice, bob] = await ethers.getSigners();
       const Old = await ethers.getContractFactory("sources/deployed/FlowToken_0_1_68.sol:FlowToken");
       const New = await ethers.getContractFactory("sources/templates/v0.2/FlowSol.sol:FlowToken");
@@ -188,11 +189,36 @@ describe("Template v0.2.0 (testing only)", function () {
         const c = await F.deploy(owner.address);
         const buy = await (await c.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("27.2") })).wait();
         const xfer = await (await c.connect(alice).transfer(bob.address, E(5))).wait();
-        out[name] = { buy: Number(buy.gasUsed), transfer: Number(xfer.gasUsed) };
+        const again = await (await c.connect(alice).transfer(bob.address, E(1))).wait();
+        out[name] = { buy: Number(buy.gasUsed), transfer: Number(xfer.gasUsed), transferBetweenHolders: Number(again.gasUsed) };
       }
       console.log("      gas:", JSON.stringify(out));
-      // Budget: a transfer in the template stays under 200k gas with a 10-entry ranking.
-      expect(out["0.2.0"].transfer).to.be.lt(200000);
+      // Budget (T2): a transfer to a new holder stays under 120k gas, and between listed holders under 60k.
+      expect(out["0.2.0"].transfer).to.be.lt(120000);
+      expect(out["0.2.0"].transferBetweenHolders).to.be.lt(60000);
+    });
+    it("T2: the incremental ranking still hands over to the largest current holder (randomized)", async function () {
+      const signers = await ethers.getSigners();
+      const owner = signers[0];
+      const people = signers.slice(1, 15); // 14 holders, more than the 10 ranking slots
+      for (let seed = 1; seed <= 5; seed++) {
+        let x = seed * 7919;
+        const rnd = (n) => { x = (x * 1103515245 + 12345) % 2147483648; return x % n; };
+        const F = await ethers.getContractFactory("sources/templates/v0.2/FlowSol.sol:FlowToken");
+        const flow = await F.deploy(owner.address);
+        for (const p of people) await flow.connect(p).buyCurrentOpenMilestoneTokens({ value: E(String(2.72 * (1 + rnd(15)))) });
+        for (let k = 0; k < 25; k++) {
+          const from = people[rnd(people.length)], to = people[rnd(people.length)];
+          const bal = await flow.balanceOf(from.address);
+          if (bal > 0n && from !== to) await flow.connect(from).transfer(to.address, (bal * BigInt(1 + rnd(100))) / 100n);
+        }
+        let best = null, bestBal = -1n;
+        for (const p of people) { const b = await flow.balanceOf(p.address); if (b > bestBal) { bestBal = b; best = p.address; } }
+        await time.increase(181 * DAY);
+        await flow.connect(people[0]).triggerInactivityTakeover();
+        expect(await flow.balanceOf(await flow.owner()), `seed ${seed}`).to.equal(bestBal);
+        void best;
+      }
     });
   });
 });

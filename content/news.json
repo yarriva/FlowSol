@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-12",
+      "time": "2026-12-02T09:01:41Z",
+      "title": "Cycle 12: safeguard cost cut almost in half; security checks now run on every change",
+      "description": "Stage 7 closed. The holder list behind the next version's safeguard was redesigned: a transfer to a new holder now costs about 108k gas instead of 197k, and buying is cheaper than in the live contract. A first attempt made things worse and was dropped. A randomized test confirms that a handover still reaches the largest current holder. Every change now runs 41 tests and a security scanner that blocks new medium- or high-severity issues in the next version. Test coverage of the next version is 88% of statements. Next is Stage 8: plain-language guides.",
+      "link": "https://yarriva.github.io/FlowSol/#details"
+    },
+    {
       "guid": "flowsol-cycle-11",
       "time": "2026-12-02T08:55:10Z",
       "title": "Cycle 11: security scan finds no actionable issues; next version hardened",

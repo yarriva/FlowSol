@@ -132,6 +132,10 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - Template hardening: F15 (`renounceOwnership` disabled), F14 (`MilestoneClosed` with the real sales figure, `MilestoneStatusChanged`), `uint2str` replaced. Suite: **40 of 40 passing**.
 - **T2 (new, measured):** the ranking hook makes a transfer to a new holder cost 196,986 gas vs. 51,580 in 0.1.68 (about 3.8×). To be optimized.
 
+## Stage 7, cycle 12
+- **T2 resolved (accepted cost):** packed unsorted ranking. Transfer to a new holder 107,759 gas (was 196,986). Purchase 159,804 (less than 0.1.68). Randomized takeover test passes. A rejected first attempt measured 404,140.
+- Slither gate in CI (template, medium+): 0 results. Coverage of template v0.2: 87.7% statements, 67.8% branches. Suite 41 of 41.
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

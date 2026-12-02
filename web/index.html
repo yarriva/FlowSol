@@ -240,10 +240,10 @@
           </details>
           <details class="more wide"><summary>Security and quality checks</summary>
             <ul>
-              <li><strong>40 automated tests</strong> run on every change, for both the live contract and the next version.</li>
+              <li><strong>41 automated tests</strong> run on every change, for both the live contract and the next version. A security scanner also blocks any new medium- or high-severity issue in the next version.</li>
               <li><strong>Static analysis (Slither):</strong> no actionable high or medium issue in Flow.Sol's own code. Every flagged item was reviewed, and each is a false positive or intentional.</li>
               <li><strong>Next version hardening:</strong> the owner can't abandon the contract, and closing a milestone now records how many tokens were really sold.</li>
-              <li><strong>Open item:</strong> in the next version, a token transfer to a new holder costs about 3.8 times more gas than today, because of the holder ranking. An optimization is planned.</li>
+              <li><strong>Cost of the safety net:</strong> in the next version, buying is cheaper than today, but sending tokens to someone new costs about twice the fee, because the holder list that powers the safeguard is updated. We cut that extra cost by almost half.</li>
             </ul>
             <p class="fine"><a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/SECURITY_REVIEW.md">Full security and quality review</a></p>
           </details>

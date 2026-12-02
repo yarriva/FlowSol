@@ -22,6 +22,7 @@ async function deployFixture() {
 describe("FlowToken 0.1.68 (deployed version)", function () {
   describe("Build provenance", function () {
     it("compiles to the live runtime bytecode, except the metadata hash", async function () {
+      if (require("hardhat").__SOLIDITY_COVERAGE_RUNNING) this.skip(); // instrumented bytecode differs
       const artifact = require("../artifacts/sources/deployed/FlowToken_0_1_68.sol/FlowToken.json");
       const compiled = artifact.deployedBytecode.replace(/^0x/, "").toLowerCase();
       const live = fs.readFileSync(path.join(__dirname, "..", "fixtures", "runtime-pinned-0.1.68.hex"), "utf8").trim().replace(/^0x/, "").toLowerCase();

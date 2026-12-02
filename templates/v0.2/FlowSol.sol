@@ -24,6 +24,7 @@ pragma solidity ^0.8.29;
 //   F15 renounceOwnership() is disabled: abandoning the contract would freeze every milestone
 //   F14 MilestoneStatusChanged and MilestoneClosed events make every milestone transition traceable
 //       getOwnerStatus() uses OpenZeppelin Strings instead of a custom uint2str
+//   T2  the top-holder list is unsorted and packed (one slot per entry). The largest holder is found by a scan at takeover
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
@@ -99,7 +100,7 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
 
     struct TopInvestor {
         address investor;
-        uint256 balance;
+        uint96 balance; // v0.2 (T2): packed into one storage slot. 360,000e18 fits easily in 96 bits
     }
 
     // --------------------- State Variables ---------------------
@@ -165,13 +166,15 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         require(_takeoverIfInactive(), "Owner is not inactive");
     }
 
-    // v0.2 (F3): the ranking is kept sorted by balance. Skip the owner and empty entries.
-    function _topEligibleInvestor() internal view returns (address) {
-        for (uint8 i = 0; i < topInvestors.length; i++) {
+    // v0.2 (F3, T2): the largest listed holder that isn't the owner. A view scan, run only at takeover.
+    function _topEligibleInvestor() internal view returns (address best) {
+        uint256 bestBal = 0;
+        address currentOwner = owner();
+        uint256 len = topInvestors.length;
+        for (uint256 i = 0; i < len; i++) {
             TopInvestor memory t = topInvestors[i];
-            if (t.investor != address(0) && t.balance > 0 && t.investor != owner()) return t.investor;
+            if (t.investor != currentOwner && t.balance > bestBal) { bestBal = t.balance; best = t.investor; }
         }
-        return address(0);
     }
 
     // v0.2 (F3): keep the ranking in step with every token movement, not only purchases.
@@ -198,6 +201,8 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         require(tokensToBuy <= (milestone.tokensAllocated - milestone.tokensPurchased), "Error: Not enough tokens available.");
         require(tokensToBuy <= MAX_TOKENS_PER_TX, "Cannot purchase more than allowed.");
 
+        // Intentional: tokens = payment / price, then the cost is rounded up so the contract never undercharges.
+        // slither-disable-next-line divide-before-multiply
         uint256 cost = ((tokensToBuy * milestone.price) + (10**18 - 1)) / (10**18);
         require(msg.value >= cost, "Error: Insufficient ETH sent.");
         uint256 excess = msg.value - cost;
@@ -410,68 +415,29 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         return INACTIVITY_THRESHOLD;
     }
 
-    function findTopInvestor() internal view returns (address) {
-        address topInvestor = address(0);
-        uint256 maxBalance = 0;
-
-        for (uint8 i = 0; i < topInvestors.length; i++) {
-            if (topInvestors[i].balance > maxBalance) {
-                maxBalance = topInvestors[i].balance;
-                topInvestor = topInvestors[i].investor;
-            }
-        }
-        return topInvestor;
-    }
-
+    // v0.2 (T2): an unsorted list of the 10 largest known holders, one storage slot per entry.
+    // A member's balance is updated in place. A newcomer replaces the smallest entry (or an empty one)
+    // only if larger. The largest holder is found by a scan at takeover time, so no sorting is ever needed.
+    // Replaces findTopInvestor() and sortTopInvestors() from 0.1.68.
     function updateTopInvestors(address investor, uint256 newBalance) internal {
-        uint8 index = investorIndex[investor];
-
-        if (index > 0) {
-            // Already in list — update balance
-            topInvestors[index - 1].balance = newBalance;
-        } else {
-            // Check if newBalance is higher than the lowest in the list
-            uint8 lowestIndex = 0;
-            uint256 lowestBalance = type(uint256).max;
-
-            for (uint8 i = 0; i < topInvestors.length; i++) {
-                if (topInvestors[i].balance < lowestBalance) {
-                    lowestBalance = topInvestors[i].balance;
-                    lowestIndex = i;
-                }
-            }
-
-            if (newBalance > lowestBalance) {
-                // Remove old entry from index mapping
-                address removedInvestor = topInvestors[lowestIndex].investor;
-                investorIndex[removedInvestor] = 0;
-
-                // Replace with new one
-                topInvestors[lowestIndex] = TopInvestor(investor, newBalance);
-                investorIndex[investor] = lowestIndex + 1;
-            } else {
-                return; // Not enough to be in top 10
-            }
+        uint8 idx = investorIndex[investor];
+        if (idx > 0) {
+            topInvestors[idx - 1].balance = uint96(newBalance);
+            return;
         }
-
-        // Optional: sort the array again descending by balance
-        sortTopInvestors();
-    }
-
-    function sortTopInvestors() internal {
-        for (uint8 i = 0; i < topInvestors.length; i++) {
-            for (uint8 j = i + 1; j < topInvestors.length; j++) {
-                if (topInvestors[j].balance > topInvestors[i].balance) {
-                    // swap
-                    TopInvestor memory temp = topInvestors[i];
-                    topInvestors[i] = topInvestors[j];
-                    topInvestors[j] = temp;
-
-                    // update mapping
-                    investorIndex[topInvestors[i].investor] = i + 1;
-                    investorIndex[topInvestors[j].investor] = j + 1;
-                }
-            }
+        if (newBalance == 0) return;
+        uint256 len = topInvestors.length;
+        uint256 slot = len;
+        uint256 minBal = type(uint256).max;
+        for (uint256 i = 0; i < len; i++) {
+            TopInvestor memory t = topInvestors[i];
+            if (t.investor == address(0)) { slot = i; minBal = 0; break; }
+            if (t.balance < minBal) { minBal = t.balance; slot = i; }
         }
+        if (newBalance <= minBal) return;
+        address removed = topInvestors[slot].investor;
+        if (removed != address(0)) investorIndex[removed] = 0;
+        topInvestors[slot] = TopInvestor(investor, uint96(newBalance));
+        investorIndex[investor] = uint8(slot + 1);
     }
 }

@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 11,
-  "current_stage": 7,
-  "updated_at": "2026-12-02T08:55:10Z",
-  "latest_news_guid": "flowsol-cycle-11",
+  "cycle": 12,
+  "current_stage": 8,
+  "updated_at": "2026-12-02T09:01:41Z",
+  "latest_news_guid": "flowsol-cycle-12",
   "stages": [
     {
       "n": 1,
@@ -44,13 +44,13 @@
     {
       "n": 7,
       "name": "Code quality, reliability and security",
-      "status": "in progress",
-      "cycles": 1
+      "status": "done (gaps)",
+      "cycles": 2
     },
     {
       "n": 8,
       "name": "Documentation, guides and illustrations",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0
     },
     {
