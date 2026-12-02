@@ -16,7 +16,7 @@ Started in cycle 20 (2026-12-02). This review checks the whole product against M
 ## 2. Open gaps and their status
 | # | Gap | Stage | Status | Why |
 |---|---|---|---|---|
-| G1 | Funds rule: the owner can withdraw immediately after closing, and closing isn't proof of delivery | 5, 6 | **Disclosed, owner-review item** | Smallest change that delivers the vision (D19). Alternatives such as a waiting period or supporter objections add complexity and need an owner decision |
+| G1 | Funds rule: the owner can withdraw immediately after closing, and closing isn't proof of delivery | 5, 6 | **Disclosed, owner-review item. Options paper: `FUNDS_RULE_OPTIONS.md` (cycle 24), with option B prototyped and tested** | Smallest change that delivers the vision (D19). Alternatives such as a waiting period or supporter objections add complexity and need an owner decision |
 | G2 | After a takeover, the new owner controls the open milestone's funds (T1) | 6 | Disclosed | Follows from the original takeover rule |
 | G3 | 50-coin purchase cap makes sell-out slow (F17, simulation) | 5, 9 | Documented as a configuration choice | Template constant. The pre-flight checklist covers it |
 | G4 | 18-decimal inputs in Remix | 5, 8 | **Resolved (cycle 21)** | `web/tool-amounts.html` (P4) converts plain numbers exactly and checks the purchase cap and price floor. Conversion tested against `ethers.parseEther` |

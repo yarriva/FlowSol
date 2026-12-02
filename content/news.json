@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-24",
+      "time": "2026-12-02T16:33:45Z",
+      "title": "Cycle 24: three options for when a creator can take the money",
+      "description": "In the next template version, closing a milestone releases its money and the creator can withdraw it at once, even though closing doesn't prove the work was delivered. A new options paper compares three rules: the current immediate release; a short waiting period before withdrawal, which gives supporters time to see the delivery and react; and a supporter objection window, which gives real recourse but adds complexity and new risks. The waiting-period option was built as a separate prototype and passes its tests. The choice is left to the project owner. Nothing changed in the next version or the live contract.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/FUNDS_RULE_OPTIONS.md"
+    },
+    {
       "guid": "flowsol-cycle-23",
       "time": "2026-12-02T15:34:07Z",
       "title": "Cycle 23: Flow.Sol next to familiar crowdfunding, on one timeline",

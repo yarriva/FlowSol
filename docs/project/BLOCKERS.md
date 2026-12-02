@@ -6,6 +6,7 @@ Agents maintain this file. The product page automatically shows the "Requires ow
 - D3: Branch protection and the App's admin permission on FlowSol are owner-only decisions (agents may not change permissions).
 
 ## Pending on other parties (non-blocking)
+- D25: The owner may choose the funds release rule for future template versions (options A, B, C in FUNDS_RULE_OPTIONS.md).
 - D22: The owner may choose an experience direction (v2 at /, concepts at /concepts/). Development doesn't wait for it.
 - L1: The lab page https://yarriva.github.io/yarriva_labs/projects/flow-sol/ does not yet mirror `site/`. Syncing is the lab assistant's responsibility. Links in `site/` are absolute to https://yarriva.github.io/FlowSol/.
 - B2: The lab management documents will be provided as a copy (MANDATE §2). Until then, `docs/org/LAB_GUIDELINES.md` is the provisional source.

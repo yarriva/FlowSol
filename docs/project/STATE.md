@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** post-Stage-10 loop (MANDATE §4). All ten stages are done, some with recorded gaps.
-**Last cycle:** 23 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 24 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,8 +19,7 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-3. **Loop, cycle 2:** G1 options paper. Write `docs/product/FUNDS_RULE_OPTIONS.md` comparing the current D19 rule with a waiting period and a supporter-objection window (implementation sketch, tests, trade-offs). Proposal for the owner only, with no template change.
-4. **Then:** if no substantive work remains, switch to periodic monitoring (verify live site, CI, feed and lab mirror, record the result) per MANDATE §4.
+2. **Loop, next:** CI hygiene. Pin the GitHub Actions to versions with Node 24 support (the earlier run warned that Node 20 is deprecated), and add the proposal and lifecycle tests to the coverage report. Then: if no substantive work remains, switch to periodic monitoring (verify live site, CI, feed and lab mirror, record the result) per MANDATE §4.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -49,3 +48,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 21 | 2026-12-02 | Hourly. Stage 10: amount helper P4 (`tool-amounts.html`), exact conversion tested (52/52), linked from the deploy guide. G4 resolved |
 | 22 | 2026-12-02 | Hourly. Plain-language pass: inline explanations and an 11-term glossary on all pages. Stage 10 closed, so all stages are done. Post-Stage-10 loop starts |
 | 23 | 2026-12-02 | Hourly. Loop: concept D "Side by side" (P1), a crowdfunding vs. Flow.Sol timeline with the silent-creator case, added to /concepts/ |
+| 24 | 2026-12-02 | Hourly. Loop: G1 options paper (A immediate, B delay, C objection window). Option B prototyped in `templates/v0.2-proposal-delay/` with 2 tests (54/54). D25 open for the owner |

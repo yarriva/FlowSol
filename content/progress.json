@@ -1,5 +1,5 @@
 {
-  "cycle": 23,
+  "cycle": 24,
   "current_stage": 10,
   "stages": [
     {
@@ -81,7 +81,8 @@
         "Template 0.2.0 (testing only): per-milestone funds release and withdrawal, project completion, supply check, correct activity countdown",
         "32 automated tests passing (deployed version and template)",
         "Configuration table that maps human values to the contract constants, and a pre-flight checklist",
-        "A runnable lifecycle walkthrough of the template, shown step by step on this page"
+        "A runnable lifecycle walkthrough of the template, shown step by step on this page",
+        "Options paper on the money release rule, with a tested prototype of a waiting period before withdrawal"
       ],
       "conclusions": [
         "The template fixes the two missing capabilities with small, isolated changes. The live contract is untouched.",
