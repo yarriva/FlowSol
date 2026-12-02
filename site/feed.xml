@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 11:34:09 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:35:30 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 20: the whole-product review begins</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/WHOLE_REVIEW.md</link>
+      <guid isPermaLink="false">flowsol-cycle-20</guid>
+      <pubDate>Wed, 02 Dec 2026 12:35:30 +0000</pubDate>
+      <description>Stage 10 started with a review of the whole product. It records where each part stands, lists every open gap with its status (fixed, disclosed, accepted, or waiting on someone), and proposes four new ways to experience Flow.Sol: a side-by-side comparison with familiar crowdfunding, a two-phone demo where friends play creator and supporter, following a real project live, and a plain-number helper that removes the hardest step for creators. Test coverage of the next version rose to 82% of decision branches and every function.</description>
+    </item>
     <item>
       <title>Cycle 19: a full project lifecycle simulated, with every coin accounted for</title>
       <link>https://yarriva.github.io/FlowSol/#walkthrough</link>

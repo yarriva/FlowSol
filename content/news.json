@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-20",
+      "time": "2026-12-02T12:35:30Z",
+      "title": "Cycle 20: the whole-product review begins",
+      "description": "Stage 10 started with a review of the whole product. It records where each part stands, lists every open gap with its status (fixed, disclosed, accepted, or waiting on someone), and proposes four new ways to experience Flow.Sol: a side-by-side comparison with familiar crowdfunding, a two-phone demo where friends play creator and supporter, following a real project live, and a plain-number helper that removes the hardest step for creators. Test coverage of the next version rose to 82% of decision branches and every function.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/WHOLE_REVIEW.md"
+    },
+    {
       "guid": "flowsol-cycle-19",
       "time": "2026-12-02T11:34:09Z",
       "title": "Cycle 19: a full project lifecycle simulated, with every coin accounted for",

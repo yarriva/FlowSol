@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 19,
+  "cycle": 20,
   "current_stage": 10,
-  "updated_at": "2026-12-02T11:34:09Z",
-  "latest_news_guid": "flowsol-cycle-19",
+  "updated_at": "2026-12-02T12:35:30Z",
+  "latest_news_guid": "flowsol-cycle-20",
   "stages": [
     {
       "n": 1,
@@ -63,7 +63,7 @@
       "n": 10,
       "name": "Polish the whole and close gaps",
       "status": "in progress",
-      "cycles": 0
+      "cycles": 1
     }
   ],
   "urls": {

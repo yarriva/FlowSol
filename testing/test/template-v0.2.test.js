@@ -234,4 +234,62 @@ describe("Template v0.2.0 (testing only)", function () {
       expect(await flow.getActiveMilestone()).to.equal(1n);
     });
   });
+
+  describe("Revert paths and getters (Stage 10 coverage)", function () {
+    it("purchase guards: zero value, over the cap, no open milestone, too small, sold out", async function () {
+      const { flow, alice } = await loadFixture(deployFixture);
+      await expect(flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: 0 })).to.be.revertedWith("Error: You must send ETH to buy tokens.");
+      await expect(flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E(51) })).to.be.revertedWith("Transaction exceeds maximum ETH limit");
+      await expect(flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: 1000n })).to.be.reverted; // below the 0.1-token minimum
+      await flow.approveFinishMilestone(0);
+      await expect(flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E(3) })).to.be.revertedWith("Error: No active milestone for purchase.");
+      await flow.addMilestone(E(1), E(1), "tiny", "one token");
+      await flow.setMilestoneStatus(1, MS.Active);
+      await expect(flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E(2) })).to.be.revertedWith("Error: Not enough tokens available.");
+    });
+
+    it("owner-only and status guards on milestones", async function () {
+      const { flow, alice } = await loadFixture(deployFixture);
+      await expect(flow.connect(alice).addMilestone(E(1), E(1), "x", "y")).to.be.revertedWithCustomError(flow, "OwnableUnauthorizedAccount");
+      await expect(flow.addMilestone(E(1), E("0.5"), "x", "y")).to.be.revertedWith("Price per token must be at least the minimum defined");
+      await flow.addMilestone(E(10), E(1), "M1", "d");
+      await expect(flow.approveFinishMilestone(1)).to.be.revertedWith("Can only close the currently active milestone");
+      await expect(flow.setMilestoneStatus(9, MS.Active)).to.be.revertedWith("Invalid milestone index");
+      await expect(flow.updateMilestoneStatus(9, MS.Active)).to.be.revertedWith("Invalid milestone index");
+      await expect(flow.setMilestoneStatus(1, MS.Completed)).to.be.revertedWith("Invalid status");
+      await flow.approveFinishMilestone(0);
+      await expect(flow.setMilestoneStatus(0, MS.Active)).to.be.revertedWith("Cannot change status of a completed milestone");
+      await expect(flow.updateMilestoneStatus(1, MS.Completed)).to.be.revertedWith("Cannot manually set milestone to Completed");
+      await expect(flow.getMilestone(9)).to.be.revertedWith("Milestone does not exist");
+      await expect(flow.connect(alice).withdrawReleasedFunds()).to.be.revertedWithCustomError(flow, "OwnableUnauthorizedAccount");
+      await expect(flow.connect(alice).renounceOwnership()).to.be.revertedWithCustomError(flow, "OwnableUnauthorizedAccount");
+    });
+
+    it("takeover edge cases: no eligible holder, and a closed project", async function () {
+      const { flow, alice } = await loadFixture(deployFixture);
+      await time.increase(181 * DAY);
+      await expect(flow.connect(alice).triggerInactivityTakeover()).to.be.revertedWith("No eligible investor found for ownership transfer");
+      const f2 = (await loadFixture(deployFixture)).flow;
+      await f2.approveFinishMilestone(0);
+      await f2.setProjectStatus(PS.Completed);
+      await time.increase(181 * DAY);
+      await expect(f2.connect(alice).triggerInactivityTakeover()).to.be.revertedWith("Project is closed");
+    });
+
+    it("status texts and getters", async function () {
+      const { flow } = await loadFixture(deployFixture);
+      expect(await flow.getMilestoneCount()).to.equal(1n);
+      expect((await flow.getMilestone(0)).title).to.equal("Contract Launch");
+      expect(await flow.getInitialSupply()).to.equal(E(360000));
+      expect(await flow.getInactivityThreshold()).to.equal(BigInt(180 * DAY));
+      expect(await flow.getLastOwnerActivityTimestamp()).to.be.gt(0n);
+      expect(await flow.tokenURI()).to.match(/^https:/);
+      expect(await flow.getProjectCommitment()).to.be.a("string");
+      expect(await flow.getFirstMilestone()).to.be.a("string");
+      await flow.approveFinishMilestone(0);
+      await flow.setProjectStatus(PS.Archived);
+      expect(await flow.getProjectStatus()).to.match(/^Archived/);
+      await flow.updateOwnerLastActivity(); // no-op on a closed project, must not revert
+    });
+  });
 });

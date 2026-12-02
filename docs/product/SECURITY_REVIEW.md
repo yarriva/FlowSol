@@ -43,4 +43,4 @@ Accepted cost: a transfer to a new holder costs about 2.1× the 0.1.68 figure, t
 - Coverage (`npm run coverage`) for template v0.2: **87.7% statements, 67.8% branches, 75.8% functions, 89.6% lines**. The deployed file's figure is dominated by the OpenZeppelin code embedded in the flattened source. Provenance and gas tests are skipped under coverage (instrumented bytecode).
 
 ## Open
-- Branch coverage of the template (67.8%): add tests for the remaining revert paths (Stage 10 polish).
+- Cycle 20: coverage of template v0.2 is now 96.9% statements, **82.2% branches**, 100% functions. The remaining branches are in WHOLE_REVIEW G11.

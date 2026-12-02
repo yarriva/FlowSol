@@ -1,5 +1,5 @@
 {
-  "cycle": 19,
+  "cycle": 20,
   "current_stage": 10,
   "stages": [
     {
@@ -156,9 +156,14 @@
       "n": 10,
       "name": "Polish the whole and close gaps",
       "status": "in progress",
-      "cycles": 0,
-      "outputs": [],
-      "conclusions": []
+      "cycles": 1,
+      "outputs": [
+        "A whole-product review: where each part stands, every open gap with its status, and four new experience proposals",
+        "Next version's test coverage raised: 82% of decision branches and every function now tested"
+      ],
+      "conclusions": [
+        "The engineering core is complete and verified. What remains is mostly simplicity for people: plain numbers for creators, plainer words, and a direction for the experience."
+      ]
     }
   ]
 }
