@@ -1,5 +1,5 @@
 {
-  "cycle": 21,
+  "cycle": 22,
   "current_stage": 10,
   "stages": [
     {
@@ -155,15 +155,17 @@
     {
       "n": 10,
       "name": "Polish the whole and close gaps",
-      "status": "in progress",
-      "cycles": 2,
+      "status": "done (gaps)",
+      "cycles": 3,
       "outputs": [
         "A whole-product review: where each part stands, every open gap with its status, and four new experience proposals",
         "Next version's test coverage raised: 82% of decision branches and every function now tested",
-        "An amount helper: type plain numbers, copy the exact values for the contract, and see the purchase-size check"
+        "An amount helper: type plain numbers, copy the exact values for the contract, and see the purchase-size check",
+        "Plain-language pass: every technical word is explained where it first matters, plus a short glossary on every page"
       ],
       "conclusions": [
-        "The engineering core is complete and verified. What remains is mostly simplicity for people: plain numbers for creators, plainer words, and a direction for the experience."
+        "The engineering core is complete and verified. What remains is mostly simplicity for people: plain numbers for creators, plainer words, and a direction for the experience.",
+        "Every remaining gap is fixed, disclosed, accepted or assigned. Development now loops back over the stages with gaps."
       ]
     }
   ]

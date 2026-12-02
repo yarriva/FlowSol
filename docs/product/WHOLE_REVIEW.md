@@ -28,8 +28,10 @@ Started in cycle 20 (2026-12-02). This review checks the whole product against M
 | G10 | Network and faucet names in the deployment guide not verified live | 8 | Flagged in the guide | No network access to those sites |
 | G11 | Template branch coverage 82.2%. Remaining: Ownable revert paths, an unreachable `else` in the status text, a refund-failure branch | 7 | Acceptable | The remaining branches are library-guarded or unreachable by design |
 
-## 3. Plain-language review of published pages (to do in Stage 10 cycle 2)
+## 3. Plain-language review of published pages (done in cycle 22)
 Check every page for terms a newcomer won't know (wallet, network, token, gas, deploy, milestone, contract), and add a one-line explanation where a term first appears. Wording only, with no restyling (D21).
+
+**Result (cycle 22):** First uses of the 14 terms were located on every page. Inline explanations were added where a term first matters (tokens on the product page, wallet in the supporter guide, deploy in the creator guide). A collapsible "Words used here, in plain language" glossary with 11 terms was added to the product page (Under the hood) and to all three guides. It uses the existing collapsible pattern, and no layout or style of existing sections changed.
 
 ## 4. New experience directions (proposals, MANDATE §14)
 These go beyond the current alternatives (v2, A, B, C). Each is a proposal for the owner, not a decision.
@@ -41,5 +43,5 @@ These go beyond the current alternatives (v2, A, B, C). Each is a proposal for t
 
 ## 5. Next steps in Stage 10
 1. ~~Build P4~~ Done in cycle 21: `web/tool-amounts.html`, linked from `guide-deploy.html`.
-2. Plain-language pass (§3).
-3. Close Stage 10 with the remaining gaps accepted or assigned, then return to the stages that still have gaps (MANDATE §4).
+2. ~~Plain-language pass (§3)~~ Done in cycle 22.
+3. Stage 10 is closed with G1, G2, G3, G5, G10 and G11 accepted or disclosed, and G6, G7, G8 and G9 assigned to others. The post-Stage-10 loop starts (MANDATE §4).

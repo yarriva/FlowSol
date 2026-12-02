@@ -227,3 +227,11 @@ table.plain th { font-size: .8rem; text-transform: uppercase; letter-spacing: .0
 .mock figcaption { grid-column: 1 / -1; padding: 0 12px 10px; }
 @media (max-width: 600px) { .mock { grid-template-columns: 1fr; } }
 .guide-steps code, .pill-mock, .mock pre { overflow-wrap: anywhere; word-break: break-word; }
+
+/* Glossary (cycle 22, content addition; existing designs unchanged) */
+.gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; margin: 4px 0 0; }
+.gloss div { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 0; color: var(--muted); font-size: .95rem; }
+.guide-hero .glossary { margin-top: 18px; max-width: 860px; }
+@media (max-width: 640px) { .gloss { grid-template-columns: 1fr; } }

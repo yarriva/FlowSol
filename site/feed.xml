@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 13:34:40 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 14:33:50 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 22: every technical word explained; all ten stages complete</title>
+      <link>https://yarriva.github.io/FlowSol/#details</link>
+      <guid isPermaLink="false">flowsol-cycle-22</guid>
+      <pubDate>Wed, 02 Dec 2026 14:33:50 +0000</pubDate>
+      <description>A plain-language pass went through the product page and all three guides. Words like wallet, token, deploy and gas are now explained where they first matter, and each page has a short glossary in everyday language. With this, the whole-product review closes and all ten development stages are complete. Every remaining gap is fixed, openly disclosed, accepted, or waiting on someone outside the project. Development continues by looping back over the stages that still have room to improve.</description>
+    </item>
     <item>
       <title>Cycle 21: no more counting eighteen zeros</title>
       <link>https://yarriva.github.io/FlowSol/tool-amounts.html</link>

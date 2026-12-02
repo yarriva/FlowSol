@@ -17,7 +17,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 7 | Code quality, reliability, security | done (gaps) | 2 |
 | 8 | Documentation, guides, illustrations | done (gaps) | 3 |
 | 9 | Full project lifecycle simulation | done (gaps) | 1 |
-| 10 | Polish the whole, close gaps | in progress | 2 |
+| 10 | Polish the whole, close gaps | done (gaps accepted or assigned) | 3 |
 
 ---
 
@@ -103,6 +103,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Tasks:** Review the whole against MANDATE §1. Close or explicitly accept the remaining gaps.
 - **Progress (cycle 20):** `docs/product/WHOLE_REVIEW.md` (state, gaps G1–G11 with status, new experience proposals P1–P4). Template branch coverage 67.8% → 82.2%, functions 100% (4 new revert-path tests, 49/49).
 - **Progress (cycle 21):** P4 built: `web/tool-amounts.html` with exact decimal conversion (`web/assets/amounts.js`, tested against ethers, 52/52) and checks for the purchase cap and price floor. The values for 30,000 tokens at 3.264 equal the example in the original source comment. G4 resolved.
+- **Status (cycle 22):** Done. Plain-language pass with an 11-term glossary on all pages. Every remaining gap is accepted, disclosed or assigned (WHOLE_REVIEW §2). The post-Stage-10 loop begins.
 
 ---
 

@@ -56,7 +56,7 @@
         <h2 id="how-h" class="center">How it works</h2>
         <ol class="pics">
           <li><div class="pic" aria-hidden="true">🧩</div><h3>Split it into steps</h3><p>The creator breaks the project into milestones, each with a goal and a price.</p></li>
-          <li><div class="pic" aria-hidden="true">🤝</div><h3>Back the next step</h3><p>Supporters fund the step that's open now, and get the project's own tokens in return.</p></li>
+          <li><div class="pic" aria-hidden="true">🤝</div><h3>Back the next step</h3><p>Supporters fund the step that's open now, and get the project's own tokens in return: digital tokens that sit in their wallet.</p></li>
           <li><div class="pic" aria-hidden="true">🔓</div><h3>Deliver, then unlock</h3><p>When the step is done, it's closed and its money is released. Then the next step opens.</p></li>
         </ol>
         <figure class="flow-fig">
@@ -209,6 +209,21 @@
         <h2 id="details-h" class="center">Under the hood</h2>
         <p class="sub center">For the curious and the technical. Open what you need.</p>
         <div class="stack">
+          <details class="more wide glossary"><summary>Words used here, in plain language</summary>
+            <dl class="gloss">
+              <div><dt>Blockchain</dt><dd>A public record that many computers keep together. Anyone can read it, and no one can quietly change it.</dd></div>
+              <div><dt>Smart contract</dt><dd>A small program that lives on the blockchain and follows its rules automatically. Flow.Sol is one.</dd></div>
+              <div><dt>Token</dt><dd>A digital item the contract creates for a project. Supporters receive it when they pay, and can keep it or pass it on.</dd></div>
+              <div><dt>Milestone</dt><dd>One step of the project, with its own goal, number of tokens and price.</dd></div>
+              <div><dt>Wallet</dt><dd>An app, such as MetaMask, that holds your coins and tokens and approves your payments.</dd></div>
+              <div><dt>Coin</dt><dd>The blockchain's own money that you pay with, for example POL on Polygon.</dd></div>
+              <div><dt>Gas</dt><dd>A small fee paid to the blockchain for every action, such as a purchase.</dd></div>
+              <div><dt>Deploy</dt><dd>Publish a contract to a blockchain. After that it can't be changed.</dd></div>
+              <div><dt>Practice network</dt><dd>A copy of a blockchain for testing, with free coins that have no value.</dd></div>
+              <div><dt>Remix</dt><dd>A free website for opening, compiling and deploying contracts.</dd></div>
+              <div><dt>Wei</dt><dd>The smallest unit of a coin. One coin is 1 followed by 18 zeros of them.</dd></div>
+            </dl>
+          </details>
           <details class="more wide"><summary>What Flow.Sol is, technically</summary>
             <p>A single open-source smart contract (Solidity, built on OpenZeppelin) that creates one ERC-20 token per project. The full supply is minted to the contract at deployment and can never grow. Each milestone has its own allocation, price, title and description. Supporters buy from the open milestone at its fixed price. The owner closes a finished milestone, which moves its unsold tokens to the owner, and opens the next one. Everything is recorded on a public, EVM-compatible blockchain.</p>
           </details>
