@@ -1,6 +1,6 @@
 {
-  "cycle": 8,
-  "current_stage": 6,
+  "cycle": 9,
+  "current_stage": 3,
   "stages": [
     {
       "n": 1,
@@ -40,18 +40,16 @@
     {
       "n": 3,
       "name": "End-to-end product page",
-      "status": "done (gaps)",
-      "cycles": 2,
+      "status": "in progress",
+      "cycles": 3,
       "outputs": [
-        "Complete page frame: what, problem, how it works with a lifecycle diagram, capabilities, journeys, live deployment, limitations, stages",
-        "Capability status block (works, partial, missing)",
-        "FAQ with nine answers drawn only from the source and the findings",
-        "Lab audit archive linked by name (14 files)",
-        "Mobile and basic accessibility pass: one h1, no duplicate ids, no unlabeled links, no horizontal overflow at 390 px"
+        "Experience v2: a five-second hero, \"How it works\" in three pictures, an interactive funding simulator, creator and supporter perspectives, plain-language risks, and all technical detail in collapsible sections",
+        "The simulator: play as a supporter or a creator, compare the live contract with the next version, and see where the money is at every step",
+        "Earlier: FAQ, lab audit archive, accessibility and mobile pass"
       ],
       "conclusions": [
-        "All five questions the mandate sets are answered on the page, and every disclosed limitation is now test-verified.",
-        "Remaining gap: live on-chain figures, which need a data source the lab environment doesn't have yet."
+        "The page now leads with what the product gives people and lets them try it. The engineering detail is one click away, not in the way.",
+        "The three material risks stay visible in plain language. The full tested list is one click away."
       ]
     },
     {

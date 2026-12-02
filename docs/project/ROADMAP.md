@@ -10,7 +10,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 |---|---|---|---|
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
 | 2 | Capability map | done (gaps) | 1 |
-| 3 | End-to-end product page | done (gaps) | 2 |
+| 3 | End-to-end product page | in progress (experience v2, MANDATE §12) | 3 |
 | 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | in progress | 1 |
@@ -20,6 +20,16 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 10 | Polish the whole, close gaps | not started | 0 |
 
 ---
+
+## Accessibility principles across stages (MANDATE §12, added 2026-12-02)
+| Stage | What the principles add |
+|---|---|
+| 3 Product page | **Reopened** for experience v2: a five-second hero, an interactive funding simulator, entrepreneur and supporter perspectives, technical detail moved into collapsible sections, plain-language risk summary |
+| 5 Entrepreneur flow | The simulator's entrepreneur role covers the journey visually (create, sell, close, withdraw, next milestone, complete) |
+| 6 Investor flow | The simulator's supporter role covers buying, where the money is, and the safeguard. Today's contract and the next version can be compared side by side |
+| 8 Docs and guides | Guides are written for non-technical readers, with visuals first |
+| 9 Simulation | The full lifecycle is explorable interactively, not only as a trace |
+| 10 Polish | A five-second test and a plain-language review of the whole page |
 
 ## Stage 1: Study
 - **Goal:** Understand the vision, the need, the mechanics and the state of the sources.
@@ -43,6 +53,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Outputs:** `web/index.html`, `web/assets/*`, built into `site/`.
 - **Completion criteria:** All five questions of MANDATE §5 are answered above the fold or within one scroll. Stage sections show number, cycles, outputs and conclusions. No raw work log. Passes a basic accessibility check. Live URL verified.
 - **Progress (cycle 3):** Criteria met except live on-chain figures (B4). FAQ, audit archive links, mobile and basic accessibility pass done. 
+- **Cycle 9 (experience v2):** Page rebuilt per MANDATE §12. Five-second hero with role entry points, three-picture explainer, interactive simulator (`web/assets/sim.js`: supporter and creator roles, live-today vs. next-version switch, money location, the inactivity scenario), role cards with collapsible journeys, plain-language risk cards with the full tested list collapsible, "Under the hood" collapsibles for all technical material. Checked in Playwright (no JS errors, the simulator flows behave as the contract rules say, no mobile overflow). Remaining: a five-second test with real people (outside agent capability, so it's an owner check), a visual diagram of the money flow, and a simulator scenario for over-sized milestones.
 - **Status (cycle 5):** Done with gaps. The review pass is complete and the page reflects test-verified findings. Gap: live on-chain figures (B4). Journey guides belong to Stages 5, 6 and 8.
 
 ## Stage 4: Review of existing functionality

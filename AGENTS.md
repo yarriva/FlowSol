@@ -25,7 +25,7 @@ A cycle is one meaningful unit of development work. It is not a counter update.
    - Do not invent tasks or features. If no meaningful work is possible, do a short monitoring cycle (verify the live site, the lab mirror and the feed, record the result) and stop.
 4. **Do the work.** Keep it inside a 40-minute budget so cycles never overlap.
 5. **Update the canonical documents:** `STATE.md` (state, next actions, one line in the cycle log), `ROADMAP.md` (stage cycle count, outputs, criteria), and `FINDINGS.md`, `DECISIONS.md`, `BLOCKERS.md` as needed.
-6. **Update the product page and RSS:** edit `web/` and `content/progress.json`. Add one RSS item to `content/news.json` describing the substantive progress (no counter-only items). Then run `python3 infra/build_site.py`.
+6. **Update the product page and RSS** (apply the accessibility principles, MANDATE §12: plain language first, interactive over text, technical detail in collapsible sections, risks always disclosed): edit `web/` and `content/progress.json`. Add one RSS item to `content/news.json` describing the substantive progress (no counter-only items). Then run `python3 infra/build_site.py`.
 7. **Release the lock:** `python3 infra/cycle_lock.py release`, then commit it together with the cycle's work.
 8. **Commit and push:** one commit "Cycle N: <summary>" to `main` with `git -c push.negotiate=true push origin main`. If it is rejected, `git pull --rebase` once and push again.
 9. **Verify:** the GitHub Actions run for the commit succeeds. `https://yarriva.github.io/FlowSol/`, `/feed.xml` and `/state.json` return 200 and show the new cycle. Check `https://yarriva.github.io/yarriva_labs/projects/flow-sol/` too: if it does not reflect `site/`, keep blocker L1 open and move on.

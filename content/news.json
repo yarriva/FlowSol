@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-9",
+      "time": "2026-12-02T08:51:28Z",
+      "title": "Cycle 9: try Flow.Sol yourself in the new interactive simulator",
+      "description": "The product page was rebuilt for people, not engineers. It opens with the promise in one line, fund your project one step at a time, and shows how it works in three pictures. A new simulator lets anyone play a pretend funding round as a supporter or a creator: back the open step, close it, unlock and withdraw the money, or see what happens if the creator goes silent for six months. A switch compares the contract live today with the next version, so the difference is something you see, not something you read. The main risks stay up front in plain language, and all technical detail now sits in collapsible sections.",
+      "link": "https://yarriva.github.io/FlowSol/#try"
+    },
+    {
       "guid": "flowsol-cycle-8",
       "time": "2026-12-02T08:44:58Z",
       "title": "Cycle 8: template 0.2.0 gives supporters a safeguard they can actually use",

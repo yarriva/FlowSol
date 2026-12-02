@@ -108,6 +108,16 @@ See `docs/org/LAB_GUIDELINES.md` G1.
 - **2026-12-02:** Stage 1 conclusions are approved as the basis for development, subject to practical verification of the contract findings in the relevant stages (D10).
 - **2026-12-02:** No further approvals are needed for reversible work within this mandate. Prefer real product progress over more infrastructure work. Keep the deployed contract, which must not be changed, strictly separate from future template versions intended for testing (D17). In practice: `contracts/flow.sol` and `contracts/flow_flattened.sol` stay byte-for-byte unchanged. Template versions live in a separate, clearly named location, and are deployed only to local or test networks.
 
+## 12. Product accessibility principles (owner directive, 2026-12-02)
+The product page is not an engineering document. It must be intuitive, inviting, visual and easy to understand for a person with no blockchain background.
+1. **Five-second test:** within five seconds a visitor understands what the product gives them.
+2. **Show, don't tell:** prefer interactive illustrations over text.
+3. **Try it:** the visitor can experience a simulated funding process.
+4. **Two perspectives:** present the product from the entrepreneur's and the supporter's point of view.
+5. **Progressive disclosure:** detailed technical information lives in collapsible sections. Material limitations and risks stay clearly disclosed in plain language, never hidden.
+6. **Product experience, not documentation reading.**
+These principles apply to every stage that touches the page or user-facing material (Stages 3, 5, 6, 8, 9, 10). Cycles continue. Nothing restarts.
+
 ---
 
 ## History: superseded instructions (kept for the record)

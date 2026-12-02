@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:44:58 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:51:28 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 9: try Flow.Sol yourself in the new interactive simulator</title>
+      <link>https://yarriva.github.io/FlowSol/#try</link>
+      <guid isPermaLink="false">flowsol-cycle-9</guid>
+      <pubDate>Wed, 02 Dec 2026 08:51:28 +0000</pubDate>
+      <description>The product page was rebuilt for people, not engineers. It opens with the promise in one line, fund your project one step at a time, and shows how it works in three pictures. A new simulator lets anyone play a pretend funding round as a supporter or a creator: back the open step, close it, unlock and withdraw the money, or see what happens if the creator goes silent for six months. A switch compares the contract live today with the next version, so the difference is something you see, not something you read. The main risks stay up front in plain language, and all technical detail now sits in collapsible sections.</description>
+    </item>
     <item>
       <title>Cycle 8: template 0.2.0 gives supporters a safeguard they can actually use</title>
       <link>https://yarriva.github.io/FlowSol/#template</link>
