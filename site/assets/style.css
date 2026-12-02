@@ -212,3 +212,18 @@ table.plain th { font-size: .8rem; text-transform: uppercase; letter-spacing: .0
 @media (max-width: 640px) { .guide-steps > li { grid-template-columns: 1fr; } .ms-dl { grid-template-columns: 1fr; } }
 .flow-fig { margin: 34px auto 0; max-width: 900px; }
 .flow-fig img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+
+/* Deploy guide diagrams (new page; existing designs unchanged) */
+.mock { margin: 12px 0; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fbfcfe; display: grid; grid-template-columns: 110px 1fr; }
+.mock-side { background: #eef1f7; display: grid; align-content: start; gap: 2px; padding: 8px; font-size: .85rem; }
+.mock-side span { padding: 6px 8px; border-radius: 6px; color: var(--muted); }
+.mock-side span.on { background: #fff; color: var(--ink); font-weight: 650; }
+.mock-main { padding: 10px 12px; }
+.mock-tab { display: inline-block; font-size: .8rem; background: #fff; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; padding: 2px 10px; }
+.mock pre { margin: 0; background: #fff; border: 1px solid var(--line); padding: 10px; font-size: .82rem; white-space: pre-wrap; }
+.mock-form { grid-column: 1 / -1; padding: 12px; display: grid; gap: 8px; }
+.mock-form label { display: flex; gap: 10px; align-items: center; font-size: .9rem; flex-wrap: wrap; }
+.pill-mock { background: #fff; border: 1.5px solid var(--line); border-radius: 8px; padding: 4px 10px; font-family: ui-monospace, monospace; font-size: .82rem; }
+.mock figcaption { grid-column: 1 / -1; padding: 0 12px 10px; }
+@media (max-width: 600px) { .mock { grid-template-columns: 1fr; } }
+.guide-steps code, .pill-mock, .mock pre { overflow-wrap: anywhere; word-break: break-word; }

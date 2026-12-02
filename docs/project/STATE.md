@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 8 (documentation, guides, illustrations, non-technical first). Stage 3 reopened for experience v2 (MANDATE §12), v2 published in cycle 9. Stages 1, 2, 4 and 5 done (2 and 5 with recorded gaps).
-**Last cycle:** 17 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 18 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,9 +19,8 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
-3. **Stage 8 (cycle 3 of max 5):** a "first test deployment" guide for non-developers (`web/guide-deploy.html`): Remix on a current test network, in text with annotated diagrams (no real screenshots are possible here), linked from the creator guide's step 3.
-4. **Stage 9 (lifecycle simulation):** extend the interactive simulator with a third milestone outcome (an over-sized milestone rejected), and link each simulator rule to the test that proves it.
+2. **Stage 9 (cycle 1 of max 5), engineering, design frozen:** extend `testing/scripts/walkthrough-v0.2.js` into a full lifecycle simulation that follows the original guide (at least 3 milestones, several supporters, a resale, one over-sized milestone rejected, completion). Add invariant checks: the contract balance equals locked plus released-not-withdrawn funds, and supply is conserved. Run it in CI. Publish the trace as data in the existing "Recorded runs" collapsible. Don't change the simulator UI (D21).
+3. **Stage 10 (whole review):** a plain-language review of all pages. Purchase inputs without 18-decimal friction (proposal). New experience directions may be proposed (MANDATE §14).
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -44,3 +43,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 15 | 2026-12-02 | Owner directive recorded: design freeze, three experience concepts (MANDATE §13, D21, D22) |
 | 16 | 2026-12-02 | Concepts A (story), B (trail) and C (workbench) published under /concepts/ with a comparison page. Baseline v2 unchanged |
 | 17 | 2026-12-02 | Owner directive: hourly only, fast chain paused (D23), keep all experience alternatives and don't wait (MANDATE §14). B3 confirmed: the fresh-session hourly run had no repository. Hourly task moved into the persistent session (D24) |
+| 18 | 2026-12-02 | Hourly. Stage 8 closed: `guide-deploy.html` (no-coding practice deployment), its steps verified by a test, 42/42. Quota report had no rate-limit field this cycle, so there was no overage indicator to check |

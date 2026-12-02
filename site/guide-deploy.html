@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your first test deployment · Flow.Sol</title>
+  <meta name="description" content="Put a Flow.Sol contract on a free practice network in about 20 minutes, step by step, with no coding.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Practice networks only. Nothing here uses real money.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./">Flow<span>.Sol</span></a><nav aria-label="Guides"><a href="./">Product</a><a href="guide-creators.html">Creator guide</a><a href="guide-supporters.html">Supporter guide</a></nav></div></header>
+
+  <main id="main">
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <p class="kicker">🧪 Practice run</p>
+        <h1>Your first test deployment, <span class="accent">no coding.</span></h1>
+        <p class="lead">Put a Flow.Sol contract on a free practice network, buy a few tokens from yourself, close a milestone and collect the test money. About 20 minutes. Practice coins have no value, so mistakes cost nothing.</p>
+        <p class="warn-box">⚠️ <strong>Check before you start.</strong> Practice networks, faucets and tool screens change over time. The names below were current when this guide was written, but they weren't re-checked from the lab's environment. If something looks different, follow the tool's official documentation.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <ol class="guide-steps">
+          <li>
+            <div class="gs-icon" aria-hidden="true">👛</div>
+            <div>
+              <h2>Install a wallet</h2>
+              <p>Install MetaMask from its official website as a browser extension. Create a <strong>new</strong> wallet just for practice, and write down its recovery phrase.</p>
+              <p class="tip">💡 Use a separate practice wallet, so that no real funds can ever be involved by mistake.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🛰️</div>
+            <div>
+              <h2>Switch to a practice network</h2>
+              <p>Add a test network of the chain you plan to use, for example <strong>Polygon Amoy</strong>. A network directory such as Chainlist can add it to MetaMask in one click: search for the name and press “Add”.</p>
+              <div class="checklist"><strong>You should now see</strong><ul><li>The network name at the top of MetaMask</li><li>A balance of 0 in the test coin</li></ul></div>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🚰</div>
+            <div>
+              <h2>Get free test coins</h2>
+              <p>Open the official faucet of your practice network, paste your wallet address, and request coins. They arrive within a few minutes. You need only a little, because deploying and a few test purchases cost very little.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">📄</div>
+            <div>
+              <h2>Open the contract in Remix</h2>
+              <p>Remix is a free tool that runs in your browser. Open it at remix.ethereum.org, create a new file called <code>FlowSol.sol</code>, and paste the contract into it.</p>
+              <figure class="mock" aria-label="Diagram of the Remix screen">
+                <div class="mock-side"><span class="on">📁 Files</span><span>🔨 Compile</span><span>🚀 Deploy</span></div>
+                <div class="mock-main"><div class="mock-tab">FlowSol.sol</div><pre>// paste the contract here
+contract FlowToken is ERC20, Ownable … {</pre></div>
+                <figcaption class="fine">Diagram, not a screenshot. Remix has a column of icons on the left: files, compiler and deploy.</figcaption>
+              </figure>
+              <details class="more"><summary>Which contract file should I paste?</summary>
+                <ul>
+                  <li><strong>To practice the full cycle, including collecting the money:</strong> the next template version, <a href="https://github.com/yarriva/FlowSol/blob/main/templates/v0.2/FlowSol.sol">templates/v0.2/FlowSol.sol</a>. It's in testing and hasn't been audited. Use it on practice networks only.</li>
+                  <li><strong>To see exactly how the live project behaves:</strong> the original 0.1.68 as one self-contained file, <a href="https://github.com/yarriva/FlowSol/blob/main/contracts/flow_flattened.sol">contracts/flow_flattened.sol</a>. It already includes the library code, so it doesn't depend on library versions. In this version the money raised can't be collected.</li>
+                </ul>
+                <p class="fine">Before compiling, you can change the settings at the top of the file. The <a href="guide-creators.html">creator guide</a> explains each one in plain words.</p>
+              </details>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🔨</div>
+            <div>
+              <h2>Compile</h2>
+              <p>Open the compiler tab (the hammer). Choose version <strong>0.8.29</strong>, or a later 0.8 version, and press <strong>Compile</strong>. A green tick means it's ready. Remix fetches the OpenZeppelin library the contract uses on its own.</p>
+              <p class="tip">💡 If you only changed the settings at the top of the file, errors aren't expected. If one appears, undo your last change.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🚀</div>
+            <div>
+              <h2>Deploy to the practice network</h2>
+              <p>Open the deploy tab. Under <strong>Environment</strong> choose <strong>Injected Provider · MetaMask</strong>, and check that MetaMask shows the practice network. In the box next to Deploy, paste <strong>your own wallet address</strong>: that's the project owner. Press <strong>Deploy</strong> and confirm in MetaMask.</p>
+              <figure class="mock" aria-label="Diagram of the Remix deploy panel">
+                <div class="mock-form">
+                  <label>Environment <span class="pill-mock">Injected Provider · MetaMask</span></label>
+                  <label>Contract <span class="pill-mock">FlowToken</span></label>
+                  <label>Deploy <span class="pill-mock wide">initialOwner: 0xYourAddress…</span></label>
+                </div>
+                <figcaption class="fine">Diagram, not a screenshot.</figcaption>
+              </figure>
+              <p>After a few seconds Remix shows your contract under “Deployed Contracts”, with a button for every function. Copy its address and paste it into the practice network's block explorer to see it publicly.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🔁</div>
+            <div>
+              <h2>Play one full cycle</h2>
+              <div class="mini-flow" aria-label="Practice cycle"><span>Buy</span><span>Close milestone 0</span><span>Withdraw</span><span>Add milestone 1</span><span>Activate it</span></div>
+              <details class="more" open><summary>The buttons to press, in order</summary>
+                <ol>
+                  <li><strong>Buy:</strong> at the top of the deploy panel, set <em>Value</em> to a small amount (for example 3 of the test coin), then press <code>buyCurrentOpenMilestoneTokens</code>. Your wallet now holds tokens.</li>
+                  <li><strong>Close milestone 0:</strong> type <code>0</code> next to <code>approveFinishMilestone</code> and press it.</li>
+                  <li><strong>Collect the test money</strong> (next version only): press <code>withdrawReleasedFunds</code>. Your MetaMask balance goes up.</li>
+                  <li><strong>Add milestone 1:</strong> fill in <code>addMilestone</code>. Amounts use 18 decimals, so 1,000 tokens is <code>1000000000000000000000</code>, and a price of 1 coin is <code>1000000000000000000</code>.</li>
+                  <li><strong>Open it:</strong> <code>setMilestoneStatus</code> with <code>1, 0</code> (milestone 1, status Active).</li>
+                </ol>
+              </details>
+              <p class="warn-box">⚠️ The 18-decimal numbers are the hardest part today. Making this step simpler is on the roadmap.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap center-block">
+        <h2>Prefer not to install anything yet?</h2>
+        <p class="sub center">The simulator plays the same cycle in your browser, with pretend money.</p>
+        <p class="center"><a class="btn" href="./#try">Open the simulator</a> <a class="btn ghost" href="guide-creators.html">Back to the creator guide</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · This guide covers practice networks only. Nothing here is financial advice or an offer of tokens.</p></div></footer>
+</body>
+</html>

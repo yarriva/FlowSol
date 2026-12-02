@@ -221,4 +221,17 @@ describe("Template v0.2.0 (testing only)", function () {
       }
     });
   });
+
+  describe("Docs check: guide-deploy.html steps, in order", function () {
+    it("buy 3, close 0, withdraw, add milestone 1 (1,000 tokens at 1), activate it", async function () {
+      const { flow, owner } = await loadFixture(deployFixture);
+      await flow.buyCurrentOpenMilestoneTokens({ value: E(3) });
+      expect(await flow.balanceOf(owner.address)).to.be.gt(0n);
+      await flow.approveFinishMilestone(0);
+      await expect(flow.withdrawReleasedFunds()).to.changeEtherBalance(owner, await flow.getMilestoneFunds(0));
+      await flow.addMilestone(1000000000000000000000n, 1000000000000000000n, "Milestone 1", "Practice");
+      await flow.setMilestoneStatus(1, 0);
+      expect(await flow.getActiveMilestone()).to.equal(1n);
+    });
+  });
 });

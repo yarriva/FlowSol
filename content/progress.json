@@ -1,6 +1,6 @@
 {
-  "cycle": 17,
-  "current_stage": 8,
+  "cycle": 18,
+  "current_stage": 9,
   "stages": [
     {
       "n": 1,
@@ -123,22 +123,24 @@
     {
       "n": 8,
       "name": "Documentation, guides and illustrations",
-      "status": "in progress",
-      "cycles": 2,
+      "status": "done (gaps)",
+      "cycles": 3,
       "outputs": [
         "A visual creator guide: six steps from plan to completed project, with a plain-language settings table and checklists",
         "A visual supporter guide: how to read a milestone, buy, follow progress, use the safeguard, and the risks",
         "Outdated test networks replaced with current ones",
-        "A money-flow picture: where supporters' money sits, today and in the next version"
+        "A money-flow picture: where supporters' money sits, today and in the next version",
+        "A no-coding guide to a first practice deployment: wallet, practice network, free test coins, compile, deploy and one full milestone cycle"
       ],
       "conclusions": [
-        "Both sides now have a guide written for people without a blockchain background, reachable from the product page."
+        "Both sides now have plain-language guides, and creators can practice end to end without real money.",
+        "The hardest remaining step for creators is entering amounts with 18 decimals."
       ]
     },
     {
       "n": 9,
       "name": "Full project lifecycle simulation",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0,
       "outputs": [],
       "conclusions": []

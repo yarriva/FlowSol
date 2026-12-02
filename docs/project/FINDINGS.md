@@ -140,6 +140,10 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - Guides published on the site (`guide-creators.html`, `guide-supporters.html`). F8 addressed in the guide: it names current test networks (Polygon Amoy, Ethereum Sepolia) and tells readers to confirm them in official docs. 🔬 That Goerli and Mumbai are retired comes from general knowledge and was not verified from this environment (no network access to those projects' sites).
 - Limit: real tool screenshots (Remix, MetaMask) can't be produced here (no browser extension or wallet). The guides use illustrations instead.
 
+## Stage 8, cycle 18
+- Deployment guide published. The guide's exact sequence (buy 3 coins, close 0, withdraw, add 1,000 tokens at 1, activate) passes as a test on template v0.2. Suite **42 of 42**.
+- For practicing the original 0.1.68 in Remix, the guide points to `contracts/flow_flattened.sol`. 🔬 Hypothesis: `flow.sol` imports `security/ReentrancyGuard.sol`, which exists only in OpenZeppelin v4, so a fresh Remix workspace resolving OpenZeppelin v5 would likely fail to compile it. Not tested in Remix.
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

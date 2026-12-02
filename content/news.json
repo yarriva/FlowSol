@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-18",
+      "time": "2026-12-02T10:35:10Z",
+      "title": "Cycle 18: a no-coding guide to your first practice deployment",
+      "description": "A new guide walks creators through putting a Flow.Sol contract on a free practice network in about 20 minutes: a practice wallet, a test network, free test coins, the browser-based Remix tool, compiling, deploying, then one full cycle of buying, closing a milestone and collecting the test money. Diagrams show where to click. The exact button sequence in the guide was checked by an automated test. Stage 8 is complete. Next is Stage 9, a full project lifecycle simulation.",
+      "link": "https://yarriva.github.io/FlowSol/guide-deploy.html"
+    },
+    {
       "guid": "flowsol-cycle-16",
       "time": "2026-12-02T09:14:09Z",
       "title": "Cycle 16: three new ways to experience Flow.Sol, up for review",

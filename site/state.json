@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 17,
-  "current_stage": 8,
-  "updated_at": "2026-12-02T09:14:09Z",
-  "latest_news_guid": "flowsol-cycle-16",
+  "cycle": 18,
+  "current_stage": 9,
+  "updated_at": "2026-12-02T10:35:10Z",
+  "latest_news_guid": "flowsol-cycle-18",
   "stages": [
     {
       "n": 1,
@@ -50,13 +50,13 @@
     {
       "n": 8,
       "name": "Documentation, guides and illustrations",
-      "status": "in progress",
-      "cycles": 2
+      "status": "done (gaps)",
+      "cycles": 3
     },
     {
       "n": 9,
       "name": "Full project lifecycle simulation",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0
     },
     {

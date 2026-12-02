@@ -15,7 +15,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
 | 7 | Code quality, reliability, security | done (gaps) | 2 |
-| 8 | Documentation, guides, illustrations | in progress | 2 |
+| 8 | Documentation, guides, illustrations | done (gaps) | 3 |
 | 9 | Full project lifecycle simulation | not started | 0 |
 | 10 | Polish the whole, close gaps | not started | 0 |
 
@@ -92,6 +92,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Completion criteria:** A new user can go from zero to a test-network deployment using the docs alone.
 - **Progress (cycle 13):** Two visual guides in plain language published on the site: `web/guide-creators.html` (6 steps: plan, set up with a plain settings table, practice with current test networks, launch checklist, run milestones, complete) and `web/guide-supporters.html` (5 steps: read a milestone with an example card, wallet, buy, follow, safeguard, plus plain risks). Linked from the product page. Remaining: a step-by-step deployment walkthrough on a current test network for non-developers (needs tool screenshots, which the agent environment can't produce for Remix or MetaMask), and illustrations of the money flow.
 - **Progress (cycle 14):** Money-flow illustration (`web/assets/money-flow.svg`, today vs. next version) added to the product page and the creator guide. Remaining: the first-test-deployment guide for non-developers.
+- **Status (cycle 18):** Done with gaps. `web/guide-deploy.html` covers a first practice deployment with no coding (wallet, practice network, faucet, Remix, compile, deploy, one full cycle), with annotated diagrams instead of screenshots. It's linked from the creator guide. Its button sequence is verified by a test (`Docs check` in `template-v0.2.test.js`). Gaps: network and faucet names weren't verified live from this environment (flagged in the guide), and the 18-decimal inputs are still hard (an entrepreneur-flow item for Stage 10).
 
 ## Stage 9: Lifecycle simulation
 - **Tasks:** A scripted simulation of a full project (at least 3 milestones, as the original guide recommends) on a local chain: define, activate, buy, close, add, repeat, complete. Publish the trace as an interactive or visual walkthrough.

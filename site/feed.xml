@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:14:09 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 10:35:10 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 18: a no-coding guide to your first practice deployment</title>
+      <link>https://yarriva.github.io/FlowSol/guide-deploy.html</link>
+      <guid isPermaLink="false">flowsol-cycle-18</guid>
+      <pubDate>Wed, 02 Dec 2026 10:35:10 +0000</pubDate>
+      <description>A new guide walks creators through putting a Flow.Sol contract on a free practice network in about 20 minutes: a practice wallet, a test network, free test coins, the browser-based Remix tool, compiling, deploying, then one full cycle of buying, closing a milestone and collecting the test money. Diagrams show where to click. The exact button sequence in the guide was checked by an automated test. Stage 8 is complete. Next is Stage 9, a full project lifecycle simulation.</description>
+    </item>
     <item>
       <title>Cycle 16: three new ways to experience Flow.Sol, up for review</title>
       <link>https://yarriva.github.io/FlowSol/concepts/</link>
