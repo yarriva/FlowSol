@@ -16,7 +16,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
 | 7 | Code quality, reliability, security | done (gaps) | 2 |
 | 8 | Documentation, guides, illustrations | done (gaps) | 3 |
-| 9 | Full project lifecycle simulation | not started | 0 |
+| 9 | Full project lifecycle simulation | done (gaps) | 1 |
 | 10 | Polish the whole, close gaps | not started | 0 |
 
 ---
@@ -97,6 +97,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 ## Stage 9: Lifecycle simulation
 - **Tasks:** A scripted simulation of a full project (at least 3 milestones, as the original guide recommends) on a local chain: define, activate, buy, close, add, repeat, complete. Publish the trace as an interactive or visual walkthrough.
 - **Completion criteria:** The simulation runs in CI and its output is shown on the product page.
+- **Status (cycle 19):** Done with gaps. `testing/scripts/lib/lifecycle.js`: 3 milestones (90k at 2.72, 30k at 3.264, 60k at 4), 12 supporters with random purchases inside the 50-coin cap, a resale, an over-sized milestone rejected, close and withdraw per milestone, then completion. After every step it checks that the contract balance equals locked plus released funds, and that the token supply is conserved. CI runs 3 seeds (`test/lifecycle.test.js`). The seed-42 summary is on the page under "Recorded runs". Gap: the interactive simulator wasn't extended, because of the design freeze (D21).
 
 ## Stage 10: Polish and gap closure
 - **Tasks:** Review the whole against MANDATE §1. Close or explicitly accept the remaining gaps.

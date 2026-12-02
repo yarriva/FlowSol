@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-19",
+      "time": "2026-12-02T11:34:09Z",
+      "title": "Cycle 19: a full project lifecycle simulated, with every coin accounted for",
+      "description": "Stage 9 ran a complete project on a test chain with the next template version: three milestones, twelve supporters buying at random, a resale, an over-sized milestone rejected, the creator closing each milestone and withdrawing its money, and finally completing the project. After each of the 11 steps, automated checks confirmed that all money in the contract is either locked for an open milestone or released to the creator, and that no token was created or lost. The simulation runs on three random seeds in every build, and its summary is on the product page under Recorded runs. It also showed how the 50-coin purchase cap slows sales of a large milestone.",
+      "link": "https://yarriva.github.io/FlowSol/#walkthrough"
+    },
+    {
       "guid": "flowsol-cycle-18",
       "time": "2026-12-02T10:35:10Z",
       "title": "Cycle 18: a no-coding guide to your first practice deployment",

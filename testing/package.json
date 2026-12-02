@@ -6,7 +6,8 @@
     "prepare-sources": "node scripts/prepare-sources.js",
     "test": "node scripts/prepare-sources.js && hardhat test",
     "walkthrough": "node scripts/prepare-sources.js && hardhat run scripts/walkthrough-v0.2.js",
-    "coverage": "node scripts/prepare-sources.js && hardhat coverage"
+    "coverage": "node scripts/prepare-sources.js && hardhat coverage",
+    "simulate": "node scripts/prepare-sources.js && hardhat run scripts/simulate-lifecycle-v0.2.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "6.1.2",

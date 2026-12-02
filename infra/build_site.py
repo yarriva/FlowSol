@@ -102,6 +102,27 @@ def render_walkthrough() -> str:
     return "".join(out)
 
 
+def render_simulation() -> str:
+    p = CONTENT / "simulation-v0.2.json"
+    if not p.exists():
+        return ""
+    s = json.loads(p.read_text(encoding="utf-8"))
+    raised = " · ".join(f"{float(x):,.2f}" for x in s["raisedPerMilestone"])
+    ok = "held at every step" if s["allInvariantsHeld"] else "FAILED"
+    rows = "".join(
+        f'<li><span class="wt-actor">Step {i + 1}</span><span class="wt-action">{html.escape(st["label"])}</span>'
+        f'<span class="wt-result">In the contract {float(st["balance"]):,.2f} = locked {float(st["locked"]):,.2f} + released {float(st["released"]):,.2f} · '
+        f'withdrawn so far {float(st["withdrawn"]):,.2f} · money {"✓" if st["moneyAccounted"] else "✗"} · supply {"✓" if st["supplyConserved"] else "✗"}</span></li>'
+        for i, st in enumerate(s["steps"])
+    )
+    return (
+        f'<h4 class="wt-title">Full lifecycle simulation: {s["milestones"]} milestones, {s["supporters"]} supporters, {s["transactions"]} transactions</h4>'
+        f'<p class="fine">Raised per milestone (coins): {html.escape(raised)}. Withdrawn by the creator: {float(s["totalWithdrawn"]):,.2f}. '
+        f'Final status: {html.escape(s["finalStatus"])}. Money and token-supply checks {ok} ({s["invariantChecks"]} checks).</p>'
+        f'<ol class="walkthrough">{rows}</ol>'
+    )
+
+
 def render_rss(news: dict, updated: dt.datetime) -> str:
     items = "\n".join(
         f"""    <item>
@@ -146,6 +167,7 @@ def main() -> int:
         f'{updated.strftime("%d %b %Y, %H:%M UTC")}</time>',
         "<!--BUILD:CYCLE-->": str(progress["cycle"]),
         "<!--BUILD:WALKTHROUGH-->": render_walkthrough(),
+        "<!--BUILD:SIMULATION-->": render_simulation(),
     }.items():
         if marker not in page:
             print(f"missing marker {marker} in web/index.html", file=sys.stderr)

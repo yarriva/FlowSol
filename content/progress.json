@@ -1,6 +1,6 @@
 {
-  "cycle": 18,
-  "current_stage": 9,
+  "cycle": 19,
+  "current_stage": 10,
   "stages": [
     {
       "n": 1,
@@ -140,15 +140,22 @@
     {
       "n": 9,
       "name": "Full project lifecycle simulation",
-      "status": "in progress",
-      "cycles": 0,
-      "outputs": [],
-      "conclusions": []
+      "status": "done (gaps)",
+      "cycles": 1,
+      "outputs": [
+        "A full project lifecycle on a test chain: 3 milestones, 12 supporters, a resale, a rejected over-sized milestone, withdrawals and completion",
+        "Money and token-supply checks after every step, run on three random seeds in every build",
+        "The summary is shown under Recorded runs on this page"
+      ],
+      "conclusions": [
+        "In every simulated step, all money in the contract is accounted for as locked or released, and no token is created or lost.",
+        "Under the 50-coin purchase cap, selling a large milestone takes a very large number of purchases, so the cap and the price must be planned together."
+      ]
     },
     {
       "n": 10,
       "name": "Polish the whole and close gaps",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0,
       "outputs": [],
       "conclusions": []

@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 18,
-  "current_stage": 9,
-  "updated_at": "2026-12-02T10:35:10Z",
-  "latest_news_guid": "flowsol-cycle-18",
+  "cycle": 19,
+  "current_stage": 10,
+  "updated_at": "2026-12-02T11:34:09Z",
+  "latest_news_guid": "flowsol-cycle-19",
   "stages": [
     {
       "n": 1,
@@ -56,13 +56,13 @@
     {
       "n": 9,
       "name": "Full project lifecycle simulation",
-      "status": "in progress",
-      "cycles": 0
+      "status": "done (gaps)",
+      "cycles": 1
     },
     {
       "n": 10,
       "name": "Polish the whole and close gaps",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0
     }
   ],

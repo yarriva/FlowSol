@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 10:35:10 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 11:34:09 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 19: a full project lifecycle simulated, with every coin accounted for</title>
+      <link>https://yarriva.github.io/FlowSol/#walkthrough</link>
+      <guid isPermaLink="false">flowsol-cycle-19</guid>
+      <pubDate>Wed, 02 Dec 2026 11:34:09 +0000</pubDate>
+      <description>Stage 9 ran a complete project on a test chain with the next template version: three milestones, twelve supporters buying at random, a resale, an over-sized milestone rejected, the creator closing each milestone and withdrawing its money, and finally completing the project. After each of the 11 steps, automated checks confirmed that all money in the contract is either locked for an open milestone or released to the creator, and that no token was created or lost. The simulation runs on three random seeds in every build, and its summary is on the product page under Recorded runs. It also showed how the 50-coin purchase cap slows sales of a large milestone.</description>
+    </item>
     <item>
       <title>Cycle 18: a no-coding guide to your first practice deployment</title>
       <link>https://yarriva.github.io/FlowSol/guide-deploy.html</link>

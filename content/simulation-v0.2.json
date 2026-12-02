@@ -1,0 +1,118 @@
+{
+  "template": "0.2.0",
+  "seed": 42,
+  "supporters": 12,
+  "transactions": 61,
+  "milestones": 3,
+  "raisedPerMilestone": [
+    "506.999999999999999986",
+    "288.99999999999999999",
+    "363.0"
+  ],
+  "totalWithdrawn": "1158.999999999999999976",
+  "finalStatus": "Completed",
+  "invariantChecks": 22,
+  "allInvariantsHeld": true,
+  "steps": [
+    {
+      "label": "Deploy: 360,000 FLW minted, Milestone 0 open (90,000 FLW at 2.72)",
+      "balance": "0.0",
+      "locked": "0.0",
+      "released": "0.0",
+      "withdrawn": "0.0",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "20 purchases into Milestone 0",
+      "balance": "506.999999999999999986",
+      "locked": "506.999999999999999986",
+      "released": "0.0",
+      "withdrawn": "0.0",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "A supporter resells half their tokens",
+      "balance": "506.999999999999999986",
+      "locked": "506.999999999999999986",
+      "released": "0.0",
+      "withdrawn": "0.0",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "Creator closes Milestone 0: its funds are released",
+      "balance": "506.999999999999999986",
+      "locked": "0.0",
+      "released": "506.999999999999999986",
+      "withdrawn": "0.0",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "Creator withdraws",
+      "balance": "0.0",
+      "locked": "0.0",
+      "released": "0.0",
+      "withdrawn": "506.999999999999999986",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "An over-sized milestone is rejected",
+      "balance": "0.0",
+      "locked": "0.0",
+      "released": "0.0",
+      "withdrawn": "506.999999999999999986",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "15 purchases into Milestone 1",
+      "balance": "288.99999999999999999",
+      "locked": "288.99999999999999999",
+      "released": "0.0",
+      "withdrawn": "506.999999999999999986",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "Creator closes Milestone 1 and withdraws",
+      "balance": "0.0",
+      "locked": "0.0",
+      "released": "0.0",
+      "withdrawn": "795.999999999999999976",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "15 purchases into Milestone 2",
+      "balance": "363.0",
+      "locked": "363.0",
+      "released": "0.0",
+      "withdrawn": "795.999999999999999976",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "Creator closes Milestone 2 and withdraws",
+      "balance": "0.0",
+      "locked": "0.0",
+      "released": "0.0",
+      "withdrawn": "1158.999999999999999976",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    },
+    {
+      "label": "Creator marks the project Completed",
+      "balance": "0.0",
+      "locked": "0.0",
+      "released": "0.0",
+      "withdrawn": "1158.999999999999999976",
+      "moneyAccounted": true,
+      "supplyConserved": true
+    }
+  ],
+  "generated_by": "testing/scripts/simulate-lifecycle-v0.2.js"
+}
