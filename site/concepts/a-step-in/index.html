@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow.Sol · Step into their shoes (concept A)</title>
+<style>
+  :root { --paper: #fbf5ea; --ink: #2b2118; --soft: #6b5a48; --clay: #d9643a; --leaf: #3f7d4e; --sky: #3a6ea5; --line: #e6d9c3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif; min-height: 100vh; display: flex; flex-direction: column; }
+  .note { font: 13px/1.4 system-ui, sans-serif; background: var(--ink); color: #f3e9d8; text-align: center; padding: 7px 14px; }
+  .note a { color: #ffd7a8; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 4vw, 48px); font-family: system-ui, sans-serif; }
+  .logo { font-weight: 800; letter-spacing: -.02em; font-size: 20px; }
+  .logo span { color: var(--clay); }
+  .chapter { font-size: 13px; color: var(--soft); letter-spacing: .12em; text-transform: uppercase; }
+  main { flex: 1; display: grid; place-items: center; padding: 10px clamp(16px, 4vw, 48px) 40px; }
+  .stage { width: min(980px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
+  .scene-visual { background: #fff; border: 2px solid var(--ink); border-radius: 28px 28px 28px 6px; min-height: 340px; padding: 26px; box-shadow: 8px 8px 0 var(--ink); position: relative; overflow: hidden; }
+  h1 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.01em; }
+  .story p { margin: 0 0 14px; }
+  .choices { display: grid; gap: 10px; margin-top: 22px; }
+  .choice { text-align: left; font: 600 17px/1.35 system-ui, sans-serif; padding: 14px 18px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; cursor: pointer; display: flex; gap: 12px; align-items: center; transition: transform .12s, box-shadow .12s; }
+  .choice:hover, .choice:focus-visible { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); outline: none; }
+  .choice .k { font-size: 22px; }
+  .choice.primary { background: var(--clay); color: #fff; border-color: var(--ink); }
+  .reality { margin-top: 18px; font: 14px/1.5 system-ui, sans-serif; background: #fff1e6; border: 1.5px dashed var(--clay); border-radius: 12px; padding: 10px 14px; }
+  .reality b { color: var(--clay); }
+  .lesson { margin-top: 16px; font: 15px/1.5 system-ui, sans-serif; background: #eef6ef; border-left: 4px solid var(--leaf); border-radius: 8px; padding: 10px 14px; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card-person { border: 2px solid var(--ink); border-radius: 22px; padding: 22px; background: #fff; cursor: pointer; text-align: center; font-family: system-ui, sans-serif; transition: transform .15s, box-shadow .15s; }
+  .card-person:hover, .card-person:focus-visible { transform: translateY(-4px); box-shadow: 0 8px 0 var(--ink); outline: none; }
+  .face { font-size: 64px; line-height: 1; }
+  .card-person h3 { font-family: Georgia, serif; font-size: 24px; margin: 10px 0 4px; }
+  .card-person p { margin: 0; color: var(--soft); font-size: 15px; }
+  .jar { width: 150px; height: 190px; margin: 6px auto 0; border: 3px solid var(--ink); border-top: 10px solid var(--ink); border-radius: 18px 18px 36px 36px; position: relative; overflow: hidden; background: #f7fbff; }
+  .jar .fill { position: absolute; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(45deg, #f2b84b, #f2b84b 10px, #e9a634 10px, #e9a634 20px); transition: height .9s cubic-bezier(.2,.8,.2,1); }
+  .jar .lock { position: absolute; top: -2px; left: 50%; transform: translate(-50%, -60%); font-size: 30px; }
+  .jar-label { text-align: center; font: 600 14px/1.3 system-ui, sans-serif; margin-top: 10px; }
+  .row { display: flex; justify-content: center; gap: 22px; align-items: flex-end; flex-wrap: wrap; }
+  .crowd { font-size: 30px; letter-spacing: 4px; text-align: center; min-height: 40px; }
+  .crowd span { display: inline-block; animation: pop .5s both; }
+  @keyframes pop { from { transform: scale(0) translateY(20px); opacity: 0; } }
+  .wallet { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; font: 600 15px/1.4 system-ui, sans-serif; background: #fffbe8; }
+  .big { font: 800 40px/1 system-ui, sans-serif; }
+  .msd { font: 15px/1.5 system-ui, sans-serif; }
+  .msd .title { font: 700 20px/1.2 Georgia, serif; }
+  .bar { height: 14px; background: #efe5d3; border-radius: 99px; overflow: hidden; border: 1.5px solid var(--ink); margin: 10px 0; }
+  .bar i { display: block; height: 100%; background: var(--leaf); transition: width .8s; }
+  .slider { width: 100%; accent-color: var(--clay); }
+  .vswitch { display: inline-flex; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; font: 600 13px/1 system-ui, sans-serif; }
+  .vswitch button { border: 0; background: #fff; padding: 8px 12px; cursor: pointer; font: inherit; }
+  .vswitch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; padding: 14px clamp(16px, 4vw, 48px) 22px; font: 13px/1.4 system-ui, sans-serif; color: var(--soft); }
+  .foot button { font: inherit; background: none; border: 0; color: var(--sky); text-decoration: underline; cursor: pointer; }
+  .tag { font: 700 12px/1 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); }
+  @media (max-width: 820px) { .stage { grid-template-columns: 1fr; } .scene-visual { order: -1; min-height: 240px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="note">Concept A of 3 · <strong>In development</strong> at YARRIVA Experimental Labs · A story with pretend money. It doesn't sell tokens. · <a href="../">All concepts</a></div>
+<header>
+  <div class="logo">Flow<span>.Sol</span></div>
+  <div class="chapter" id="chapter" aria-live="polite"></div>
+</header>
+<main>
+  <div class="stage">
+    <div class="story" id="story" aria-live="polite"></div>
+    <div class="scene-visual" id="visual" aria-hidden="true"></div>
+  </div>
+</main>
+<div class="foot">
+  <div>Rules in this story come from the real contract and its automated tests. <span class="vswitch" role="group" aria-label="Which contract version"><button id="v-next" aria-pressed="true">Next version</button><button id="v-today" aria-pressed="false">Live today</button></span></div>
+  <button id="restart">Start over</button>
+</div>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  let S, version = "next";
+  const fresh = () => ({ scene: "start", price: 1, raised: 0, sold: 0, sam: 0, mayaCash: 0, released: 0, silent: false, owner: "Maya" });
+
+  const jar = (pct, open, label) =>
+    `<div class="jar"><div class="fill" style="height:${Math.min(100, pct)}%"></div><div class="lock">${open ? "🔓" : "🔒"}</div></div><div class="jar-label">${label}</div>`;
+
+  const today = () => version === "today";
+
+  const scenes = {
+    start: {
+      chapter: "Prologue",
+      story: () => `<span class="tag">Flow.Sol</span><h1>Be the creator. Or the supporter.</h1><p>Flow.Sol lets a project raise money one milestone at a time. Don't read about it, live it for two minutes.</p><p><strong>Who are you today?</strong></p>`,
+      visual: () => `<div class="who"><div class="card-person" tabindex="0" data-go="m1"><div class="face">🎤</div><h3>Maya</h3><p>A musician who wants to record her first album.</p></div><div class="card-person" tabindex="0" data-go="s1"><div class="face">🎧</div><h3>Sam</h3><p>A fan who wants to help, and wants to know where the money goes.</p></div></div>`,
+      choices: [{ k: "🎤", label: "I'm Maya, the creator", go: "m1", primary: true }, { k: "🎧", label: "I'm Sam, the supporter", go: "s1" }],
+    },
+    // ---------- Maya ----------
+    m1: {
+      chapter: "Maya · Chapter 1 of 4",
+      story: () => `<h1>A whole album costs $10,000.</h1><p>Nobody has heard a single song yet. How do you ask for money?</p>`,
+      visual: () => `<div class="row"><div class="big">🎵 × 10</div></div><p class="msd" style="text-align:center">10 songs · $10,000 total</p>`,
+      choices: [
+        { k: "💸", label: "Ask for all $10,000 up front", go: "m1_all" },
+        { k: "🧩", label: "Ask for the first song only, about $1,000", go: "m2", primary: true },
+      ],
+    },
+    m1_all: {
+      chapter: "Maya · Chapter 1 of 4",
+      story: () => `<h1>Few people back a promise that big.</h1><p>Supporters would carry the whole risk before a single note exists. Flow.Sol is built for the other way: <strong>one step at a time</strong>.</p>`,
+      visual: () => `<div class="row"><div class="big">🤔</div></div><p class="msd" style="text-align:center">"$10,000 for songs I can't hear yet?"</p>`,
+      choices: [{ k: "🧩", label: "Try it step by step", go: "m2", primary: true }],
+    },
+    m2: {
+      chapter: "Maya · Chapter 2 of 4",
+      story: () => `<h1>Milestone 1: “Record song one.”</h1><p>Maya offers 1,000 project tokens for this step. Supporters buy them, and get Maya's album token in return. Pick a price per token:</p>
+        <p><input class="slider" type="range" min="0.5" max="2" step="0.1" value="${S.price}" id="price" aria-label="Price per token"> <strong id="pv">${usd(S.price * 1000)}</strong> if every token sells</p>`,
+      visual: () => `<div class="msd"><div class="title">Song 1 · Recording</div><div class="bar"><i style="width:0%"></i></div>1,000 tokens · <span id="pp">$${S.price.toFixed(2)}</span> each</div>${jar(0, false, "Money for song 1 · locked")}`,
+      choices: [{ k: "📣", label: "Open the milestone to supporters", go: "m3", primary: true }],
+      after: () => { const r = $("price"); r.addEventListener("input", () => { S.price = +r.value; $("pv").textContent = usd(S.price * 1000); $("pp").textContent = "$" + S.price.toFixed(2); }); },
+    },
+    m3: {
+      chapter: "Maya · Chapter 3 of 4",
+      enter: () => { S.sold = 820; S.raised = S.sold * S.price; },
+      story: () => `<h1>${S.sold} tokens sold. ${usd(S.raised)} raised.</h1><p>Every supporter can see exactly what the money is for: song one. ${today() ? "The money goes into the contract." : "The money is <strong>locked for this milestone</strong> until Maya closes it."}</p><p>Maya records the song and shares it. Now what?</p>`,
+      visual: () => `<div class="crowd">${["🙂","🙋","😊","🎸","👩","🧔","🙆","👴","🧑","👧","🙂","😀"].map((c, i) => `<span style="animation-delay:${i * 80}ms">${c}</span>`).join("")}</div><div class="msd"><div class="title">Song 1 · Recording</div><div class="bar"><i style="width:${S.sold / 10}%"></i></div>${S.sold} of 1,000 tokens sold</div>${jar(S.sold / 10, false, today() ? "In the contract" : "Locked for song 1")}`,
+      choices: [{ k: "✅", label: "Close milestone 1: the song is done", go: "m4", primary: true }, { k: "🫥", label: "Go quiet for six months", go: "m_silent" }],
+    },
+    m4: {
+      chapter: "Maya · Chapter 4 of 4",
+      enter: () => { if (!today()) S.released = S.raised; },
+      story: () => today()
+        ? `<h1>The jar doesn't open.</h1><p>In today's live contract, closing the milestone sends Maya the ${1000 - S.sold} unsold tokens, but <strong>the ${usd(S.raised)} stays in the contract</strong>. There's no function that pays it out.</p><div class="reality"><b>Reality check:</b> this is the main limitation of the live version 0.1.68, confirmed by automated tests. Switch to “Next version” below to see the fix.</div>`
+        : `<h1>The jar opens. ${usd(S.raised)} is Maya's.</h1><p>Closing the milestone releases its money, and Maya withdraws it. The ${1000 - S.sold} unsold tokens also come to her. Then she opens song two, with its own price.</p><div class="lesson">You just did what Flow.Sol is for: raise for one step, deliver, unlock, repeat.</div>`,
+      visual: () => today() ? jar(S.sold / 10, false, "Still in the contract 🧊") : `<div class="row">${jar(0, true, "Song 1 · released")}<div class="wallet">Maya's account<br><span class="big">${usd(S.raised)}</span></div></div>`,
+      choices: [{ k: "🎧", label: "Now see it as Sam, a supporter", go: "s1", primary: true }, { k: "↺", label: "Replay as Maya", go: "m1" }],
+    },
+    m_silent: {
+      chapter: "Maya · A different ending",
+      story: () => today()
+        ? `<h1>Six months of silence.</h1><p>Supporters want to hand the project to someone active. In the live contract <strong>they can't</strong>: the safeguard only runs when the silent owner acts.</p><div class="reality"><b>Reality check:</b> confirmed by test (finding F2). Fixed in the next version.</div>`
+        : `<h1>Six months of silence.</h1><p>Any supporter can now press <strong>“hand over”</strong>. Control moves to the largest holder, buying pauses, and the ${usd(S.raised)} for song one <strong>stays locked</strong>. The new owner decides when the song counts as done.</p><div class="lesson">Supporters aren't stuck with an absent creator. They're still trusting someone to judge “done”.</div>`,
+      visual: () => `<div class="row"><div class="big">${today() ? "🔒🙁" : "🛟"}</div></div>${jar(S.sold / 10, false, "Money for song 1 · locked")}`,
+      choices: [{ k: "↺", label: "Go back and finish the song", go: "m3", primary: true }, { k: "🎧", label: "See it as Sam", go: "s1" }],
+    },
+    // ---------- Sam ----------
+    s1: {
+      chapter: "Sam · Chapter 1 of 3",
+      story: () => `<h1>Maya's song two is open.</h1><p>Before you put money in, look at what you'd be backing.</p>`,
+      visual: () => `<div class="msd"><div class="title">Song 2 · Recording</div><p style="margin:6px 0">Deliverable: a recorded second song, shared publicly.</p><div class="bar"><i style="width:40%"></i></div>400 of 1,000 tokens sold · $1.10 each<br><em>Song 1 was delivered and closed.</em></div>`,
+      choices: [{ k: "🎟️", label: "Back it with $55 (50 tokens)", go: "s2", primary: true }, { k: "🤨", label: "What's the catch?", go: "s_catch" }],
+    },
+    s_catch: {
+      chapter: "Sam · Fair question",
+      story: () => `<h1>Three things to know.</h1><p><strong>1.</strong> “Done” is Maya's call. Nothing on the blockchain proves the song exists. Listen for it yourself.</p><p><strong>2.</strong> ${today() ? "In the live contract, your money can't reach Maya at all." : "Your money reaches Maya only when she closes this step."}</p><p><strong>3.</strong> A token's market price can fall. This isn't an investment offer.</p>`,
+      visual: () => `<div class="row"><div class="big">⚖️</div></div>`,
+      choices: [{ k: "🎟️", label: "OK, back it with $55", go: "s2", primary: true }],
+    },
+    s2: {
+      chapter: "Sam · Chapter 2 of 3",
+      enter: () => { S.sam = 50; },
+      story: () => `<h1>50 Maya tokens are in your wallet.</h1><p>Your $55 is ${today() ? "in the contract with everyone else's" : "<strong>locked for song two</strong>, and Maya can't touch it until she closes this milestone"}. Everyone can see that.</p>`,
+      visual: () => `<div class="row"><div class="wallet">Sam's wallet<br><span class="big">50</span> tokens</div>${jar(45, false, today() ? "In the contract" : "Locked for song 2")}</div>`,
+      choices: [{ k: "⏩", label: "Fast-forward: Maya goes silent for six months", go: "s3", primary: true }, { k: "🎶", label: "Fast-forward: Maya releases song two", go: "s_happy" }],
+    },
+    s_happy: {
+      chapter: "Sam · The good ending",
+      story: () => today()
+        ? `<h1>Song two is out. The money isn't.</h1><p>Maya closes the milestone, but in the live contract the money raised can't be paid to her.</p><div class="reality"><b>Reality check:</b> fixed in the next version, now in testing.</div>`
+        : `<h1>Song two is out.</h1><p>Maya closes the milestone and the money for song two is released to her. You keep your tokens, and you saw exactly what your $55 paid for.</p><div class="lesson">That's the trust Flow.Sol builds: one delivered step at a time.</div>`,
+      visual: () => today() ? jar(100, false, "Still in the contract 🧊") : `<div class="row">${jar(0, true, "Song 2 · released")}<div class="big">🎶</div></div>`,
+      choices: [{ k: "↺", label: "Try the other ending", go: "s3", primary: true }, { k: "🎤", label: "Play as Maya", go: "m1" }],
+    },
+    s3: {
+      chapter: "Sam · Chapter 3 of 3",
+      story: () => `<h1>Six months. No song. No word.</h1><p>Your tokens still sit in your wallet. The money for song two is still in the jar. What do you do?</p>`,
+      visual: () => `<div class="row"><div class="big">📭</div>${jar(45, false, "Locked for song 2")}</div>`,
+      choices: [{ k: "🛟", label: "Press “hand over”", go: "s4", primary: true }, { k: "⏳", label: "Keep waiting", go: "s_wait" }],
+    },
+    s_wait: {
+      chapter: "Sam · Waiting",
+      story: () => `<h1>Nothing changes.</h1><p>The milestone stays open and the money stays locked. Waiting is safe for the money, but it doesn't move the project.</p>`,
+      visual: () => `<div class="row"><div class="big">⏳</div></div>`,
+      choices: [{ k: "🛟", label: "Press “hand over”", go: "s4", primary: true }],
+    },
+    s4: {
+      chapter: "Sam · Ending",
+      story: () => today()
+        ? `<h1>The button doesn't work.</h1><p>In the live contract, supporters can't trigger the handover. Only the silent owner's own action could. The project is stuck.</p><div class="reality"><b>Reality check:</b> confirmed by test (finding F2). Fixed in the next version.</div>`
+        : `<h1>Control moves to the largest holder.</h1><p>Buying pauses until the new owner restarts the project. The money for song two stays locked, and the new owner decides when the milestone is done. Then that money goes to them.</p><div class="lesson">The safety net works, but it hands trust to another person. Know who the big holders are.</div>`,
+      visual: () => `<div class="row"><div class="big">${today() ? "🚫" : "🛟➡️🧑"}</div></div>`,
+      choices: [{ k: "🎤", label: "Now play as Maya", go: "m1", primary: true }, { k: "📄", label: "See the full product page", href: "../../" }, { k: "🧭", label: "Compare the other concepts", href: "../" }],
+    },
+  };
+
+  function show(name) {
+    const sc = scenes[name]; S.scene = name;
+    if (sc.enter) sc.enter();
+    $("chapter").textContent = sc.chapter;
+    $("story").innerHTML = sc.story() + `<div class="choices">${sc.choices.map((c, i) => c.href
+      ? `<a class="choice" href="${c.href}"><span class="k">${c.k}</span>${c.label}</a>`
+      : `<button class="choice${c.primary ? " primary" : ""}" data-i="${i}"><span class="k">${c.k}</span>${c.label}</button>`).join("")}</div>`;
+    $("visual").innerHTML = sc.visual();
+    $("story").querySelectorAll("button.choice").forEach((b) => b.addEventListener("click", () => show(sc.choices[+b.dataset.i].go)));
+    $("visual").querySelectorAll("[data-go]").forEach((el) => { const go = () => show(el.dataset.go); el.addEventListener("click", go); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+    if (sc.after) sc.after();
+    const first = $("story").querySelector(".choice"); if (first && name !== "start") first.focus({ preventScroll: true });
+  }
+  function setVersion(v) { version = v; $("v-next").setAttribute("aria-pressed", String(v === "next")); $("v-today").setAttribute("aria-pressed", String(v === "today")); show(S.scene); }
+  $("v-next").addEventListener("click", () => setVersion("next"));
+  $("v-today").addEventListener("click", () => setVersion("today"));
+  $("restart").addEventListener("click", () => { S = fresh(); show("start"); });
+  S = fresh(); show("start");
+})();
+</script>
+</body>
+</html>

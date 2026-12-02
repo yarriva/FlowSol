@@ -10,7 +10,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 |---|---|---|---|
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
 | 2 | Capability map | done (gaps) | 1 |
-| 3 | End-to-end product page | in progress (experience v2, MANDATE §12) | 3 |
+| 3 | End-to-end product page | awaiting approval (concept choice D22) | 4 |
 | 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
@@ -54,6 +54,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Completion criteria:** All five questions of MANDATE §5 are answered above the fold or within one scroll. Stage sections show number, cycles, outputs and conclusions. No raw work log. Passes a basic accessibility check. Live URL verified.
 - **Progress (cycle 3):** Criteria met except live on-chain figures (B4). FAQ, audit archive links, mobile and basic accessibility pass done. 
 - **Cycle 9 (experience v2):** Page rebuilt per MANDATE §12. Five-second hero with role entry points, three-picture explainer, interactive simulator (`web/assets/sim.js`: supporter and creator roles, live-today vs. next-version switch, money location, the inactivity scenario), role cards with collapsible journeys, plain-language risk cards with the full tested list collapsible, "Under the hood" collapsibles for all technical material. Checked in Playwright (no JS errors, the simulator flows behave as the contract rules say, no mobile overflow). Remaining: a five-second test with real people (outside agent capability, so it's an owner check), a visual diagram of the money flow, and a simulator scenario for over-sized milestones.
+- **Cycle 16 (concepts, MANDATE §13):** Three alternative experience concepts published under `web/concepts/` with a comparison page. A: "Step into their shoes", an interactive story (play Maya the creator or Sam the supporter, branching choices, reality checks). B: "The trail", a scroll journey with stations and a live coin vault. C: "The workbench", a planning tool (build your own plan, supporter preview, plan checks, stress test). All three: same tested rules, a today vs. next version switch, risks disclosed, no JS errors, no mobile overflow. Experience v2 preserved unchanged as the baseline. Awaiting the owner's choice (D22).
 - **Status (cycle 5):** Done with gaps. The review pass is complete and the page reflects test-verified findings. Gap: live on-chain figures (B4). Journey guides belong to Stages 5, 6 and 8.
 
 ## Stage 4: Review of existing functionality

@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:05:02 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:14:09 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 16: three new ways to experience Flow.Sol, up for review</title>
+      <link>https://yarriva.github.io/FlowSol/concepts/</link>
+      <guid isPermaLink="false">flowsol-cycle-16</guid>
+      <pubDate>Wed, 02 Dec 2026 09:14:09 +0000</pubDate>
+      <description>Three alternative product experiences are ready for review, each built on a different idea of how people meet Flow.Sol. In the first, you step into the shoes of Maya, a musician raising money for her album, or Sam, a fan backing her, and learn by making the choices yourself, including the bad endings. The second is a scroll journey along a lit trail, where a vault beside you shows every coin move. The third is a workbench: type your own project, split it into steps and see what supporters would see. All three use the same tested rules and show the same risks. The current page stays as it is until a direction is chosen.</description>
+    </item>
     <item>
       <title>Cycle 14: one picture shows where the money goes</title>
       <link>https://yarriva.github.io/FlowSol/</link>

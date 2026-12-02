@@ -1,5 +1,5 @@
 {
-  "cycle": 14,
+  "cycle": 16,
   "current_stage": 8,
   "stages": [
     {
@@ -40,16 +40,16 @@
     {
       "n": 3,
       "name": "End-to-end product page",
-      "status": "in progress",
-      "cycles": 3,
+      "status": "awaiting approval",
+      "cycles": 4,
       "outputs": [
+        "Three alternative experience concepts for review: an interactive story where you play the creator or the supporter, a scroll journey along a trail, and a planning workbench",
         "Experience v2: a five-second hero, \"How it works\" in three pictures, an interactive funding simulator, creator and supporter perspectives, plain-language risks, and all technical detail in collapsible sections",
         "The simulator: play as a supporter or a creator, compare the live contract with the next version, and see where the money is at every step",
         "Earlier: FAQ, lab audit archive, accessibility and mobile pass"
       ],
       "conclusions": [
-        "The page now leads with what the product gives people and lets them try it. The engineering detail is one click away, not in the way.",
-        "The three material risks stay visible in plain language. The full tested list is one click away."
+        "The current page stays as the baseline. The owner chooses the direction for the product experience among three concepts that differ in how people interact, not only in looks."
       ]
     },
     {

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow.Sol · Experience concepts for review</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #15161a; background: #f4f4f1; }
+  .note { font-size: 13px; background: #15161a; color: #eee; text-align: center; padding: 7px 14px; }
+  .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 46px 0 22px; }
+  h1 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -.03em; margin: 0 0 10px; line-height: 1.05; }
+  header p { color: #55565c; max-width: 70ch; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 18px 0 30px; }
+  .card { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid #e2e2dc; display: flex; flex-direction: column; }
+  .thumb { height: 190px; display: grid; place-items: center; text-align: center; padding: 18px; }
+  .a .thumb { background: #fbf5ea; color: #2b2118; font-family: Georgia, serif; border-bottom: 2px solid #2b2118; }
+  .a .thumb strong { font-size: 28px; } .a .thumb span { display: block; font-size: 44px; }
+  .b .thumb { background: radial-gradient(circle at 30% 30%, #1b2659, #0b1026); color: #ffc94a; }
+  .b .thumb strong { font-size: 30px; letter-spacing: -.03em; color: #f5f7ff; } .b .thumb strong em { color: #ffc94a; font-style: normal; }
+  .c .thumb { background: #ffd93d; color: #111; border-bottom: 3px solid #111; font-weight: 900; }
+  .c .thumb strong { font-size: 30px; letter-spacing: -.04em; }
+  .body { padding: 20px 22px 24px; display: grid; gap: 10px; flex: 1; align-content: start; }
+  .body h2 { margin: 0; font-size: 22px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7a7b82; }
+  dl { margin: 0; display: grid; gap: 6px; font-size: 15px; }
+  dt { font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #7a7b82; }
+  dd { margin: 0 0 4px; }
+  .open { margin-top: auto; display: inline-block; text-align: center; background: #15161a; color: #fff; text-decoration: none; font-weight: 800; padding: 12px 16px; border-radius: 12px; }
+  .baseline { background: #fff; border: 1px dashed #bdbdb5; border-radius: 18px; padding: 18px 22px; margin: 0 0 40px; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .baseline a { color: #15161a; font-weight: 800; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; font-size: 15px; margin-bottom: 50px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #ecece6; vertical-align: top; }
+  th { background: #fafaf7; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #7a7b82; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="note">For the owner's review · Flow.Sol is <strong>in development</strong> at YARRIVA Experimental Labs · All concepts use pretend money and the same tested contract rules</div>
+<div class="wrap">
+  <header>
+    <h1>Three ways to experience Flow.Sol</h1>
+    <p>Each concept is built on a different idea of how a person meets the product, not only a different look. The facts, the rules and the disclosed risks are the same in all three, and each can switch between the contract live today and the next version.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card a">
+      <div class="thumb"><div><span>🎤 🎧</span><strong>Be the creator.<br>Or the supporter.</strong></div></div>
+      <div class="body">
+        <div class="tag">Concept A</div>
+        <h2>Step into their shoes</h2>
+        <dl>
+          <dt>Interaction</dt><dd>A short interactive story. You play Maya, a musician, or Sam, a fan, and make the decisions. You learn by living the consequences, including the bad endings.</dd>
+          <dt>Identity</dt><dd>Warm and storybook-like: paper, ink, a jar of coins.</dd>
+          <dt>Best for</dt><dd>First-time visitors with no blockchain background.</dd>
+        </dl>
+        <a class="open" href="a-step-in/">Play concept A</a>
+      </div>
+    </article>
+    <article class="card b">
+      <div class="thumb"><strong>Every project is a <em>trail.</em></strong></div>
+      <div class="body">
+        <div class="tag">Concept B</div>
+        <h2>The trail</h2>
+        <dl>
+          <dt>Interaction</dt><dd>A scroll journey. Each milestone is a station on a lit path, and a vault beside you shows every coin move as you walk and tap.</dd>
+          <dt>Identity</dt><dd>Cinematic night: dark sky, glowing gold coins, big type.</dd>
+          <dt>Best for</dt><dd>Telling the story with emotion, for sharing and pitching.</dd>
+        </dl>
+        <a class="open" href="b-the-trail/">Walk concept B</a>
+      </div>
+    </article>
+    <article class="card c">
+      <div class="thumb"><strong>Build your funding plan in one minute.</strong></div>
+      <div class="body">
+        <div class="tag">Concept C</div>
+        <h2>The workbench</h2>
+        <dl>
+          <dt>Interaction</dt><dd>A tool first. You type your own project and steps, see the cards your supporters will see, get plan checks, and stress-test it with funding, closing and going silent.</dd>
+          <dt>Identity</dt><dd>Bold and playful: sunshine yellow, thick outlines, chunky buttons.</dd>
+          <dt>Best for</dt><dd>Creators who arrive with a real project in mind.</dd>
+        </dl>
+        <a class="open" href="c-workbench/">Try concept C</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="baseline"><span><strong>Current version (baseline, preserved):</strong> the product page with the simulator, sections and collapsible details.</span><a href="../">Open the current page</a></div>
+
+  <div style="overflow-x:auto;margin-bottom:50px"><table style="margin-bottom:0;min-width:760px">
+    <thead><tr><th></th><th>A · Step into their shoes</th><th>B · The trail</th><th>C · The workbench</th><th>Current page</th></tr></thead>
+    <tbody>
+      <tr><td><strong>How you learn</strong></td><td>By making choices in a story</td><td>By walking and watching</td><td>By building your own plan</td><td>By reading, then a simulator</td></tr>
+      <tr><td><strong>Main gesture</strong></td><td>Tap a choice</td><td>Scroll, tap</td><td>Type, edit, press</td><td>Read, click</td></tr>
+      <tr><td><strong>Time to first "aha"</strong></td><td>About 20 seconds</td><td>About 30 seconds of scrolling</td><td>About 30 seconds of editing</td><td>Longer, depends on reading</td></tr>
+      <tr><td><strong>Who it serves best</strong></td><td>Newcomers, both roles</td><td>Storytelling, sharing</td><td>Creators with a plan</td><td>Readers who want detail</td></tr>
+      <tr><td><strong>Technical detail</strong></td><td>“Reality check” cards in the story</td><td>Inline notes at each station</td><td>Plan checks</td><td>Collapsible sections</td></tr>
+      <tr><td><strong>Can combine with</strong></td><td>C as the "make it yours" ending</td><td>A's characters as narrators</td><td>A as onboarding</td><td>Any, as the "under the hood" layer</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</body>
+</html>

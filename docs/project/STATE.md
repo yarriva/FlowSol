@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 8 (documentation, guides, illustrations, non-technical first). Stage 3 reopened for experience v2 (MANDATE §12), v2 published in cycle 9. Stages 1, 2, 4 and 5 done (2 and 5 with recorded gaps).
-**Last cycle:** 14 (2026-12-02). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 16 (2026-12-02). Cycle 15 recorded the design-freeze directive. The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -15,7 +15,7 @@
 - Experiment tasks are disabled (D15).
 
 ## Design freeze (D21)
-Do **not** change the visual design or layout of `web/index.html` or the guides. Concepts A, B and C are being built in `web/concepts/` by the fast chain and await the owner's choice (D22). Content corrections for factual accuracy are still allowed.
+Do **not** change the visual design or layout of `web/index.html` or the guides. Concepts A, B and C are published at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) and await the owner's choice (D22). Don't change them either, except to fix factual errors. Content corrections for factual accuracy are still allowed.
 
 ## Next actions (in order)
 1. **Continuity check (hourly run at 09:21 UTC):** the scheduled session should get the repository, acquire the lock with holder `scheduled:<session id>`, do the next action below, publish and verify. If you are that session, record the result here and close or update B3 in BLOCKERS.
@@ -41,3 +41,5 @@ Do **not** change the visual design or layout of `web/index.html` or the guides.
 | 12 | 2026-12-02 | Stage 7 closed: T2 optimized (packed unsorted ranking, 108k transfer gas, 1 rejected attempt), Slither gate and coverage in CI (template 87.7% statements), 41/41 tests |
 | 13 | 2026-12-02 | Stage 8: creator and supporter guides as visual site pages, linked from the product page. F8 addressed in the guides |
 | 14 | 2026-12-02 | Stage 8: money-flow SVG (today vs. next version) on the page and in the creator guide. Fast chain paused for the hourly continuity test |
+| 15 | 2026-12-02 | Owner directive recorded: design freeze, three experience concepts (MANDATE §13, D21, D22) |
+| 16 | 2026-12-02 | Concepts A (story), B (trail) and C (workbench) published under /concepts/ with a comparison page. Baseline v2 unchanged |

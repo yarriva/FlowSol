@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow.Sol · The trail (concept B)</title>
+<style>
+  :root { --night: #0b1026; --deep: #121a3d; --gold: #ffc94a; --amber: #ff9f1c; --mint: #5ef2b5; --rose: #ff6b8a; --mist: #a7b0d6; --white: #f5f7ff; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--white); font: 18px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(1px 1px at 10% 20%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 70% 10%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 40% 60%, #fff5 50%, transparent 51%), radial-gradient(1px 1px at 85% 75%, #fff7 50%, transparent 51%), radial-gradient(1px 1px at 25% 85%, #fff5 50%, transparent 51%); background-size: 420px 420px; pointer-events: none; z-index: 0; }
+  .note { position: relative; z-index: 2; font-size: 13px; background: #000a; color: var(--mist); text-align: center; padding: 7px 14px; }
+  .note a { color: var(--gold); }
+  .wrap { position: relative; z-index: 1; width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  .hero { min-height: 88vh; display: grid; align-content: center; gap: 18px; }
+  .logo { font-weight: 800; letter-spacing: .3em; text-transform: uppercase; font-size: 13px; color: var(--gold); }
+  h1 { font-size: clamp(44px, 8vw, 104px); line-height: .95; letter-spacing: -.04em; margin: 0; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--gold); text-shadow: 0 0 40px #ffc94a55; }
+  .lead { font-size: clamp(18px, 2.2vw, 24px); color: var(--mist); max-width: 34ch; margin: 0; }
+  .scroll-cue { color: var(--gold); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; animation: bob 1.8s infinite; }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+  .trail { position: relative; display: grid; grid-template-columns: 1fr 340px; gap: 40px; padding-bottom: 120px; }
+  .path { position: relative; }
+  .path::before { content: ""; position: absolute; left: 38px; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--gold), var(--mint) 60%, var(--rose)); border-radius: 4px; opacity: .55; }
+  .station { position: relative; padding: 0 0 0 100px; min-height: 78vh; display: grid; align-content: center; }
+  .station .dot { position: absolute; left: 20px; top: calc(50% - 20px); width: 40px; height: 40px; border-radius: 50%; background: var(--deep); border: 3px solid var(--gold); display: grid; place-items: center; font-weight: 800; color: var(--gold); transition: background .5s, box-shadow .5s; }
+  .station.on .dot { background: var(--gold); color: var(--night); box-shadow: 0 0 0 10px #ffc94a22, 0 0 40px #ffc94a88; }
+  .station .k { font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .station h2 { font-size: clamp(30px, 4.5vw, 56px); line-height: 1.02; letter-spacing: -.03em; margin: 8px 0 14px; }
+  .station p { color: var(--mist); max-width: 46ch; margin: 0 0 14px; }
+  .station .act { display: inline-flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  button.glow { font: 700 16px/1 inherit; font-family: inherit; color: var(--night); background: var(--gold); border: 0; border-radius: 99px; padding: 14px 22px; cursor: pointer; box-shadow: 0 0 30px #ffc94a66; }
+  button.glow.ghost { background: transparent; color: var(--gold); border: 2px solid var(--gold); box-shadow: none; }
+  button.glow:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  .warn { border: 1px solid #ff6b8a66; background: #ff6b8a14; border-radius: 14px; padding: 12px 16px; color: #ffd0da; font-size: 15px; max-width: 46ch; }
+  .good { border: 1px solid #5ef2b566; background: #5ef2b514; border-radius: 14px; padding: 12px 16px; color: #c7ffe9; font-size: 15px; max-width: 46ch; }
+  .hud { position: sticky; top: 24px; align-self: start; margin-top: 12vh; background: #121a3dcc; backdrop-filter: blur(8px); border: 1px solid #ffffff1a; border-radius: 24px; padding: 22px; }
+  .hud h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .vault { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .slot { background: #0b1026; border: 1px solid #ffffff1f; border-radius: 16px; padding: 12px 8px; text-align: center; min-height: 150px; display: grid; align-content: end; gap: 6px; position: relative; overflow: hidden; }
+  .slot .coins { display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 3px; min-height: 60px; }
+  .coin { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3c4, var(--gold) 45%, var(--amber)); box-shadow: 0 0 8px #ffc94a88; animation: drop .6s cubic-bezier(.3,1.4,.5,1) both; }
+  @keyframes drop { from { transform: translateY(-120px); opacity: 0; } }
+  .slot b { font-size: 22px; }
+  .slot span { font-size: 12px; color: var(--mist); }
+  .slot.frozen { border-color: #8fb8ff55; } .slot.frozen .coin { filter: hue-rotate(180deg) saturate(.4); }
+  .mode { display: flex; gap: 6px; margin: 16px 0 0; }
+  .mode button { flex: 1; font: 600 13px/1 inherit; font-family: inherit; padding: 10px; border-radius: 99px; border: 1px solid #ffffff33; background: transparent; color: var(--mist); cursor: pointer; }
+  .mode button[aria-pressed="true"] { background: var(--white); color: var(--night); }
+  .hud small { display: block; color: var(--mist); margin-top: 12px; font-size: 12px; line-height: 1.4; }
+  .end { text-align: center; padding: 60px 0 100px; }
+  .end h2 { font-size: clamp(32px, 5vw, 64px); letter-spacing: -.03em; margin: 0 0 12px; }
+  .end a { color: var(--gold); }
+  @media (max-width: 900px) { .trail { grid-template-columns: 1fr; } .hud { position: sticky; top: 0; margin: 0 -16px; border-radius: 0 0 20px 20px; padding: 12px 16px; z-index: 3; } .slot { min-height: 96px; } .slot .coins { min-height: 30px; } .station { min-height: 70vh; padding-left: 74px; } .path::before { left: 26px; } .station .dot { left: 8px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="note">Concept B of 3 · <strong>In development</strong> at YARRIVA Experimental Labs · Pretend money, real contract rules. Nothing is sold. · <a href="../">All concepts</a></div>
+<div class="wrap">
+  <section class="hero">
+    <div class="logo">Flow.Sol</div>
+    <h1>Every project is a <em>trail.</em><br>Money travels it with you.</h1>
+    <p class="lead">Walk a project from first step to finish line, and watch where every coin goes.</p>
+    <div class="scroll-cue">Scroll to start walking ↓</div>
+  </section>
+
+  <section class="trail">
+    <div class="path">
+      <div class="station" data-step="1">
+        <div class="dot">1</div>
+        <div class="k">Station one</div>
+        <h2>A creator marks the trail.</h2>
+        <p>Maya wants to record an album. Instead of asking for everything, she marks three stations: song one, song two, the release. Each one has its own goal and price.</p>
+      </div>
+      <div class="station" data-step="2">
+        <div class="dot">2</div>
+        <div class="k">Station two</div>
+        <h2>Supporters drop coins in the open station.</h2>
+        <p>Only the station in front of you is open. Every coin you drop buys the project's token, and it's locked to this station.</p>
+        <div class="act"><button class="glow" data-act="drop">Drop a coin</button><button class="glow ghost" data-act="crowd">Bring a crowd</button></div>
+      </div>
+      <div class="station" data-step="3">
+        <div class="dot">3</div>
+        <div class="k">Station three</div>
+        <h2>Deliver, and the coins move on.</h2>
+        <p>When song one is done, Maya closes the station. Its coins are released to her, and the next station opens.</p>
+        <div class="act"><button class="glow" data-act="close">Close station one</button></div>
+        <div class="warn" data-today>In today's live contract the coins don't move. Closing works, but there's no way to pay the money out. Switch the vault to “Next version” to see the fix.</div>
+      </div>
+      <div class="station" data-step="4">
+        <div class="dot">!</div>
+        <div class="k">A fork in the trail</div>
+        <h2>What if the guide disappears?</h2>
+        <p>Six months of silence. In the next version, any supporter can hand the trail to the largest holder. The coins in the open station stay locked until the new owner decides it's done.</p>
+        <div class="act"><button class="glow ghost" data-act="vanish">Skip six months</button></div>
+        <div class="good" data-out></div>
+      </div>
+      <div class="station" data-step="5">
+        <div class="dot">★</div>
+        <div class="k">The finish line</div>
+        <h2>One step at a time, all the way.</h2>
+        <p>Before you walk a real trail, know this: “done” is the creator's word, and nothing on the blockchain proves the work was delivered. A token's market price can also fall.</p>
+      </div>
+    </div>
+
+    <aside class="hud" aria-label="Where the money is">
+      <h3>The vault</h3>
+      <div class="vault">
+        <div class="slot" id="slot-0"><div class="coins"></div><b>0</b><span>Song 1</span></div>
+        <div class="slot" id="slot-1"><div class="coins"></div><b>0</b><span>Song 2</span></div>
+        <div class="slot" id="slot-2"><div class="coins"></div><b>0</b><span>Creator</span></div>
+      </div>
+      <div class="mode" role="group" aria-label="Contract version"><button id="m-next" aria-pressed="true">Next version</button><button id="m-today" aria-pressed="false">Live today</button></div>
+      <small id="hud-msg" aria-live="polite">Scroll down. Coins appear as supporters join.</small>
+    </aside>
+  </section>
+
+  <section class="end">
+    <h2>Ready to mark your own trail?</h2>
+    <p><a href="../../guide-creators.html">Creator guide</a> · <a href="../../guide-supporters.html">Supporter guide</a> · <a href="../../">Full product page</a> · <a href="../">Compare concepts</a></p>
+  </section>
+</div>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  let mode = "next";
+  const st = { s0: 0, s1: 0, creator: 0, active: 0, frozen: false, owner: "Maya", vanished: false };
+  const coinsHTML = (n) => Array.from({ length: Math.min(n, 30) }, (_, i) => `<i class="coin" style="animation-delay:${(i % 6) * 40}ms"></i>`).join("");
+  function render(msg) {
+    const vals = [st.s0, st.s1, st.creator];
+    vals.forEach((v, i) => { const el = $("slot-" + i); el.querySelector(".coins").innerHTML = coinsHTML(v); el.querySelector("b").textContent = v; });
+    $("slot-0").classList.toggle("frozen", mode === "today" && st.frozen);
+    $("slot-2").querySelector("span").textContent = mode === "today" ? "Creator (can't receive)" : "Creator";
+    document.querySelectorAll("[data-today]").forEach((el) => (el.hidden = mode !== "today"));
+    if (msg) $("hud-msg").textContent = msg;
+  }
+  const drop = (n) => {
+    if (st.vanished && mode === "next") return render("The trail is paused after the handover. No new coins until the new owner restarts.");
+    if (st.active === 0) st.s0 += n; else st.s1 += n;
+    render(`${n === 1 ? "A coin" : n + " coins"} dropped into ${st.active === 0 ? "song one" : "song two"}. Locked to that station.`);
+  };
+  const act = {
+    drop: () => drop(1),
+    crowd: () => drop(12),
+    close: () => {
+      if (st.active > 0) return render("Station one is already closed.");
+      if (st.s0 === 0) drop(8);
+      if (mode === "today") { st.frozen = true; st.active = 1; render("Closed. But in today's contract the coins stay frozen in the contract forever."); return; }
+      st.creator += st.s0; st.s0 = 0; st.active = 1; render("Station one closed. Its coins moved to Maya. Station two is open now.");
+    },
+    vanish: () => {
+      const out = document.querySelector("[data-out]");
+      if (mode === "today") { out.className = "warn"; out.textContent = "In today's live contract supporters can't trigger the handover. Only the silent owner's own action could. The trail is stuck."; return render("Six months pass. Nothing can be done in today's version."); }
+      st.vanished = true; out.className = "good";
+      out.textContent = "Handed over. The largest holder now leads, buying pauses, and the coins in the open station stay locked. The new owner decides when it's done, and would receive those coins.";
+      render("Six months of silence. Control passed to the largest holder.");
+    },
+  };
+  document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => act[b.dataset.act]()));
+  const setMode = (m) => { mode = m; $("m-next").setAttribute("aria-pressed", String(m === "next")); $("m-today").setAttribute("aria-pressed", String(m === "today")); Object.assign(st, { s0: 0, s1: 0, creator: 0, active: 0, frozen: false, vanished: false }); const out = document.querySelector("[data-out]"); out.textContent = ""; render(m === "today" ? "Showing the contract live today (0.1.68)." : "Showing the next version (0.2, in testing)."); };
+  $("m-next").addEventListener("click", () => setMode("next"));
+  $("m-today").addEventListener("click", () => setMode("today"));
+  // Scroll: light up stations, and let a few supporters arrive on their own at station two.
+  let autoDropped = false;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("on");
+    if (e.target.dataset.step === "2" && !autoDropped) { autoDropped = true; let k = 0; const t = setInterval(() => { drop(1); if (++k >= 5) clearInterval(t); }, 220); }
+  }), { threshold: 0.5 });
+  document.querySelectorAll(".station").forEach((s) => io.observe(s));
+  render();
+})();
+</script>
+</body>
+</html>

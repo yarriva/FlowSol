@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow.Sol · Build your plan (concept C)</title>
+<style>
+  :root { --sun: #ffd93d; --ink: #111; --paper: #fffdf5; --pink: #ff5c8a; --teal: #00b8a9; --sky: #4d7cff; --grey: #5a5a5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; }
+  .note { font: 13px/1.4 system-ui, sans-serif; background: var(--ink); color: #fff; text-align: center; padding: 7px 14px; }
+  .note a { color: var(--sun); }
+  header { background: var(--sun); border-bottom: 3px solid var(--ink); }
+  .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+  .logo { font: 900 22px/1 system-ui, sans-serif; letter-spacing: -.03em; }
+  .logo span { background: var(--ink); color: var(--sun); padding: 2px 6px; border-radius: 6px; margin-left: 2px; }
+  .hero { padding: 26px 0 34px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: end; }
+  h1 { font: 900 clamp(40px, 6.5vw, 82px)/0.95 system-ui, sans-serif; letter-spacing: -.045em; margin: 0; }
+  .hero p { font-size: 19px; margin: 0; }
+  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; padding: 30px 0 60px; }
+  .panel { background: #fff; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); padding: 22px; }
+  .panel h2 { font: 900 15px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
+  .panel h2 .n { background: var(--ink); color: var(--sun); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
+  label { font-weight: 800; font-size: 14px; display: block; margin: 12px 0 6px; }
+  input[type=text], input[type=number] { width: 100%; font: 600 17px/1.2 inherit; font-family: inherit; padding: 10px 12px; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--paper); }
+  input:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .ms-list { display: grid; gap: 10px; margin-top: 10px; }
+  .ms { display: grid; grid-template-columns: 30px 1fr 110px 36px; gap: 8px; align-items: center; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px; padding: 8px 10px; }
+  .ms .ix { font-weight: 900; }
+  .ms input { padding: 7px 9px; font-size: 15px; }
+  .x { border: 0; background: none; font-size: 20px; cursor: pointer; }
+  .btn { font: 800 16px/1 inherit; font-family: inherit; border: 2.5px solid var(--ink); border-radius: 12px; padding: 12px 16px; cursor: pointer; background: var(--sun); box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.pink { background: var(--pink); color: #fff; } .btn.teal { background: var(--teal); color: #fff; } .btn.white { background: #fff; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .tok { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .preview { display: grid; gap: 12px; }
+  .pcard { border: 2.5px solid var(--ink); border-radius: 16px; padding: 14px; background: var(--paper); }
+  .pcard.open { background: #fff; border-color: var(--sky); box-shadow: 0 0 0 4px #4d7cff33; }
+  .pcard.done { background: #e9fbf8; }
+  .pcard .t { display: flex; justify-content: space-between; gap: 8px; font-weight: 900; }
+  .chip { font-size: 12px; font-weight: 900; border: 2px solid var(--ink); border-radius: 99px; padding: 1px 8px; background: #fff; white-space: nowrap; }
+  .open .chip { background: var(--sky); color: #fff; } .done .chip { background: var(--teal); color: #fff; }
+  .meter { height: 12px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; background: #fff; }
+  .meter i { display: block; height: 100%; background: var(--pink); transition: width .5s; }
+  .pcard small { color: var(--grey); }
+  .checks { display: grid; gap: 8px; margin-top: 6px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; border-radius: 12px; padding: 8px 10px; border: 2px solid var(--ink); }
+  .check.ok { background: #e9fbf8; } .check.warn { background: #fff4d6; } .check.bad { background: #ffe3ea; }
+  .check b { font-size: 18px; line-height: 1.2; }
+  .ver { display: inline-flex; border: 2.5px solid var(--ink); border-radius: 99px; overflow: hidden; }
+  .ver button { border: 0; background: #fff; padding: 8px 12px; font: 800 13px/1 inherit; font-family: inherit; cursor: pointer; }
+  .ver button[aria-pressed="true"] { background: var(--ink); color: var(--sun); }
+  .log { margin-top: 14px; font-size: 14px; min-height: 22px; font-weight: 700; }
+  footer { border-top: 3px solid var(--ink); padding: 18px 0 26px; font-size: 14px; }
+  footer a { color: var(--ink); font-weight: 800; }
+  @media (max-width: 900px) { .hero, .grid { grid-template-columns: 1fr; } .ms { grid-template-columns: 26px 1fr 90px 30px; } }
+</style>
+</head>
+<body>
+<div class="note">Concept C of 3 · <strong>In development</strong> at YARRIVA Experimental Labs · A planning tool with pretend money. Nothing is deployed or sold. · <a href="../">All concepts</a></div>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="logo">Flow<span>.Sol</span></div><div class="ver" role="group" aria-label="Contract version"><button id="v-next" aria-pressed="true">Next version</button><button id="v-today" aria-pressed="false">Live today</button></div></div>
+    <div class="hero">
+      <h1>Build your funding plan in one minute.</h1>
+      <p>Type your project, split it into steps, set a price. See exactly what your supporters will see, then put the plan under stress.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="panel" aria-labelledby="h1p">
+    <h2 id="h1p"><span class="n">1</span>Your project</h2>
+    <label for="name">What are you making?</label>
+    <input type="text" id="name" value="A community bakery">
+    <label>Steps (milestones) and what each one needs</label>
+    <div class="ms-list" id="ms-list"></div>
+    <div class="row"><button class="btn white" id="add">+ Add a step</button></div>
+    <div class="tok">
+      <div><label for="price">Price per token ($)</label><input type="number" id="price" min="0.1" step="0.1" value="1"></div>
+      <div><label for="cap">Max per purchase ($)</label><input type="number" id="cap" min="1" step="1" value="50"></div>
+    </div>
+    <h2 style="margin-top:26px"><span class="n">3</span>Stress-test it</h2>
+    <div class="row">
+      <button class="btn" id="fund">Supporters fund the open step</button>
+      <button class="btn teal" id="close">I delivered: close it</button>
+      <button class="btn pink" id="vanish">I go silent for 6 months</button>
+      <button class="btn white" id="reset">Reset</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h2p">
+    <h2 id="h2p"><span class="n">2</span>What supporters will see</h2>
+    <div class="preview" id="preview"></div>
+    <h2 style="margin-top:22px">Plan check</h2>
+    <div class="checks" id="checks"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Every check and every outcome follows the real contract rules, confirmed by automated tests. “Done” is always the creator's own call, and nothing on-chain proves delivery. · <a href="../../guide-creators.html">Creator guide</a> · <a href="../../">Full product page</a> · <a href="../">Compare concepts</a></div></footer>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  let version = "next";
+  let steps = [{ name: "Ovens and permits", need: 4000 }, { name: "First month of bread", need: 2500 }, { name: "Opening day", need: 1500 }];
+  let run = { active: 0, raised: [], closed: [], creator: 0, frozen: 0, handed: false };
+  const resetRun = () => { run = { active: 0, raised: steps.map(() => 0), closed: steps.map(() => false), creator: 0, frozen: 0, handed: false }; };
+  const say = (t) => ($("log").textContent = t);
+
+  function renderList() {
+    $("ms-list").innerHTML = steps.map((s, i) => `<div class="ms"><span class="ix">${i + 1}</span><input type="text" aria-label="Step ${i + 1} name" data-i="${i}" data-k="name" value="${s.name.replace(/"/g, "&quot;")}"><input type="number" aria-label="Step ${i + 1} amount in dollars" min="10" step="10" data-i="${i}" data-k="need" value="${s.need}"><button class="x" aria-label="Remove step ${i + 1}" data-rm="${i}">✕</button></div>`).join("");
+    $("ms-list").querySelectorAll("input").forEach((el) => el.addEventListener("input", () => { const s = steps[+el.dataset.i]; s[el.dataset.k] = el.dataset.k === "need" ? Math.max(0, +el.value) : el.value; render(); }));
+    $("ms-list").querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { if (steps.length > 1) { steps.splice(+b.dataset.rm, 1); resetRun(); renderList(); render(); } }));
+  }
+
+  function render() {
+    const price = Math.max(0.1, +$("price").value || 1), cap = Math.max(1, +$("cap").value || 1);
+    $("preview").innerHTML = steps.map((s, i) => {
+      const tokens = Math.round(s.need / price), pct = Math.min(100, Math.round((run.raised[i] / s.need) * 100));
+      const state = run.closed[i] ? "done" : i === run.active ? "open" : "";
+      const chip = run.closed[i] ? "Done" : i === run.active ? (run.handed ? "Paused" : "Open now") : "Later";
+      const money = version === "today" ? `${usd(run.raised[i])} in the contract` : run.closed[i] ? `${usd(run.raised[i])} released` : `${usd(run.raised[i])} locked for this step`;
+      return `<div class="pcard ${state}"><div class="t"><span>${i + 1}. ${s.name || "Untitled step"}</span><span class="chip">${chip}</span></div><div class="meter"><i style="width:${pct}%"></i></div><small>${tokens.toLocaleString("en-US")} tokens at $${price.toFixed(2)} · ${pct}% funded · ${money}</small></div>`;
+    }).join("") + `<div class="pcard"><div class="t"><span>You, the creator</span><span class="chip">${version === "today" ? "can't withdraw" : "account"}</span></div><small>${version === "today" ? `${usd(run.frozen)} raised so far is stuck in the live contract` : `${usd(run.creator)} received`}</small></div>`;
+
+    const total = steps.reduce((a, s) => a + s.need, 0), first = steps[0]?.need || 0;
+    const perBuyTokens = Math.floor(cap / price);
+    const buysForFirst = Math.ceil(first / cap);
+    const checks = [];
+    checks.push(first <= total * 0.5 ? ["ok", "✓", `Your first step asks for ${usd(first)} of ${usd(total)}. Small first steps build trust.`] : ["warn", "!", `Your first step asks for more than half the total (${usd(first)} of ${usd(total)}). Consider a smaller first step.`]);
+    checks.push(buysForFirst <= 200 ? ["ok", "✓", `A supporter can buy up to ${perBuyTokens} tokens (${usd(cap)}) at once. Step one needs at least ${buysForFirst} purchases.`] : ["warn", "!", `With a ${usd(cap)} cap per purchase, step one needs at least ${buysForFirst} purchases. Raise the cap or lower the step.`]);
+    checks.push(["ok", "✓", "One step is open at a time, so supporters always know what they fund."]);
+    checks.push(version === "today" ? ["bad", "✕", "In the contract live today, money raised can't be paid out to you. Switch to “Next version” to plan with the fix."] : ["ok", "✓", "Each step's money is released to you when you close that step."]);
+    checks.push(["warn", "!", "Closing a step is your own call. Plan how supporters can see the work, like photos, a demo or a public release."]);
+    $("checks").innerHTML = checks.map(([c, i, t]) => `<div class="check ${c}"><b>${i}</b><span>${t}</span></div>`).join("");
+  }
+
+  $("add").addEventListener("click", () => { steps.push({ name: "Next step", need: 1000 }); resetRun(); renderList(); render(); });
+  ["price", "cap"].forEach((id) => $(id).addEventListener("input", render));
+  $("fund").addEventListener("click", () => {
+    const i = run.active; if (i >= steps.length) return say("All steps are closed.");
+    if (run.handed && version === "next") return say("Paused after the handover. No new money until the new owner restarts.");
+    const add = Math.min(steps[i].need - run.raised[i], Math.round(steps[i].need * (0.3 + Math.random() * 0.3)));
+    run.raised[i] += add; if (version === "today") run.frozen += add;
+    say(`Supporters put ${usd(add)} into “${steps[i].name}”.`); render();
+  });
+  $("close").addEventListener("click", () => {
+    const i = run.active; if (i >= steps.length) return say("All steps are closed.");
+    if (run.handed) return say("You went silent, and control passed to the largest holder. They decide now.");
+    run.closed[i] = true; run.active++;
+    if (version === "next") { run.creator += run.raised[i]; say(`“${steps[i].name}” closed. ${usd(run.raised[i])} released to you.${run.active >= steps.length ? " Project completed." : " Next step is open."}`); }
+    else say(`“${steps[i].name}” closed, but the money stays in the live contract. There's no way to pay it out.`);
+    render();
+  });
+  $("vanish").addEventListener("click", () => {
+    if (version === "today") return say("Six months pass. In the live contract supporters can't hand over control, so the project is stuck.");
+    run.handed = true; render();
+    say("Six months of silence. Any supporter can hand control to the largest holder. The open step's money stays locked, and the new owner decides when it's done.");
+  });
+  $("reset").addEventListener("click", () => { resetRun(); say(""); render(); });
+  const setV = (v) => { version = v; $("v-next").setAttribute("aria-pressed", String(v === "next")); $("v-today").setAttribute("aria-pressed", String(v === "today")); resetRun(); say(v === "today" ? "Planning against the contract live today (0.1.68)." : "Planning with the next version (0.2, in testing)."); render(); };
+  $("v-next").addEventListener("click", () => setV("next"));
+  $("v-today").addEventListener("click", () => setV("today"));
+  resetRun(); renderList(); render();
+})();
+</script>
+</body>
+</html>
