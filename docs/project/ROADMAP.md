@@ -1,5 +1,27 @@
 # Roadmap
 
+> **Iteration 2 is active (MANDATE §15).** Iteration 1 (Stages 1–10 below) is complete and kept as history. Iteration 2 stages are listed first.
+
+## Iteration 2: from explained to usable
+Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps allowed, whole review at the end. The agent may add or reorder stages within the original vision.
+
+| # | Stage | Goal | Main outputs | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|---|
+| I2-1 | Sandbox engine | Run the **real** contract bytecode (template v0.2 and the deployed 0.1.68) in the visitor's browser, with test accounts, balances and time travel | `web/app/` engine module (a bundled in-browser EVM), the compiled artifacts, an engine test | The browser runs deploy, buy, close, withdraw and the takeover against real bytecode, with the same results as the Hardhat tests | in progress | 0 |
+| I2-2 | New-project wizard | Set up a project in plain language and deploy it into the sandbox | Wizard steps (project, milestones, price and cap with checks, review) | A non-developer creates a working sandbox project without Remix or unit arithmetic | not started | 0 |
+| I2-3 | Entrepreneur console | Manage the project: milestones, activate, close, withdraw, status, completion, activity | Console with plain-language actions and confirmations | Every owner function of v0.2 is usable from the console. Errors explained in words | not started | 0 |
+| I2-4 | Supporter app | Browse, check terms, buy in plain units, see holdings, where the money is, the safeguard | Supporter view with wallet, history and the risk notes | Every supporter function is usable. Purchase limits explained before buying | not started | 0 |
+| I2-5 | Lifecycle playground | Switch personas, advance time, run preset scenarios end to end | Persona switcher, time controls, scenario presets, save and restore | A full lifecycle including the takeover can be played without leaving the page | not started | 0 |
+| I2-6 | Scenarios: use cases, failures, security, economics | Examine varied cases and their consequences | Scenario library with tests (griefing, cap economics, rounding, takeover games, over-allocation, price choices) and plain-language write-ups | Each scenario reproducible in the playground and covered by a test | not started | 0 |
+| I2-7 | Self-critique of iteration 1 | Review the agent's own outputs for errors, weak claims and accessibility | An a11y audit (automated plus a manual checklist), a claims audit of the pages and docs, and fixes to factual errors | Every page passes the automated a11y checks. Every public claim has a source or a test | not started | 0 |
+| I2-8 | Original accessibility research | New ways to make the product accessible, beyond concepts A–D | Prototypes and notes | At least one tested new direction | not started | 0 |
+| I2-9 | Integration | Make the app reachable from the product site while keeping all alternatives | Entry points, guides updated to the app, RSS | A visitor reaches the app from `/` in one click | not started | 0 |
+| I2-10 | Whole review, iteration 2 | Review against MANDATE §1 and §15 | Review document and the next iteration's plan | Gaps accepted or assigned | not started | 0 |
+
+---
+
+## Iteration 1 (complete)
+
 The development stages come from MANDATE §3. They do **not** replace Flow.Sol's original milestones (see the bottom of this file).
 Rules: at most 5 substantial consecutive cycles per stage, then advance. Temporary gaps are allowed and are listed per stage. After Stage 10, review the whole and return to stages with gaps.
 The machine-readable mirror shown on the product page is `content/progress.json`. Keep the two consistent.

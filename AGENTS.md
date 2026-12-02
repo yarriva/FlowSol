@@ -22,7 +22,7 @@ A cycle is one meaningful unit of development work. It is not a counter update.
 3. **Choose the work:** take the next actions from `STATE.md`, within the current stage in `ROADMAP.md`. Respect the mandate's working method:
    - At most 5 substantial consecutive cycles per stage, then advance to the next stage. Temporary gaps are allowed and are recorded in ROADMAP.
    - Prefer the complete end-to-end whole before depth. Skip marginal details, repeated checks and low-value polish.
-   - Do not invent tasks or features. If no meaningful work is possible, do a short monitoring cycle (verify the live site, the lab mirror and the feed, record the result) and stop.
+   - Do not invent tasks or features. Monitoring-only cycles are allowed **only when no substantive product improvement is possible** (MANDATE §15). Otherwise pick the next iteration task from ROADMAP.
 4. **Do the work.** Keep it inside a 40-minute budget so cycles never overlap.
 5. **Update the canonical documents:** `STATE.md` (state, next actions, one line in the cycle log), `ROADMAP.md` (stage cycle count, outputs, criteria), and `FINDINGS.md`, `DECISIONS.md`, `BLOCKERS.md` as needed.
 6. **Update the product page and RSS** (apply the accessibility principles, MANDATE §12: plain language first, interactive over text, technical detail in collapsible sections, risks always disclosed): edit `web/` and `content/progress.json`. Add one RSS item to `content/news.json` describing the substantive progress (no counter-only items). Then run `python3 infra/build_site.py`.

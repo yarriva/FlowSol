@@ -130,6 +130,24 @@ These principles apply to every stage that touches the page or user-facing mater
 - The owner has **not yet chosen** an experience direction. **Keep all alternatives** (experience v2 at `/`, concepts A, B and C at `/concepts/`). Do **not** wait for the choice to continue development.
 - When the roadmap reaches the **whole-product review** (Stage 10, or the post-Stage-10 review), new accessibility and experience directions may be proposed, including ones different from the current alternatives.
 
+## 15. Iteration 2: from explained to usable (owner directive, 2026-12-02)
+Completing the ten stages completed **iteration 1**, not the project.
+- **Goal of iteration 2:** turn Flow.Sol from a product that is explained and demonstrated into an accessible product that people can **fully use in a simulation environment**.
+- Specifically:
+  - an intuitive **management interface for the entrepreneur**;
+  - an intuitive **interface for the investor**;
+  - a **wizard for setting up a new project**;
+  - **all existing functionality accessible without programming, Remix or manual unit arithmetic**;
+  - **full hands-on experience of the project lifecycle** in a simulation environment;
+  - examination of **varied use cases, failure scenarios, security and economic consequences**;
+  - continued research into **original ways to make the product accessible**, not limited to the existing design alternatives, which are kept;
+  - **critical review of the agent's own outputs**.
+- **Authority:** the agent may identify gaps, define new tasks and update the roadmap on its own, within the original vision.
+- **Open owner decisions are not a reason to stop.** Reversible alternatives may be developed and tested in parallel without making them final decisions.
+- **Do not switch to monitoring only** while a substantive product improvement is possible.
+- **Limits are unchanged:** don't change the deployed contract, no real transactions, no deployment to any public network, stay within the subscription quota.
+- Continue hourly cycles, publishing meaningful outputs on the site and in RSS, without waiting for further instructions.
+
 ---
 
 ## History: superseded instructions (kept for the record)
