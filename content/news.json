@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-7",
+      "time": "2026-12-02T08:43:12Z",
+      "title": "Cycle 7: watch a full project lifecycle on the product page",
+      "description": "The product page now shows a twelve-step lifecycle of template 0.2.0, produced by an automated run on a local test chain with a fictional project. Supporters buy, the milestone's funds stay locked, the entrepreneur closes the milestone and withdraws, an over-sized milestone is rejected, a second milestone runs, and the project is marked completed. The entrepreneur journey gained a configuration table that maps human values to the contract constants, and a pre-flight checklist that includes the purchase-size check. Stage 5 is done. Next is the investor flow.",
+      "link": "https://yarriva.github.io/FlowSol/#walkthrough"
+    },
+    {
       "guid": "flowsol-cycle-6",
       "time": "2026-12-02T08:41:46Z",
       "title": "Cycle 6: template 0.2.0 releases milestone funds to the entrepreneur (in testing)",

@@ -12,7 +12,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 2 | Capability map | done (gaps) | 1 |
 | 3 | End-to-end product page | done (gaps) | 2 |
 | 4 | Review of existing functionality | done | 2 |
-| 5 | Entrepreneur flow: polish and accessibility | in progress | 1 |
+| 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | not started | 0 |
 | 7 | Code quality, reliability, security | not started | 0 |
 | 8 | Documentation, guides, illustrations | not started | 0 |
@@ -59,6 +59,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Outputs:** Entrepreneur guide. Template improvements on a branch-free path in `main` (new versioned file, the original preserved).
 - **Completion criteria:** Each journey step has a documented, tested way to do it.
 - **Progress (cycle 6):** Journey documented (`docs/product/ENTREPRENEUR_JOURNEY.md`). Template v0.2 with F1, F12, F19 and F13 fixed and tested. Remaining: configuration table and pre-flight checklist (steps 2 and 4), and an executable local walkthrough for steps 3–9.
+- **Status (cycle 7):** Done with gaps. Configuration table and pre-flight checklist added. Runnable walkthrough (`testing/scripts/walkthrough-v0.2.js`) shown on the page. Gap: the guide rewrite for non-developers moves to Stage 8.
 
 ## Stage 6: Investor flow
 - **Goal:** An investor can understand a project, check milestone terms and evidence, buy, and track holdings simply and safely.

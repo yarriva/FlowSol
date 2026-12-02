@@ -4,7 +4,8 @@
   "description": "Behavior tests for Flow.Sol contracts. Local Hardhat network only. Never deploys to a public network.",
   "scripts": {
     "prepare-sources": "node scripts/prepare-sources.js",
-    "test": "node scripts/prepare-sources.js && hardhat test"
+    "test": "node scripts/prepare-sources.js && hardhat test",
+    "walkthrough": "node scripts/prepare-sources.js && hardhat run scripts/walkthrough-v0.2.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "6.1.2",

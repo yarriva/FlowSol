@@ -240,13 +240,22 @@
               <li>Once a project is completed, no milestone can be reopened.</li>
               <li>Still open: closing a milestone remains the owner's decision, and the investor safeguards are the next stage of work.</li>
             </ul>
-            <p class="gap-note"><a href="https://github.com/yarriva/FlowSol/tree/main/templates">Template source</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/testing/test/template-v0.2.test.js">its tests</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/ENTREPRENEUR_JOURNEY.md">entrepreneur journey</a></p>
+            <p class="gap-note"><a href="#walkthrough">Watch a full lifecycle</a> · <a href="https://github.com/yarriva/FlowSol/tree/main/templates">Template source</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/testing/test/template-v0.2.test.js">its tests</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/ENTREPRENEUR_JOURNEY.md">entrepreneur journey</a></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="faq" aria-labelledby="faq-h">
+    <section id="walkthrough" aria-labelledby="wt-h">
+      <div class="wrap">
+        <h2 id="wt-h">A full project lifecycle, step by step</h2>
+        <p class="sub">This is the real output of an automated run of template 0.2.0 on a local test chain. The project and wallets are fictional. It shows how money and tokens move: a milestone's funds stay locked while it's open, are released when it closes, and go to the entrepreneur.</p>
+        <ol class="walkthrough"><!--BUILD:WALKTHROUGH--></ol>
+        <p class="gap-note">Source: <a href="https://github.com/yarriva/FlowSol/blob/main/testing/scripts/walkthrough-v0.2.js">walkthrough script</a>. Run it yourself with <code>npx hardhat run scripts/walkthrough-v0.2.js</code> in <code>testing/</code>.</p>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-h">
       <div class="wrap">
         <h2 id="faq-h">Frequently asked questions</h2>
         <div class="faq">

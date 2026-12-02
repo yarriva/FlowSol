@@ -112,3 +112,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   .top { position: static; }
   .top nav { gap: 10px 16px; }
 }
+.walkthrough { list-style: none; counter-reset: w; padding: 0; display: grid; gap: 10px; max-width: 900px; }
+.walkthrough li { counter-increment: w; display: grid; grid-template-columns: 44px 130px 1fr; grid-template-rows: auto auto; column-gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.walkthrough li::before { content: counter(w); grid-row: 1 / span 2; font-weight: 800; color: var(--accent); font-size: 1.1rem; }
+.wt-actor { grid-row: 1 / span 2; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-top: 3px; }
+.wt-action { font-weight: 650; }
+.wt-result { grid-column: 3; color: var(--muted); font-size: .95rem; }
+@media (max-width: 640px) { .walkthrough li { grid-template-columns: 32px 1fr; } .wt-actor { grid-row: auto; grid-column: 2; padding: 0; } .wt-action, .wt-result { grid-column: 2; } }

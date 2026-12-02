@@ -1,6 +1,6 @@
 {
-  "cycle": 6,
-  "current_stage": 5,
+  "cycle": 7,
+  "current_stage": 6,
   "stages": [
     {
       "n": 1,
@@ -75,22 +75,24 @@
     {
       "n": 5,
       "name": "Entrepreneur flow: polish and accessibility",
-      "status": "in progress",
-      "cycles": 1,
+      "status": "done (gaps)",
+      "cycles": 2,
       "outputs": [
         "Entrepreneur journey: 9 steps, today vs. target",
         "Template 0.2.0 (testing only): per-milestone funds release and withdrawal, project completion, supply check, correct activity countdown",
-        "32 automated tests passing (deployed version and template)"
+        "32 automated tests passing (deployed version and template)",
+        "Configuration table that maps human values to the contract constants, and a pre-flight checklist",
+        "A runnable lifecycle walkthrough of the template, shown step by step on this page"
       ],
       "conclusions": [
         "The template fixes the two missing capabilities with small, isolated changes. The live contract is untouched.",
-        "Remaining for this stage: a human-readable configuration table and pre-flight checklist, and a runnable walkthrough."
+        "An entrepreneur can now follow every step from planning to completion with a documented, tested way to do it. The plain-language guide is part of Stage 8."
       ]
     },
     {
       "n": 6,
       "name": "Investor flow: polish and accessibility",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0,
       "outputs": [],
       "conclusions": []

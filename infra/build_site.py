@@ -11,7 +11,8 @@ Outputs (site/ is fully regenerated):
   site/index.html, site/assets/*, site/feed.xml, site/state.json
 
 Markers replaced in web/index.html:
-  <!--BUILD:STAGES-->  <!--BUILD:OWNER_ACTIONS-->  <!--BUILD:UPDATED-->  <!--BUILD:CYCLE-->
+  <!--BUILD:STAGES-->  <!--BUILD:OWNER_ACTIONS-->  <!--BUILD:UPDATED-->  <!--BUILD:CYCLE-->  <!--BUILD:WALKTHROUGH-->
+  content/walkthrough-v0.2.json  produced by testing/scripts/walkthrough-v0.2.js
 
 Usage: python3 infra/build_site.py
 """
@@ -83,6 +84,19 @@ def render_owner(actions: list[str]) -> str:
     return "".join(f"<li>{html.escape(a)}</li>" for a in actions)
 
 
+def render_walkthrough() -> str:
+    p = CONTENT / "walkthrough-v0.2.json"
+    if not p.exists():
+        return "<li>Walkthrough not generated yet.</li>"
+    w = json.loads(p.read_text(encoding="utf-8"))
+    return "".join(
+        f'<li><span class="wt-actor">{html.escape(s["actor"])}</span>'
+        f'<span class="wt-action">{html.escape(s["action"])}</span>'
+        f'<span class="wt-result">{html.escape(s["result"])}</span></li>'
+        for s in w["steps"]
+    )
+
+
 def render_rss(news: dict, updated: dt.datetime) -> str:
     items = "\n".join(
         f"""    <item>
@@ -126,6 +140,7 @@ def main() -> int:
         "<!--BUILD:UPDATED-->": f'<time datetime="{updated.isoformat().replace("+00:00", "Z")}">'
         f'{updated.strftime("%d %b %Y, %H:%M UTC")}</time>',
         "<!--BUILD:CYCLE-->": str(progress["cycle"]),
+        "<!--BUILD:WALKTHROUGH-->": render_walkthrough(),
     }.items():
         if marker not in page:
             print(f"missing marker {marker} in web/index.html", file=sys.stderr)
