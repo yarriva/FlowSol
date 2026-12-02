@@ -8,7 +8,7 @@ import ARTIFACTS from "./artifacts.json" with { type: "json" };
 
 const PEOPLE = ["Maya (creator)", "Sam", "Noa", "Avi", "Lea", "Omer", "Dana", "Yoni", "Tal", "Rina"];
 
-export async function createSandbox({ version = "v0.2.0", startTime = 1767225600 } = {}) {
+export async function createSandbox({ version = "v0.2.0", startTime = 1767225600, config } = {}) {
   const art = ARTIFACTS[version];
   if (!art) throw new Error("unknown version " + version);
   const iface = new Interface(art.abi);
@@ -29,9 +29,12 @@ export async function createSandbox({ version = "v0.2.0", startTime = 1767225600
   }
   // Deploy with the creator as initialOwner.
   const owner = accounts[0].address;
-  const ctor = iface.encodeDeploy([owner]);
+  if (version === "configurable" && !config) throw new Error("the configurable template needs a config");
+  const ctor = version === "configurable"
+    ? iface.encodeDeploy([owner, [config.name, config.symbol, config.totalSupply, config.minPrice, config.commitment, config.firstTokens, config.firstPrice, config.firstTitle, config.firstDescription, config.maxCoinsPerPurchase]])
+    : iface.encodeDeploy([owner]);
   const dep = await run({ from: owner, data: art.bytecode + ctor.slice(2) });
-  if (dep.execResult.exceptionError) throw new Error("deploy failed");
+  if (dep.execResult.exceptionError) throw new Error("deploy failed: " + decodeError(bytesToHex(dep.execResult.returnValue)));
   const contract = dep.createdAddress.toString();
 
   function decodeError(ret) {

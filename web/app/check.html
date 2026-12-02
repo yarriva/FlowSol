@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow.Sol Sandbox · engine preview</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .check { list-style: none; padding: 0; display: grid; gap: 8px; max-width: 760px; }
+    .check li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 28px 1fr; gap: 10px; background: #fff; }
+    .check li.ok b { color: var(--ok); } .check li.bad b { color: var(--bad); }
+    .check small { display: block; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox preview. Everything runs inside your browser, with pretend coins. No wallet and no real network.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="../">Product</a><a href="./">Create a project</a><a href="../concepts/">Concepts</a></nav></div></header>
+  <main id="main">
+    <section class="hero guide-hero"><div class="wrap">
+      <p class="kicker">🧪 Sandbox · engine preview</p>
+      <h1>The real contract, <span class="accent">running in your browser.</span></h1>
+      <p class="lead">This page loads the actual compiled Flow.Sol contract (the next template version) into a private blockchain that lives only in this tab, then runs a full mini-lifecycle against it. The creator and supporter apps will be built on this engine.</p>
+    </div></section>
+    <section><div class="wrap">
+      <p id="status" aria-live="polite">Starting the engine…</p>
+      <ol class="check" id="check"></ol>
+      <p class="fine">Under the hood: the contract's real bytecode, compiled by the same compiler and settings as the automated tests, executed by an in-browser EVM. Gas fees aren't charged in the sandbox.</p>
+    </div></section>
+  </main>
+  <script type="module">
+    const out = document.getElementById("check"), st = document.getElementById("status");
+    const add = (ok, title, detail) => { const li = document.createElement("li"); li.className = ok ? "ok" : "bad"; li.innerHTML = `<b>${ok ? "✓" : "✗"}</b><span></span>`; li.querySelector("span").textContent = title; const s = document.createElement("small"); s.textContent = detail; li.querySelector("span").appendChild(s); out.appendChild(li); };
+    try {
+      const t0 = performance.now();
+      const { createSandbox } = await import("./engine.js");
+      const s = await createSandbox();
+      const [maya, sam, noa] = s.accounts, f = s.units.format, p = s.units.parse;
+      add(true, `Contract deployed: Flow.Sol ${await s.read("getVersion")}`, `Owner: ${maya.name}. Supply: ${f(await s.read("totalSupply"))} tokens, all held by the contract.`);
+      let r = await s.call("buyCurrentOpenMilestoneTokens", [], { from: sam.address, value: p("27.2") });
+      add(r.ok, `${sam.name} backs milestone 0 with 27.2 coins`, r.ok ? `${sam.name} now holds ${f(await s.read("balanceOf", [sam.address]))} tokens. ${f(await s.read("getMilestoneFunds", [0]))} coins are locked for milestone 0.` : r.error);
+      r = await s.call("withdrawReleasedFunds");
+      add(!r.ok, "Withdrawing before the milestone is closed is refused", r.ok ? "Unexpectedly allowed" : `The contract says: “${r.error}”`);
+      r = await s.call("approveFinishMilestone", [0]);
+      add(r.ok, `${maya.name} closes milestone 0`, r.ok ? `Released: ${f(await s.read("getReleasedFunds"))} coins.` : r.error);
+      const before = await s.balanceOf(maya.address); r = await s.call("withdrawReleasedFunds");
+      add(r.ok, `${maya.name} withdraws`, r.ok ? `Received ${f((await s.balanceOf(maya.address)) - before)} coins.` : r.error);
+      s.advance(181 * 86400);
+      r = await s.call("triggerInactivityTakeover", [], { from: noa.address });
+      const ownerNow = String(await s.read("owner")).toLowerCase();
+      add(r.ok, "181 days later, a supporter triggers the takeover", r.ok ? `New owner: ${s.accounts.find((a) => a.address.toLowerCase() === ownerNow)?.name}, the largest holder.` : r.error);
+      st.textContent = `Engine ready in ${Math.round(performance.now() - t0)} ms. All steps ran against the real bytecode.`;
+    } catch (e) { st.textContent = "The engine couldn't start in this browser: " + e.message; }
+  </script>
+</body>
+</html>

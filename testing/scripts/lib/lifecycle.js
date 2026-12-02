@@ -11,14 +11,13 @@ function rng(seed) {
   return () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 2 ** 32);
 }
 
-async function runLifecycle(hre, { seed = 42, supporters = 12 } = {}) {
+async function runLifecycle(hre, { seed = 42, supporters = 12, deploy } = {}) {
   const { ethers } = hre;
   const r = rng(seed);
   const signers = await ethers.getSigners();
   const owner = signers[0];
   const people = signers.slice(1, 1 + supporters);
-  const F = await ethers.getContractFactory("sources/templates/v0.2/FlowSol.sol:FlowToken");
-  const flow = await F.deploy(owner.address);
+  const flow = deploy ? await deploy(owner) : await (await ethers.getContractFactory("sources/templates/v0.2/FlowSol.sol:FlowToken")).deploy(owner.address);
   const addr = await flow.getAddress();
   const SUPPLY = E(ethers, 360000);
   const steps = [];

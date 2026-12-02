@@ -9,3 +9,4 @@ The deployed contract is `contracts/flow.sol` (0.1.68, Polygon `0x02c1800c06E183
 
 Every change is marked `v0.2` in the source, with the finding it fixes.
 | proposal (G1-B) | `v0.2-proposal-delay/FlowSol.sol` | v0.2 plus a 7-day release delay before withdrawal. A **proposal prototype**, not part of v0.2. See `docs/product/FUNDS_RULE_OPTIONS.md` | `testing/test/proposal-delay.test.js` |
+| 0.2.0, configurable (I2-2) | `v0.2-configurable/FlowSol.sol` | Same logic as v0.2. Project settings (name, symbol, supply, price floor, commitment, first milestone, purchase cap) are constructor parameters with sanity checks, for the in-browser wizard. Sandbox only | `testing/test/template-configurable.test.js`, `app/test/engine.test.mjs` |

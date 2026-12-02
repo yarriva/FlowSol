@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 2, stage I2-2 (new-project wizard). MANDATE §15.
-**Last cycle:** 29 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Current stage:** Iteration 2, stage I2-3 (entrepreneur console). MANDATE §15.
+**Last cycle:** 30 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,8 +19,8 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **I2-2 (cycle 1 of max 5), new-project wizard at `/app/` (replacing the engine-preview page, whose self-check moves to `/app/check.html`):** steps 1) project name and token name, 2) total supply, 3) first milestone (title, deliverable, tokens, price) using `web/assets/amounts.js`, 4) purchase cap with the live sell-out check, 5) review in plain words, then **Create in sandbox**. The engine needs a `createSandbox({ config })` path that deploys with custom constants. Template constants are compile-time, so either compile per configuration in the browser (heavy), or add a **wizard-configurable template variant** with constructor parameters (`templates/v0.2-configurable/`, tests first, same logic as v0.2). Prefer the variant and record it as a decision. Keep everything in localStorage only as a convenience. A Playwright test runs the wizard end to end.
-3. **Then I2-2 to I2-5** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
+2. **I2-3 (cycle 1 of max 5), entrepreneur console** at `/app/console.html`, opened after the wizard's Create (and from a saved wizard config): a milestone list with status, sold and funds; actions **Add milestone** (with the amount helper and the supply check), **Open or pause**, **Close**, **Collect**, **I'm still active**, **Complete or archive project**; every action is a confirmation dialog in plain words, and reverts are shown as the contract's reason plus a plain explanation; an activity timeline from decoded events. Move the shared sandbox bootstrap to `web/app/session.js` (create from config, keep the instance in memory, re-create from saved config on reload, and say so). Browser-check every owner function.
+3. **Then I2-4 and I2-5** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -55,3 +55,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 27 | 2026-12-02 19:33 | Monitoring: pages 12/12, feed 27 items with no duplicates, CI success, L1 unchanged, lock OK. No RSS item |
 | 28 | 2026-12-02 | Owner directive: iteration 2, from explained to usable (MANDATE §15). AGENTS: monitoring only when no improvement is possible. ROADMAP Iteration 2 (I2-1 to I2-10). D26: real bytecode in an in-browser EVM |
 | 29 | 2026-12-02 | Hourly. I2-1 done: in-browser EVM engine (`app/`, `web/app/engine.js`, 158 KB gzipped), real v0.2 and 0.1.68 bytecode, 4 Node tests in CI, `/app/` self-check runs in 152 ms in Chromium |
+| 30 | 2026-12-02 | Hourly. I2-2 done (gaps): configurable template variant (D27, 3 tests, 57/57), engine config deploy (5/5), `/app/` five-step wizard with plan checks, creating a project on the real contract, checked in Chromium. Self-check moved to `/app/check.html` |

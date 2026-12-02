@@ -7,6 +7,7 @@ const pick = (p) => { const a = JSON.parse(fs.readFileSync(path.join(root, "test
 const out = {
   "v0.2.0": pick("sources/templates/v0.2/FlowSol.sol/FlowToken.json"),
   "0.1.68": pick("sources/deployed/FlowToken_0_1_68.sol/FlowToken.json"),
+  "configurable": pick("sources/templates/v0.2-configurable/FlowSol.sol/FlowToken.json"),
 };
 fs.writeFileSync(path.join(import.meta.dirname, "..", "src", "artifacts.json"), JSON.stringify(out));
 console.log("artifacts:", Object.keys(out).join(", "));

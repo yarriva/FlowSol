@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-30",
+      "time": "2026-12-02T21:35:49Z",
+      "title": "Cycle 30: create your own Flow.Sol project in five plain steps",
+      "description": "The sandbox now opens with a project wizard. Name your project and token, choose how many tokens there will ever be, describe your first milestone and its price, and set a price floor and a purchase limit, all in plain numbers. A live card shows what supporters will see, and checks warn you, for example when selling out would take hundreds of purchases. Press Create and your project is set up on the real Flow.Sol contract code, running privately in your browser tab. Then you can let a test supporter buy, and close the milestone to collect the money. No wallet, no code and no real money are needed.",
+      "link": "https://yarriva.github.io/FlowSol/app/"
+    },
+    {
       "guid": "flowsol-cycle-29",
       "time": "2026-12-02T20:36:28Z",
       "title": "Cycle 29: iteration 2 begins, with the real contract running in your browser",

@@ -54,3 +54,14 @@ test("0.1.68: the live contract's limits show up in the sandbox", async () => {
   assert.ok((await s.call("approveFinishMilestone", [0])).ok);
   assert.equal(await s.balanceOf(s.contract), E(27.2)); // the money stays in the contract
 });
+
+test("configurable: a wizard-style project deploys with its own settings", async () => {
+  const P = (n) => BigInt(Math.round(n * 1e6)) * 10n ** 12n;
+  const config = { name: "Bakery", symbol: "BRD", totalSupply: P(8000), minPrice: P(1), commitment: "Open books.", firstTokens: P(4000), firstPrice: P(1.5), firstTitle: "Ovens", firstDescription: "Ovens and permits", maxCoinsPerPurchase: P(300) };
+  const s = await createSandbox({ version: "configurable", config });
+  assert.equal(await s.read("name"), "Bakery");
+  assert.equal(await s.read("getUnallocatedTokens"), P(4000));
+  const r = await s.call("buyCurrentOpenMilestoneTokens", [], { from: s.accounts[1].address, value: P(300) });
+  assert.ok(r.ok, r.error);
+  await assert.rejects(createSandbox({ version: "configurable", config: { ...config, firstPrice: P(0.5) } }), /First price must be at least the minimum price/);
+});
