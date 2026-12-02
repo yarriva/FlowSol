@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Flow.Sol · עדכוני תשתית</title>
+    <link>https://yarriva.github.io/FlowSol/</link>
+    <description>פיד עדכונים של ניסוי התשתית של Flow.Sol</description>
+    <language>he</language>
+    <lastBuildDate>Wed, 02 Dec 2026 07:47:36 +0000</lastBuildDate>
+    <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Flow.Sol infrastructure run #0</title>
+      <link>https://yarriva.github.io/FlowSol/#run-0</link>
+      <guid isPermaLink="false">flowsol-infra-run-0</guid>
+      <pubDate>Wed, 02 Dec 2026 07:47:36 +0000</pubDate>
+      <description>Infrastructure created: GitHub Pages workflow, status page, RSS feed and state file.</description>
+    </item>
+  </channel>
+</rss>
