@@ -151,6 +151,11 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 ## Stage 10, cycle 21
 - Amount helper: `toUnits("30000")` = `30000000000000000000000` and `toUnits("3.264")` = `3264000000000000000`, identical to the `addMilestone` example in `contracts/flow.sol`'s comment. For that milestone, the helper's cap check reports at most 15.32 tokens per purchase and at least 1,959 purchases to sell out (F17, made visible to creators).
 
+## Iteration 2 · I2-1, cycle 29
+- ✅ The real contract bytecode runs in the browser: `/app/` boots an in-memory EVM, deploys template v0.2 and runs deploy, buy, a refused early withdrawal, close, withdraw and the takeover after 181 days, all matching the Hardhat behavior. Boot plus run: 152 ms in headless Chromium.
+- Self-critique: the iteration 1 simulator on `/` (`web/assets/sim.js`) is a hand-written JS model of the rules. It isn't wrong where tested, but it can drift from the contract. The iteration 2 apps use the engine instead (D26).
+- Simplification to disclose in the apps: gas fees aren't simulated.
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

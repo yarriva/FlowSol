@@ -7,7 +7,7 @@ Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps a
 
 | # | Stage | Goal | Main outputs | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|---|
-| I2-1 | Sandbox engine | Run the **real** contract bytecode (template v0.2 and the deployed 0.1.68) in the visitor's browser, with test accounts, balances and time travel | `web/app/` engine module (a bundled in-browser EVM), the compiled artifacts, an engine test | The browser runs deploy, buy, close, withdraw and the takeover against real bytecode, with the same results as the Hardhat tests | in progress | 0 |
+| I2-1 | Sandbox engine | Run the **real** contract bytecode (template v0.2 and the deployed 0.1.68) in the visitor's browser, with test accounts, balances and time travel | `web/app/` engine module (a bundled in-browser EVM), the compiled artifacts, an engine test | The browser runs deploy, buy, close, withdraw and the takeover against real bytecode, with the same results as the Hardhat tests | **done** (cycle 29) | 1 |
 | I2-2 | New-project wizard | Set up a project in plain language and deploy it into the sandbox | Wizard steps (project, milestones, price and cap with checks, review) | A non-developer creates a working sandbox project without Remix or unit arithmetic | not started | 0 |
 | I2-3 | Entrepreneur console | Manage the project: milestones, activate, close, withdraw, status, completion, activity | Console with plain-language actions and confirmations | Every owner function of v0.2 is usable from the console. Errors explained in words | not started | 0 |
 | I2-4 | Supporter app | Browse, check terms, buy in plain units, see holdings, where the money is, the safeguard | Supporter view with wallet, history and the risk notes | Every supporter function is usable. Purchase limits explained before buying | not started | 0 |
@@ -19,6 +19,8 @@ Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps a
 | I2-10 | Whole review, iteration 2 | Review against MANDATE §1 and §15 | Review document and the next iteration's plan | Gaps accepted or assigned | not started | 0 |
 
 ---
+
+**I2-1 result (cycle 29):** `app/src/engine.js` uses `@ethereumjs/vm` 10.1.3 and ethers 6 to deploy the compiled template v0.2 or 0.1.68 bytecode (from `testing/artifacts`, via `app/scripts/artifacts.mjs`) into an in-memory EVM, with 10 named test accounts holding 10,000 pretend coins each, time travel (`advance`), decoded revert reasons and decoded events. Bundle `web/app/engine.js`: 531 KB minified, 158 KB gzipped. Node tests (`app/test/engine.test.mjs`, 4/4) cover deploy, buy, close, withdraw, completion, readable reverts, the takeover after 181 days, and 0.1.68's locked funds. They're in CI. In Chromium the engine boots and runs the 6-step self-check in 152 ms (`/app/`). Known simplification: gas isn't charged (`runCall`).
 
 ## Iteration 1 (complete)
 

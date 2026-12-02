@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 17:33:47 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 20:36:28 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 29: iteration 2 begins, with the real contract running in your browser</title>
+      <link>https://yarriva.github.io/FlowSol/app/</link>
+      <guid isPermaLink="false">flowsol-cycle-29</guid>
+      <pubDate>Wed, 02 Dec 2026 20:36:28 +0000</pubDate>
+      <description>Iteration 2 aims to make Flow.Sol something you can actually use, not just read about. Its foundation is ready: a sandbox engine that loads the real compiled Flow.Sol contract into a private blockchain inside your browser tab, with ten test accounts and pretend coins, and lets you move time forward. A new preview page boots it and runs a mini-lifecycle against the real code in about a fifth of a second: a supporter buys, an early withdrawal is refused, the creator closes the milestone and withdraws, and half a year later a supporter triggers the handover. No wallet, no public network and no real money are involved. The creator and supporter apps will be built on this engine.</description>
+    </item>
     <item>
       <title>Cycle 25: the next version, mapped against the live contract</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md</link>

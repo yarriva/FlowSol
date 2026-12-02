@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-29",
+      "time": "2026-12-02T20:36:28Z",
+      "title": "Cycle 29: iteration 2 begins, with the real contract running in your browser",
+      "description": "Iteration 2 aims to make Flow.Sol something you can actually use, not just read about. Its foundation is ready: a sandbox engine that loads the real compiled Flow.Sol contract into a private blockchain inside your browser tab, with ten test accounts and pretend coins, and lets you move time forward. A new preview page boots it and runs a mini-lifecycle against the real code in about a fifth of a second: a supporter buys, an early withdrawal is refused, the creator closes the milestone and withdraws, and half a year later a supporter triggers the handover. No wallet, no public network and no real money are involved. The creator and supporter apps will be built on this engine.",
+      "link": "https://yarriva.github.io/FlowSol/app/"
+    },
+    {
       "guid": "flowsol-cycle-25",
       "time": "2026-12-02T17:33:47Z",
       "title": "Cycle 25: the next version, mapped against the live contract",

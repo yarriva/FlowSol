@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 2, stage I2-1 (sandbox engine). MANDATE §15.
-**Last cycle:** 28 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Current stage:** Iteration 2, stage I2-2 (new-project wizard). MANDATE §15.
+**Last cycle:** 29 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,7 +19,7 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **I2-1 (cycle 1 of max 5), sandbox engine spike:** in a new `app/` build folder (package.json with `@ethereumjs/vm`, or an equivalent maintained in-browser EVM from npm, plus esbuild), bundle an engine into `web/app/engine.js` that deploys the compiled template v0.2 bytecode (from `testing/artifacts`), with 10 funded test accounts and time travel. Write `app/test/engine.test.mjs` that runs deploy, buy, close, withdraw and the takeover in Node with the same bundle, and compares the results with the Hardhat tests. Record bundle size and load time. If the EVM library can't be bundled, record that and evaluate the next option (D26 fallback: a compiled-bytecode interpreter alternative, or a JS model verified against the Hardhat tests by differential tests).
+2. **I2-2 (cycle 1 of max 5), new-project wizard at `/app/` (replacing the engine-preview page, whose self-check moves to `/app/check.html`):** steps 1) project name and token name, 2) total supply, 3) first milestone (title, deliverable, tokens, price) using `web/assets/amounts.js`, 4) purchase cap with the live sell-out check, 5) review in plain words, then **Create in sandbox**. The engine needs a `createSandbox({ config })` path that deploys with custom constants. Template constants are compile-time, so either compile per configuration in the browser (heavy), or add a **wizard-configurable template variant** with constructor parameters (`templates/v0.2-configurable/`, tests first, same logic as v0.2). Prefer the variant and record it as a decision. Keep everything in localStorage only as a convenience. A Playwright test runs the wizard end to end.
 3. **Then I2-2 to I2-5** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
 
 ## Cycle log
@@ -54,3 +54,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 26 | 2026-12-02 18:33 | Monitoring: 12/12 pages 200, feed well-formed (27 items, no duplicate GUIDs), latest CI success (`fb65504`), lab mirror still the old page (L1), lock OK. No product change, so no RSS item |
 | 27 | 2026-12-02 19:33 | Monitoring: pages 12/12, feed 27 items with no duplicates, CI success, L1 unchanged, lock OK. No RSS item |
 | 28 | 2026-12-02 | Owner directive: iteration 2, from explained to usable (MANDATE §15). AGENTS: monitoring only when no improvement is possible. ROADMAP Iteration 2 (I2-1 to I2-10). D26: real bytecode in an in-browser EVM |
+| 29 | 2026-12-02 | Hourly. I2-1 done: in-browser EVM engine (`app/`, `web/app/engine.js`, 158 KB gzipped), real v0.2 and 0.1.68 bytecode, 4 Node tests in CI, `/app/` self-check runs in 152 ms in Chromium |
