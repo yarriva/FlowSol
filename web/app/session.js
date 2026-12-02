@@ -1,0 +1,62 @@
+// Shared sandbox session for the Flow.Sol apps.
+// The engine is deterministic, so the whole project state is: the wizard config + a list of actions.
+// We store both in localStorage and replay them on load, so the project survives reloads and page changes.
+const KEY = "flowsol.session.v1";
+const A = () => window.FlowAmounts;
+
+export function loadSaved() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } }
+function persist(data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} }
+export function clearSaved() { try { localStorage.removeItem(KEY); } catch {} }
+
+export function configFromWizard(st) {
+  const U = (v) => A().toUnits(v); // decimal strings, JSON-safe
+  return { project: st.project, name: st.token, symbol: st.symbol.toUpperCase(), totalSupply: U(st.supply), minPrice: U(st.minPrice), commitment: st.commitment, firstTokens: U(st.m0tokens), firstPrice: U(st.m0price), firstTitle: st.m0title, firstDescription: st.m0desc, maxCoinsPerPurchase: U(st.cap) };
+}
+export function saveNew(config) { persist({ config, actions: [] }); }
+
+const big = (c) => ({ ...c, totalSupply: BigInt(c.totalSupply), minPrice: BigInt(c.minPrice), firstTokens: BigInt(c.firstTokens), firstPrice: BigInt(c.firstPrice), maxCoinsPerPurchase: BigInt(c.maxCoinsPerPurchase) });
+
+// Opens the saved project, replaying every recorded action. Returns { sb, data, act, advance, timeline }.
+export async function openSession() {
+  const data = loadSaved();
+  if (!data) return null;
+  const { createSandbox } = await import("./engine.js");
+  const sb = await createSandbox({ version: "configurable", config: big(data.config) });
+  const timeline = [];
+  async function apply(a, record) {
+    if (a.advance) { sb.advance(a.advance); timeline.push({ t: sb.time(), who: "time", text: a.label || `Time moves forward ${Math.round(a.advance / 86400)} days`, ok: true }); }
+    else {
+      const from = sb.accounts[a.from || 0].address;
+      const args = (a.args || []).map((x) => (x && typeof x === "object" && "$big" in x ? BigInt(x.$big) : x)); // big numbers are stored as { $big: "123" }
+      const r = await sb.call(a.fn, args, { from, value: a.value ? BigInt(a.value) : 0n });
+      timeline.push({ t: sb.time(), who: sb.accounts[a.from || 0].name, text: a.label || a.fn, ok: r.ok, error: r.error, logs: r.ok ? r.logs : [] });
+      if (record && r.ok) { data.actions.push(a); persist(data); }
+      return r;
+    }
+    if (record) { data.actions.push(a); persist(data); }
+    return { ok: true };
+  }
+  for (const a of data.actions) await apply(a, false);
+  return { sb, data, timeline, act: (a) => apply(a, true), advance: (seconds, label) => apply({ advance: seconds, label }, true) };
+}
+
+// Contract reasons → plain language.
+const PLAIN = {
+  "No released funds": "There's no money to collect yet. Money is released when you close a milestone.",
+  "Milestone is not active": "Only the open milestone can be closed.",
+  "Can only close the currently active milestone": "Only the open milestone can be closed.",
+  "Another milestone is active": "Another milestone is already open. Close or pause it first.",
+  "Allocation exceeds remaining supply": "That's more tokens than are left unassigned.",
+  "Price per token must be at least the minimum defined": "The price is below your price floor.",
+  "Close the active milestone first": "Close the open milestone before completing the project.",
+  "Project is not active": "The project isn't active right now, for example because it's completed or paused.",
+  "Project is archived": "The project is archived.",
+  "Cannot change status of a completed milestone": "A closed milestone can't be reopened.",
+  "Error: No active milestone for purchase.": "No milestone is open for buying right now.",
+  "Transaction exceeds maximum ETH limit": "That's more than one purchase may send.",
+  "Error: Not enough tokens available.": "Not enough tokens are left in this milestone.",
+  "Owner is not inactive": "The creator has been active within the last 180 days.",
+  "Renouncing ownership is disabled": "Giving up ownership is disabled, to protect supporters.",
+};
+export const B = (v) => ({ $big: String(v) });
+export const explain = (reason) => PLAIN[reason] || (reason?.startsWith("OwnableUnauthorizedAccount") ? "Only the project owner can do this." : reason?.startsWith("Error: Payment too low") ? "That payment is too small to buy the minimum of 0.1 tokens." : reason || "The contract refused this action.");

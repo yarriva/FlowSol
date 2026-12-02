@@ -41,7 +41,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: your project lives only in this browser tab, with pretend coins. No wallet, no public network, no real money.</div>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="../">Product</a><a href="check.html">Engine check</a><a href="../concepts/">Concepts</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="../">Product</a><a href="console.html">Creator console</a><a href="check.html">Engine check</a><a href="../concepts/">Concepts</a></nav></div></header>
 
   <main id="main">
     <section class="hero guide-hero"><div class="wrap">
@@ -84,7 +84,7 @@
         check: () => { try { A.toUnits(st.m0tokens); A.toUnits(st.m0price); } catch (e) { return e.message; } return num(st.m0tokens) <= 0 ? "Offer at least some tokens." : num(st.m0tokens) > num(st.supply) ? "The milestone can't offer more tokens than the total." : num(st.m0price) <= 0 ? "The price must be above zero." : ""; } },
       { t: "Limits", body: () => `<h2>Price floor and purchase size</h2>${field("minPrice", "Lowest price any future milestone may use (coins)", "Protects early supporters from cheaper later rounds.", "num")}${field("cap", "Most coins one purchase may send", "Small caps mean many purchases to sell out.", "num")}`,
         check: () => { try { A.toUnits(st.minPrice); A.toUnits(st.cap); } catch (e) { return e.message; } return num(st.m0price) < num(st.minPrice) ? "The first milestone's price is below the price floor." : num(st.cap) <= 0 ? "The purchase cap must be above zero." : ""; } },
-      { t: "Review", body: () => `<h2>Ready to create</h2><p>Your project will be created on the real Flow.Sol contract in a private sandbox in this tab. You'll be the owner, called Maya in the sandbox, and nine test supporters get pretend coins.</p><p class="fine">The sandbox doesn't need a wallet and doesn't touch any real network.</p>`, check: () => "" },
+      { t: "Review", body: () => `<h2>Ready to create</h2><p>Your project will be created on the real Flow.Sol contract in a private sandbox in this tab. You'll be the owner, called Maya in the sandbox, and nine test supporters get pretend coins.</p><p class="fine">The sandbox doesn't need a wallet and doesn't touch any real network. Creating a new project replaces the previous sandbox project in this browser.</p>`, check: () => "" },
     ];
 
     function checks() {
@@ -121,20 +121,10 @@
       if (step < STEPS.length - 1) { step++; render(); $("form").querySelector("input,textarea,button")?.focus(); return; }
       $("next").disabled = true; $("msg").style.color = "var(--muted)"; $("msg").textContent = "Creating your project on the real contract…";
       try {
-        const { createSandbox } = await import("./engine.js");
-        const U = (v) => BigInt(A.toUnits(v));
-        const s = await createSandbox({ version: "configurable", config: { name: st.token, symbol: st.symbol.toUpperCase(), totalSupply: U(st.supply), minPrice: U(st.minPrice), commitment: st.commitment, firstTokens: U(st.m0tokens), firstPrice: U(st.m0price), firstTitle: st.m0title, firstDescription: st.m0desc, maxCoinsPerPurchase: U(st.cap) } });
-        window.flowSandbox = s;
-        const f = (v) => fmt(Number(s.units.format(v)));
-        const m = await s.read("getMilestone", [0]);
-        $("form").innerHTML = `<div class="done-box"><h2>🎉 ${esc(st.project)} is live in your sandbox</h2>
-          <ul class="log" id="log"><li>Contract created: ${esc(await s.read("name"))} (${esc(await s.read("symbol"))}), version ${esc(await s.read("getVersion"))}. ${f(await s.read("totalSupply"))} tokens, held by the contract.</li>
-          <li>Milestone 1 “${esc(m.title)}” is open: ${f(m.tokensAllocated)} tokens at ${f(m.price)} coins.</li></ul>
-          <p>Try it right away:</p><div class="navb" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="btn" id="try-buy">Let a supporter buy for ${fmt(Math.min(num(st.cap), 50))} coins</button><button type="button" class="btn ghost" id="try-close">Close milestone 1 and collect</button></div>
-          <p class="fine">The creator console and the supporter app, with every action, come next. Your settings are remembered in this browser.</p></div>`;
-        const log = (t) => { const li = document.createElement("li"); li.textContent = t; $("log").appendChild(li); };
-        $("try-buy").addEventListener("click", async () => { const amt = s.units.parse(String(Math.min(num(st.cap), 50))); const r = await s.call("buyCurrentOpenMilestoneTokens", [], { from: s.accounts[1].address, value: amt }); log(r.ok ? `${s.accounts[1].name} bought ${f(await s.read("balanceOf", [s.accounts[1].address]))} tokens in total. Locked for milestone 1: ${f(await s.read("getMilestoneFunds", [0]))} coins.` : `Refused: ${r.error}`); });
-        $("try-close").addEventListener("click", async () => { let r = await s.call("approveFinishMilestone", [0]); if (!r.ok) return log(`Refused: ${r.error}`); const before = await s.balanceOf(s.owner); r = await s.call("withdrawReleasedFunds"); log(r.ok ? `Milestone 1 closed. You collected ${f((await s.balanceOf(s.owner)) - before)} coins.` : `Closed. Nothing to collect yet: ${r.error}`); });
+        const { saveNew, configFromWizard, openSession } = await import("./session.js");
+        saveNew(configFromWizard(st));
+        await openSession(); // deploys once here, so a wrong setting is reported on this page
+        location.href = "console.html";
       } catch (ex) { $("next").disabled = false; $("msg").style.color = "var(--bad)"; $("msg").textContent = "Couldn't create the project: " + ex.message; }
     });
     render();

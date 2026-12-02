@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-31",
+      "time": "2026-12-02T22:37:52Z",
+      "title": "Cycle 31: a creator console to run your project, no code needed",
+      "description": "After the wizard creates your project, you now land in a creator console. Every action the contract allows its owner is a plain button: close a milestone when the work is delivered (with a clear confirmation of what that means), collect the released money, add the next milestone with a check on the remaining supply and your price floor, open or pause milestones, confirm you're still active, and complete or archive the project. When the contract refuses something, the console says why in everyday words. An activity timeline records everything. Your project stays put when you reload the page. It all runs on the real contract code in your browser, with pretend coins.",
+      "link": "https://yarriva.github.io/FlowSol/app/"
+    },
+    {
       "guid": "flowsol-cycle-30",
       "time": "2026-12-02T21:35:49Z",
       "title": "Cycle 30: create your own Flow.Sol project in five plain steps",

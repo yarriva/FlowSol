@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator console · Flow.Sol Sandbox</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .con { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .box h2 { font-size: 1.3rem; margin-bottom: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 20px; }
+    .stats div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .stats span { display: block; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .stats strong { font-size: 1.15rem; }
+    .ms { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .ms.open { border-color: var(--accent); box-shadow: 0 0 0 3px #e7ecff; } .ms.done { background: #f3fbf5; }
+    .ms-h { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .chip { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: #eef1f7; color: var(--muted); }
+    .open .chip { background: var(--accent); color: #fff; } .done .chip { background: var(--ok); color: #fff; }
+    .bar { height: 10px; background: #edf0f6; border-radius: 99px; overflow: hidden; margin: 8px 0 4px; }
+    .bar i { display: block; height: 100%; background: var(--accent); }
+    .ms small { color: var(--muted); }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .acts button, .tools button { font: 600 14px system-ui, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+    .acts button.primary, .tools button.primary { background: var(--accent); color: #fff; }
+    .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f { display: grid; gap: 4px; margin: 8px 0; } .f input, .f textarea { font: 600 16px system-ui, sans-serif; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; width: 100%; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tl { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; max-height: 420px; overflow: auto; }
+    .tl li { font-size: .92rem; padding: 8px 10px; border-radius: 10px; background: var(--band); }
+    .tl li.bad { background: #fff0f0; } .tl time { color: var(--muted); font-size: .8rem; display: block; }
+    .note { min-height: 1.4em; font-weight: 650; }
+    dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 460px; box-shadow: 0 20px 60px #0004; }
+    dialog::backdrop { background: #0006; }
+    .empty { text-align: center; padding: 40px 10px; }
+    @media (max-width: 900px) { .con { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } .row2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the real contract code, running in this browser, with pretend coins. Nothing here touches a real network.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html" aria-current="page">Creator console</a><a href="check.html">Engine check</a></nav></div></header>
+  <main id="main"><section><div class="wrap">
+    <div id="app"><p>Opening your project…</p></div>
+  </div></section></main>
+  <dialog id="dlg"><h3 id="dlg-t"></h3><p id="dlg-b"></p><div class="tools" style="justify-content:flex-end"><button id="dlg-no">Cancel</button><button class="primary" id="dlg-yes">Confirm</button></div></dialog>
+
+  <script src="../assets/amounts.js"></script>
+  <script type="module">
+    import { openSession, explain, B } from "./session.js";
+    const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
+    const day = (t) => new Date(Number(t) * 1000).toISOString().slice(0, 10);
+    const S = await openSession();
+    if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project yet</h1><p class="lead">Create one in five plain steps, then manage it here.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
+    const { sb } = S, f = (v) => fmt(Number(sb.units.format(v)));
+    const STATUS = ["Open", "Paused", "Closed"];
+    function confirmDlg(title, body) { return new Promise((res) => { $("dlg-t").textContent = title; $("dlg-b").textContent = body; $("dlg").showModal(); const done = (v) => { $("dlg").close(); $("dlg-yes").onclick = $("dlg-no").onclick = null; res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); }); }
+    async function doAct(a, title, body) {
+      if (title && !(await confirmDlg(title, body))) return;
+      const r = await S.act(a);
+      lastNote = r.ok ? { t: `Done: ${a.label || a.fn}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
+      await render();
+    }
+    let lastNote = { t: "", c: "" };
+    const showNote = () => { $("note").textContent = lastNote.t; $("note").style.color = lastNote.c; };
+    async function render() {
+      const count = Number(await sb.read("getMilestoneCount"));
+      const ms = []; for (let i = 0; i < count; i++) { const m = await sb.read("getMilestone", [i]); ms.push({ i, title: m.title, desc: m.description, alloc: m.tokensAllocated, sold: m.tokensPurchased, price: m.price, status: Number(m.status), funds: await sb.read("getMilestoneFunds", [i]) }); }
+      const status = String(await sb.read("getProjectStatus")).split(".")[0];
+      const released = await sb.read("getReleasedFunds"), unalloc = await sb.read("getUnallocatedTokens");
+      const mine = await sb.balanceOf(sb.owner), held = await sb.balanceOf(sb.contract);
+      const ownerNow = String(await sb.read("owner")).toLowerCase(), youOwn = ownerNow === sb.owner.toLowerCase();
+      const closedProject = /^(Completed|Archived)/.test(status);
+      const soldAtClose = {}; for (const e of S.timeline) for (const l of e.logs || []) if (l.name === "MilestoneClosed") soldAtClose[l.args[0]] = BigInt(l.args[1]);
+      $("app").innerHTML = `
+        <p class="kicker">🛠️ Creator console · you are ${esc(sb.accounts[0].name)}</p>
+        <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(S.data.config.project)}</h1>
+        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project status: <strong>${esc(status)}</strong> · sandbox date ${day(sb.time())}${youOwn ? "" : " · <strong style='color:var(--bad)'>you are no longer the owner</strong>"}</p>
+        <div class="stats"><div><span>In the contract</span><strong>${f(held)} coins</strong></div><div><span>Ready to collect</span><strong>${f(released)} coins</strong></div><div><span>Your account</span><strong>${f(mine)} coins</strong></div><div><span>Unassigned tokens</span><strong>${f(unalloc)}</strong></div></div>
+        <p class="note" id="note" aria-live="polite"></p>
+        <div class="con">
+          <div>
+            <div class="box"><h2>Milestones</h2>${ms.map((m) => {
+              const cls = m.status === 0 ? "open" : m.status === 2 ? "done" : "";
+              const realSold = m.status === 2 && soldAtClose[m.i] !== undefined ? soldAtClose[m.i] : m.sold; // the contract fills the counter on close (F4), so show the real figure from MilestoneClosed
+              const pct = m.alloc > 0n ? Number((realSold * 1000n) / m.alloc) / 10 : 0;
+              const money = m.status === 2 ? `${f(m.funds)} coins released` : `${f(m.funds)} coins locked`;
+              return `<div class="ms ${cls}"><div class="ms-h"><strong>${m.i + 1}. ${esc(m.title)}</strong><span class="chip">${STATUS[m.status]}</span></div>
+                <div class="bar"><i style="width:${pct}%"></i></div><small>${f(realSold)} of ${f(m.alloc)} tokens sold at ${f(m.price)} · ${money}</small>
+                <div class="acts">${closedProject ? "" : m.status === 0 ? `<button class="primary" data-close="${m.i}">Close: work delivered</button><button data-pause="${m.i}">Pause</button>` : m.status === 1 ? `<button data-open="${m.i}">Open for supporters</button>` : ""}</div></div>`; }).join("")}
+            </div>
+            <div class="box" style="margin-top:16px"><h2>Add the next milestone</h2>
+              <div class="f"><label for="nt">Title</label><input id="nt" value="Next step"></div>
+              <div class="f"><label for="nd">What will you deliver?</label><input id="nd" value="Describe a result supporters can check"></div>
+              <div class="row2"><div class="f"><label for="nk">Tokens</label><input id="nk" inputmode="decimal" value="1000"></div><div class="f"><label for="np">Price per token</label><input id="np" inputmode="decimal" value="${esc(sb.units.format(BigInt(S.data.config.minPrice)))}"></div></div>
+              <small class="fine">Up to ${f(unalloc)} tokens are left. The price can't go below your floor of ${f(BigInt(S.data.config.minPrice))}.</small>
+              <div class="tools" style="margin-top:10px"><button class="primary" id="add">Add milestone (starts paused)</button></div>
+            </div>
+          </div>
+          <div>
+            <div class="box"><h2>Money and project</h2><div class="tools">
+              <button class="primary" id="collect">Collect ${f(released)} coins</button><button id="active">I'm still active</button>
+              <button id="complete">Mark project completed</button><button id="archive">Archive project</button></div>
+              <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
+              <button id="crowd">Supporters buy into the open milestone</button><button id="d30">+30 days</button><button id="d181">+181 days</button></div>
+              <p class="fine">Helpers stand in for the supporter app and the passing of time. The supporter app is next.</p></div>
+            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed>${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
+          </div>
+        </div>`;
+      document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.close]; doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `Close it only if the work is delivered. Its ${f(m.funds)} coins become yours to collect, and its unsold tokens move to you. A closed milestone can't be reopened.`); });
+      document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.pause]; doAct({ fn: "setMilestoneStatus", args: [m.i, 1], label: `Paused “${m.title}”` }); });
+      document.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.open]; doAct({ fn: "setMilestoneStatus", args: [m.i, 0], label: `Opened “${m.title}” for supporters` }); });
+      showNote();
+      $("add").onclick = () => { let k, p; try { k = A.toUnits($("nk").value); p = A.toUnits($("np").value); } catch (e) { lastNote = { t: e.message, c: "var(--bad)" }; showNote(); return; } doAct({ fn: "addMilestone", args: [B(k), B(p), $("nt").value, $("nd").value], label: `Added “${$("nt").value}”` }); };
+      $("collect").onclick = () => doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` });
+      $("active").onclick = () => doAct({ fn: "updateOwnerLastActivity", label: "Confirmed the creator is still active" });
+      $("complete").onclick = () => doAct({ fn: "setProjectStatus", args: [2], label: "Marked the project completed" }, "Mark the project completed?", "After this no milestone can be opened again. You can still collect money that was released.");
+      $("archive").onclick = () => doAct({ fn: "setProjectStatus", args: [3], label: "Archived the project" }, "Archive the project?", "Archiving is final.");
+      $("crowd").onclick = async () => { const open = ms.find((m) => m.status === 0); if (!open) { lastNote = { t: "No milestone is open.", c: "var(--bad)" }; showNote(); return; } const cap = BigInt(S.data.config.maxCoinsPerPurchase); for (const who of [1, 2, 3]) { const val = cap < 10n ** 19n ? cap : 10n ** 19n; await S.act({ fn: "buyCurrentOpenMilestoneTokens", from: who, value: String(val), label: `${sb.accounts[who].name} bought for ${f(val)} coins` }); } await render(); };
+      $("d30").onclick = async () => { await S.advance(30 * 86400); await render(); };
+      $("d181").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); await render(); };
+    }
+    await render();
+  </script>
+</body>
+</html>
