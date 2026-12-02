@@ -1,23 +1,33 @@
-# נקודת כניסה לכל סוכן: Flow.Sol
+# Agent entry point: Flow.Sol
 
-זהו הקובץ הראשון שכל סוכן מורשה קורא בתחילת כל הרצה.
-אין להסתמך על היסטוריית שיחות. ההמשכיות נשענת על הקבצים במאגר בלבד.
+This is the first file every authorized agent reads at the start of every run.
+Do not rely on conversation history. Continuity comes from the files in this repository only.
 
-## סדר קריאה חובה בתחילת כל הרצה
-1. מסמכי הניהול הקנוניים של המעבדה. מיקומם מתועד ב-`docs/project/README.md`. אם אין אליהם גישה, רושמים חסם ב-`docs/project/BLOCKERS.md` וממשיכים לפי מסמכי הפרויקט.
-2. `docs/project/MANDATE.md`: סמכות, היקף, עקרונות ואיסורים.
-3. `docs/project/STATE.md`: מצב נוכחי וצעד הבא.
-4. `docs/project/BLOCKERS.md`: חסמים פתוחים ופעולות שדורשות את הבעלים.
-5. `docs/project/DECISIONS.md`: החלטות שהתקבלו והחלטות שממתינות.
-6. `docs/project/FINDINGS.md`: ממצאים מאומתים וממצאים שלא אומתו.
+## Language policy (permanent, applies to every run and every replacement agent)
+| Channel | Language |
+|---|---|
+| Direct communication with the owner (chat replies, session reports) | **Hebrew only** |
+| Everything in GitHub: management docs, instructions, documentation, code comments, Issues, PRs, commit messages | **English only** |
+| Everything public: website, published outputs, news, RSS | **English only** |
 
-## בסוף כל הרצה
-- לעדכן את `docs/project/STATE.md` (מצב, יומן הרצות, צעד הבא).
-- חסם חדש נרשם ב-`BLOCKERS.md`. החלטה שהתקבלה, או החלטה שדורשת את הבעלים, נרשמת ב-`DECISIONS.md`.
-- התקדמות מדווחת ב-RSS דרך `infra/update_site.py`. זה מעדכן גם את דף הפרויקט.
-- commit ו-push ל-`main`, ואחר כך אימות של הפרסום החי.
+Owner instructions received in Hebrew are recorded in this repository in English.
+Do not rewrite Git history to change the language of past commits.
 
-## כללים קבועים
-- לא מחכים לתקשורת עם המנכ״ל, הלבורנט או סוכן אחר כדי לבצע עבודה שכבר בתוך הסמכות.
-- החלטה שמחייבת אישור בעלים: מתעדים אותה, מציגים אותה באתר, וממשיכים בכל מה שלא תלוי בה.
-- להפריד בין מה שאומת בפועל לבין השערה. לא לדווח על משהו שלא נבדק.
+## Mandatory reading order at the start of every run
+1. The lab's canonical management documents. Their location is recorded in `docs/project/README.md`. If they are not accessible, record a blocker in `docs/project/BLOCKERS.md` and continue under the project documents.
+2. `docs/project/MANDATE.md`: authority, scope, principles, prohibitions.
+3. `docs/project/STATE.md`: current state and next step.
+4. `docs/project/BLOCKERS.md`: open blockers and owner actions.
+5. `docs/project/DECISIONS.md`: decisions taken and decisions pending.
+6. `docs/project/FINDINGS.md`: verified and unverified findings.
+
+## At the end of every run
+- Update `docs/project/STATE.md` (state, run log, next step).
+- Record new blockers in `BLOCKERS.md`. Record decisions taken, or decisions that need the owner, in `DECISIONS.md`.
+- Report progress through RSS using `infra/update_site.py`. This also updates the project page.
+- Commit and push to `main`, then verify the live publication.
+
+## Standing rules
+- Do not wait for contact with the CEO, the lab assistant or another agent to do work that is already within authority.
+- A decision that needs owner approval is documented, shown on the website, and work continues on everything that does not depend on it.
+- Keep verified facts separate from hypotheses. Do not report anything that was not checked.

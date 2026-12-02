@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flow.Sol · דף תשתית</title>
-  <link rel="alternate" type="application/rss+xml" title="Flow.Sol · עדכוני תשתית" href="https://yarriva.github.io/FlowSol/feed.xml">
+  <title>Flow.Sol · Infrastructure status</title>
+  <link rel="alternate" type="application/rss+xml" title="Flow.Sol · Infrastructure updates" href="https://yarriva.github.io/FlowSol/feed.xml">
   <link rel="alternate" type="application/json" href="https://yarriva.github.io/FlowSol/state.json">
   <style>
     body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; }
@@ -15,29 +15,30 @@
   </style>
 </head>
 <body>
-  <h1>Flow.Sol · דף תשתית</h1>
-  <p>ניסוי תשתית לפרסום אוטומטי. זה אינו ממשק המוצר.</p>
+  <h1>Flow.Sol · Infrastructure status</h1>
+  <p>Infrastructure experiment for automated publishing. This is not the product interface.</p>
   <dl class="meta">
-    <dt>מספר הרצה</dt><dd id="run-number">2</dd>
-    <dt>עדכון אחרון</dt><dd><time id="updated-at" datetime="2026-12-02T07:59:01Z">2026-12-02 09:59:01 IST</time></dd>
+    <dt>Run number</dt><dd id="run-number">3</dd>
+    <dt>Last updated</dt><dd><time id="updated-at" datetime="2026-12-02T08:13:36Z">2026-12-02 10:13:36 IST</time></dd>
     <dt>RSS</dt><dd><a href="https://yarriva.github.io/FlowSol/feed.xml">https://yarriva.github.io/FlowSol/feed.xml</a></dd>
-    <dt>מצב (JSON)</dt><dd><a href="https://yarriva.github.io/FlowSol/state.json">https://yarriva.github.io/FlowSol/state.json</a></dd>
-    <dt>מאגר</dt><dd><a href="https://github.com/yarriva/FlowSol">github.com/yarriva/FlowSol</a></dd>
+    <dt>State (JSON)</dt><dd><a href="https://yarriva.github.io/FlowSol/state.json">https://yarriva.github.io/FlowSol/state.json</a></dd>
+    <dt>Repository</dt><dd><a href="https://github.com/yarriva/FlowSol">github.com/yarriva/FlowSol</a></dd>
   </dl>
-  <h2>דורש פעולת בעלים</h2>
+  <h2>Requires owner action</h2>
   <ul id="owner-actions">
-      <li>B2: גישת קריאה למסמכי הניהול הקנוניים של המעבדה (yarriva/yarriva_labs): לאשר שהמאגר קיים, לתעד את הנתיב למסמכים, ולהעניק גישת קריאה. ההחלטה איך לעשות זאת שייכת לבעלים, ראו D4.</li>
-      <li>D3 (החלטה): לסשן יש הרשאת admin על FlowSol. האם להגדיר הגנת ענף על main או לצמצם הרשאות? ראו DECISIONS D3.</li>
-      <li>L1: דף המעבדה https://yarriva.github.io/yarriva_labs/projects/flow-sol/ עדיין מציג את הממשק הישן. הסנכרון מ-`site/` לדף המעבדה הוא באחריות הלבורנט, ול-FlowSol אין הרשאת כתיבה למאגר המעבדה.</li>
+      <li>B2: Read access to the lab&#x27;s canonical management documents (yarriva/yarriva_labs): confirm the repository exists, record the path to the documents, and grant read access. How to grant it is the owner&#x27;s decision, see D4.</li>
+      <li>D3 (decision): The session has admin permission on FlowSol. Set branch protection on main or reduce permissions? See DECISIONS D3.</li>
+      <li>D6-D8 (decisions): Where to preserve lab-hosted Flow.Sol assets, authorization and scope for the product phase, and recurring runs after the experiment. See DECISIONS.</li>
   </ul>
-  <h2>מסמכי פרויקט קנוניים</h2>
-  <p id="project-docs"><a href="https://github.com/yarriva/FlowSol/blob/main/AGENTS.md">AGENTS</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/MANDATE.md">מנדט</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/STATE.md">מצב</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/BLOCKERS.md">חסמים</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/DECISIONS.md">החלטות</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/FINDINGS.md">ממצאים</a></p>
-  <h2>היסטוריית הרצות</h2>
+  <h2>Canonical project documents</h2>
+  <p id="project-docs"><a href="https://github.com/yarriva/FlowSol/blob/main/AGENTS.md">AGENTS</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/MANDATE.md">Mandate</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/STATE.md">State</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/BLOCKERS.md">Blockers</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/DECISIONS.md">Decisions</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/FINDINGS.md">Findings</a></p>
+  <h2>Run history</h2>
   <ol reversed>
-      <li id="run-2"><strong>הרצה #2</strong> · <time datetime="2026-12-02T07:59:01Z">2026-12-02 09:59:01 IST</time> · agent<br>GitHub Pages enabled by owner; live page, RSS and state verified. Lab page integration pending (lab assistant).</li>
-      <li id="run-1"><strong>הרצה #1</strong> · <time datetime="2026-12-02T07:51:26Z">2026-12-02 09:51:26 IST</time> · agent<br>Canonical project docs added (AGENTS.md, docs/project/*). Page now lists owner actions and links to project docs.</li>
-      <li id="run-0"><strong>הרצה #0</strong> · <time datetime="2026-12-02T07:47:36Z">2026-12-02 09:47:36 IST</time> · setup<br>Infrastructure created: GitHub Pages workflow, status page, RSS feed and state file.</li>
+      <li id="run-3"><strong>Run #3</strong> · <time datetime="2026-12-02T08:13:36Z">2026-12-02 10:13:36 IST</time> · agent<br>Language policy applied: project documents, status page and RSS are now English-only.</li>
+      <li id="run-2"><strong>Run #2</strong> · <time datetime="2026-12-02T07:59:01Z">2026-12-02 09:59:01 IST</time> · agent<br>GitHub Pages enabled by owner; live page, RSS and state verified. Lab page integration pending (lab assistant).</li>
+      <li id="run-1"><strong>Run #1</strong> · <time datetime="2026-12-02T07:51:26Z">2026-12-02 09:51:26 IST</time> · agent<br>Canonical project docs added (AGENTS.md, docs/project/*). Page now lists owner actions and links to project docs.</li>
+      <li id="run-0"><strong>Run #0</strong> · <time datetime="2026-12-02T07:47:36Z">2026-12-02 09:47:36 IST</time> · setup<br>Infrastructure created: GitHub Pages workflow, status page, RSS feed and state file.</li>
   </ol>
-  <p><small>נוצר על ידי infra/update_site.py</small></p>
+  <p><small>Generated by infra/update_site.py</small></p>
 </body>
 </html>

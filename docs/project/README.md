@@ -1,27 +1,27 @@
-# מסמכי הפרויקט הקנוניים: Flow.Sol
+# Canonical project documents: Flow.Sol
 
-ממשק העבודה המשותף של הארגון מורכב מהאתר, ממסמכי הניהול וממאגר GitHub.
-הקבצים כאן הם מקור האמת לגבי מצב הפרויקט.
+The organization's shared work interface is the website, the management documents and the GitHub repository.
+The files here are the source of truth for the project's state. Language policy: see `AGENTS.md`.
 
-| קובץ | תוכן |
+| File | Content |
 |---|---|
-| `MANDATE.md` | סמכות, היקף, עקרונות, איסורים ודרישות |
-| `STATE.md` | מצב נוכחי, יומן הרצות וצעד הבא |
-| `DECISIONS.md` | החלטות שהתקבלו והחלטות שממתינות לבעלים |
-| `BLOCKERS.md` | חסמים פתוחים ופעולות שדורשות את הבעלים. האתר מציג את הסעיף "דורש פעולת בעלים" |
-| `FINDINGS.md` | ממצאים, ועבור כל אחד: אומת או לא אומת |
+| `MANDATE.md` | Authority, scope, principles, prohibitions, requirements |
+| `STATE.md` | Current state, run log, next step |
+| `DECISIONS.md` | Decisions taken and decisions pending owner approval |
+| `BLOCKERS.md` | Open blockers and owner actions. The page shows the "Requires owner action" section |
+| `FINDINGS.md` | Findings, each marked verified or not verified |
 
-## מקורות הנחיות
-| מקור | סוג | מיקום | גישה (נבדקה 2026-12-02) |
+## Sources of instructions
+| Source | Type | Location | Access (checked 2026-12-02) |
 |---|---|---|---|
-| מסמכי הניהול הקנוניים של המעבדה | הנחיות ארגוניות | המאגר הפרטי `yarriva/yarriva_labs`. הנתיב המדויק בתוכו לא ידוע | ⛔ אין גישה. ראו BLOCKERS B2 |
-| דף הפרויקט הקיים במעבדה | הקשר בלבד, הדף עתיד להיות מוחלף | https://yarriva.github.io/yarriva_labs/projects/flow-sol/ | ✅ קריאה ציבורית |
-| אתר המקור | הקשר בלבד. אסור לשנות אותו | https://yarriva.com/Projects/FlowSol/ | ✅ קריאה |
-| מסמכי הפרויקט | הנחיות פרטניות | התיקייה הזו | ✅ |
+| Lab canonical management documents | Organizational instructions | Private repository `yarriva/yarriva_labs`. The exact path inside it is unknown | ⛔ No access. See BLOCKERS B2 |
+| Existing lab project page | Context only, to be replaced | https://yarriva.github.io/yarriva_labs/projects/flow-sol/ | ✅ Public read |
+| Source site | Context only. Must not be changed | https://yarriva.com/Projects/FlowSol/ | ✅ Reachable (only page load and title were checked) |
+| Project documents | Project-specific instructions | This folder | ✅ |
 
-## כתובות קבועות
-| מה | כתובת |
+## Permanent URLs
+| What | URL |
 |---|---|
-| דף הפרויקט | https://yarriva.github.io/FlowSol/ |
+| Project page | https://yarriva.github.io/FlowSol/ |
 | RSS | https://yarriva.github.io/FlowSol/feed.xml |
-| מצב, JSON | https://yarriva.github.io/FlowSol/state.json |
+| State (JSON) | https://yarriva.github.io/FlowSol/state.json |

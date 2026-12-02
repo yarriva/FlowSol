@@ -1,23 +1,27 @@
-# ממצאים
+# Findings
 
-מקרא: ✅ אומת בפועל · ⛔ אומת שחסום · 📄 תאורטי או מתועד, לא נבדק · ❓ לא ידוע
+Legend: ✅ verified in practice · ⛔ verified as blocked · 📄 theoretical or documented, not tested · ❓ unknown
 
-## תשתית (נבדק 2026-12-02)
-| נושא | מצב | ראיה |
+## Infrastructure (checked 2026-12-02)
+| Topic | Status | Evidence |
 |---|---|---|
-| סביבת ענן | ✅ | הסשן רץ על `anthropic_cloud` ולא תלוי במחשב מקומי |
-| קריאה, commit ו-push ל-FlowSol | ✅ | push dry-run עבר, ו-push אמיתי של commit `507c587` הצליח |
-| בידוד כתיבה ברמת הסשן | ✅ | push dry-run ל-`yarriva/connect4` ול-`idop1/HR` נחסם ב-proxy (403) |
-| בידוד כתיבה ברמת GitHub | ❓ | `list_repos` מדווח `can_push` ל-12 מאגרים. לא ידוע מה המקור של זה |
-| הרשאות על FlowSol | ✅ | ה-API מחזיר `admin, maintain, push, triage, pull` |
-| רשת יוצאת | ✅ חלקי | בסביבת `flowsol` רק yarriva.com, ‏yarriva.github.io ומנהלי חבילות פתוחים. ‏example.com נחסם |
-| Actions API | ✅ | קריאת ריצות ולוגים, ו-rerun, עובדים דרך ה-proxy |
-| Pages API | ⛔ | ה-proxy חוסם את הנתיב: "Access to this GitHub API path is not permitted" |
-| משימה מתוזמנת | ✅ נוצרה, 📄 לא רצה עדיין | `trig_01FtZNcHkwk7bZWtKi8Jf4LW`, מתחילת השעה ועוד 48 דקות, בסביבה `flowsol` |
-| מרווח מינימלי לתזמון | 📄 | לפי תיעוד הכלי: בדרך כלל שעה |
-| סוכני משנה | ✅ חלקי | סוכני web-fetch רצו. הם חולקים את הקונטיינר ואת ההרשאות של הסשן |
-| מכסות מנוי | ❓ | הסשן מדווח `five_hour: allowed`. סוג המנוי ומגבלותיו לא אומתו |
+| Cloud environment | ✅ | Session runs on `anthropic_cloud`, with no dependency on a local computer |
+| Read, commit and push to FlowSol | ✅ | Push dry-run passed. Real push of commit `507c587` succeeded |
+| Write isolation at session level | ✅ | Push dry-run to `yarriva/connect4` and `idop1/HR` was blocked by the proxy (403) |
+| Write isolation at GitHub level | ❓ | `list_repos` reports `can_push` for 12 repositories. Source of that flag unknown |
+| Permissions on FlowSol | ✅ | API returns `admin, maintain, push, triage, pull` |
+| Outbound network | ✅ partial | In environment `flowsol` only yarriva.com, yarriva.github.io and package registries are open. example.com is blocked |
+| Actions API | ✅ | Reading runs and logs, and rerun, work through the proxy |
+| Pages API | ⛔ | The proxy blocks the path: "Access to this GitHub API path is not permitted" |
+| GitHub Pages publication | ✅ | After the owner enabled Pages: `/`, `feed.xml` (`application/xml`) and `state.json` return 200 and match the repository |
+| Automatic publish after push | ✅ | Push of `4655269` triggered run 46837194036 (success). Live site showed run=2 |
+| RSS validity | ✅ partial | Well-formed XML and RSS 2.0 structure. Not run through the W3C Feed Validator (not reachable from this network) |
+| Scheduled task | ✅ created, 📄 not run yet | `trig_01FtZNcHkwk7bZWtKi8Jf4LW`, minute 48 of every hour, environment `flowsol` |
+| Minimum scheduling interval | 📄 | Per the tool documentation: usually one hour |
+| Sub-agents | ✅ partial | web-fetch sub-agents ran. They share the session's container and permissions |
+| Subscription quotas | ❓ | Session reports `five_hour: allowed`. Plan type and limits not verified |
 
-## דף המעבדה הקיים (נקרא 2026-12-02)
-`https://yarriva.github.io/yarriva_labs/projects/flow-sol/` מקשר ל-14 נכסים תחת `/yarriva_labs/media/flow-sol/`. ביניהם `FlowToken-0.1.68.sol`, ‏`FlowToken-abi.json`, תמונות runtime ו-reserve, ותוצאות ניתוח (`*-result.json`, `*.py`), וגם `provenance-README.txt`. הדף מקשר גם לפיד `news/feeds/flow-sol.xml` ולחוזה ב-Polygonscan, בכתובת `0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432`.
-**השלכה:** הנכסים האלה צריכים להישמר כשהדף יוחלף. הם במאגר המעבדה ולא הועתקו ל-FlowSol.
+## Existing lab page (read 2026-12-02)
+- `https://yarriva.github.io/yarriva_labs/projects/flow-sol/` links to 14 assets under `/yarriva_labs/media/flow-sol/`. Among them: `FlowToken-0.1.68.sol`, `FlowToken-abi.json`, runtime and reserve snapshots, analysis results (`*-result.json`, `*.py`) and `provenance-README.txt`. The page also links the feed `news/feeds/flow-sol.xml` and the contract on Polygonscan at `0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432`.
+- The page states "Product preview · 1.0.0 in development" and "The 1.0.0 goal: pick the work you want to back and see who can move the funds". It contains stage labels (Stage 1: evidence scope and need. Stage 2: buyer evidence requirements) and a cycle history of 24 entries, the latest "Cycle 30 · 2026-11-27 14:55 UTC".
+- **Implication:** This material must be preserved when the page is replaced. It lives in the lab repository and has not been copied to FlowSol (see D6).

@@ -1,26 +1,28 @@
-# חסמים
+# Blockers
 
-סוכנים מעדכנים קובץ זה. דף הפרויקט מציג אוטומטית את הסעיף "דורש פעולת בעלים". כל שורה בו מתחילה ב-`- ` ומציגה רק את השורה הראשונה של הפריט.
+Agents maintain this file. The project page automatically shows the "Requires owner action" section: each line in it starts with `- `, and only that first line is shown.
 
-## דורש פעולת בעלים
-- B2: גישת קריאה למסמכי הניהול הקנוניים של המעבדה (yarriva/yarriva_labs): לאשר שהמאגר קיים, לתעד את הנתיב למסמכים, ולהעניק גישת קריאה. ההחלטה איך לעשות זאת שייכת לבעלים, ראו D4.
-- D3 (החלטה): לסשן יש הרשאת admin על FlowSol. האם להגדיר הגנת ענף על main או לצמצם הרשאות? ראו DECISIONS D3.
+## Requires owner action
+- B2: Read access to the lab's canonical management documents (yarriva/yarriva_labs): confirm the repository exists, record the path to the documents, and grant read access. How to grant it is the owner's decision, see D4.
+- D3 (decision): The session has admin permission on FlowSol. Set branch protection on main or reduce permissions? See DECISIONS D3.
+- D6-D8 (decisions): Where to preserve lab-hosted Flow.Sol assets, authorization and scope for the product phase, and recurring runs after the experiment. See DECISIONS.
 
-- L1: דף המעבדה https://yarriva.github.io/yarriva_labs/projects/flow-sol/ עדיין מציג את הממשק הישן. הסנכרון מ-`site/` לדף המעבדה הוא באחריות הלבורנט, ול-FlowSol אין הרשאת כתיבה למאגר המעבדה.
+## Pending on other parties
+- L1: The lab page https://yarriva.github.io/yarriva_labs/projects/flow-sol/ still shows the old interface. Syncing `site/` into the lab page is the lab assistant's responsibility. FlowSol has no write access to the lab repository. Note: links in `site/` are absolute to https://yarriva.github.io/FlowSol/.
 
-## פרטים
+## Details
 
-### B1: GitHub Pages לא מופעל. ✅ נפתר 2026-12-02
-- **פתרון:** הבעלים הפעיל Pages עם מקור GitHub Actions. סוכן הפעיל מחדש את ריצה 46836138886, והיא הצליחה. הכתובות `/`, `feed.xml` ו-`state.json` מחזירות 200 ותואמות למאגר.
-- **ראיה:** ב-workflow ‏`Publish site to GitHub Pages`, הצעד `configure-pages` נכשל עם "Get Pages site failed… Not Found" (ריצה 46835604530, ניסיונות 1 ו-2).
-- **למה סוכן לא יכול לפתור את זה:** ה-proxy של הסשן חוסם את נתיב ה-API ‏`/pages` (נבדק). ‏`GITHUB_TOKEN` של Actions לא יכול להפעיל Pages. זה לפי התיעוד של `actions/configure-pages` ולא נבדק כאן.
-- **אחרי שהבעלים יפעיל:** סוכן יכול להפעיל מחדש את ה-workflow דרך ה-API ‏(`POST /actions/runs/{id}/rerun`). אומת שהפעולה עובדת.
+### B1: GitHub Pages not enabled. ✅ Resolved 2026-12-02
+- **Resolution:** The owner enabled Pages with source GitHub Actions. An agent re-ran run 46836138886, which succeeded. `/`, `feed.xml` and `state.json` returned 200 and matched the repository.
+- **Evidence (before resolution):** In workflow `Publish site to GitHub Pages`, step `configure-pages` failed with "Get Pages site failed… Not Found" (run 46835604530, attempts 1 and 2).
+- **Why an agent could not fix it:** The session proxy blocks the `/pages` API path (checked). Actions' `GITHUB_TOKEN` cannot enable Pages (per `actions/configure-pages` documentation, not checked here).
+- **Agent capability:** Re-running a workflow via the API (`POST /actions/runs/{id}/rerun`) works (verified).
 
-### B2: אין גישה למסמכי הניהול של המעבדה
-- **ראיה:** `git ls-remote` ביקש הזדהות. WebFetch החזיר 404. המאגר לא מופיע ברשימת המאגרים שהחשבון המקושר רואה. ‏`add_repo` לקריאה נחסם על ידי מסווג ההרשאות של הסשן (2026-12-02).
-- **השפעה:** הסוכנים עובדים לפי מסמכי הפרויקט בלבד. ההנחיות הארגוניות לא נקראו.
+### B2: No access to the lab management documents
+- **Evidence:** `git ls-remote` asked for authentication. WebFetch returned 404. The repository does not appear in the linked account's repository list. `add_repo` for read was blocked by the session's permission classifier (2026-12-02).
+- **Impact:** Agents work from the project documents only. Organizational instructions have not been read.
 
-### B3: לא ידוע אם להרצות המתוזמנות יש כלי ניהול
-- **ראיה:** ביצירת המשימה המתוזמנת התקבלה האזהרה "this trigger stores no MCP connectors". לא ידוע אם סשן שנוצר ממנה יכול לצרף את המאגר או לנטרל את המשימה.
-- **מיטיגציה:** מועד יעד קשיח בהנחיית המשימה (18:00 UTC), ובדיקת פיקוח מתוזמנת. ראו STATE.
-- **סטטוס:** פתוח עד ההרצה המתוזמנת הראשונה.
+### B3: Unknown whether scheduled runs have management tools
+- **Evidence:** Creating the scheduled task returned the warning "this trigger stores no MCP connectors". Unknown whether a session started by it can attach the repository or disable the task.
+- **Mitigation:** Hard deadline in the task prompt (18:00 UTC) and a scheduled supervision check. See STATE.
+- **Status:** Open until the first scheduled run.

@@ -1,6 +1,13 @@
 {
-  "run": 2,
+  "run": 3,
   "entries": [
+    {
+      "run": 3,
+      "time": "2026-12-02T08:13:36Z",
+      "title": "Flow.Sol infrastructure run #3",
+      "note": "Language policy applied: project documents, status page and RSS are now English-only.",
+      "source": "agent"
+    },
     {
       "run": 2,
       "time": "2026-12-02T07:59:01Z",
@@ -23,5 +30,5 @@
       "source": "setup"
     }
   ],
-  "updated_at": "2026-12-02T07:59:01Z"
+  "updated_at": "2026-12-02T08:13:36Z"
 }
