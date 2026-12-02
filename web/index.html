@@ -23,6 +23,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="#journeys">For entrepreneurs &amp; investors</a>
         <a href="#limitations">Limitations</a>
+        <a href="#faq">FAQ</a>
         <a href="#development">Development</a>
       </nav>
     </div>
@@ -214,7 +215,24 @@
       </div>
     </section>
 
-    <section class="band" id="development" aria-labelledby="dev-h">
+    <section class="band" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <h2 id="faq-h">Frequently asked questions</h2>
+        <div class="faq">
+          <details><summary>What exactly do supporters buy?</summary><p>FLW, the project's own ERC-20 token, at the fixed price of the currently active milestone. Tokens go straight to the buyer's wallet. They're standard tokens, so they can be held, transferred or traded, for example on QuickSwap at a market price.</p></details>
+          <details><summary>Where does the money go?</summary><p>In version 0.1.68, purchase payments stay in the contract. The contract has no function that pays them out to the entrepreneur. This is the most important known limitation, and a fix is planned for future template versions. The deployed contract itself won't be changed.</p></details>
+          <details><summary>What happens when a milestone is completed?</summary><p>The owner closes the active milestone on-chain. Its unsold tokens move to the owner, and the milestone is marked Completed. Closing records the owner's decision. It doesn't prove the work was delivered, and the milestone's counter then shows the full allocation, whether or not it sold out.</p></details>
+          <details><summary>Can the entrepreneur create more tokens later?</summary><p>No. The total supply (360,000 FLW for the live deployment) is minted once at deployment, and no more can ever be minted. New milestones allocate tokens from that fixed supply.</p></details>
+          <details><summary>What if the entrepreneur disappears?</summary><p>The contract tracks owner activity and is designed to hand ownership to the largest holder after 180 days without activity. In version 0.1.68 that check runs only when the owner calls certain functions, so investors can't set it off. Treat it as not available.</p></details>
+          <details><summary>Is there a platform fee?</summary><p>No. Flow.Sol is a standalone contract with no platform and no intermediary. Network transaction fees (gas) still apply.</p></details>
+          <details><summary>Which networks does it run on?</summary><p>Any EVM-compatible network. The live deployment is on Polygon. Earlier versions ran on Avalanche Fuji (testnet) and BNB Chain.</p></details>
+          <details><summary>Can I use Flow.Sol for my own project?</summary><p>Yes. It's open source. The original guide explains how to set the constants at the top of the contract file, test on a test network, and deploy. A simpler, maintained entrepreneur guide is part of development stages 5 and 8.</p></details>
+          <details><summary>Is this an offer to invest?</summary><p>No. This page explains the product and its development at the lab. It doesn't offer tokens, execute transactions or give financial advice.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="development" aria-labelledby="dev-h">
       <div class="wrap">
         <h2 id="dev-h">Development at the lab</h2>
         <p class="sub">Flow.Sol is being matured stage by stage. Cycle <!--BUILD:CYCLE--> · updated <!--BUILD:UPDATED--> · <a href="https://yarriva.github.io/FlowSol/feed.xml">RSS</a></p>
@@ -235,7 +253,15 @@
           <li><a href="https://yarriva.com/Projects/FlowSol/">Original project page and guide</a> · yarriva.com</li>
           <li><a href="https://github.com/yarriva/FlowSol">Source code repository</a> · GitHub</li>
           <li><a href="https://polygonscan.com/address/0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432#code">Verified contract source</a> · Polygonscan</li>
-          <li><a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-abi.json">Contract ABI</a> and <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/provenance-README.txt">audit provenance notes</a> · lab archive</li>
+          <li>Lab audit archive (read-only analysis of the live contract):
+            <ul class="assets">
+              <li><a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/provenance-README.txt">Provenance notes</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-0.1.68.sol">verified source 0.1.68</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-abi.json">ABI</a></li>
+              <li>Runtime: <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-pinned.hex">pinned bytecode</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-snapshot.json">snapshot</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-summary.json">summary</a></li>
+              <li>Token reserve: <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/reserve-snapshot.json">snapshot</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/reserve-summary.json">summary</a></li>
+              <li>Bytecode checks: <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/known_call_stack_slice.py">call-stack checker</a> (<a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/known-call-stack-slice-result.json">result</a>) · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/upstream_slice.py">upstream slice</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/dispatcher-result.json">dispatcher</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/wrapper-prefix-result.json">wrapper prefix</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/subtraction-prefix-result.json">subtraction prefix</a></li>
+            </ul>
+          </li>
+          <li><a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md">Capability map</a> · function-by-function status</li>
           <li><a href="https://github.com/yarriva/FlowSol/tree/main/docs/project">Project documents: mandate, roadmap, findings</a></li>
         </ul>
       </div>

@@ -1,5 +1,5 @@
 {
-  "cycle": 2,
+  "cycle": 3,
   "current_stage": 3,
   "stages": [
     {
@@ -41,11 +41,18 @@
       "n": 3,
       "name": "End-to-end product page",
       "status": "in progress",
-      "cycles": 0,
+      "cycles": 1,
       "outputs": [
-        "Complete page frame v1: what, problem, how it works, capabilities, journeys, limitations, stages"
+        "Complete page frame: what, problem, how it works with a lifecycle diagram, capabilities, journeys, live deployment, limitations, stages",
+        "Capability status block (works, partial, missing)",
+        "FAQ with nine answers drawn only from the source and the findings",
+        "Lab audit archive linked by name (14 files)",
+        "Mobile and basic accessibility pass: one h1, no duplicate ids, no unlabeled links, no horizontal overflow at 390 px"
       ],
-      "conclusions": []
+      "conclusions": [
+        "All five questions the mandate sets (what, problem, how, capabilities, how each side uses it) are answered on the page.",
+        "Remaining gaps: live on-chain figures (no data source in the environment) and journey guides, which come in stages 5, 6 and 8."
+      ]
     },
     {
       "n": 4,

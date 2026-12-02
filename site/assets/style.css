@@ -103,3 +103,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 .map-row .pill { text-align: center; }
 .pill-warn { color: var(--warn); }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: #eef1f6; padding: 1px 5px; border-radius: 4px; }
+.faq { display: grid; gap: 10px; max-width: 85ch; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0 18px; }
+.faq summary { cursor: pointer; font-weight: 650; padding: 14px 0; }
+.faq details p { margin-top: 0; color: var(--muted); }
+.assets { margin-top: 6px; }
+@media (max-width: 860px) {
+  .top { position: static; }
+  .top nav { gap: 10px 16px; }
+}

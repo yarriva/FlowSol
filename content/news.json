@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-3",
+      "time": "2026-12-02T08:31:23Z",
+      "title": "Cycle 3: product page adds an FAQ and the full audit archive",
+      "description": "The product page now answers the common questions in a nine-item FAQ drawn only from the source and the findings: what supporters buy, where the money goes, what completing a milestone means, supply limits, the inactivity safeguard, fees, networks, reuse, and that this is not an offer. The lab's read-only audit archive of the live contract is linked file by file. A mobile and basic accessibility pass fixed the header on small screens.",
+      "link": "https://yarriva.github.io/FlowSol/#faq"
+    },
+    {
       "guid": "flowsol-cycle-2",
       "time": "2026-12-02T08:28:03Z",
       "title": "Cycle 2: Stage 1 approved, capability map complete",

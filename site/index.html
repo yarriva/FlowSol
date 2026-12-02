@@ -23,6 +23,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="#journeys">For entrepreneurs &amp; investors</a>
         <a href="#limitations">Limitations</a>
+        <a href="#faq">FAQ</a>
         <a href="#development">Development</a>
       </nav>
     </div>
@@ -214,10 +215,27 @@
       </div>
     </section>
 
-    <section class="band" id="development" aria-labelledby="dev-h">
+    <section class="band" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <h2 id="faq-h">Frequently asked questions</h2>
+        <div class="faq">
+          <details><summary>What exactly do supporters buy?</summary><p>FLW, the project's own ERC-20 token, at the fixed price of the currently active milestone. Tokens go straight to the buyer's wallet. They're standard tokens, so they can be held, transferred or traded, for example on QuickSwap at a market price.</p></details>
+          <details><summary>Where does the money go?</summary><p>In version 0.1.68, purchase payments stay in the contract. The contract has no function that pays them out to the entrepreneur. This is the most important known limitation, and a fix is planned for future template versions. The deployed contract itself won't be changed.</p></details>
+          <details><summary>What happens when a milestone is completed?</summary><p>The owner closes the active milestone on-chain. Its unsold tokens move to the owner, and the milestone is marked Completed. Closing records the owner's decision. It doesn't prove the work was delivered, and the milestone's counter then shows the full allocation, whether or not it sold out.</p></details>
+          <details><summary>Can the entrepreneur create more tokens later?</summary><p>No. The total supply (360,000 FLW for the live deployment) is minted once at deployment, and no more can ever be minted. New milestones allocate tokens from that fixed supply.</p></details>
+          <details><summary>What if the entrepreneur disappears?</summary><p>The contract tracks owner activity and is designed to hand ownership to the largest holder after 180 days without activity. In version 0.1.68 that check runs only when the owner calls certain functions, so investors can't set it off. Treat it as not available.</p></details>
+          <details><summary>Is there a platform fee?</summary><p>No. Flow.Sol is a standalone contract with no platform and no intermediary. Network transaction fees (gas) still apply.</p></details>
+          <details><summary>Which networks does it run on?</summary><p>Any EVM-compatible network. The live deployment is on Polygon. Earlier versions ran on Avalanche Fuji (testnet) and BNB Chain.</p></details>
+          <details><summary>Can I use Flow.Sol for my own project?</summary><p>Yes. It's open source. The original guide explains how to set the constants at the top of the contract file, test on a test network, and deploy. A simpler, maintained entrepreneur guide is part of development stages 5 and 8.</p></details>
+          <details><summary>Is this an offer to invest?</summary><p>No. This page explains the product and its development at the lab. It doesn't offer tokens, execute transactions or give financial advice.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="development" aria-labelledby="dev-h">
       <div class="wrap">
         <h2 id="dev-h">Development at the lab</h2>
-        <p class="sub">Flow.Sol is being matured stage by stage. Cycle 2 · updated <time datetime="2026-12-02T08:28:03Z">02 Dec 2026, 08:28 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">RSS</a></p>
+        <p class="sub">Flow.Sol is being matured stage by stage. Cycle 3 · updated <time datetime="2026-12-02T08:31:23Z">02 Dec 2026, 08:31 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">RSS</a></p>
         <div class="approval" role="status">
           <h3>Awaiting owner decision</h3>
           <ul><li>D3: Branch protection and the App&#x27;s admin permission on FlowSol are owner-only decisions (agents may not change permissions).</li></ul>
@@ -225,7 +243,7 @@
         <div class="stages">
 <details class="stage stage-done" id="stage-1"><summary><span class="stage-n">01</span><span class="stage-name">Study: project, vision, need, sources</span><span class="stage-meta"><span class="pill pill-done">done</span><span class="cycles">1 cycle</span></span></summary><div class="stage-body"><h4>Outputs</h4><ul><li>Read the source site, repository, deployed contract 0.1.68, deployment data and lab page</li><li>Vision, need and mechanics documented with source quotes</li><li>11 gaps and risks identified (F1–F11)</li></ul><h4>Conclusions</h4><ul><li>Flow.Sol is a single-file, open-source ERC-20 milestone-funding contract template with one live deployment (Polygon, 0.1.68). The product to mature is the template, its guides and its interface.</li><li>The deployed version has no function that releases purchase proceeds to the entrepreneur, and its investor-takeover safeguard can&#x27;t be triggered by investors. These are the main gaps against the vision.</li><li>The deployed contract stays unchanged. Improvements become a new template version, tested only off mainnet.</li><li>Limitations are disclosed on this page next to the value proposition.</li><li>Entrepreneur and investor journeys should remove Remix and wei-level friction. Reliability work starts with a real test suite.</li><li>Approved by the owner as the basis for development. The contract findings will be verified by tests in Stage 4.</li></ul></div></details>
 <details class="stage stage-done" id="stage-2"><summary><span class="stage-n">02</span><span class="stage-name">Capability map</span><span class="stage-meta"><span class="pill pill-done">done (gaps)</span><span class="cycles">1 cycle</span></span></summary><div class="stage-body"><h4>Outputs</h4><ul><li>Capability map of the deployed contract: every function and event by role, lifecycle step and status</li><li>The original guide&#x27;s six steps mapped to the functions they rely on</li><li>Five new source-level findings (F12–F16)</li></ul><h4>Conclusions</h4><ul><li>Two capabilities that the vision or guide promise are missing in the deployed version: releasing raised funds to the entrepreneur, and marking a project completed (the guide&#x27;s setProjectStatus doesn&#x27;t exist).</li><li>The investor-protection safeguard exists in code but is unreachable in practice. Purchases also continue while a project is paused.</li><li>Most read functions and the core buy, add and close flow work as designed. The gaps are concentrated in the money flow, completion and safeguards.</li></ul></div></details>
-<details class="stage stage-active" id="stage-3" open><summary><span class="stage-n">03</span><span class="stage-name">End-to-end product page</span><span class="stage-meta"><span class="pill pill-active">in progress</span><span class="cycles">0 cycles</span></span></summary><div class="stage-body"><h4>Outputs</h4><ul><li>Complete page frame v1: what, problem, how it works, capabilities, journeys, limitations, stages</li></ul></div></details>
+<details class="stage stage-active" id="stage-3" open><summary><span class="stage-n">03</span><span class="stage-name">End-to-end product page</span><span class="stage-meta"><span class="pill pill-active">in progress</span><span class="cycles">1 cycle</span></span></summary><div class="stage-body"><h4>Outputs</h4><ul><li>Complete page frame: what, problem, how it works with a lifecycle diagram, capabilities, journeys, live deployment, limitations, stages</li><li>Capability status block (works, partial, missing)</li><li>FAQ with nine answers drawn only from the source and the findings</li><li>Lab audit archive linked by name (14 files)</li><li>Mobile and basic accessibility pass: one h1, no duplicate ids, no unlabeled links, no horizontal overflow at 390 px</li></ul><h4>Conclusions</h4><ul><li>All five questions the mandate sets (what, problem, how, capabilities, how each side uses it) are answered on the page.</li><li>Remaining gaps: live on-chain figures (no data source in the environment) and journey guides, which come in stages 5, 6 and 8.</li></ul></div></details>
 <details class="stage stage-todo" id="stage-4"><summary><span class="stage-n">04</span><span class="stage-name">Review of existing functionality</span><span class="stage-meta"><span class="pill pill-todo">not started</span><span class="cycles">0 cycles</span></span></summary><div class="stage-body"><h4>Outputs</h4><ul><li>None yet.</li></ul></div></details>
 <details class="stage stage-todo" id="stage-5"><summary><span class="stage-n">05</span><span class="stage-name">Entrepreneur flow: polish and accessibility</span><span class="stage-meta"><span class="pill pill-todo">not started</span><span class="cycles">0 cycles</span></span></summary><div class="stage-body"><h4>Outputs</h4><ul><li>None yet.</li></ul></div></details>
 <details class="stage stage-todo" id="stage-6"><summary><span class="stage-n">06</span><span class="stage-name">Investor flow: polish and accessibility</span><span class="stage-meta"><span class="pill pill-todo">not started</span><span class="cycles">0 cycles</span></span></summary><div class="stage-body"><h4>Outputs</h4><ul><li>None yet.</li></ul></div></details>
@@ -244,7 +262,15 @@
           <li><a href="https://yarriva.com/Projects/FlowSol/">Original project page and guide</a> · yarriva.com</li>
           <li><a href="https://github.com/yarriva/FlowSol">Source code repository</a> · GitHub</li>
           <li><a href="https://polygonscan.com/address/0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432#code">Verified contract source</a> · Polygonscan</li>
-          <li><a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-abi.json">Contract ABI</a> and <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/provenance-README.txt">audit provenance notes</a> · lab archive</li>
+          <li>Lab audit archive (read-only analysis of the live contract):
+            <ul class="assets">
+              <li><a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/provenance-README.txt">Provenance notes</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-0.1.68.sol">verified source 0.1.68</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-abi.json">ABI</a></li>
+              <li>Runtime: <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-pinned.hex">pinned bytecode</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-snapshot.json">snapshot</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-summary.json">summary</a></li>
+              <li>Token reserve: <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/reserve-snapshot.json">snapshot</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/reserve-summary.json">summary</a></li>
+              <li>Bytecode checks: <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/known_call_stack_slice.py">call-stack checker</a> (<a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/known-call-stack-slice-result.json">result</a>) · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/upstream_slice.py">upstream slice</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/dispatcher-result.json">dispatcher</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/wrapper-prefix-result.json">wrapper prefix</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/subtraction-prefix-result.json">subtraction prefix</a></li>
+            </ul>
+          </li>
+          <li><a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md">Capability map</a> · function-by-function status</li>
           <li><a href="https://github.com/yarriva/FlowSol/tree/main/docs/project">Project documents: mandate, roadmap, findings</a></li>
         </ul>
       </div>

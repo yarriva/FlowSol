@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:28:03 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:31:23 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 3: product page adds an FAQ and the full audit archive</title>
+      <link>https://yarriva.github.io/FlowSol/#faq</link>
+      <guid isPermaLink="false">flowsol-cycle-3</guid>
+      <pubDate>Wed, 02 Dec 2026 08:31:23 +0000</pubDate>
+      <description>The product page now answers the common questions in a nine-item FAQ drawn only from the source and the findings: what supporters buy, where the money goes, what completing a milestone means, supply limits, the inactivity safeguard, fees, networks, reuse, and that this is not an offer. The lab's read-only audit archive of the live contract is linked file by file. A mobile and basic accessibility pass fixed the header on small screens.</description>
+    </item>
     <item>
       <title>Cycle 2: Stage 1 approved, capability map complete</title>
       <link>https://yarriva.github.io/FlowSol/#capabilities</link>

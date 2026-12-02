@@ -18,7 +18,7 @@ Owner communication: **Hebrew**. Everything in GitHub and everything public (sit
 A cycle is one meaningful unit of development work. It is not a counter update.
 
 1. **Sync:** `git pull --ff-only origin main`.
-2. **Overlap guard:** read `docs/project/CYCLE_LOCK.json`. If `active` is true and `started_at` is less than 55 minutes ago, another cycle is running. Stop without changes. Otherwise set `active: true`, `started_at` (UTC ISO), `cycle` (next number), commit "Cycle N: start" and push. If that push is rejected, another cycle started first: stop.
+2. **Overlap guard:** `python3 infra/cycle_lock.py acquire --holder <scheduled|fast-chain>:<session id>`. Exit 0: you hold the lock (its commit is pushed). Exit 3 or 4: another cycle is running or won the race, so stop without changes. A lock older than 55 minutes is treated as abandoned.
 3. **Choose the work:** take the next actions from `STATE.md`, within the current stage in `ROADMAP.md`. Respect the mandate's working method:
    - At most 5 substantial consecutive cycles per stage, then advance to the next stage. Temporary gaps are allowed and are recorded in ROADMAP.
    - Prefer the complete end-to-end whole before depth. Skip marginal details, repeated checks and low-value polish.
@@ -26,10 +26,19 @@ A cycle is one meaningful unit of development work. It is not a counter update.
 4. **Do the work.** Keep it inside a 40-minute budget so cycles never overlap.
 5. **Update the canonical documents:** `STATE.md` (state, next actions, one line in the cycle log), `ROADMAP.md` (stage cycle count, outputs, criteria), and `FINDINGS.md`, `DECISIONS.md`, `BLOCKERS.md` as needed.
 6. **Update the product page and RSS:** edit `web/` and `content/progress.json`. Add one RSS item to `content/news.json` describing the substantive progress (no counter-only items). Then run `python3 infra/build_site.py`.
-7. **Release the lock:** set `active: false` and `finished_at` in `CYCLE_LOCK.json`.
+7. **Release the lock:** `python3 infra/cycle_lock.py release`, then commit it together with the cycle's work.
 8. **Commit and push:** one commit "Cycle N: <summary>" to `main` with `git -c push.negotiate=true push origin main`. If it is rejected, `git pull --rebase` once and push again.
 9. **Verify:** the GitHub Actions run for the commit succeeds. `https://yarriva.github.io/FlowSol/`, `/feed.xml` and `/state.json` return 200 and show the new cycle. Check `https://yarriva.github.io/yarriva_labs/projects/flow-sol/` too: if it does not reflect `site/`, keep blocker L1 open and move on.
 10. **Report** to the owner in Hebrew: what was done, what was published (links), the next cycle, and blockers that need the owner.
+
+## Fast chain (owner-approved acceleration, DECISIONS D18)
+An interactive cloud session may run cycles back to back instead of waiting for the hourly task:
+- Every cycle in the chain follows the full procedure above, including its own lock acquire and release, publish and verification.
+- Start the next cycle immediately when useful work is available. Add no artificial delay.
+- If the lock is held by the hourly task (exit 3 or 4), wait for it to finish and do not start in parallel.
+- Stop the chain when there is no substantive work, when the subscription quota does not allow continuing (rate-limit status other than `allowed`, or any sign of paid overage), or when there is a collision risk. Never enable paid extra usage.
+- The hourly task stays active and unchanged as the continuity and recovery mechanism.
+- Record chain results in `STATE.md` (cycle log) and in DECISIONS D18.
 
 If a cycle fails midway, leave the repository consistent. Revert uncommitted partial work, release the lock, and record the failure in `STATE.md`.
 

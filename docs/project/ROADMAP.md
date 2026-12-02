@@ -10,7 +10,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 |---|---|---|---|
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
 | 2 | Capability map | done (gaps) | 1 |
-| 3 | End-to-end product page | in progress (frame v1 published in cycle 1) | 0 |
+| 3 | End-to-end product page | in progress | 1 |
 | 4 | Review of existing functionality | not started | 0 |
 | 5 | Entrepreneur flow: polish and accessibility | not started | 0 |
 | 6 | Investor flow: polish and accessibility | not started | 0 |
@@ -42,6 +42,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Tasks:** Complete the frame (done in v1), then fill gaps: lifecycle diagram, role journeys, honest limitations, live-deployment facts, FAQ, links to guides. Accessibility (semantic HTML, contrast, keyboard, mobile).
 - **Outputs:** `web/index.html`, `web/assets/*`, built into `site/`.
 - **Completion criteria:** All five questions of MANDATE §5 are answered above the fold or within one scroll. Stage sections show number, cycles, outputs and conclusions. No raw work log. Passes a basic accessibility check. Live URL verified.
+- **Progress (cycle 3):** Criteria met except live on-chain figures (B4). FAQ, audit archive links, mobile and basic accessibility pass done. Remaining before closing: one review pass after Stage 4 results, so the page reflects verified rather than source-level findings.
 
 ## Stage 4: Review of existing functionality
 - **Goal:** Verify the behavior of 0.1.68 against the vision, by tests rather than by reading only.
