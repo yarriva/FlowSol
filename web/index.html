@@ -150,7 +150,7 @@
           <div class="map-row" role="row"><span role="cell" class="pill pill-active">partial</span><span role="cell">Milestone activation (several can be active at once) · purchases while paused · status and activity texts · guide steps that need Remix and raw wei values</span></div>
           <div class="map-row" role="row"><span role="cell" class="pill pill-warn">missing</span><span role="cell">Releasing raised funds to the entrepreneur · marking the project completed · an inactivity safeguard investors can actually trigger</span></div>
         </div>
-        <p class="gap-note">Every function, mapped by role, lifecycle step and status: <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md">full capability map</a>. These are source-level findings. Tests in development stage 4 will confirm them.</p>
+        <p class="gap-note">Every function, mapped by role, lifecycle step and status: <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md">full capability map</a>. Every status is confirmed by an <a href="https://github.com/yarriva/FlowSol/tree/main/testing">automated test suite</a>.</p>
       </div>
     </section>
 
@@ -202,7 +202,7 @@
     <section id="limitations" aria-labelledby="lim-h">
       <div class="wrap">
         <h2 id="lim-h">Known limitations of version 0.1.68</h2>
-        <p class="sub">We found these by reading the deployed source. The deployed contract will not be changed. Fixes are being prepared for future versions of the template.</p>
+        <p class="sub">Each limitation is confirmed by an automated test against the exact code running on Polygon. We verified that the published source compiles to the live contract's bytecode. The deployed contract will not be changed. Fixes are being prepared for future versions of the template.</p>
         <ul class="limits">
           <li><strong>Raised funds stay in the contract.</strong> The contract has no function that pays purchase proceeds out to the entrepreneur. The only outgoing payment is the refund of overpayment.</li>
           <li><strong>Investors can't trigger the inactivity safeguard.</strong> The 180-day transfer of ownership to the top holder runs only inside owner-only functions, so only the inactive owner could set it off.</li>
@@ -210,6 +210,8 @@
           <li><strong>"Completed" doesn't mean "sold out".</strong> Closing a milestone marks its full allocation as purchased, including unsold tokens moved to the owner.</li>
           <li><strong>A project can't be marked completed.</strong> The original guide refers to a <code>setProjectStatus</code> function, but the contract has no function that sets the project to Completed or Archived.</li>
           <li><strong>Purchases continue while a project is paused.</strong> Buying is not blocked when the project status is Inactive.</li>
+          <li><strong>Small purchases per transaction.</strong> A single purchase is capped at 50 coins, which buys about 18 FLW at the first milestone's price.</li>
+          <li><strong>Several milestones can be open at once.</strong> Purchases always go to the earliest open milestone.</li>
           <li><strong>Completion isn't proof of delivery.</strong> The owner closes a milestone. Evidence that the work was delivered is not part of the contract.</li>
         </ul>
       </div>

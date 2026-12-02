@@ -58,6 +58,8 @@ Project funding usually depends on platforms and intermediaries, and supporters 
 | F8 | The source-site guide recommends Goerli and Mumbai test networks. 🔬 From general knowledge, both have been deprecated. | The guide needs updating in the new product documentation (Stage 8). yarriva.com itself must not be changed |
 | F9 | The source site's client JS embeds an RPC provider API key. The value is deliberately not copied here. | Exposure on a public site. Owner awareness item. Outside this project's authority to change |
 | F10 | Entrepreneur management depends on Remix and manual function calls with values in wei. | Accessibility gap for entrepreneurs (Stage 5) |
+| F17 | *(cycle 4, tested)* The 50-coin cap per transaction limits a purchase to about 18.4 FLW at 2.72 per token. | Selling a milestone needs thousands of transactions. The 10,000-token cap never binds at this price |
+| F18 | *(cycle 4, tested)* Several milestones can be Active at once. Purchases go to the earliest. | Ambiguous buyer intent |
 | F11 | Investors buy via MetaMask and the source-site button, or via a DEX. Price and units are in POL with wei-level contract inputs. | Accessibility gap for investors (Stage 6) |
 | F12 | *(Stage 2, cycle 2)* **No function sets the project to Completed or Archived.** The source guide's step 5 calls `setProjectStatus`, which does not exist in the source or the deployed ABI. | The project lifecycle can't be closed on-chain. The guide and the code disagree |
 | F13 | *(cycle 2)* `getOwnerStatus()` labels inactivity after 90 days and counts down `90 + 180 − elapsed` days, inconsistent with the 180-day rule. After 270 days the subtraction underflows and the call reverts. | Misleading status display, then a broken read |
@@ -78,6 +80,29 @@ Project funding usually depends on platforms and intermediaries, and supporters 
 - Output: `docs/product/CAPABILITIES.md`. All 31 functions and events of the deployed ABI, plus the constructor and modifier, are mapped by role, lifecycle step and status. The 6 guide steps and the investor-facing site features are mapped too.
 - Result: 2 capabilities promised by the vision or guide are **missing** (funds release F1, project completion F12). The safeguard is **missing in practice** (F2). 7 are **partial**. The rest **work**.
 - New findings F12–F16 (above, 📖 source reading). All contract findings F1–F6 and F12–F16 are to be verified by tests in Stage 4 (owner condition, D10).
+
+## Stage 4: Verification by tests (cycle 4, 2026-12-02)
+Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat network (solc-js 0.8.29, optimizer 200, `cancun`). **17 of 17 passing.**
+
+| Item | Result |
+|---|---|
+| **Provenance** | ✅ Compiling the repository's `contracts/flow_flattened.sol` reproduces the live runtime bytecode **byte for byte (11,149 bytes) except the trailing metadata hash**, which depends on file names and paths. Reference: the lab's pinned `eth_getCode` capture (block 97,510,984), copied to `testing/fixtures/`. This closes the lab's open point "no independent source compilation" for the executable code |
+| Baseline | ✅ Fixed supply and Milestone 0. Price-exact purchase with refund. Close, add and activate cycle |
+| F1 funds stay in the contract | ✅ confirmed: no payout function in the ABI. The balance is unchanged after every owner action |
+| F2 takeover not investor-triggerable | ✅ confirmed: investor calls revert `OwnableUnauthorizedAccount`. Only the owner's own call after 181 days hands over ownership |
+| F3 stale top-holder list | ✅ confirmed: ownership went to a holder who had transferred all tokens away |
+| F4 counter conflation | ✅ confirmed |
+| F5 `transfer()` refund | ✅ confirmed: a contract buyer with a non-trivial `receive()` reverts on overpayment, and succeeds with exact payment |
+| F6 unused guard | ✅ confirmed (source check) |
+| F12 no completion | ✅ confirmed |
+| F13 owner-status math | ✅ confirmed: countdown is 270 − elapsed days, and the call reverts with panic 0x11 after 270 days |
+| F14 no close event | ✅ confirmed |
+| F15 renounce | ✅ confirmed: afterwards nobody can close or add milestones |
+| F16 buying while paused | ✅ confirmed |
+| **F17 (new)** | ✅ The 50-coin cap per transaction limits one purchase to about 18.4 FLW at Milestone 0's price (2.72), far below the 10,000 FLW token cap. Selling Milestone 0's 90,000 FLW needs at least about 4,900 transactions |
+| **F18 (new)** | ✅ Several milestones can be Active at once, and purchases go to the earliest (matches the lab's observation) |
+
+Not yet covered by a dedicated test: `updateMilestoneStatus`, and the constant getters (`getProjectCommitment`, `getFirstMilestone`, `tokenURI`, `getInactivityThreshold`, `getLastOwnerActivityTimestamp`).
 
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |

@@ -1,6 +1,6 @@
 {
-  "cycle": 3,
-  "current_stage": 3,
+  "cycle": 4,
+  "current_stage": 4,
   "stages": [
     {
       "n": 1,
@@ -57,10 +57,18 @@
     {
       "n": 4,
       "name": "Review of existing functionality",
-      "status": "not started",
-      "cycles": 0,
-      "outputs": [],
-      "conclusions": []
+      "status": "in progress",
+      "cycles": 1,
+      "outputs": [
+        "Local test toolchain (Hardhat, solc-js 0.8.29) with CI on every contract change",
+        "Provenance: the repository source compiles to the live contract's bytecode, byte for byte except the metadata hash",
+        "17 automated tests: baseline behavior plus one test per contract finding"
+      ],
+      "conclusions": [
+        "Every source-level finding was confirmed in execution: raised funds have no exit, the investor takeover can't be triggered by investors and can pick a former holder, the project can't be completed, and purchases continue while it's paused.",
+        "Two more limitations surfaced: a 50-coin cap per purchase (about 18 FLW per transaction at the first milestone's price), and several milestones can be active at once.",
+        "The code published in the repository is the code running on Polygon. Findings about the source apply to the live contract."
+      ]
     },
     {
       "n": 5,

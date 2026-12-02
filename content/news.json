@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-4",
+      "time": "2026-12-02T08:34:39Z",
+      "title": "Cycle 4: the live contract's code verified, and every finding confirmed by tests",
+      "description": "Stage 4 started with a local test toolchain and CI. Compiling the repository's FlowToken source reproduces the bytecode running on Polygon byte for byte, except the metadata hash, so the published source is the live code. 17 automated tests confirm every contract finding in execution: raised funds have no exit, investors can't trigger the inactivity takeover and it can pick a former holder, a project can't be marked completed, and purchases continue while it's paused. Two new limitations: a single purchase is capped at about 18 FLW at the first milestone's price, and several milestones can be open at once.",
+      "link": "https://yarriva.github.io/FlowSol/#limitations"
+    },
+    {
       "guid": "flowsol-cycle-3",
       "time": "2026-12-02T08:31:23Z",
       "title": "Cycle 3: product page adds an FAQ and the full audit archive",

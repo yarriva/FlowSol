@@ -1,0 +1,29 @@
+name: Contract tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "testing/**"
+      - "contracts/**"
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: testing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: testing/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test

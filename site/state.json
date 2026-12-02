@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 3,
-  "current_stage": 3,
-  "updated_at": "2026-12-02T08:31:23Z",
-  "latest_news_guid": "flowsol-cycle-3",
+  "cycle": 4,
+  "current_stage": 4,
+  "updated_at": "2026-12-02T08:34:39Z",
+  "latest_news_guid": "flowsol-cycle-4",
   "stages": [
     {
       "n": 1,
@@ -26,8 +26,8 @@
     {
       "n": 4,
       "name": "Review of existing functionality",
-      "status": "not started",
-      "cycles": 0
+      "status": "in progress",
+      "cycles": 1
     },
     {
       "n": 5,

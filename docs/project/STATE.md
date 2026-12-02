@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** 3 (end-to-end product page). Stage 1 is approved (D10). Stage 2 is done with gaps.
-**Last cycle:** 3 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Current stage:** 4 (review by tests, cycle 1 of max 5). Stage 1 approved, Stage 2 done (gaps), Stage 3 done except a review pass.
+**Last cycle:** 4 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -17,7 +17,8 @@
 ## Next actions (in order)
 1. **Continuity check (first scheduled cycle):** confirm that the scheduled session has the repository, acquires the cycle lock, publishes and verifies. Record the result here and close or update B3.
 2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
-3. **Stage 4 preparation (reversible, product-relevant):** install a Solidity toolchain from the allowed package registries (npm `solc`, OpenZeppelin `@openzeppelin/contracts` 5.x plus 4.9 for ReentrancyGuard, or Hardhat). Compile the unchanged 0.1.68 source in a separate test workspace (`test/` and `package.json` at the repo root). Start behavior tests that confirm or refute F1–F6 and F12–F16 on a local chain. Never deploy to a network.
+3. **Stage 4 (next cycle):** add tests for `updateMilestoneStatus` and the constant getters, then close Stage 4. Run the Stage 3 review pass (the page now reflects verified findings).
+4. **Stage 5 (entrepreneur flow):** define the journey. Design the template version that addresses F1 (funds release per milestone) and F12 (completion) as a new versioned file (D14). Write tests first. Local network only.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -26,3 +27,4 @@
 | 1 | 2026-12-02 | Mandate recorded. Canonical docs restructured (org vs project, ROADMAP, cycle procedure, lock). Stage 1 study completed (FINDINGS S1). Product page v1 built from `web/` and `content/` and published. Experiment tasks replaced by the hourly development task |
 | 2 | 2026-12-02 | Stage 1 approved by the owner (D10, conditional on Stage 4 tests). Owner directive D17 recorded. Stage 2 capability map done (`docs/product/CAPABILITIES.md`), new findings F12–F16. Page: capability status block, two more disclosed limitations |
 | 3 | 2026-12-02 | Fast chain started (D18, lock script). Stage 3: FAQ, audit archive links, mobile and basic a11y pass |
+| 4 | 2026-12-02 | Stage 4: test toolchain (`testing/`, CI). Bytecode provenance verified. 17/17 tests confirm F1–F6, F12–F18. Page limitations updated |

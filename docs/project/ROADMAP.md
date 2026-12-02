@@ -11,7 +11,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
 | 2 | Capability map | done (gaps) | 1 |
 | 3 | End-to-end product page | in progress | 1 |
-| 4 | Review of existing functionality | not started | 0 |
+| 4 | Review of existing functionality | in progress | 1 |
 | 5 | Entrepreneur flow: polish and accessibility | not started | 0 |
 | 6 | Investor flow: polish and accessibility | not started | 0 |
 | 7 | Code quality, reliability, security | not started | 0 |
@@ -49,6 +49,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Tasks:** Set up a local toolchain (no mainnet). Compile the unchanged 0.1.68 source. Write behavior tests for every function. Confirm or refute F1–F6.
 - **Outputs:** A test suite for the deployed version (`test/`). A findings update.
 - **Completion criteria:** Every public function is covered. F1–F6 are each confirmed or refuted by a test.
+- **Progress (cycle 4):** Toolchain in `testing/`, CI in `.github/workflows/tests.yml`. Provenance confirmed (bytecode match). F1–F6 and F12–F16 confirmed. New F17 and F18 confirmed. 17 of 17 passing. Remaining: dedicated tests for `updateMilestoneStatus` and the constant getters.
 
 ## Stage 5: Entrepreneur flow
 - **Goal:** An entrepreneur can define, deploy (test networks only for us), manage and close milestones without wei arithmetic or Remix expertise.

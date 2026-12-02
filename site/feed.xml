@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:31:23 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:34:39 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 4: the live contract's code verified, and every finding confirmed by tests</title>
+      <link>https://yarriva.github.io/FlowSol/#limitations</link>
+      <guid isPermaLink="false">flowsol-cycle-4</guid>
+      <pubDate>Wed, 02 Dec 2026 08:34:39 +0000</pubDate>
+      <description>Stage 4 started with a local test toolchain and CI. Compiling the repository's FlowToken source reproduces the bytecode running on Polygon byte for byte, except the metadata hash, so the published source is the live code. 17 automated tests confirm every contract finding in execution: raised funds have no exit, investors can't trigger the inactivity takeover and it can pick a former holder, a project can't be marked completed, and purchases continue while it's paused. Two new limitations: a single purchase is capped at about 18 FLW at the first milestone's price, and several milestones can be open at once.</description>
+    </item>
     <item>
       <title>Cycle 3: product page adds an FAQ and the full audit archive</title>
       <link>https://yarriva.github.io/FlowSol/#faq</link>
