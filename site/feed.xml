@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>פיד עדכונים של ניסוי התשתית של Flow.Sol</description>
     <language>he</language>
-    <lastBuildDate>Wed, 02 Dec 2026 07:51:26 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 07:59:01 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Flow.Sol infrastructure run #2</title>
+      <link>https://yarriva.github.io/FlowSol/#run-2</link>
+      <guid isPermaLink="false">flowsol-infra-run-2</guid>
+      <pubDate>Wed, 02 Dec 2026 07:59:01 +0000</pubDate>
+      <description>GitHub Pages enabled by owner; live page, RSS and state verified. Lab page integration pending (lab assistant).</description>
+    </item>
     <item>
       <title>Flow.Sol infrastructure run #1</title>
       <link>https://yarriva.github.io/FlowSol/#run-1</link>

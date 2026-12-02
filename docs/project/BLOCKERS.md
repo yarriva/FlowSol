@@ -3,13 +3,15 @@
 סוכנים מעדכנים קובץ זה. דף הפרויקט מציג אוטומטית את הסעיף "דורש פעולת בעלים". כל שורה בו מתחילה ב-`- ` ומציגה רק את השורה הראשונה של הפריט.
 
 ## דורש פעולת בעלים
-- B1: להפעיל GitHub Pages ב-https://github.com/yarriva/FlowSol/settings/pages: תחת Build and deployment, ב-Source לבחור GitHub Actions. עד אז האתר וה-RSS מחזירים 404.
 - B2: גישת קריאה למסמכי הניהול הקנוניים של המעבדה (yarriva/yarriva_labs): לאשר שהמאגר קיים, לתעד את הנתיב למסמכים, ולהעניק גישת קריאה. ההחלטה איך לעשות זאת שייכת לבעלים, ראו D4.
 - D3 (החלטה): לסשן יש הרשאת admin על FlowSol. האם להגדיר הגנת ענף על main או לצמצם הרשאות? ראו DECISIONS D3.
 
+- L1: דף המעבדה https://yarriva.github.io/yarriva_labs/projects/flow-sol/ עדיין מציג את הממשק הישן. הסנכרון מ-`site/` לדף המעבדה הוא באחריות הלבורנט, ול-FlowSol אין הרשאת כתיבה למאגר המעבדה.
+
 ## פרטים
 
-### B1: GitHub Pages לא מופעל
+### B1: GitHub Pages לא מופעל. ✅ נפתר 2026-12-02
+- **פתרון:** הבעלים הפעיל Pages עם מקור GitHub Actions. סוכן הפעיל מחדש את ריצה 46836138886, והיא הצליחה. הכתובות `/`, `feed.xml` ו-`state.json` מחזירות 200 ותואמות למאגר.
 - **ראיה:** ב-workflow ‏`Publish site to GitHub Pages`, הצעד `configure-pages` נכשל עם "Get Pages site failed… Not Found" (ריצה 46835604530, ניסיונות 1 ו-2).
 - **למה סוכן לא יכול לפתור את זה:** ה-proxy של הסשן חוסם את נתיב ה-API ‏`/pages` (נבדק). ‏`GITHUB_TOKEN` של Actions לא יכול להפעיל Pages. זה לפי התיעוד של `actions/configure-pages` ולא נבדק כאן.
 - **אחרי שהבעלים יפעיל:** סוכן יכול להפעיל מחדש את ה-workflow דרך ה-API ‏(`POST /actions/runs/{id}/rerun`). אומת שהפעולה עובדת.
