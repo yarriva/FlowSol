@@ -40,7 +40,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the real contract code, running in this browser, with pretend coins. Nothing here touches a real network.</div>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html" aria-current="page">Creator console</a><a href="check.html">Engine check</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html" aria-current="page">Creator console</a><a href="support.html">Supporter app</a><a href="check.html">Engine check</a></nav></div></header>
   <main id="main"><section><div class="wrap">
     <div id="app"><p>Opening your project…</p></div>
   </div></section></main>
@@ -69,7 +69,7 @@
     async function render() {
       const count = Number(await sb.read("getMilestoneCount"));
       const ms = []; for (let i = 0; i < count; i++) { const m = await sb.read("getMilestone", [i]); ms.push({ i, title: m.title, desc: m.description, alloc: m.tokensAllocated, sold: m.tokensPurchased, price: m.price, status: Number(m.status), funds: await sb.read("getMilestoneFunds", [i]) }); }
-      const status = String(await sb.read("getProjectStatus")).split(".")[0];
+      const status = String(await sb.read("getProjectStatus")).split(".")[0].replace(/^Pause$/, "Paused");
       const released = await sb.read("getReleasedFunds"), unalloc = await sb.read("getUnallocatedTokens");
       const mine = await sb.balanceOf(sb.owner), held = await sb.balanceOf(sb.contract);
       const ownerNow = String(await sb.read("owner")).toLowerCase(), youOwn = ownerNow === sb.owner.toLowerCase();
@@ -106,7 +106,7 @@
               <button id="complete">Mark project completed</button><button id="archive">Archive project</button></div>
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
               <button id="crowd">Supporters buy into the open milestone</button><button id="d30">+30 days</button><button id="d181">+181 days</button></div>
-              <p class="fine">Helpers stand in for the supporter app and the passing of time. The supporter app is next.</p></div>
+              <p class="fine">Helpers stand in for supporters and the passing of time. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
             <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed>${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
           </div>
         </div>`;

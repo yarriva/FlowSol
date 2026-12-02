@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-32",
+      "time": "2026-12-02T23:35:47Z",
+      "title": "Cycle 32: a supporter app — back a project, follow your money, use the safety net",
+      "description": "The sandbox now has a supporter side. Pick one of nine test supporters and look at the open milestone in plain terms. Type how much you want to put in, and before you buy, the app tells you how many tokens you'd get, whether you're over the purchase limit or under the minimum, and that your money stays locked until the creator closes the milestone. Your wallet, your history and a \"where is the money\" panel update as you go. You can give tokens to another supporter. If the creator goes quiet for six months, you can hand control to the largest holder, with the consequences explained first. Everything runs on the real contract code in your browser, with pretend coins.",
+      "link": "https://yarriva.github.io/FlowSol/app/support.html"
+    },
+    {
       "guid": "flowsol-cycle-31",
       "time": "2026-12-02T22:37:52Z",
       "title": "Cycle 31: a creator console to run your project, no code needed",

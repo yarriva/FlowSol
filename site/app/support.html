@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supporter app · Flow.Sol Sandbox</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .sup { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+    .box h2 { font-size: 1.3rem; margin-bottom: 10px; }
+    .who { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 18px; }
+    .who button { font: 600 14px system-ui, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
+    .who button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .open-ms { border: 2px solid var(--accent); border-radius: 14px; padding: 14px; }
+    .bar { height: 10px; background: #edf0f6; border-radius: 99px; overflow: hidden; margin: 8px 0 4px; } .bar i { display: block; height: 100%; background: var(--accent); }
+    .f { display: grid; gap: 4px; margin: 10px 0; } .f input { font: 600 18px system-ui, sans-serif; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; width: 100%; min-height: 48px; }
+    .quote { background: var(--band); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
+    .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tools button { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+    .tools button.primary { background: var(--accent); color: #fff; }
+    .tools button.warn { border-color: var(--warn); color: var(--warn); }
+    .kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; } .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 650; text-align: right; }
+    .money { display: grid; gap: 6px; } .money div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--band); }
+    .note { min-height: 1.4em; font-weight: 650; }
+    .hist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .92rem; } .hist li { padding: 8px 10px; border-radius: 10px; background: var(--band); }
+    .risk { background: #fff6e8; border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 12px; font-size: .93rem; }
+    dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 480px; box-shadow: 0 20px 60px #0004; } dialog::backdrop { background: #0006; }
+    .empty { text-align: center; padding: 40px 10px; }
+    @media (max-width: 900px) { .sup { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the real contract code in this browser, with pretend coins. No wallet and no real network.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html">Creator console</a><a href="support.html" aria-current="page">Supporter app</a></nav></div></header>
+  <main id="main"><section><div class="wrap"><div id="app"><p>Opening the project…</p></div></div></section></main>
+  <dialog id="dlg"><h3 id="dlg-t"></h3><p id="dlg-b"></p><div class="tools" style="justify-content:flex-end"><button id="dlg-no">Cancel</button><button class="primary" id="dlg-yes">Confirm</button></div></dialog>
+  <script src="../assets/amounts.js"></script>
+  <script type="module">
+    import { openSession, explain } from "./session.js";
+    const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
+    const S = await openSession();
+    if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project to support yet</h1><p class="lead">Create one first. It takes five plain steps.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
+    const { sb } = S, f = (v) => fmt(Number(sb.units.format(v))), cfg = S.data.config;
+    let me = 1, note = { t: "", c: "" };
+    try { me = Number(sessionStorage.getItem("flowsol.me") || 1) || 1; } catch {}
+    const dlg = (t, b) => new Promise((res) => { $("dlg-t").textContent = t; $("dlg-b").textContent = b; $("dlg").showModal(); const done = (v) => { $("dlg").close(); res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); });
+    async function act(a, confirmT, confirmB) {
+      if (confirmT && !(await dlg(confirmT, confirmB))) return;
+      const r = await S.act({ ...a, from: me });
+      note = r.ok ? { t: `Done: ${a.label}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
+      await render();
+    }
+    async function render() {
+      const acc = sb.accounts[me];
+      const count = Number(await sb.read("getMilestoneCount"));
+      let open = null; for (let i = 0; i < count; i++) { const m = await sb.read("getMilestone", [i]); if (Number(m.status) === 0) { open = { i, title: m.title, description: m.description, tokensAllocated: m.tokensAllocated, tokensPurchased: m.tokensPurchased, price: m.price, funds: await sb.read("getMilestoneFunds", [i]) }; break; } /* ethers Results lose named fields when spread */ }
+      const status = String(await sb.read("getProjectStatus")).split(".")[0].replace(/^Pause$/, "Paused");
+      const tokens = await sb.read("balanceOf", [acc.address]), coins = await sb.balanceOf(acc.address);
+      const ownerAddr = String(await sb.read("owner")).toLowerCase(), ownerName = sb.accounts.find((a) => a.address.toLowerCase() === ownerAddr)?.name || ownerAddr;
+      const last = Number(await sb.read("getLastOwnerActivityTimestamp")), idleDays = Math.floor((Number(sb.time()) - last) / 86400);
+      const released = await sb.read("getReleasedFunds"), held = await sb.balanceOf(sb.contract);
+      const cap = BigInt(cfg.maxCoinsPerPurchase);
+      const mine = S.timeline.filter((e) => e.who === acc.name);
+      $("app").innerHTML = `
+        <p class="kicker">🙋 Supporter app · you are ${esc(acc.name)}</p>
+        <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(cfg.project)}</h1>
+        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)} · last creator activity ${idleDays} day${idleDays === 1 ? "" : "s"} ago</p>
+        <div class="who" role="group" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button data-me="${k + 1}" aria-pressed="${k + 1 === me}">${esc(a.name)}</button>`).join("")}</div>
+        <p class="note" id="note" aria-live="polite"></p>
+        <div class="sup"><div>
+          <div class="box"><h2>Back the open milestone</h2>${open ? `
+            <div class="open-ms"><strong>${open.i + 1}. ${esc(open.title)}</strong><p style="margin:.3em 0">${esc(open.description)}</p>
+            <div class="bar"><i style="width:${open.tokensAllocated > 0n ? Number((open.tokensPurchased * 1000n) / open.tokensAllocated) / 10 : 0}%"></i></div>
+            <small>${f(open.tokensPurchased)} of ${f(open.tokensAllocated)} tokens sold · ${f(open.price)} coins each · ${f(open.funds)} coins locked for this milestone</small></div>
+            <div class="f"><label for="amt">How many coins do you want to put in?</label><input id="amt" inputmode="decimal" value="${esc(sb.units.format(cap < 10n ** 19n ? cap : 10n ** 19n))}"></div>
+            <div class="quote" id="quote" aria-live="polite"></div>
+            <div class="tools" style="margin-top:10px"><button class="primary" id="buy">Buy tokens</button></div>`
+            : `<p>No milestone is open for buying right now${/^(Completed|Archived)/.test(status) ? ", because the project is " + esc(status.toLowerCase()) : ""}.</p>`}</div>
+          <div class="box"><h2>Give tokens to another supporter</h2>
+            <div class="f"><label for="to">To</label><select id="to" style="font:600 16px system-ui;padding:10px;border-radius:10px;border:1.5px solid var(--line)">${sb.accounts.slice(1).filter((_, k) => k + 1 !== me).map((a) => `<option value="${sb.accounts.indexOf(a)}">${esc(a.name)}</option>`).join("")}</select></div>
+            <div class="f"><label for="tamt">Tokens</label><input id="tamt" inputmode="decimal" value="1"></div>
+            <div class="tools"><button id="give">Send tokens</button></div>
+            <p class="fine">In the next version the holder list behind the safeguard follows transfers.</p></div>
+          <div class="box"><h2>If the creator goes silent</h2>
+            <p>After 180 days without creator activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"}.</p>
+            <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
+            <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control to the largest holder</button><button id="wait">Sandbox: +181 days</button></div></div>
+        </div><div>
+          <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl></div>
+          <div class="box"><h2>Where the money is</h2><div class="money">
+            <div><span>🔒 Locked for the open milestone</span><strong>${open ? f(open.funds) : 0}</strong></div>
+            <div><span>🔓 Released, not yet collected by the creator</span><strong>${f(released)}</strong></div>
+            <div><span>In the contract in total</span><strong>${f(held)}</strong></div></div>
+            <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery.</p></div>
+          <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
+        </div></div>`;
+      $("note").textContent = note.t; $("note").style.color = note.c;
+      document.querySelectorAll("[data-me]").forEach((b) => b.onclick = async () => { me = +b.dataset.me; try { sessionStorage.setItem("flowsol.me", me); } catch {} note = { t: "", c: "" }; await render(); });
+      if (open) {
+        const quote = () => { try { const v = BigInt(A.toUnits($("amt").value)); if (v === 0n) throw new Error("Enter an amount above zero."); if (v > cap) { $("quote").textContent = `That's more than one purchase may send (${f(cap)} coins). Split it into several purchases.`; return null; } const t = (v * 10n ** 18n) / open.price; const left = open.tokensAllocated - open.tokensPurchased; if (t < 10n ** 17n) { $("quote").textContent = "That's too little: the minimum is 0.1 tokens."; return null; } if (t > left) { $("quote").textContent = `Only ${f(left)} tokens are left in this milestone.`; return null; } $("quote").textContent = `You'd get about ${f(t)} tokens. The whole amount buys tokens, and only rounding dust comes back. The money stays locked for this milestone until the creator closes it.`; return v; } catch (e) { $("quote").textContent = e.message; return null; } };
+        $("amt").oninput = quote; quote();
+        $("buy").onclick = () => { const v = quote(); if (v === null) return; act({ fn: "buyCurrentOpenMilestoneTokens", value: String(v), label: `${sb.accounts[me].name} bought for ${f(v)} coins` }); };
+      }
+      $("give").onclick = () => { let t; try { t = A.toUnits($("tamt").value); } catch (e) { note = { t: e.message, c: "var(--bad)" }; return render(); } const to = +$("to").value; act({ fn: "transfer", args: [sb.accounts[to].address, { $big: t }], label: `${sb.accounts[me].name} sent ${f(BigInt(t))} tokens to ${sb.accounts[to].name}` }); };
+      $("takeover").onclick = () => act({ fn: "triggerInactivityTakeover", label: `${sb.accounts[me].name} handed control to the largest holder` }, "Hand over control?", "This works only after 180 days without creator activity. Control goes to the largest current holder, and buying pauses until they restart the project.");
+      $("wait").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); note = { t: "181 days passed in the sandbox.", c: "var(--muted)" }; await render(); };
+    }
+    await render();
+  </script>
+</body>
+</html>

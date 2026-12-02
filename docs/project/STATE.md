@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 2, stage I2-4 (supporter app). MANDATE §15.
-**Last cycle:** 31 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Current stage:** Iteration 2, stage I2-5 (lifecycle playground). MANDATE §15.
+**Last cycle:** 32 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,8 +19,8 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **I2-4 (cycle 1 of max 5), supporter app** at `/app/support.html`, using the same session (D28): pick a supporter persona (accounts 1–9), see the project and the open milestone in plain terms (deliverable, price, sold, what you'd get), buy with a plain amount (amounts.js, with the cap and minimum explained before buying and the real token result shown), wallet view (tokens, coins, purchase history), "where is my money" (locked for which milestone, released), transfer tokens to another supporter (ERC-20 transfer, which shows the F3 ranking effect), and **trigger the safeguard** when the owner has been inactive for 180 days (with the consequences explained, T1). A console ↔ supporter switch in the header. Browser-check every supporter function.
-3. **Then I2-5** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
+2. **I2-5 (cycle 1 of max 5), lifecycle playground:** (a) **scenario presets** in `web/app/scenarios.js`: named action lists replayed into a fresh session (e.g. "a healthy project, 3 milestones", "the creator goes silent", "over-sized milestone refused", "small cap, slow sale"), started from a page `/app/play.html` with one click, then continued in the console or supporter app. (b) A shared header on all app pages: switch role (creator ↔ supporter persona), sandbox date with +1 day, +30 days and +181 days, **Reset project**, and **Export or import** the session as JSON (copy and paste, since downloads are blocked in some viewers). (c) Add a Playwright end-to-end script to `app/test/e2e.mjs`, run locally. Document how to run it, since CI can't install browsers (B6).
+3. **Then I2-6 (scenario library with tests and write-ups), I2-7 (self-critique and a11y audit), I2-9 (integration into `/`)** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -57,3 +57,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 29 | 2026-12-02 | Hourly. I2-1 done: in-browser EVM engine (`app/`, `web/app/engine.js`, 158 KB gzipped), real v0.2 and 0.1.68 bytecode, 4 Node tests in CI, `/app/` self-check runs in 152 ms in Chromium |
 | 30 | 2026-12-02 | Hourly. I2-2 done (gaps): configurable template variant (D27, 3 tests, 57/57), engine config deploy (5/5), `/app/` five-step wizard with plan checks, creating a project on the real contract, checked in Chromium. Self-check moved to `/app/check.html` |
 | 31 | 2026-12-02 | Hourly. I2-3 done (gaps): creator console, every owner function in plain language, replay persistence (D28), self-critique fixes (real sales on closed milestones, hidden actions when completed). Checked in Chromium |
+| 32 | 2026-12-02 | Hourly. I2-4 done (gaps): supporter app (personas, quote before buying, buy, wallet, where the money is, history, transfer, safeguard with consequences), checked in Chromium |
