@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="mf-t mf-d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="mf-t">Where the money goes, today and in the next version</title>
+  <desc id="mf-d">Top row, next version: supporters pay into a locked box for the open milestone; when the creator closes the milestone the money is released and the creator withdraws it. Bottom row, today's live contract: supporters pay into the contract and the money stays there, with no way out.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c92a2a"/></marker>
+  </defs>
+  <text x="20" y="34" font-size="15" font-weight="700" fill="#3b5bdb">NEXT VERSION (0.2, in testing)</text>
+  <g>
+    <rect x="20" y="52" width="160" height="96" rx="16" fill="#eef1ff" stroke="#3b5bdb"/>
+    <text x="100" y="92" text-anchor="middle" font-size="30">🙋</text>
+    <text x="100" y="126" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">Supporters pay</text>
+    <rect x="250" y="52" width="180" height="96" rx="16" fill="#fff6e8" stroke="#b35c00"/>
+    <text x="340" y="92" text-anchor="middle" font-size="30">🔒</text>
+    <text x="340" y="118" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">Locked for the</text>
+    <text x="340" y="136" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">open milestone</text>
+    <rect x="500" y="52" width="170" height="96" rx="16" fill="#f3fbf5" stroke="#2b8a3e"/>
+    <text x="585" y="92" text-anchor="middle" font-size="30">🔓</text>
+    <text x="585" y="118" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">Released when</text>
+    <text x="585" y="136" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">it's closed</text>
+    <rect x="740" y="52" width="140" height="96" rx="16" fill="#f3fbf5" stroke="#2b8a3e"/>
+    <text x="810" y="92" text-anchor="middle" font-size="30">🛠️</text>
+    <text x="810" y="126" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">Creator withdraws</text>
+    <path d="M180 100 H246" stroke="#5b6472" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M430 100 H496" stroke="#5b6472" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M670 100 H736" stroke="#5b6472" stroke-width="2.5" marker-end="url(#a)"/>
+    <text x="463" y="88" text-anchor="middle" font-size="12" fill="#5b6472">creator</text>
+    <text x="463" y="168" text-anchor="middle" font-size="12" fill="#5b6472">closes step</text>
+  </g>
+  <line x1="20" y1="196" x2="880" y2="196" stroke="#e2e6ee"/>
+  <text x="20" y="232" font-size="15" font-weight="700" fill="#c92a2a">LIVE TODAY (0.1.68)</text>
+  <g>
+    <rect x="20" y="250" width="160" height="96" rx="16" fill="#eef1ff" stroke="#3b5bdb"/>
+    <text x="100" y="290" text-anchor="middle" font-size="30">🙋</text>
+    <text x="100" y="324" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">Supporters pay</text>
+    <rect x="250" y="250" width="180" height="96" rx="16" fill="#f1f3f7" stroke="#6b7280"/>
+    <text x="340" y="290" text-anchor="middle" font-size="30">🧊</text>
+    <text x="340" y="316" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">Stays in the</text>
+    <text x="340" y="334" text-anchor="middle" font-size="14" font-weight="650" fill="#111a33">contract</text>
+    <path d="M180 298 H246" stroke="#5b6472" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M430 298 H560" stroke="#c92a2a" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#r)"/>
+    <text x="575" y="292" font-size="15" font-weight="700" fill="#c92a2a">✕ no way out</text>
+    <text x="575" y="314" font-size="13" fill="#4a5568">No function pays the money to the creator.</text>
+  </g>
+</svg>

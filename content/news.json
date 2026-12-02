@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-14",
+      "time": "2026-12-02T09:05:02Z",
+      "title": "Cycle 14: one picture shows where the money goes",
+      "description": "A new illustration on the product page and in the creator guide shows the money's path in one glance. In the next version, supporters pay, the money is locked for the open milestone, it's released when the creator closes that milestone, and the creator withdraws it. In today's live contract the money goes in and has no way out. The picture sits right under \"How it works\", so the main limitation is visible without reading any technical text.",
+      "link": "https://yarriva.github.io/FlowSol/"
+    },
+    {
       "guid": "flowsol-cycle-13",
       "time": "2026-12-02T09:03:27Z",
       "title": "Cycle 13: plain-language guides for creators and supporters",

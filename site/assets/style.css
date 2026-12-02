@@ -210,3 +210,5 @@ table.plain th { font-size: .8rem; text-transform: uppercase; letter-spacing: .0
 .ms-dl dd { margin: 0; font-weight: 600; }
 .center-block { text-align: center; }
 @media (max-width: 640px) { .guide-steps > li { grid-template-columns: 1fr; } .ms-dl { grid-template-columns: 1fr; } }
+.flow-fig { margin: 34px auto 0; max-width: 900px; }
+.flow-fig img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }

@@ -1,5 +1,5 @@
 {
-  "cycle": 13,
+  "cycle": 14,
   "current_stage": 8,
   "stages": [
     {
@@ -124,11 +124,12 @@
       "n": 8,
       "name": "Documentation, guides and illustrations",
       "status": "in progress",
-      "cycles": 1,
+      "cycles": 2,
       "outputs": [
         "A visual creator guide: six steps from plan to completed project, with a plain-language settings table and checklists",
         "A visual supporter guide: how to read a milestone, buy, follow progress, use the safeguard, and the risks",
-        "Outdated test networks replaced with current ones"
+        "Outdated test networks replaced with current ones",
+        "A money-flow picture: where supporters' money sits, today and in the next version"
       ],
       "conclusions": [
         "Both sides now have a guide written for people without a blockchain background, reachable from the product page."

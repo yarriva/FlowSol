@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 8 (documentation, guides, illustrations, non-technical first). Stage 3 reopened for experience v2 (MANDATE §12), v2 published in cycle 9. Stages 1, 2, 4 and 5 done (2 and 5 with recorded gaps).
-**Last cycle:** 13 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 14 (2026-12-02). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -15,9 +15,9 @@
 - Experiment tasks are disabled (D15).
 
 ## Next actions (in order)
-1. **Continuity check (first scheduled cycle):** confirm that the scheduled session has the repository, acquires the cycle lock, publishes and verifies. Record the result here and close or update B3.
+1. **Continuity check (hourly run at 09:21 UTC):** the scheduled session should get the repository, acquire the lock with holder `scheduled:<session id>`, do the next action below, publish and verify. If you are that session, record the result here and close or update B3 in BLOCKERS.
 2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
-3. **Stage 8 (cycle 2 of max 5):** a money-flow illustration (SVG) for the product page and the guides: where money sits in each state (open, closed, withdrawn, handover), today vs. next version. Then a "first test deployment" guide for non-developers using Remix on a current test network, in text with annotated diagrams (no real screenshots are possible here).
+3. **Stage 8 (cycle 3 of max 5):** a "first test deployment" guide for non-developers (`web/guide-deploy.html`): Remix on a current test network, in text with annotated diagrams (no real screenshots are possible here), linked from the creator guide's step 3.
 4. **Stage 9 (lifecycle simulation):** extend the interactive simulator with a third milestone outcome (an over-sized milestone rejected), and link each simulator rule to the test that proves it.
 
 ## Cycle log
@@ -37,3 +37,4 @@
 | 11 | 2026-12-02 | Stage 7: Slither triage (no actionable issue). Template F14, F15 and Strings cleanup. Gas measured, T2 open. 40/40 tests. Page "Security and quality checks" collapsible |
 | 12 | 2026-12-02 | Stage 7 closed: T2 optimized (packed unsorted ranking, 108k transfer gas, 1 rejected attempt), Slither gate and coverage in CI (template 87.7% statements), 41/41 tests |
 | 13 | 2026-12-02 | Stage 8: creator and supporter guides as visual site pages, linked from the product page. F8 addressed in the guides |
+| 14 | 2026-12-02 | Stage 8: money-flow SVG (today vs. next version) on the page and in the creator guide. Fast chain paused for the hourly continuity test |

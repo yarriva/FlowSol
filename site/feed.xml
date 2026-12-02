@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:03:27 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:05:02 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 14: one picture shows where the money goes</title>
+      <link>https://yarriva.github.io/FlowSol/</link>
+      <guid isPermaLink="false">flowsol-cycle-14</guid>
+      <pubDate>Wed, 02 Dec 2026 09:05:02 +0000</pubDate>
+      <description>A new illustration on the product page and in the creator guide shows the money's path in one glance. In the next version, supporters pay, the money is locked for the open milestone, it's released when the creator closes that milestone, and the creator withdraws it. In today's live contract the money goes in and has no way out. The picture sits right under "How it works", so the main limitation is visible without reading any technical text.</description>
+    </item>
     <item>
       <title>Cycle 13: plain-language guides for creators and supporters</title>
       <link>https://yarriva.github.io/FlowSol/guide-creators.html</link>
