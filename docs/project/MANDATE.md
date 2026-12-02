@@ -104,6 +104,10 @@ Organization-level rules are kept separate (`docs/org/`) so they can later be sy
 ## 10. Language policy
 See `docs/org/LAB_GUIDELINES.md` G1.
 
+## 11. Owner directives after the mandate
+- **2026-12-02:** Stage 1 conclusions are approved as the basis for development, subject to practical verification of the contract findings in the relevant stages (D10).
+- **2026-12-02:** No further approvals are needed for reversible work within this mandate. Prefer real product progress over more infrastructure work. Keep the deployed contract, which must not be changed, strictly separate from future template versions intended for testing (D17). In practice: `contracts/flow.sol` and `contracts/flow_flattened.sol` stay byte-for-byte unchanged. Template versions live in a separate, clearly named location, and are deployed only to local or test networks.
+
 ---
 
 ## History: superseded instructions (kept for the record)

@@ -97,3 +97,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
   .stage-meta { grid-column: 2; }
 }
 @media (max-width: 520px) { .steps, .facts { grid-template-columns: 1fr; } }
+.map-h { margin-top: 32px; }
+.map { display: grid; gap: 8px; margin-top: 8px; }
+.map-row { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.map-row .pill { text-align: center; }
+.pill-warn { color: var(--warn); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: #eef1f6; padding: 1px 5px; border-radius: 4px; }

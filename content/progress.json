@@ -1,11 +1,11 @@
 {
-  "cycle": 1,
-  "current_stage": 1,
+  "cycle": 2,
+  "current_stage": 3,
   "stages": [
     {
       "n": 1,
       "name": "Study: project, vision, need, sources",
-      "status": "awaiting approval",
+      "status": "done",
       "cycles": 1,
       "outputs": [
         "Read the source site, repository, deployed contract 0.1.68, deployment data and lab page",
@@ -17,31 +17,91 @@
         "The deployed version has no function that releases purchase proceeds to the entrepreneur, and its investor-takeover safeguard can't be triggered by investors. These are the main gaps against the vision.",
         "The deployed contract stays unchanged. Improvements become a new template version, tested only off mainnet.",
         "Limitations are disclosed on this page next to the value proposition.",
-        "Entrepreneur and investor journeys should remove Remix and wei-level friction. Reliability work starts with a real test suite."
+        "Entrepreneur and investor journeys should remove Remix and wei-level friction. Reliability work starts with a real test suite.",
+        "Approved by the owner as the basis for development. The contract findings will be verified by tests in Stage 4."
       ]
     },
     {
       "n": 2,
       "name": "Capability map",
-      "status": "in progress",
-      "cycles": 0,
-      "outputs": ["First role-based capability summary on this page"],
-      "conclusions": []
+      "status": "done (gaps)",
+      "cycles": 1,
+      "outputs": [
+        "Capability map of the deployed contract: every function and event by role, lifecycle step and status",
+        "The original guide's six steps mapped to the functions they rely on",
+        "Five new source-level findings (F12–F16)"
+      ],
+      "conclusions": [
+        "Two capabilities that the vision or guide promise are missing in the deployed version: releasing raised funds to the entrepreneur, and marking a project completed (the guide's setProjectStatus doesn't exist).",
+        "The investor-protection safeguard exists in code but is unreachable in practice. Purchases also continue while a project is paused.",
+        "Most read functions and the core buy, add and close flow work as designed. The gaps are concentrated in the money flow, completion and safeguards."
+      ]
     },
     {
       "n": 3,
       "name": "End-to-end product page",
       "status": "in progress",
       "cycles": 0,
-      "outputs": ["Complete page frame v1: what, problem, how it works, capabilities, journeys, limitations, stages"],
+      "outputs": [
+        "Complete page frame v1: what, problem, how it works, capabilities, journeys, limitations, stages"
+      ],
       "conclusions": []
     },
-    {"n": 4, "name": "Review of existing functionality", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
-    {"n": 5, "name": "Entrepreneur flow: polish and accessibility", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
-    {"n": 6, "name": "Investor flow: polish and accessibility", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
-    {"n": 7, "name": "Code quality, reliability and security", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
-    {"n": 8, "name": "Documentation, guides and illustrations", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
-    {"n": 9, "name": "Full project lifecycle simulation", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
-    {"n": 10, "name": "Polish the whole and close gaps", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []}
+    {
+      "n": 4,
+      "name": "Review of existing functionality",
+      "status": "not started",
+      "cycles": 0,
+      "outputs": [],
+      "conclusions": []
+    },
+    {
+      "n": 5,
+      "name": "Entrepreneur flow: polish and accessibility",
+      "status": "not started",
+      "cycles": 0,
+      "outputs": [],
+      "conclusions": []
+    },
+    {
+      "n": 6,
+      "name": "Investor flow: polish and accessibility",
+      "status": "not started",
+      "cycles": 0,
+      "outputs": [],
+      "conclusions": []
+    },
+    {
+      "n": 7,
+      "name": "Code quality, reliability and security",
+      "status": "not started",
+      "cycles": 0,
+      "outputs": [],
+      "conclusions": []
+    },
+    {
+      "n": 8,
+      "name": "Documentation, guides and illustrations",
+      "status": "not started",
+      "cycles": 0,
+      "outputs": [],
+      "conclusions": []
+    },
+    {
+      "n": 9,
+      "name": "Full project lifecycle simulation",
+      "status": "not started",
+      "cycles": 0,
+      "outputs": [],
+      "conclusions": []
+    },
+    {
+      "n": 10,
+      "name": "Polish the whole and close gaps",
+      "status": "not started",
+      "cycles": 0,
+      "outputs": [],
+      "conclusions": []
+    }
   ]
 }

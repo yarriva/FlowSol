@@ -143,7 +143,13 @@
             </ul>
           </article>
         </div>
-        <p class="gap-note">A full capability map with each function's role and status is in progress (development stage 2).</p>
+        <h3 class="map-h">Where the deployed version stands</h3>
+        <div class="map" role="table" aria-label="Capability status of version 0.1.68">
+          <div class="map-row" role="row"><span role="cell" class="pill pill-done">works</span><span role="cell">Fixed supply · buying at the milestone price with refunds · adding and closing milestones · all read functions · standard ERC-20 holding and transfers</span></div>
+          <div class="map-row" role="row"><span role="cell" class="pill pill-active">partial</span><span role="cell">Milestone activation (several can be active at once) · purchases while paused · status and activity texts · guide steps that need Remix and raw wei values</span></div>
+          <div class="map-row" role="row"><span role="cell" class="pill pill-warn">missing</span><span role="cell">Releasing raised funds to the entrepreneur · marking the project completed · an inactivity safeguard investors can actually trigger</span></div>
+        </div>
+        <p class="gap-note">Every function, mapped by role, lifecycle step and status: <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md">full capability map</a>. These are source-level findings. Tests in development stage 4 will confirm them.</p>
       </div>
     </section>
 
@@ -201,6 +207,8 @@
           <li><strong>Investors can't trigger the inactivity safeguard.</strong> The 180-day transfer of ownership to the top holder runs only inside owner-only functions, so only the inactive owner could set it off.</li>
           <li><strong>The top-holder list can be stale.</strong> It updates on purchases, not on token transfers or sales.</li>
           <li><strong>"Completed" doesn't mean "sold out".</strong> Closing a milestone marks its full allocation as purchased, including unsold tokens moved to the owner.</li>
+          <li><strong>A project can't be marked completed.</strong> The original guide refers to a <code>setProjectStatus</code> function, but the contract has no function that sets the project to Completed or Archived.</li>
+          <li><strong>Purchases continue while a project is paused.</strong> Buying is not blocked when the project status is Inactive.</li>
           <li><strong>Completion isn't proof of delivery.</strong> The owner closes a milestone. Evidence that the work was delivered is not part of the contract.</li>
         </ul>
       </div>

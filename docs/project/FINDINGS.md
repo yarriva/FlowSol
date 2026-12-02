@@ -59,8 +59,13 @@ Project funding usually depends on platforms and intermediaries, and supporters 
 | F9 | The source site's client JS embeds an RPC provider API key. The value is deliberately not copied here. | Exposure on a public site. Owner awareness item. Outside this project's authority to change |
 | F10 | Entrepreneur management depends on Remix and manual function calls with values in wei. | Accessibility gap for entrepreneurs (Stage 5) |
 | F11 | Investors buy via MetaMask and the source-site button, or via a DEX. Price and units are in POL with wei-level contract inputs. | Accessibility gap for investors (Stage 6) |
+| F12 | *(Stage 2, cycle 2)* **No function sets the project to Completed or Archived.** The source guide's step 5 calls `setProjectStatus`, which does not exist in the source or the deployed ABI. | The project lifecycle can't be closed on-chain. The guide and the code disagree |
+| F13 | *(cycle 2)* `getOwnerStatus()` labels inactivity after 90 days and counts down `90 + 180 − elapsed` days, inconsistent with the 180-day rule. After 270 days the subtraction underflows and the call reverts. | Misleading status display, then a broken read |
+| F14 | *(cycle 2)* The `VersionUpdated` event is declared but never emitted. `MilestoneUpdated` is emitted only on add, not on status change or close. | Off-chain tracking of milestone closures needs `Transfer` events or state polling |
+| F15 | *(cycle 2)* `renounceOwnership()` (inherited from Ownable) is available. After it, no milestone can be added or closed, and the inactivity safeguard can never run. | Irreversible abandonment path with no investor recourse |
+| F16 | *(cycle 2)* `buyCurrentOpenMilestoneTokens()` is not gated by project status. Purchases continue while the project is Inactive (paused). | Investors can buy into a paused project |
 
-### S1.7 Stage 1 conclusions (submitted for owner approval on the website)
+### S1.7 Stage 1 conclusions (**approved by the owner 2026-12-02** as the basis for development, subject to practical verification of the contract findings in the relevant stages, see DECISIONS D10)
 1. Flow.Sol is a single-file, open-source ERC-20 milestone-funding contract template with one live deployment (Polygon, 0.1.68). The product to mature is the template, its guides and its interface, not a new platform.
 2. The vision is coherent, but the deployed version does not deliver the central promise that funds reach the entrepreneur per milestone (F1), and the investor-protection mechanism is unreachable (F2). These are the main gaps to address in the template and to disclose clearly on the product page.
 3. The deployed contract stays unchanged. Improvements become a new template version, tested on local or test networks only (no mainnet deployment, MANDATE §7).
@@ -68,6 +73,11 @@ Project funding usually depends on platforms and intermediaries, and supporters 
 5. Stages 5–6 should focus on removing Remix and wei-level friction for both roles. Stage 7 must start with a real test suite (F7).
 
 ---
+
+## Stage 2: Capability map (cycle 2, 2026-12-02)
+- Output: `docs/product/CAPABILITIES.md`. All 31 functions and events of the deployed ABI, plus the constructor and modifier, are mapped by role, lifecycle step and status. The 6 guide steps and the investor-facing site features are mapped too.
+- Result: 2 capabilities promised by the vision or guide are **missing** (funds release F1, project completion F12). The safeguard is **missing in practice** (F2). 7 are **partial**. The rest **work**.
+- New findings F12–F16 (above, 📖 source reading). All contract findings F1–F6 and F12–F16 are to be verified by tests in Stage 4 (owner condition, D10).
 
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |

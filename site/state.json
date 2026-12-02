@@ -1,21 +1,21 @@
 {
   "product": "Flow.Sol",
-  "cycle": 1,
-  "current_stage": 1,
-  "updated_at": "2026-12-02T08:21:24Z",
-  "latest_news_guid": "flowsol-cycle-1",
+  "cycle": 2,
+  "current_stage": 3,
+  "updated_at": "2026-12-02T08:28:03Z",
+  "latest_news_guid": "flowsol-cycle-2",
   "stages": [
     {
       "n": 1,
       "name": "Study: project, vision, need, sources",
-      "status": "awaiting approval",
+      "status": "done",
       "cycles": 1
     },
     {
       "n": 2,
       "name": "Capability map",
-      "status": "in progress",
-      "cycles": 0
+      "status": "done (gaps)",
+      "cycles": 1
     },
     {
       "n": 3,

@@ -8,8 +8,8 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 
 | # | Stage | Status | Cycles |
 |---|---|---|---|
-| 1 | Study: project, vision, need, sources | awaiting approval | 1 |
-| 2 | Capability map | in progress (started in cycle 1, reversible work) | 0 |
+| 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
+| 2 | Capability map | done (gaps) | 1 |
 | 3 | End-to-end product page | in progress (frame v1 published in cycle 1) | 0 |
 | 4 | Review of existing functionality | not started | 0 |
 | 5 | Entrepreneur flow: polish and accessibility | not started | 0 |
@@ -26,7 +26,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Tasks:** Read the source site, the repository, the contract, deployment data, Git history and the lab page. Record the vision, need, mechanics, deployment facts and gaps.
 - **Outputs:** `FINDINGS.md` §S1 (S1.1–S1.7). Stage 1 conclusions on the product page.
 - **Completion criteria:** Every primary source was read or recorded as inaccessible. Vision and need are stated with quotes. Contract mechanics are mapped. Gaps are listed with impact. Conclusions are submitted for owner approval on the website.
-- **Status:** Done in cycle 1, **awaiting owner approval** (DECISIONS D10).
+- **Status:** Done in cycle 1. **Approved by the owner** (D10), subject to practical verification of the contract findings in Stage 4.
 - **Gaps:** Live on-chain state was not read (no RPC host in the environment, BLOCKERS B4). Lab management documents are not yet available (B2). Lab media assets were not downloaded.
 
 ## Stage 2: Capability map
@@ -34,7 +34,8 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Tasks:** Classify every contract function by role (anyone, owner, internal) and lifecycle step. Map site and guide features to those functions. Map dependencies (wallet, Remix, DEX, RPC). Mark each capability: works / partial / missing against the vision.
 - **Outputs:** `docs/product/CAPABILITIES.md`. A "Capabilities" section on the product page that reflects it.
 - **Completion criteria:** Every public and external function and every guide step appears exactly once with role, step and status. Gaps link to FINDINGS.
-- **Started:** The product page v1 contains a first role-based capability summary (cycle 1).
+- **Status:** Done in cycle 2 (`docs/product/CAPABILITIES.md`). Criteria met for the deployed contract and the guide.
+- **Gaps (temporary):** Template-version capabilities are mapped when a template version exists. Allocation-vs-supply check in `addMilestone` and the `transferOwnership` timestamp behavior are marked 🔬, to be confirmed by Stage 4 tests.
 
 ## Stage 3: End-to-end product page
 - **Goal:** A professional product page that makes it clear at once what Flow.Sol is, the problem, how it works, the capabilities, and the entrepreneur and investor journeys. Includes the lab "in development" notice and collapsible stage sections.

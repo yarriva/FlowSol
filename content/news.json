@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-2",
+      "time": "2026-12-02T08:28:03Z",
+      "title": "Cycle 2: Stage 1 approved, capability map complete",
+      "description": "The owner approved the Stage 1 conclusions as the basis for development, on condition that the contract findings are verified by tests in Stage 4. Stage 2 mapped every function and event of the deployed FlowToken 0.1.68 contract, and the original guide's six steps, by role, lifecycle step and status. Two capabilities the vision promises are missing in the deployed version: releasing raised funds to the entrepreneur, and marking a project completed. The guide's setProjectStatus function does not exist. The product page now shows where the deployed version stands, and two more disclosed limitations.",
+      "link": "https://yarriva.github.io/FlowSol/#capabilities"
+    },
+    {
       "guid": "flowsol-cycle-1",
       "time": "2026-12-02T08:21:24Z",
       "title": "Cycle 1: Stage 1 study complete, product page v1 published",

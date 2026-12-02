@@ -3,7 +3,6 @@
 Agents maintain this file. The product page automatically shows the "Requires owner action" section: each line in it starts with `- `, and only that first line is shown.
 
 ## Requires owner action
-- D10: Review and approve the Stage 1 conclusions (Findings S1.7). Development continues on reversible work meanwhile.
 - D3: Branch protection and the App's admin permission on FlowSol are owner-only decisions (agents may not change permissions).
 
 ## Pending on other parties (non-blocking)
