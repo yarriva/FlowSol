@@ -1,5 +1,5 @@
 {
-  "cycle": 7,
+  "cycle": 8,
   "current_stage": 6,
   "stages": [
     {
@@ -93,9 +93,16 @@
       "n": 6,
       "name": "Investor flow: polish and accessibility",
       "status": "in progress",
-      "cycles": 0,
-      "outputs": [],
-      "conclusions": []
+      "cycles": 1,
+      "outputs": [
+        "Investor journey: 8 steps, today vs. target, with the remaining risks stated",
+        "Template 0.2.0: a takeover anyone can trigger, a holder ranking that follows transfers, no buying into a paused project, one open milestone, and refunds that work for contract wallets",
+        "37 automated tests passing"
+      ],
+      "conclusions": [
+        "The safeguard the original design promised now works in the template: after 180 days of owner inactivity, any supporter can hand ownership to the largest current holder.",
+        "What code can't solve stays disclosed: closing a milestone is the owner's decision, and nothing on-chain proves delivery."
+      ]
     },
     {
       "n": 7,

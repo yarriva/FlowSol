@@ -119,6 +119,10 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - Template **v0.2.0** (`templates/v0.2/FlowSol.sol`, testing only): fixes F1 (per-milestone release and withdrawal), F12 (`setProjectStatus`), F19 (supply check), F13 (countdown) and F6 (guard used). Tests: `testing/test/template-v0.2.test.js`, 9 of 9 passing. Whole suite: **32 of 32 passing**.
 - New **F21** (tested on 0.1.68): only rounding dust is ever refunded. The page text was corrected.
 
+## Stage 6: Investor flow (cycle 8, 2026-12-02)
+- `docs/product/INVESTOR_JOURNEY.md`: 8 steps, today vs. target, plus the risks that remain.
+- Template v0.2.0 extended, test-first: F2 (`triggerInactivityTakeover()` for anyone after 180 days, fresh clock for the new owner), F3 (ranking via the ERC-20 `_update` hook, owner excluded), F16 (purchases need an Active project), F5 (refund via `call`, purchase `nonReentrant`), F18 (one active milestone). 5 new tests. Whole suite **37 of 37 passing**. The walkthrough still runs end to end.
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 6 (investor flow). Stages 1–5 done (2, 3 and 5 with recorded gaps).
-**Last cycle:** 7 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 8 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -17,7 +17,8 @@
 ## Next actions (in order)
 1. **Continuity check (first scheduled cycle):** confirm that the scheduled session has the repository, acquires the cycle lock, publishes and verifies. Record the result here and close or update B3.
 2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
-3. **Stage 6 (cycle 1 of max 5):** write `docs/product/INVESTOR_JOURNEY.md` (check terms, buy, hold, follow, protection), today vs. target. Extend the template, test-first, with the investor fixes: F16 (no purchases while the project isn't Active), F5 (refund via `call`), F18 (only one active milestone), F2 and F3 (a safeguard investors can trigger, with a ranking that follows transfers). Keep each change minimal and marked. Update the walkthrough and the page section.
+3. **Stage 6 (cycle 2 of max 5):** extend the walkthrough with investor-side steps (paused purchase refused, takeover triggered by a supporter after 180 days, ranking after a transfer), and show them on the page. Then close Stage 6.
+4. **Stage 7 (code quality, reliability, security):** static analysis of the template (e.g. Slither via pip, if installable from the allowed registries), F14 events (milestone status and close), F15 `renounceOwnership` policy, gas of the `_update` ranking hook, a test-coverage report.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -30,3 +31,4 @@
 | 5 | 2026-12-02 | Stage 4 closed: tests for every public function, 22/22. New F19, F20. Stage 3 closed after the review pass. Next: Stage 5 |
 | 6 | 2026-12-02 | Stage 5: entrepreneur journey. Template v0.2.0 (F1, F12, F19, F13, F6 fixed), tests first, 32/32 total. New F21 (refund claim) with the page corrected. New "Next template version" section on the page |
 | 7 | 2026-12-02 | Stage 5 closed: configuration table, pre-flight checklist, runnable walkthrough rendered on the page (12 steps). Next: Stage 6 |
+| 8 | 2026-12-02 | Stage 6: investor journey. Template v0.2 investor fixes (F2, F3, F16, F5, F18), 37/37 tests. Page and FAQ updated |

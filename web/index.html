@@ -237,10 +237,13 @@
             <h3>What it means for supporters</h3>
             <ul>
               <li>Money raised for a milestone stays in the contract until that milestone is closed.</li>
+              <li><strong>A safeguard supporters can use.</strong> After 180 days of owner inactivity, anyone can hand ownership to the largest current holder. The ranking follows every transfer and never picks the owner.</li>
+              <li><strong>No buying into a paused project</strong>, and only one milestone is open at a time.</li>
+              <li>Refunds of rounding dust work for smart-contract wallets too.</li>
               <li>Once a project is completed, no milestone can be reopened.</li>
-              <li>Still open: closing a milestone remains the owner's decision, and the investor safeguards are the next stage of work.</li>
+              <li>Still open: closing a milestone remains the owner's decision. Nothing on-chain proves delivery.</li>
             </ul>
-            <p class="gap-note"><a href="#walkthrough">Watch a full lifecycle</a> · <a href="https://github.com/yarriva/FlowSol/tree/main/templates">Template source</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/testing/test/template-v0.2.test.js">its tests</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/ENTREPRENEUR_JOURNEY.md">entrepreneur journey</a></p>
+            <p class="gap-note"><a href="#walkthrough">Watch a full lifecycle</a> · <a href="https://github.com/yarriva/FlowSol/tree/main/templates">Template source</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/testing/test/template-v0.2.test.js">its tests</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/ENTREPRENEUR_JOURNEY.md">entrepreneur journey</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/INVESTOR_JOURNEY.md">investor journey</a></p>
           </article>
         </div>
       </div>
@@ -263,7 +266,7 @@
           <details><summary>Where does the money go?</summary><p>In version 0.1.68, purchase payments stay in the contract. The contract has no function that pays them out to the entrepreneur. This is the most important known limitation. Template 0.2.0, now in testing, releases each milestone's funds to the owner when that milestone is closed. The deployed contract itself won't be changed.</p></details>
           <details><summary>What happens when a milestone is completed?</summary><p>The owner closes the active milestone on-chain. Its unsold tokens move to the owner, and the milestone is marked Completed. Closing records the owner's decision. It doesn't prove the work was delivered, and the milestone's counter then shows the full allocation, whether or not it sold out.</p></details>
           <details><summary>Can the entrepreneur create more tokens later?</summary><p>No. The total supply (360,000 FLW for the live deployment) is minted once at deployment, and no more can ever be minted. New milestones allocate tokens from that fixed supply.</p></details>
-          <details><summary>What if the entrepreneur disappears?</summary><p>The contract tracks owner activity and is designed to hand ownership to the largest holder after 180 days without activity. In version 0.1.68 that check runs only when the owner calls certain functions, so investors can't set it off. Treat it as not available.</p></details>
+          <details><summary>What if the entrepreneur disappears?</summary><p>The contract tracks owner activity and is designed to hand ownership to the largest holder after 180 days without activity. In version 0.1.68 that check runs only when the owner calls certain functions, so investors can't set it off. Treat it as not available. Template 0.2.0, now in testing, lets anyone trigger it, and picks the largest current holder.</p></details>
           <details><summary>Is there a platform fee?</summary><p>No. Flow.Sol is a standalone contract with no platform and no intermediary. Network transaction fees (gas) still apply.</p></details>
           <details><summary>Which networks does it run on?</summary><p>Any EVM-compatible network. The live deployment is on Polygon. Earlier versions ran on Avalanche Fuji (testnet) and BNB Chain.</p></details>
           <details><summary>Can I use Flow.Sol for my own project?</summary><p>Yes. It's open source. The original guide explains how to set the constants at the top of the contract file, test on a test network, and deploy. A simpler, maintained entrepreneur guide is part of development stages 5 and 8.</p></details>

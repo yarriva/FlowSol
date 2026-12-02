@@ -12,7 +12,14 @@ pragma solidity ^0.8.29;
 //   F12 setProjectStatus() marks the project Completed or Archived (the original guide's step 5)
 //   F19 addMilestone() rejects allocations beyond the unallocated supply
 //   F13 getOwnerStatus() counts down to the real 180-day threshold and never reverts
-//   F6  ReentrancyGuard is imported from OpenZeppelin v5 and used on the withdrawal
+//   F6  ReentrancyGuard is imported from OpenZeppelin v5 and used on the withdrawal and purchase
+// Investor fixes (Stage 6):
+//   F2  anyone can trigger the inactivity takeover with triggerInactivityTakeover()
+//   F3  the top-holder ranking follows every token movement (ERC-20 _update hook), and the takeover
+//       picks the largest current holder other than the owner
+//   F16 purchases require the project to be Active
+//   F5  the rounding refund uses call() instead of transfer()
+//   F18 only one milestone can be Active at a time
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
@@ -127,19 +134,49 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
     }
     
     modifier checkOwnerActivity() {
-        if (block.timestamp > lastOwnerActivityTimestamp + INACTIVITY_THRESHOLD) {
-            projectStatus = ProjectStatus.Inactive;
-            emit ProjectStatusUpdated(ProjectStatus.Inactive);
-            address newOwner = topInvestors[0].investor;
-            require(newOwner != address(0), "No eligible investor found for ownership transfer");
-            _transferOwnership(newOwner);
-            emit OwnershipTransferredToInvestor(newOwner);
-        }
+        _takeoverIfInactive();
         _;
     }
 
+    // v0.2 (F2, F3): shared takeover logic. Hands ownership to the largest current holder (not the owner)
+    // and starts a fresh activity clock for the new owner. The project stays Inactive until the new
+    // owner calls updateOwnerLastActivity().
+    function _takeoverIfInactive() internal returns (bool) {
+        if (block.timestamp <= lastOwnerActivityTimestamp + INACTIVITY_THRESHOLD) return false;
+        projectStatus = ProjectStatus.Inactive;
+        emit ProjectStatusUpdated(ProjectStatus.Inactive);
+        address newOwner = _topEligibleInvestor();
+        require(newOwner != address(0), "No eligible investor found for ownership transfer");
+        _transferOwnership(newOwner);
+        lastOwnerActivityTimestamp = block.timestamp;
+        emit OwnershipTransferredToInvestor(newOwner);
+        return true;
+    }
+
+    // v0.2 (F2): anyone can trigger the takeover once the owner has been inactive past the threshold.
+    function triggerInactivityTakeover() public {
+        require(projectStatus != ProjectStatus.Completed && projectStatus != ProjectStatus.Archived, "Project is closed");
+        require(_takeoverIfInactive(), "Owner is not inactive");
+    }
+
+    // v0.2 (F3): the ranking is kept sorted by balance. Skip the owner and empty entries.
+    function _topEligibleInvestor() internal view returns (address) {
+        for (uint8 i = 0; i < topInvestors.length; i++) {
+            TopInvestor memory t = topInvestors[i];
+            if (t.investor != address(0) && t.balance > 0 && t.investor != owner()) return t.investor;
+        }
+        return address(0);
+    }
+
+    // v0.2 (F3): keep the ranking in step with every token movement, not only purchases.
+    function _update(address from, address to, uint256 value) internal override {
+        super._update(from, to, value);
+        if (from != address(0) && from != address(this) && from != owner()) updateTopInvestors(from, balanceOf(from));
+        if (to != address(0) && to != address(this) && to != owner()) updateTopInvestors(to, balanceOf(to));
+    }
+
     // --------------------- Core Functions ---------------------
-    function buyCurrentOpenMilestoneTokens() public payable {
+    function buyCurrentOpenMilestoneTokens() public payable onlyWhenActive nonReentrant { // v0.2 (F16)
         require(msg.value > 0, "Error: You must send ETH to buy tokens.");
         require(msg.value <= MAX_ETH_PER_TX, "Transaction exceeds maximum ETH limit");
 
@@ -163,9 +200,12 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         milestoneFunds[activeMilestoneIndex] += cost; // v0.2 (F1)
         _transfer(address(this), msg.sender, tokensToBuy);
 
-        updateTopInvestors(msg.sender, balanceOf(msg.sender));
+        // v0.2 (F3): the ranking is updated in _update.
 
-        if (excess > 0) payable(msg.sender).transfer(excess);
+        if (excess > 0) { // v0.2 (F5)
+            (bool ok, ) = payable(msg.sender).call{value: excess}("");
+            require(ok, "Refund failed");
+        }
     }
 
     /*
@@ -330,6 +370,8 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
 
         require(milestone.status != MilestoneStatus.Completed, "Cannot change status of a completed milestone");
 
+        uint256 active = getActiveMilestone(); // v0.2 (F18): one active milestone at a time
+        require(newStatus != MilestoneStatus.Active || active == milestoneCount || active == milestoneIndex, "Another milestone is active");
         milestone.status = newStatus;
     }
 
@@ -361,6 +403,8 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         require(newStatus != MilestoneStatus.Completed, "Cannot manually set milestone to Completed");
         require(projectStatus != ProjectStatus.Completed && projectStatus != ProjectStatus.Archived, "Project is closed"); // v0.2 (F12)
 
+        uint256 active = getActiveMilestone(); // v0.2 (F18): one active milestone at a time
+        require(newStatus != MilestoneStatus.Active || active == milestoneCount || active == milestoneIndex, "Another milestone is active");
         milestone.status = newStatus;
     }
 

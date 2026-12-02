@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 7,
+  "cycle": 8,
   "current_stage": 6,
-  "updated_at": "2026-12-02T08:43:12Z",
-  "latest_news_guid": "flowsol-cycle-7",
+  "updated_at": "2026-12-02T08:44:58Z",
+  "latest_news_guid": "flowsol-cycle-8",
   "stages": [
     {
       "n": 1,
@@ -39,7 +39,7 @@
       "n": 6,
       "name": "Investor flow: polish and accessibility",
       "status": "in progress",
-      "cycles": 0
+      "cycles": 1
     },
     {
       "n": 7,

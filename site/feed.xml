@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:43:12 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:44:58 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 8: template 0.2.0 gives supporters a safeguard they can actually use</title>
+      <link>https://yarriva.github.io/FlowSol/#template</link>
+      <guid isPermaLink="false">flowsol-cycle-8</guid>
+      <pubDate>Wed, 02 Dec 2026 08:44:58 +0000</pubDate>
+      <description>Stage 6 mapped the investor journey in eight steps and added the investor fixes to template 0.2.0, test-first. After 180 days of owner inactivity, anyone can now hand ownership to the largest current holder. The ranking follows every token transfer and never picks the owner. Supporters can't buy into a paused project, only one milestone can be open at a time, and rounding refunds work for smart-contract wallets. 37 tests pass, and the live contract is unchanged. The investor journey also lists the risks code can't remove: closing a milestone is still the owner's decision, and nothing on-chain proves delivery.</description>
+    </item>
     <item>
       <title>Cycle 7: watch a full project lifecycle on the product page</title>
       <link>https://yarriva.github.io/FlowSol/#walkthrough</link>

@@ -110,4 +110,57 @@ describe("Template v0.2.0 (testing only)", function () {
       expect(await flow.getOwnerStatus()).to.match(/ 0 seconds/);
     });
   });
+
+  describe("Investor fixes (Stage 6)", function () {
+    it("F2 fix: anyone can trigger the takeover after 180 days of owner inactivity, not before", async function () {
+      const { flow, owner, alice, bob } = await loadFixture(deployFixture);
+      await flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("27.2") });
+      await expect(flow.connect(bob).triggerInactivityTakeover()).to.be.revertedWith("Owner is not inactive");
+      await time.increase(181 * DAY);
+      await expect(flow.connect(bob).triggerInactivityTakeover()).to.emit(flow, "OwnershipTransferredToInvestor").withArgs(alice.address);
+      expect(await flow.owner()).to.equal(alice.address);
+      expect(await flow.getProjectStatus()).to.match(/^Pause/);
+      // The new owner gets a fresh clock and can reactivate the project.
+      await expect(flow.connect(bob).triggerInactivityTakeover()).to.be.revertedWith("Owner is not inactive");
+      await flow.connect(alice).updateOwnerLastActivity();
+      expect(await flow.getProjectStatus()).to.match(/^Active/);
+      void owner;
+    });
+
+    it("F3 fix: the takeover follows token transfers and never picks the owner", async function () {
+      const { flow, owner, alice, bob, } = await loadFixture(deployFixture);
+      await flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("27.2") });
+      await flow.connect(alice).transfer(bob.address, E(10)); // alice 0, bob 10
+      await flow.approveFinishMilestone(0); // owner receives ~89,990 unsold FLW
+      await time.increase(181 * DAY);
+      await flow.connect(alice).triggerInactivityTakeover();
+      expect(await flow.owner()).to.equal(bob.address);
+      expect(await flow.balanceOf(owner.address)).to.be.gt(await flow.balanceOf(bob.address));
+    });
+
+    it("F16 fix: no purchases while the project is not Active", async function () {
+      const { flow, alice, bob } = await loadFixture(deployFixture);
+      await flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("27.2") });
+      await time.increase(181 * DAY);
+      await flow.connect(bob).triggerInactivityTakeover();
+      await expect(flow.connect(bob).buyCurrentOpenMilestoneTokens({ value: E("2.72") })).to.be.revertedWith("Project is not active");
+    });
+
+    it("F5 fix: a contract wallet with a non-trivial receive() gets its rounding refund", async function () {
+      const { flow } = await loadFixture(deployFixture);
+      const Buyer = await ethers.getContractFactory("GasHungryBuyer");
+      const buyer = await Buyer.deploy();
+      await expect(buyer.buy(await flow.getAddress(), { value: E("27.2") + 1n })).not.to.be.reverted;
+      expect(await buyer.received()).to.equal(2n); // 1 wei refunded, +1 bookkeeping in the helper
+    });
+
+    it("F18 fix: only one milestone can be Active at a time", async function () {
+      const { flow } = await loadFixture(deployFixture);
+      await flow.addMilestone(E(1000), E(1), "M1", "d");
+      await expect(flow.setMilestoneStatus(1, MS.Active)).to.be.revertedWith("Another milestone is active");
+      await expect(flow.updateMilestoneStatus(1, MS.Active)).to.be.revertedWith("Another milestone is active");
+      await flow.setMilestoneStatus(0, MS.Inactive);
+      await expect(flow.setMilestoneStatus(1, MS.Active)).not.to.be.reverted;
+    });
+  });
 });

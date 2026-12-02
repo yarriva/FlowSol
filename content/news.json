@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-8",
+      "time": "2026-12-02T08:44:58Z",
+      "title": "Cycle 8: template 0.2.0 gives supporters a safeguard they can actually use",
+      "description": "Stage 6 mapped the investor journey in eight steps and added the investor fixes to template 0.2.0, test-first. After 180 days of owner inactivity, anyone can now hand ownership to the largest current holder. The ranking follows every token transfer and never picks the owner. Supporters can't buy into a paused project, only one milestone can be open at a time, and rounding refunds work for smart-contract wallets. 37 tests pass, and the live contract is unchanged. The investor journey also lists the risks code can't remove: closing a milestone is still the owner's decision, and nothing on-chain proves delivery.",
+      "link": "https://yarriva.github.io/FlowSol/#template"
+    },
+    {
       "guid": "flowsol-cycle-7",
       "time": "2026-12-02T08:43:12Z",
       "title": "Cycle 7: watch a full project lifecycle on the product page",
