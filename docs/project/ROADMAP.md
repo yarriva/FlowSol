@@ -10,8 +10,8 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 |---|---|---|---|
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
 | 2 | Capability map | done (gaps) | 1 |
-| 3 | End-to-end product page | in progress | 1 |
-| 4 | Review of existing functionality | in progress | 1 |
+| 3 | End-to-end product page | done (gaps) | 2 |
+| 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | not started | 0 |
 | 6 | Investor flow: polish and accessibility | not started | 0 |
 | 7 | Code quality, reliability, security | not started | 0 |
@@ -42,14 +42,16 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Tasks:** Complete the frame (done in v1), then fill gaps: lifecycle diagram, role journeys, honest limitations, live-deployment facts, FAQ, links to guides. Accessibility (semantic HTML, contrast, keyboard, mobile).
 - **Outputs:** `web/index.html`, `web/assets/*`, built into `site/`.
 - **Completion criteria:** All five questions of MANDATE §5 are answered above the fold or within one scroll. Stage sections show number, cycles, outputs and conclusions. No raw work log. Passes a basic accessibility check. Live URL verified.
-- **Progress (cycle 3):** Criteria met except live on-chain figures (B4). FAQ, audit archive links, mobile and basic accessibility pass done. Remaining before closing: one review pass after Stage 4 results, so the page reflects verified rather than source-level findings.
+- **Progress (cycle 3):** Criteria met except live on-chain figures (B4). FAQ, audit archive links, mobile and basic accessibility pass done. 
+- **Status (cycle 5):** Done with gaps. The review pass is complete and the page reflects test-verified findings. Gap: live on-chain figures (B4). Journey guides belong to Stages 5, 6 and 8.
 
 ## Stage 4: Review of existing functionality
 - **Goal:** Verify the behavior of 0.1.68 against the vision, by tests rather than by reading only.
 - **Tasks:** Set up a local toolchain (no mainnet). Compile the unchanged 0.1.68 source. Write behavior tests for every function. Confirm or refute F1–F6.
 - **Outputs:** A test suite for the deployed version (`test/`). A findings update.
 - **Completion criteria:** Every public function is covered. F1–F6 are each confirmed or refuted by a test.
-- **Progress (cycle 4):** Toolchain in `testing/`, CI in `.github/workflows/tests.yml`. Provenance confirmed (bytecode match). F1–F6 and F12–F16 confirmed. New F17 and F18 confirmed. 17 of 17 passing. Remaining: dedicated tests for `updateMilestoneStatus` and the constant getters.
+- **Progress (cycle 4):** Toolchain in `testing/`, CI in `.github/workflows/tests.yml`. Provenance confirmed (bytecode match). F1–F6 and F12–F16 confirmed. New F17 and F18 confirmed. 17 of 17 passing. 
+- **Status (cycle 5):** Done. Every public function is covered, 22 of 22 passing. New findings F19 and F20.
 
 ## Stage 5: Entrepreneur flow
 - **Goal:** An entrepreneur can define, deploy (test networks only for us), manage and close milestones without wei arithmetic or Remix expertise.

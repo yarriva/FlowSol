@@ -60,6 +60,8 @@ Project funding usually depends on platforms and intermediaries, and supporters 
 | F10 | Entrepreneur management depends on Remix and manual function calls with values in wei. | Accessibility gap for entrepreneurs (Stage 5) |
 | F17 | *(cycle 4, tested)* The 50-coin cap per transaction limits a purchase to about 18.4 FLW at 2.72 per token. | Selling a milestone needs thousands of transactions. The 10,000-token cap never binds at this price |
 | F18 | *(cycle 4, tested)* Several milestones can be Active at once. Purchases go to the earliest. | Ambiguous buyer intent |
+| F19 | *(cycle 5, tested)* `addMilestone` doesn't check that the allocation fits the remaining supply. | Over-allocated milestones can be published |
+| F20 | *(cycle 5, tested)* `transferOwnership` doesn't refresh the activity timestamp. | A new owner may inherit an almost-expired inactivity clock |
 | F11 | Investors buy via MetaMask and the source-site button, or via a DEX. Price and units are in POL with wei-level contract inputs. | Accessibility gap for investors (Stage 6) |
 | F12 | *(Stage 2, cycle 2)* **No function sets the project to Completed or Archived.** The source guide's step 5 calls `setProjectStatus`, which does not exist in the source or the deployed ABI. | The project lifecycle can't be closed on-chain. The guide and the code disagree |
 | F13 | *(cycle 2)* `getOwnerStatus()` labels inactivity after 90 days and counts down `90 + 180 − elapsed` days, inconsistent with the 180-day rule. After 270 days the subtraction underflows and the call reverts. | Misleading status display, then a broken read |
@@ -102,7 +104,14 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 | **F17 (new)** | ✅ The 50-coin cap per transaction limits one purchase to about 18.4 FLW at Milestone 0's price (2.72), far below the 10,000 FLW token cap. Selling Milestone 0's 90,000 FLW needs at least about 4,900 transactions |
 | **F18 (new)** | ✅ Several milestones can be Active at once, and purchases go to the earliest (matches the lab's observation) |
 
-Not yet covered by a dedicated test: `updateMilestoneStatus`, and the constant getters (`getProjectCommitment`, `getFirstMilestone`, `tokenURI`, `getInactivityThreshold`, `getLastOwnerActivityTimestamp`).
+**Cycle 5:** every public function is now covered. **22 of 22 passing.**
+| Item | Result |
+|---|---|
+| **F19 (new)** | ✅ `addMilestone` doesn't check the remaining supply: a 1,000,000 FLW milestone was accepted with only 270,000 FLW unallocated. Later purchases or the close of such a milestone fail when the contract runs out of tokens 🔬 (the failure itself is not tested) |
+| **F20 (new)** | ✅ `transferOwnership` doesn't refresh the activity timestamp, so a new owner can inherit an almost-expired inactivity clock |
+| `updateMilestoneStatus` | ✅ Toggles Active and Inactive, refuses Completed, and works while the project is Inactive, unlike `setMilestoneStatus` |
+| `updateOwnerLastActivity` | ✅ Refreshes the timestamp and reactivates an Inactive project |
+| Constant getters | ✅ Return the configured values |
 
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |

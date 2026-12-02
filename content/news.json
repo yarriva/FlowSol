@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-5",
+      "time": "2026-12-02T08:35:47Z",
+      "title": "Cycle 5: Stage 4 complete, every public function tested",
+      "description": "The test suite now covers every public function of the live FlowToken contract: 22 of 22 passing. Two more gaps were confirmed: a milestone can be published with more tokens than remain in the supply, and transferring ownership keeps the previous inactivity clock. The product page lists the new limitation, and Stages 3 and 4 are closed. Next is Stage 5: the entrepreneur's flow, starting with a test-first template version that pays raised funds out per milestone and can complete a project. It is tested only on a local chain, and the live contract stays unchanged.",
+      "link": "https://yarriva.github.io/FlowSol/#development"
+    },
+    {
       "guid": "flowsol-cycle-4",
       "time": "2026-12-02T08:34:39Z",
       "title": "Cycle 4: the live contract's code verified, and every finding confirmed by tests",

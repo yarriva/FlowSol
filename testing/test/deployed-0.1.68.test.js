@@ -195,4 +195,67 @@ describe("FlowToken 0.1.68 (deployed version)", function () {
       expect((await flow.getMilestone(1)).tokensPurchased).to.equal(0n);
     });
   });
+
+  describe("Remaining public functions", function () {
+    it("updateMilestoneStatus toggles Active/Inactive, refuses Completed, and works even while the project is Inactive", async function () {
+      const { flow, owner, alice } = await loadFixture(deployFixture);
+      await flow.addMilestone(E(1000), E(1), "M1", "d");
+      await flow.updateMilestoneStatus(1, Status.Active);
+      expect((await flow.getMilestone(1)).status).to.equal(Status.Active);
+      await flow.updateMilestoneStatus(1, Status.Inactive);
+      await expect(flow.updateMilestoneStatus(1, Status.Completed)).to.be.revertedWith("Cannot manually set milestone to Completed");
+      await flow.approveFinishMilestone(0);
+      await expect(flow.updateMilestoneStatus(0, Status.Active)).to.be.revertedWith("Cannot change status of a completed milestone");
+      await expect(flow.connect(alice).updateMilestoneStatus(1, Status.Active)).to.be.revertedWithCustomError(flow, "OwnableUnauthorizedAccount");
+      // Make the project Inactive (owner call after 181 days, with a top holder present).
+      await flow.updateMilestoneStatus(1, Status.Active);
+      await flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E(1) });
+      await time.increase(181 * DAY);
+      await flow.connect(owner).addMilestone(E(1), E(1), "x", "y");
+      expect(await flow.getProjectStatus()).to.match(/^Pause/);
+      const newOwner = await ethers.getSigner(await flow.owner());
+      await expect(flow.connect(newOwner).setMilestoneStatus(1, Status.Inactive)).to.be.revertedWith("Project is not active");
+      await expect(flow.connect(newOwner).updateMilestoneStatus(1, Status.Inactive)).not.to.be.reverted;
+    });
+
+    it("updateOwnerLastActivity refreshes the timestamp and reactivates an Inactive project", async function () {
+      const { flow, owner, alice } = await loadFixture(deployFixture);
+      await flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E(27.2) });
+      await time.increase(181 * DAY);
+      await flow.connect(owner).addMilestone(E(1), E(1), "x", "y");
+      expect(await flow.getProjectStatus()).to.match(/^Pause/);
+      await expect(flow.connect(alice).updateOwnerLastActivity()).to.emit(flow, "ProjectStatusUpdated").withArgs(0);
+      expect(await flow.getProjectStatus()).to.match(/^Active/);
+      expect(await flow.getLastOwnerActivityTimestamp()).to.equal(BigInt(await time.latest()));
+    });
+
+    it("constant getters return the configured values", async function () {
+      const { flow } = await loadFixture(deployFixture);
+      expect(await flow.name()).to.equal("FlowSol");
+      expect(await flow.symbol()).to.equal("FLW");
+      expect(await flow.decimals()).to.equal(18n);
+      expect(await flow.getInitialSupply()).to.equal(E(360000));
+      expect(await flow.getInactivityThreshold()).to.equal(BigInt(180 * DAY));
+      expect(await flow.tokenURI()).to.equal("https://yarriva.com/Projects/FlowSol/Images/coin.svg");
+      expect(await flow.getProjectCommitment()).to.match(/^Flow\.Sol is committed to full transparency/);
+      expect(await flow.getFirstMilestone()).to.be.a("string").and.not.equal("");
+      expect(await flow.getMilestoneCount()).to.equal(1n);
+    });
+
+    it("addMilestone enforces the price floor but not the remaining supply", async function () {
+      const { flow } = await loadFixture(deployFixture);
+      await expect(flow.addMilestone(E(1), E("0.84"), "x", "y")).to.be.revertedWith("Price per token must be at least the minimum defined");
+      // 1,000,000 FLW exceeds the 270,000 not yet allocated, and the call is still accepted.
+      await expect(flow.addMilestone(E(1000000), E(1), "Too big", "exceeds supply")).not.to.be.reverted;
+      expect((await flow.getMilestone(1)).tokensAllocated).to.equal(E(1000000));
+    });
+
+    it("transferOwnership does not refresh the activity timestamp", async function () {
+      const { flow, alice } = await loadFixture(deployFixture);
+      const t0 = await flow.getLastOwnerActivityTimestamp();
+      await time.increase(10 * DAY);
+      await flow.transferOwnership(alice.address);
+      expect(await flow.getLastOwnerActivityTimestamp()).to.equal(t0);
+    });
+  });
 });

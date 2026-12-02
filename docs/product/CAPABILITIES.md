@@ -19,13 +19,13 @@ Deploy ─► Milestone 0 Active ─► Buy (anyone) ─► Close (owner) ─►
 |---|---|---|---|---|---|
 | `constructor(initialOwner)` | Deployer | Deploy | Mints 360,000 FLW to the contract, creates Milestone 0 (90,000 FLW at 2.72 POL, Active), sets project Active | works | Constants at the top of the file are the configuration surface |
 | `buyCurrentOpenMilestoneTokens()` payable | Anyone | Sell | Buys from the first Active milestone at its price. 0.1–10,000 FLW per tx, ≤ 50 native units per tx. Refunds excess. Updates top-10 list | partial | Not gated by project status: purchases continue while the project is Inactive (F16). Refund uses `transfer()` (F5). Proceeds stay in the contract (F1) |
-| `addMilestone(tokens, price, title, desc)` | Owner | Continue | Appends an Inactive milestone with price ≥ 0.85 POL. Emits `MilestoneUpdated` | works | Requires project Active. No check that the allocation fits the remaining supply 🔬 |
+| `addMilestone(tokens, price, title, desc)` | Owner | Continue | Appends an Inactive milestone with price ≥ 0.85 POL. Emits `MilestoneUpdated` | partial | Requires project Active. No check that the allocation fits the remaining supply (F19, tested) |
 | `setMilestoneStatus(i, status)` | Owner | Continue | Sets Active or Inactive (not Completed) | partial | Several milestones can be Active at once. Purchases go to the earliest (lab finding) |
 | `updateMilestoneStatus(i, status)` | Owner | Continue | Same as above, without the project-Active requirement | partial | Duplicates `setMilestoneStatus` with weaker checks |
 | `approveFinishMilestone(i)` | Owner | Complete | Closes the current active milestone, sends its unsold tokens to the owner, marks it Completed, sets purchased = allocated | partial | No evidence of delivery (lab Stage 1–2). Counter conflates sold and unsold (F4) |
 | `updateOwnerLastActivity()` | Owner | Safeguard | Refreshes the activity timestamp, reactivates an Inactive project | works | |
 | *(modifier)* `checkOwnerActivity` | — | Safeguard | After 180 days of inactivity: project Inactive, ownership to the top holder | missing in practice | Runs only inside owner-only calls (F2). The top-holder list can be stale (F3) |
-| `transferOwnership(addr)` | Owner | Governance | Standard Ownable transfer | works | Does not refresh the activity timestamp 🔬 |
+| `transferOwnership(addr)` | Owner | Governance | Standard Ownable transfer | works | Does not refresh the activity timestamp (F20, tested) |
 | `renounceOwnership()` | Owner | Governance | Leaves the contract without an owner | risk | After renouncing, no milestone can be closed or added, and the safeguard can never run (F15) |
 | `getMilestone(i)`, `getMilestoneCount()`, `getActiveMilestone()` | Anyone | Read | Milestone data and the active index | works | |
 | `getProjectStatus()` | Anyone | Read | Text for Active / Inactive / Completed / Archived | partial | Completed and Archived are unreachable (F12) |

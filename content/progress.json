@@ -1,6 +1,6 @@
 {
-  "cycle": 4,
-  "current_stage": 4,
+  "cycle": 5,
+  "current_stage": 5,
   "stages": [
     {
       "n": 1,
@@ -40,8 +40,8 @@
     {
       "n": 3,
       "name": "End-to-end product page",
-      "status": "in progress",
-      "cycles": 1,
+      "status": "done (gaps)",
+      "cycles": 2,
       "outputs": [
         "Complete page frame: what, problem, how it works with a lifecycle diagram, capabilities, journeys, live deployment, limitations, stages",
         "Capability status block (works, partial, missing)",
@@ -50,30 +50,31 @@
         "Mobile and basic accessibility pass: one h1, no duplicate ids, no unlabeled links, no horizontal overflow at 390 px"
       ],
       "conclusions": [
-        "All five questions the mandate sets (what, problem, how, capabilities, how each side uses it) are answered on the page.",
-        "Remaining gaps: live on-chain figures (no data source in the environment) and journey guides, which come in stages 5, 6 and 8."
+        "All five questions the mandate sets are answered on the page, and every disclosed limitation is now test-verified.",
+        "Remaining gap: live on-chain figures, which need a data source the lab environment doesn't have yet."
       ]
     },
     {
       "n": 4,
       "name": "Review of existing functionality",
-      "status": "in progress",
-      "cycles": 1,
+      "status": "done",
+      "cycles": 2,
       "outputs": [
         "Local test toolchain (Hardhat, solc-js 0.8.29) with CI on every contract change",
         "Provenance: the repository source compiles to the live contract's bytecode, byte for byte except the metadata hash",
-        "17 automated tests: baseline behavior plus one test per contract finding"
+        "22 automated tests: every public function, plus one test per contract finding"
       ],
       "conclusions": [
         "Every source-level finding was confirmed in execution: raised funds have no exit, the investor takeover can't be triggered by investors and can pick a former holder, the project can't be completed, and purchases continue while it's paused.",
         "Two more limitations surfaced: a 50-coin cap per purchase (about 18 FLW per transaction at the first milestone's price), and several milestones can be active at once.",
-        "The code published in the repository is the code running on Polygon. Findings about the source apply to the live contract."
+        "The code published in the repository is the code running on Polygon. Findings about the source apply to the live contract.",
+        "Two more gaps found: a milestone can be published with more tokens than remain, and transferring ownership keeps the old inactivity clock."
       ]
     },
     {
       "n": 5,
       "name": "Entrepreneur flow: polish and accessibility",
-      "status": "not started",
+      "status": "in progress",
       "cycles": 0,
       "outputs": [],
       "conclusions": []
