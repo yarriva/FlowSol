@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow.Sol · Side by side (concept D)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #121417; --soft: #5b606a; --line: #e4e6ea; --camp: #ef5b3b; --flow: #0f9d8a; --bg: #fff; --band: #f6f7f9; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; }
+  .note { font-size: 13px; background: var(--ink); color: #e9ebef; text-align: center; padding: 7px 14px; }
+  .note a { color: #8be3d6; }
+  .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+  h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.05; margin: 0 0 .4em; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 5.6vw, 66px); letter-spacing: -.02em; }
+  h2 { font-size: clamp(24px, 3vw, 34px); }
+  .hero { padding: clamp(32px, 6vw, 70px) 0 20px; }
+  .hero p { font-size: 19px; color: var(--soft); max-width: 58ch; margin: 0; }
+  .vs { color: var(--soft); font-weight: 500; }
+  .camp { color: var(--camp); } .flow { color: var(--flow); }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 24px 0 8px; }
+  .scrub { flex: 1 1 320px; display: grid; gap: 4px; }
+  .scrub label { font-weight: 600; display: flex; justify-content: space-between; }
+  input[type=range] { width: 100%; height: 44px; accent-color: var(--ink); }
+  .tg { font: 600 15px Inter, sans-serif; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--ink); background: #fff; cursor: pointer; }
+  .tg[aria-pressed=true] { background: var(--ink); color: #fff; }
+  .tg:focus-visible, input:focus-visible { outline: 3px solid var(--flow); outline-offset: 2px; }
+  .lanes { display: grid; gap: 16px; margin: 14px 0 24px; }
+  .lane { border-radius: 20px; padding: 18px 20px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .lane.c { background: #fff1ed; } .lane.f { background: #e9f8f5; }
+  .lane h3 { font-size: 22px; margin: 0; }
+  .lane small { color: var(--soft); display: block; }
+  .track { position: relative; height: 92px; }
+  .axis { position: absolute; left: 0; right: 0; bottom: 18px; height: 2px; background: #0002; }
+  .tick { position: absolute; bottom: 0; font-size: 12px; color: var(--soft); transform: translateX(-50%); }
+  .bar { position: absolute; bottom: 24px; border-radius: 8px 8px 0 0; transition: height .4s, opacity .4s; }
+  .c .bar { background: var(--camp); } .f .bar { background: var(--flow); }
+  .bar.locked { background: repeating-linear-gradient(45deg, #0f9d8a, #0f9d8a 6px, #74d3c6 6px, #74d3c6 12px); }
+  .bar.gone { background: #9aa0a8; }
+  .now { position: absolute; top: 0; bottom: 18px; width: 2px; background: var(--ink); transition: left .25s; }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { border-radius: 16px; padding: 16px 18px; border: 1.5px solid var(--line); background: #fff; min-height: 150px; }
+  .card.c { border-color: #f6b4a4; } .card.f { border-color: #94dccf; }
+  .card b { font-family: "Space Grotesk", sans-serif; font-size: 18px; display: block; margin-bottom: 4px; }
+  .card .big { font: 700 30px/1 "Space Grotesk", sans-serif; margin: 6px 0; }
+  .card p { margin: 0; color: var(--soft); }
+  .table { margin: 34px 0; border-collapse: collapse; width: 100%; font-size: 15px; }
+  .table th, .table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { font-size: 13px; color: var(--soft); font-weight: 600; }
+  .fine { color: var(--soft); font-size: 14px; }
+  .fine a { color: inherit; }
+  @media (max-width: 760px) { .lane { grid-template-columns: 1fr; } .story { grid-template-columns: 1fr; } .table thead { display: none; } .table tr { display: grid; padding: 8px 0; } .table td { border: 0; padding: 3px 0; } .table td:first-child { font-weight: 700; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="note">Concept D · proposal from the whole-product review · <strong>In development</strong> at YARRIVA Experimental Labs · Simplified illustration, pretend money · <a href="../">All concepts</a></div>
+<div class="wrap">
+  <section class="hero">
+    <h1><span class="camp">Crowdfunding</span> <span class="vs">vs</span> <span class="flow">Flow.Sol</span>: the same album, two ways.</h1>
+    <p>A musician raises $10,000 for an album of three songs. Drag through twelve months and watch where the money is in each model. Then try the bad case.</p>
+  </section>
+
+  <div class="controls">
+    <div class="scrub"><label for="m"><span>Time</span><span id="mlabel">Month 0</span></label><input id="m" type="range" min="0" max="12" value="0"></div>
+    <button class="tg" id="silent" aria-pressed="false">The creator goes silent in month 5</button>
+  </div>
+
+  <div class="lanes" aria-hidden="true">
+    <div class="lane c"><div><h3 class="camp">Typical campaign</h3><small>All the money up front</small></div><div class="track" id="tc"></div></div>
+    <div class="lane f"><div><h3 class="flow">Flow.Sol</h3><small>One milestone at a time (next version)</small></div><div class="track" id="tf"></div></div>
+  </div>
+
+  <div class="story" aria-live="polite">
+    <div class="card c"><b class="camp">Typical campaign</b><div class="big" id="cbig"></div><p id="ctext"></p></div>
+    <div class="card f"><b class="flow">Flow.Sol</b><div class="big" id="fbig"></div><p id="ftext"></p></div>
+  </div>
+
+  <table class="table">
+    <thead><tr><th></th><th class="camp">Typical campaign</th><th class="flow">Flow.Sol (next version)</th></tr></thead>
+    <tbody>
+      <tr><td>When supporters pay</td><td>Once, for the whole project</td><td>Per milestone, for the step that's open</td></tr>
+      <tr><td>When the creator gets the money</td><td>Soon after the campaign ends</td><td>When each milestone is closed</td></tr>
+      <tr><td>What supporters can see</td><td>Updates the creator chooses to post</td><td>Every purchase and closed milestone, in public</td></tr>
+      <tr><td>If the creator disappears</td><td>The money is usually already with the creator</td><td>Only closed milestones' money has been released. Any supporter can hand control to the largest holder after 180 days</td></tr>
+      <tr><td>Middleman</td><td>A platform, with its rules and fees</td><td>None. Network fees still apply</td></tr>
+      <tr><td>Proof the work was done</td><td>Not guaranteed</td><td>Not guaranteed either: closing a milestone is the creator's call</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">“Typical campaign” is a simplified, generic all-or-nothing model, not any specific platform. Flow.Sol here is template 0.2.0, which is in testing. In the contract live today, money raised can't be paid out at all. See the <a href="../../#risks">known limitations</a>.</p>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const plan = [{ m: 1, amt: 3000, close: 3 }, { m: 4, amt: 3500, close: 7 }, { m: 8, amt: 3500, close: 11 }];
+let silent = false;
+const usd = (n) => "$" + n.toLocaleString("en-US");
+function flowState(month) {
+  let locked = 0, released = 0, notRaised = 0; const bars = [];
+  plan.forEach((p, i) => {
+    const raised = month >= p.m && !(silent && p.m > 5);
+    const closed = raised && month >= p.close && !(silent && p.close > 5);
+    if (!raised) notRaised += p.amt; else if (closed) released += p.amt; else locked += p.amt;
+    bars.push({ i, from: p.m, to: closed ? p.close : Math.max(month, p.m), state: !raised ? "none" : closed ? "rel" : "lock", amt: p.amt });
+  });
+  return { locked, released, notRaised, bars };
+}
+function draw() {
+  const month = +$("m").value; $("mlabel").textContent = "Month " + month;
+  const ticks = Array.from({ length: 13 }, (_, i) => `<span class="tick" style="left:${(i / 12) * 100}%">${i}</span>`).join("");
+  const now = `<span class="now" style="left:${(month / 12) * 100}%"></span>`;
+  // Campaign: all raised at month 1, released at month 2.
+  const raisedC = month >= 1, releasedC = month >= 2;
+  const cbar = raisedC ? `<span class="bar ${silent && month > 5 ? "gone" : ""}" style="left:${(1 / 12) * 100}%;width:${(11 / 12) * 100}%;height:60px"></span>` : "";
+  $("tc").innerHTML = `<span class="axis"></span>${ticks}${cbar}${now}`;
+  const fs = flowState(month);
+  $("tf").innerHTML = `<span class="axis"></span>${ticks}` + fs.bars.filter((b) => b.state !== "none").map((b) =>
+    `<span class="bar ${b.state === "lock" ? "locked" : ""}" style="left:${(b.from / 12) * 100}%;width:${(Math.max(0.4, b.to - b.from) / 12) * 100}%;height:${Math.round(b.amt / 3500 * 60)}px"></span>`).join("") + now;
+  // Stories
+  if (!raisedC) { $("cbig").textContent = "$0"; $("ctext").textContent = "The campaign is being prepared."; }
+  else if (!releasedC) { $("cbig").textContent = usd(10000); $("ctext").textContent = "All $10,000 is pledged up front, for songs nobody has heard yet."; }
+  else if (silent && month > 5) { $("cbig").textContent = usd(10000) + " gone"; $("ctext").textContent = "The creator went silent. The whole amount was already handed over in month 2. Supporters usually have little recourse."; }
+  else { $("cbig").textContent = usd(10000) + " with creator"; $("ctext").textContent = month >= 11 ? "If all goes well, the album is out. Supporters relied on trust for eleven months." : "The money is with the creator. Supporters wait for updates."; }
+  if (silent && month > 5) {
+    $("fbig").textContent = `${usd(fs.released)} released · ${usd(fs.locked)} locked`;
+    $("ftext").textContent = `The creator went silent. Only song one's ${usd(3000)} was released, after it was delivered. Song two's money stays locked, later steps were never raised, and after 180 days any supporter can hand control to the largest holder.`;
+  } else if (month === 0) { $("fbig").textContent = "$0"; $("ftext").textContent = "Three milestones are planned: song one, song two, the release."; }
+  else {
+    $("fbig").textContent = `${usd(fs.released)} released · ${usd(fs.locked)} locked`;
+    $("ftext").textContent = fs.notRaised > 0 ? `Supporters pay only for the open step. ${usd(fs.notRaised)} hasn't been asked for yet. Money for a step is released when that step is closed.` : "All three steps have been funded and delivered one at a time, each in public.";
+  }
+}
+$("m").addEventListener("input", draw);
+$("silent").addEventListener("click", (e) => { silent = !silent; e.currentTarget.setAttribute("aria-pressed", String(silent)); if (silent && +$("m").value < 7) $("m").value = 9; draw(); });
+draw();
+}
+</script>
+</body>
+</html>

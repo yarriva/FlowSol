@@ -1,5 +1,5 @@
 {
-  "cycle": 22,
+  "cycle": 23,
   "current_stage": 10,
   "stages": [
     {
@@ -44,6 +44,7 @@
       "cycles": 4,
       "outputs": [
         "Three alternative experience concepts for review: an interactive story where you play the creator or the supporter, a scroll journey along a trail, and a planning workbench",
+        "A fourth concept from the whole-product review: Flow.Sol side by side with a typical crowdfunding campaign on one timeline",
         "Experience v2: a five-second hero, \"How it works\" in three pictures, an interactive funding simulator, creator and supporter perspectives, plain-language risks, and all technical detail in collapsible sections",
         "The simulator: play as a supporter or a creator, compare the live contract with the next version, and see where the money is at every step",
         "Earlier: FAQ, lab audit archive, accessibility and mobile pass"

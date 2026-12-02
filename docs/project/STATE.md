@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** post-Stage-10 loop (MANDATE §4). All ten stages are done, some with recorded gaps.
-**Last cycle:** 22 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 23 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -15,11 +15,10 @@
 - Experiment tasks are disabled (D15).
 
 ## Design freeze (D21, D22, MANDATE §14)
-All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concepts/`. The owner hasn't chosen, and development doesn't wait. Do **not** restyle `web/index.html`, the guides or the concepts. Concepts A, B and C are published at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) and await the owner's choice (D22). Don't change them either, except to fix factual errors. Content corrections for factual accuracy are still allowed.
+All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concepts/`. The owner hasn't chosen, and development doesn't wait. Do **not** restyle `web/index.html`, the guides or the concepts. Concepts A, B, C and D are published at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) and await the owner's choice (D22). Don't change them either, except to fix factual errors. Content corrections for factual accuracy are still allowed.
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **Loop, cycle 1:** build proposal P1 from WHOLE_REVIEW §4 ("side by side with crowdfunding") as concept D under `web/concepts/d-side-by-side/`, and add it to the concepts comparison page. It's a proposal (MANDATE §14), so the existing pages stay unchanged.
 3. **Loop, cycle 2:** G1 options paper. Write `docs/product/FUNDS_RULE_OPTIONS.md` comparing the current D19 rule with a waiting period and a supporter-objection window (implementation sketch, tests, trade-offs). Proposal for the owner only, with no template change.
 4. **Then:** if no substantive work remains, switch to periodic monitoring (verify live site, CI, feed and lab mirror, record the result) per MANDATE §4.
 
@@ -49,3 +48,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 20 | 2026-12-02 | Hourly. Stage 10 started: WHOLE_REVIEW.md (gaps G1–G11, proposals P1–P4). Template branch coverage 82.2%, functions 100%. 49/49 |
 | 21 | 2026-12-02 | Hourly. Stage 10: amount helper P4 (`tool-amounts.html`), exact conversion tested (52/52), linked from the deploy guide. G4 resolved |
 | 22 | 2026-12-02 | Hourly. Plain-language pass: inline explanations and an 11-term glossary on all pages. Stage 10 closed, so all stages are done. Post-Stage-10 loop starts |
+| 23 | 2026-12-02 | Hourly. Loop: concept D "Side by side" (P1), a crowdfunding vs. Flow.Sol timeline with the silent-creator case, added to /concepts/ |

@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 14:33:50 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 15:34:07 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 23: Flow.Sol next to familiar crowdfunding, on one timeline</title>
+      <link>https://yarriva.github.io/FlowSol/concepts/d-side-by-side/</link>
+      <guid isPermaLink="false">flowsol-cycle-23</guid>
+      <pubDate>Wed, 02 Dec 2026 15:34:07 +0000</pubDate>
+      <description>A fourth experience concept is up for review. It puts a typical all-or-nothing crowdfunding campaign and Flow.Sol on the same twelve-month timeline, for the same three-song album. Drag through the months to see when money is asked for, when the creator gets it, and what supporters can see. Then switch on the bad case, where the creator goes silent in month five: in the campaign, the whole amount is already gone; in Flow.Sol, only the delivered first song's money was released and the rest is locked or was never asked for. The page also says plainly what Flow.Sol doesn't fix: closing a milestone is still the creator's call.</description>
+    </item>
     <item>
       <title>Cycle 22: every technical word explained; all ten stages complete</title>
       <link>https://yarriva.github.io/FlowSol/#details</link>
