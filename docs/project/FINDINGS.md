@@ -127,6 +127,11 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - Recorded scenario B ("the creator goes silent") on template v0.2: the ranking follows a resale, an early takeover is refused, a takeover after 181 days moves control to the largest current holder, a purchase while paused is refused, and the new owner restarts the project.
 - **T1 (template v0.2, design consequence):** after a takeover, the new owner (a supporter) decides when the open milestone is done, and receives its locked funds on closing. Funds already released before the takeover stay with the original owner. This follows from D19 plus the original takeover rule. It's disclosed on the page and in the investor journey, and is an owner-review item. It is not a bug.
 
+## Stage 7: Code quality, reliability, security (cycle 11, 2026-12-02)
+- Slither 0.11.6 on both contracts: **no actionable high or medium issue** in Flow.Sol's own code. All high and medium hits are false positives or intentional (triage in `docs/product/SECURITY_REVIEW.md`).
+- Template hardening: F15 (`renounceOwnership` disabled), F14 (`MilestoneClosed` with the real sales figure, `MilestoneStatusChanged`), `uint2str` replaced. Suite: **40 of 40 passing**.
+- **T2 (new, measured):** the ranking hook makes a transfer to a new holder cost 196,986 gas vs. 51,580 in 0.1.68 (about 3.8×). To be optimized.
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

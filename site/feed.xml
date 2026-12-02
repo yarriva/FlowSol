@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:52:58 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:55:10 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 11: security scan finds no actionable issues; next version hardened</title>
+      <link>https://yarriva.github.io/FlowSol/#details</link>
+      <guid isPermaLink="false">flowsol-cycle-11</guid>
+      <pubDate>Wed, 02 Dec 2026 08:55:10 +0000</pubDate>
+      <description>Stage 7 started with a static security analysis (Slither) of both the live contract and the next template version. Every flagged item was reviewed: all are false positives in library or helper code, or intentional rounding, so there is no actionable high or medium issue in Flow.Sol's own code. The next version was hardened: the owner can no longer abandon the contract, and closing a milestone now records how many tokens were really sold. Measurement also found a cost: in the next version, a token transfer to a new holder takes about 3.8 times more gas than today, because of the holder ranking behind the safeguard. An optimization is next. 40 tests pass.</description>
+    </item>
     <item>
       <title>Cycle 10: what happens when a creator goes silent, recorded on a test chain</title>
       <link>https://yarriva.github.io/FlowSol/#walkthrough</link>

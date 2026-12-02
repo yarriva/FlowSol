@@ -238,6 +238,15 @@
             </ul>
             <p class="fine">Tested on a local chain only, never deployed. <a href="https://github.com/yarriva/FlowSol/tree/main/templates">Template source</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/testing/test/template-v0.2.test.js">tests</a></p>
           </details>
+          <details class="more wide"><summary>Security and quality checks</summary>
+            <ul>
+              <li><strong>40 automated tests</strong> run on every change, for both the live contract and the next version.</li>
+              <li><strong>Static analysis (Slither):</strong> no actionable high or medium issue in Flow.Sol's own code. Every flagged item was reviewed, and each is a false positive or intentional.</li>
+              <li><strong>Next version hardening:</strong> the owner can't abandon the contract, and closing a milestone now records how many tokens were really sold.</li>
+              <li><strong>Open item:</strong> in the next version, a token transfer to a new holder costs about 3.8 times more gas than today, because of the holder ranking. An optimization is planned.</li>
+            </ul>
+            <p class="fine"><a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/SECURITY_REVIEW.md">Full security and quality review</a></p>
+          </details>
           <details class="more wide" id="walkthrough"><summary>Recorded runs: two scenarios on a test chain</summary>
             <p class="fine">Real output of automated runs of template 0.2.0 on a local test chain, with fictional projects and wallets.</p>
             <!--BUILD:WALKTHROUGH-->

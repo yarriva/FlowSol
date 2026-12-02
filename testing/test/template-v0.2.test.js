@@ -163,4 +163,36 @@ describe("Template v0.2.0 (testing only)", function () {
       await expect(flow.setMilestoneStatus(1, MS.Active)).not.to.be.reverted;
     });
   });
+
+  describe("Quality and security (Stage 7)", function () {
+    it("F15 fix: renounceOwnership is disabled", async function () {
+      const { flow, owner } = await loadFixture(deployFixture);
+      await expect(flow.renounceOwnership()).to.be.revertedWith("Renouncing ownership is disabled");
+      expect(await flow.owner()).to.equal(owner.address);
+    });
+
+    it("F14 fix: closing and status changes emit events with the real sales figure", async function () {
+      const { flow, alice } = await loadFixture(deployFixture);
+      await flow.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("27.2") });
+      await expect(flow.approveFinishMilestone(0)).to.emit(flow, "MilestoneClosed").withArgs(0, E(10), E(90000 - 10));
+      await flow.addMilestone(E(1000), E(1), "M1", "d");
+      await expect(flow.setMilestoneStatus(1, MS.Active)).to.emit(flow, "MilestoneStatusChanged").withArgs(1, MS.Active);
+    });
+
+    it("measures the gas cost of the ranking hook on token transfers", async function () {
+      const [owner, alice, bob] = await ethers.getSigners();
+      const Old = await ethers.getContractFactory("sources/deployed/FlowToken_0_1_68.sol:FlowToken");
+      const New = await ethers.getContractFactory("sources/templates/v0.2/FlowSol.sol:FlowToken");
+      const out = {};
+      for (const [name, F] of [["0.1.68", Old], ["0.2.0", New]]) {
+        const c = await F.deploy(owner.address);
+        const buy = await (await c.connect(alice).buyCurrentOpenMilestoneTokens({ value: E("27.2") })).wait();
+        const xfer = await (await c.connect(alice).transfer(bob.address, E(5))).wait();
+        out[name] = { buy: Number(buy.gasUsed), transfer: Number(xfer.gasUsed) };
+      }
+      console.log("      gas:", JSON.stringify(out));
+      // Budget: a transfer in the template stays under 200k gas with a 10-entry ranking.
+      expect(out["0.2.0"].transfer).to.be.lt(200000);
+    });
+  });
 });

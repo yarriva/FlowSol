@@ -5,6 +5,6 @@ The deployed contract is `contracts/flow.sol` (0.1.68, Polygon `0x02c1800c06E183
 
 | Version | File | Changes vs. 0.1.68 | Tests |
 |---|---|---|---|
-| 0.2.0 (in development) | `v0.2/FlowSol.sol` | Entrepreneur: F1 per-milestone funds release and withdrawal · F12 `setProjectStatus` (Completed / Archived) · F19 supply check · F13 status math · F6 guard used. Investor: F2 public takeover trigger · F3 ranking follows transfers, owner excluded · F16 no purchases unless Active · F5 refund via `call` · F18 one active milestone | `testing/test/template-v0.2.test.js` |
+| 0.2.0 (in development) | `v0.2/FlowSol.sol` | Entrepreneur: F1 per-milestone funds release and withdrawal · F12 `setProjectStatus` (Completed / Archived) · F19 supply check · F13 status math · F6 guard used. Investor: F2 public takeover trigger · F3 ranking follows transfers, owner excluded · F16 no purchases unless Active · F5 refund via `call` · F18 one active milestone. Quality: F15 renounce disabled · F14 close and status events · `Strings.toString` | `testing/test/template-v0.2.test.js` |
 
 Every change is marked `v0.2` in the source, with the finding it fixes.

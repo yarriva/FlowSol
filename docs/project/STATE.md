@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 7 (code quality, reliability, security). Stage 3 reopened for experience v2 (MANDATE §12), v2 published in cycle 9. Stages 1, 2, 4 and 5 done (2 and 5 with recorded gaps).
-**Last cycle:** 10 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 11 (2026-12-02). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -17,7 +17,8 @@
 ## Next actions (in order)
 1. **Continuity check (first scheduled cycle):** confirm that the scheduled session has the repository, acquires the cycle lock, publishes and verifies. Record the result here and close or update B3.
 2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
-3. **Stage 7 (cycle 1 of max 5) (code quality, reliability, security):** static analysis of the template (e.g. Slither via pip, if installable from the allowed registries), F14 events (milestone status and close), F15 `renounceOwnership` policy, gas of the `_update` ranking hook, a test-coverage report.
+3. **Stage 7 (cycle 2 of max 5):** optimize T2 (replace the bubble sort with a single insertion or bubble step for the changed entry, cache the length) and re-measure, with a budget of transfer gas under 100k. Add Slither to CI (`pip install slither-analyzer`, fail on high or medium in `templates/` only). Add a coverage report (`npx hardhat coverage`). Then close Stage 7.
+4. **Stage 8 (docs and guides, non-technical first, MANDATE §12):** plain-language guides for creators and supporters with visuals, and a guide to reading milestone data.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -33,3 +34,4 @@
 | 8 | 2026-12-02 | Stage 6: investor journey. Template v0.2 investor fixes (F2, F3, F16, F5, F18), 37/37 tests. Page and FAQ updated |
 | 9 | 2026-12-02 | Owner directive on product accessibility (MANDATE §12, D20). Stage 3 reopened. Page rebuilt as experience v2 with an interactive funding simulator (roles, today vs. next version, money location, inactivity scenario). Technical content collapsible. Risks in plain language |
 | 10 | 2026-12-02 | Stage 6 closed: recorded scenario B (silent creator, safeguard) on the page. T1 disclosed (the new owner controls the open milestone's funds). Process slip: a failed edit script let the lock release and a partial commit (`5ffeb46`) run, because the steps weren't chained. Completed in a follow-up commit. Lesson recorded in AGENTS.md |
+| 11 | 2026-12-02 | Stage 7: Slither triage (no actionable issue). Template F14, F15 and Strings cleanup. Gas measured, T2 open. 40/40 tests. Page \"Security and quality checks\" collapsible |

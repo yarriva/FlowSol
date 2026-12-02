@@ -1,5 +1,5 @@
 {
-  "cycle": 10,
+  "cycle": 11,
   "current_stage": 7,
   "stages": [
     {
@@ -108,9 +108,17 @@
       "n": 7,
       "name": "Code quality, reliability and security",
       "status": "in progress",
-      "cycles": 0,
-      "outputs": [],
-      "conclusions": []
+      "cycles": 1,
+      "outputs": [
+        "Static analysis (Slither) of both contracts, every hit triaged",
+        "Next version hardened: ownership can't be renounced, and milestone closing records real sales",
+        "Gas measured: transfers in the next version cost about 3.8 times more, so an optimization is planned",
+        "40 automated tests passing"
+      ],
+      "conclusions": [
+        "No actionable high or medium security issue in Flow.Sol's own code.",
+        "The holder ranking that makes the safeguard work has a real cost for trading. It will be optimized before this stage closes."
+      ]
     },
     {
       "n": 8,

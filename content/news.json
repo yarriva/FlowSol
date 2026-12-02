@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-11",
+      "time": "2026-12-02T08:55:10Z",
+      "title": "Cycle 11: security scan finds no actionable issues; next version hardened",
+      "description": "Stage 7 started with a static security analysis (Slither) of both the live contract and the next template version. Every flagged item was reviewed: all are false positives in library or helper code, or intentional rounding, so there is no actionable high or medium issue in Flow.Sol's own code. The next version was hardened: the owner can no longer abandon the contract, and closing a milestone now records how many tokens were really sold. Measurement also found a cost: in the next version, a token transfer to a new holder takes about 3.8 times more gas than today, because of the holder ranking behind the safeguard. An optimization is next. 40 tests pass.",
+      "link": "https://yarriva.github.io/FlowSol/#details"
+    },
+    {
       "guid": "flowsol-cycle-10",
       "time": "2026-12-02T08:52:58Z",
       "title": "Cycle 10: what happens when a creator goes silent, recorded on a test chain",

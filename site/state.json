@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 10,
+  "cycle": 11,
   "current_stage": 7,
-  "updated_at": "2026-12-02T08:52:58Z",
-  "latest_news_guid": "flowsol-cycle-10",
+  "updated_at": "2026-12-02T08:55:10Z",
+  "latest_news_guid": "flowsol-cycle-11",
   "stages": [
     {
       "n": 1,
@@ -45,7 +45,7 @@
       "n": 7,
       "name": "Code quality, reliability and security",
       "status": "in progress",
-      "cycles": 0
+      "cycles": 1
     },
     {
       "n": 8,

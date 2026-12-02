@@ -20,6 +20,10 @@ pragma solidity ^0.8.29;
 //   F16 purchases require the project to be Active
 //   F5  the rounding refund uses call() instead of transfer()
 //   F18 only one milestone can be Active at a time
+// Quality and security (Stage 7):
+//   F15 renounceOwnership() is disabled: abandoning the contract would freeze every milestone
+//   F14 MilestoneStatusChanged and MilestoneClosed events make every milestone transition traceable
+//       getOwnerStatus() uses OpenZeppelin Strings instead of a custom uint2str
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
@@ -77,6 +81,8 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
     event OwnershipTransferredToInvestor(address newOwner);
     event FundsReleased(uint256 milestoneIndex, uint256 amount); // v0.2 (F1)
     event FundsWithdrawn(address to, uint256 amount);            // v0.2 (F1)
+    event MilestoneStatusChanged(uint256 milestoneIndex, MilestoneStatus newStatus); // v0.2 (F14)
+    event MilestoneClosed(uint256 milestoneIndex, uint256 tokensSold, uint256 tokensUnsold); // v0.2 (F14)
 
     // --------------------- Enums & Structs ---------------------
     enum ProjectStatus { Active, Inactive, Completed, Archived }
@@ -256,6 +262,7 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         uint256 remainingTokens = milestone.tokensAllocated - milestone.tokensPurchased;
 
         _transfer(address(this), msg.sender, remainingTokens);
+        emit MilestoneClosed(milestoneIndex, milestone.tokensPurchased, remainingTokens); // v0.2 (F14): real sales, before the counter is filled
         milestone.status = MilestoneStatus.Completed;
         milestone.tokensPurchased = milestone.tokensAllocated;
 
@@ -279,6 +286,11 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
     function getMilestoneFunds(uint256 milestoneIndex) public view returns (uint256) { return milestoneFunds[milestoneIndex]; } // v0.2
     function getReleasedFunds() public view returns (uint256) { return releasedFunds; }                                       // v0.2
     function getUnallocatedTokens() public view returns (uint256) { return INITIAL_SUPPLY - allocatedTokens; }                // v0.2
+
+    // v0.2 (F15): ownership can't be renounced, because an ownerless contract freezes every milestone and its funds.
+    function renounceOwnership() public view override onlyOwner {
+        revert("Renouncing ownership is disabled");
+    }
 
     // v0.2 (F12): close the project lifecycle. Requires that no milestone is active.
     function setProjectStatus(ProjectStatus newStatus) public onlyOwner {
@@ -305,27 +317,11 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         } else {
             // v0.2 (F13): count down to the real threshold and never underflow.
             uint256 timeUntilTokenDistribution = timeSinceLastActivity >= INACTIVITY_THRESHOLD ? 0 : INACTIVITY_THRESHOLD - timeSinceLastActivity;
-            return string(abi.encodePacked("No activity for over 3 months. Remaining time until token distribution: ", uint2str(timeUntilTokenDistribution), " seconds."));
+            return string(abi.encodePacked("No activity for over 3 months. Remaining time until token distribution: ", Strings.toString(timeUntilTokenDistribution), " seconds."));
         }
     }
 
-    function uint2str(uint256 _i) internal pure returns (string memory) {
-        if (_i == 0) return "0";
-        uint256 j = _i;
-        uint256 length;
-        while (j != 0) {
-            length++;
-            j /= 10;
-        }
-        bytes memory bstr = new bytes(length);
-        uint256 k = length;
-        while (_i != 0) {
-            k--;
-            bstr[k] = bytes1(uint8(48 + (_i % 10)));
-            _i /= 10;
-        }
-        return string(bstr);
-    }
+    // v0.2: uint2str removed, replaced by OpenZeppelin Strings.toString.
 
     // Get Functions
     function getInitialSupply() public pure returns (uint256) {
@@ -373,6 +369,7 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         uint256 active = getActiveMilestone(); // v0.2 (F18): one active milestone at a time
         require(newStatus != MilestoneStatus.Active || active == milestoneCount || active == milestoneIndex, "Another milestone is active");
         milestone.status = newStatus;
+        emit MilestoneStatusChanged(milestoneIndex, newStatus); // v0.2 (F14)
     }
 
     function getMilestone(uint256 index) public view returns (
@@ -406,6 +403,7 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         uint256 active = getActiveMilestone(); // v0.2 (F18): one active milestone at a time
         require(newStatus != MilestoneStatus.Active || active == milestoneCount || active == milestoneIndex, "Another milestone is active");
         milestone.status = newStatus;
+        emit MilestoneStatusChanged(milestoneIndex, newStatus); // v0.2 (F14)
     }
 
     function getInactivityThreshold() public pure returns (uint256) {
