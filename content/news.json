@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-13",
+      "time": "2026-12-02T09:03:27Z",
+      "title": "Cycle 13: plain-language guides for creators and supporters",
+      "description": "Stage 8 started with two visual guides on the product site. The creator guide walks through six steps, from planning the first milestone to completing the project, with a settings table in plain words, a purchase-size check, a launch checklist and current practice networks in place of the retired ones. The supporter guide shows how to read a milestone card, get a wallet, back a step, follow progress and use the safeguard, and states the risks plainly. Both link to the simulator.",
+      "link": "https://yarriva.github.io/FlowSol/guide-creators.html"
+    },
+    {
       "guid": "flowsol-cycle-12",
       "time": "2026-12-02T09:01:41Z",
       "title": "Cycle 12: safeguard cost cut almost in half; security checks now run on every change",

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supporter guide · Flow.Sol</title>
+  <meta name="description" content="How to back a Flow.Sol project, read a milestone, and understand the risks, in plain language.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · A guide to the product as it stands. It doesn't sell tokens or move real money.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./">Flow<span>.Sol</span></a><nav aria-label="Guides"><a href="./">Product</a><a href="guide-creators.html">Creator guide</a><a href="./#try">Try it</a></nav></div></header>
+
+  <main id="main">
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <p class="kicker">🙋 Supporter guide</p>
+        <h1>Back a project <span class="accent">you can follow.</span></h1>
+        <p class="lead">What to check before you put money in, how to do it, and what can go wrong, in five short steps.</p>
+        <p><a class="btn" href="./#try">Try it in the simulator first</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <ol class="guide-steps">
+          <li>
+            <div class="gs-icon" aria-hidden="true">🔎</div>
+            <div>
+              <h2>Read the open milestone</h2>
+              <p>Every project shows its milestones publicly. Look at the one that's open now.</p>
+              <figure class="ms-card" aria-label="Example milestone card">
+                <div class="ms-top"><span class="ms-name">Song 2 · Recording</span><span class="ms-chip open">Open now</span></div>
+                <div class="bar"><i style="width:40%"></i></div>
+                <dl class="ms-dl">
+                  <div><dt>What it delivers</dt><dd>A recorded second song</dd></div>
+                  <div><dt>Tokens offered</dt><dd>1,000</dd></div>
+                  <div><dt>Sold so far</dt><dd>400 (40%)</dd></div>
+                  <div><dt>Price</dt><dd>1.10 per token</dd></div>
+                </dl>
+                <figcaption class="fine">Illustration. Real values come from the contract.</figcaption>
+              </figure>
+              <details class="more"><summary>Reading the numbers correctly</summary>
+                <ul>
+                  <li><strong>"Sold" on a closed milestone</strong> shows the full amount in today's contract, even if not everything was sold, because unsold tokens are counted as sold when the creator closes it. The next version records the real sales figure when a milestone closes.</li>
+                  <li><strong>Only one milestone should be open.</strong> If you see more than one, today's contract sends your purchase to the earliest one.</li>
+                  <li>Live values can be read on the source site's live panel or on a block explorer such as Polygonscan.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">👛</div>
+            <div>
+              <h2>Get a wallet</h2>
+              <p>You need a crypto wallet, for example MetaMask, with some of the network's coin (POL on Polygon). Download a wallet only from its official website.</p>
+              <p class="tip">💡 Write your recovery phrase down and keep it somewhere safe and offline. It's the only way back into your wallet.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🤝</div>
+            <div>
+              <h2>Back the step</h2>
+              <p>Buy directly from the contract at the milestone's fixed price, or on an exchange at the market price. Tokens arrive in your wallet right away.</p>
+              <details class="more"><summary>Good to know before you buy</summary>
+                <ul>
+                  <li>Everything you send is turned into tokens. There's no refund of "extra", only tiny rounding leftovers.</li>
+                  <li>One purchase is capped (in the live project at 50 coins, about 18 tokens).</li>
+                  <li>Exchange prices move with supply and demand, and can differ from the milestone price.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">📈</div>
+            <div>
+              <h2>Follow progress</h2>
+              <p>Every purchase and every closed milestone is public. Check whether the creator delivers what each milestone promised before you back the next one.</p>
+              <p class="tip">💡 Closing a milestone is the creator's own decision. Look for evidence of the work itself, such as a demo, a release or a report, not only the "closed" status.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🛟</div>
+            <div>
+              <h2>If the creator goes silent</h2>
+              <div class="mini-flow" aria-label="Safeguard">
+                <span>180 days of silence</span><span>Any supporter presses "hand over"</span><span>Control goes to the largest holder</span><span>Buying pauses until the new owner restarts</span>
+              </div>
+              <p>That's how the next version works. The new owner then decides when the open milestone is done, and receives that milestone's money.</p>
+              <p class="warn-box bad">⛔ <strong>In today's live contract supporters can't trigger this.</strong> Only the silent creator's own action could.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2 class="center">The risks, plainly</h2>
+        <div class="risk-grid">
+          <div class="risk high"><h3>Money can't reach the creator today</h3><p>In the live contract, money raised stays locked in the contract. The fix is in the next version, which is still in testing.</p></div>
+          <div class="risk"><h3>"Done" isn't proof</h3><p>The creator decides when a milestone is complete. Nothing on the blockchain proves delivery.</p></div>
+          <div class="risk"><h3>Tokens aren't a promise of value</h3><p>A token's market price can fall to zero. This isn't financial advice or an offer.</p></div>
+        </div>
+        <p class="center"><a href="./#risks">See every known limitation</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · Product in development. Nothing here is financial advice or an offer of tokens.</p></div></footer>
+</body>
+</html>

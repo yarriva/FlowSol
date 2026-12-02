@@ -15,7 +15,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
 | 7 | Code quality, reliability, security | done (gaps) | 2 |
-| 8 | Documentation, guides, illustrations | not started | 0 |
+| 8 | Documentation, guides, illustrations | in progress | 1 |
 | 9 | Full project lifecycle simulation | not started | 0 |
 | 10 | Polish the whole, close gaps | not started | 0 |
 
@@ -89,6 +89,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 ## Stage 8: Documentation, guides, illustrations
 - **Tasks:** Rewrite the source-site guide steps 1–6 into maintained docs. Replace deprecated networks (F8). Diagrams.
 - **Completion criteria:** A new user can go from zero to a test-network deployment using the docs alone.
+- **Progress (cycle 13):** Two visual guides in plain language published on the site: `web/guide-creators.html` (6 steps: plan, set up with a plain settings table, practice with current test networks, launch checklist, run milestones, complete) and `web/guide-supporters.html` (5 steps: read a milestone with an example card, wallet, buy, follow, safeguard, plus plain risks). Linked from the product page. Remaining: a step-by-step deployment walkthrough on a current test network for non-developers (needs tool screenshots, which the agent environment can't produce for Remix or MetaMask), and illustrations of the money flow.
 
 ## Stage 9: Lifecycle simulation
 - **Tasks:** A scripted simulation of a full project (at least 3 milestones, as the original guide recommends) on a local chain: define, activate, buy, close, add, repeat, complete. Publish the trace as an interactive or visual walkthrough.

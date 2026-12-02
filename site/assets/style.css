@@ -181,3 +181,32 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted)
 }
 .sim-panel[hidden] { display: none; }
 .wt-title { margin: 16px 0 8px; }
+
+/* Guides */
+.guide-hero { padding-bottom: 32px; }
+.kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 0 auto; max-width: 860px; display: grid; gap: 22px; }
+.guide-steps > li { counter-increment: g; display: grid; grid-template-columns: 64px 1fr; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.gs-icon { font-size: 2rem; width: 56px; height: 56px; display: grid; place-items: center; background: var(--band); border-radius: 14px; position: relative; }
+.gs-icon::after { content: counter(g); position: absolute; top: -8px; right: -8px; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 800; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.guide-steps h2 { font-size: 1.35rem; }
+.checklist { background: var(--band); border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+.checklist ul { margin: 6px 0 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
+.checklist li::before { content: "☐ "; color: var(--accent); }
+.tip { background: #eef4ff; border-radius: 10px; padding: 10px 14px; font-size: .95rem; }
+.warn-box { background: #fff6e8; border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 14px; font-size: .95rem; }
+.warn-box.bad { background: #fff0f0; border-left-color: var(--bad); }
+.mini-flow { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.mini-flow span { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: .88rem; font-weight: 600; }
+.mini-flow span:not(:last-child)::after { content: " →"; color: var(--muted); }
+table.plain { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 6px 0; }
+table.plain th, table.plain td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.plain th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.ms-card { margin: 12px 0; border: 2px solid var(--accent); border-radius: 14px; padding: 14px 16px; max-width: 460px; }
+.ms-chip.open { background: var(--accent); color: #fff; }
+.ms-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 8px 0 0; }
+.ms-dl div { display: flex; flex-direction: column; }
+.ms-dl dt { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.ms-dl dd { margin: 0; font-weight: 600; }
+.center-block { text-align: center; }
+@media (max-width: 640px) { .guide-steps > li { grid-template-columns: 1fr; } .ms-dl { grid-template-columns: 1fr; } }

@@ -136,6 +136,10 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - **T2 resolved (accepted cost):** packed unsorted ranking. Transfer to a new holder 107,759 gas (was 196,986). Purchase 159,804 (less than 0.1.68). Randomized takeover test passes. A rejected first attempt measured 404,140.
 - Slither gate in CI (template, medium+): 0 results. Coverage of template v0.2: 87.7% statements, 67.8% branches. Suite 41 of 41.
 
+## Stage 8, cycle 13
+- Guides published on the site (`guide-creators.html`, `guide-supporters.html`). F8 addressed in the guide: it names current test networks (Polygon Amoy, Ethereum Sepolia) and tells readers to confirm them in official docs. 🔬 That Goerli and Mumbai are retired comes from general knowledge and was not verified from this environment (no network access to those projects' sites).
+- Limit: real tool screenshots (Remix, MetaMask) can't be produced here (no browser extension or wallet). The guides use illustrations instead.
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

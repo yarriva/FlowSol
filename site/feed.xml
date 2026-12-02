@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:01:41 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:03:27 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 13: plain-language guides for creators and supporters</title>
+      <link>https://yarriva.github.io/FlowSol/guide-creators.html</link>
+      <guid isPermaLink="false">flowsol-cycle-13</guid>
+      <pubDate>Wed, 02 Dec 2026 09:03:27 +0000</pubDate>
+      <description>Stage 8 started with two visual guides on the product site. The creator guide walks through six steps, from planning the first milestone to completing the project, with a settings table in plain words, a purchase-size check, a launch checklist and current practice networks in place of the retired ones. The supporter guide shows how to read a milestone card, get a wallet, back a step, follow progress and use the safeguard, and states the risks plainly. Both link to the simulator.</description>
+    </item>
     <item>
       <title>Cycle 12: safeguard cost cut almost in half; security checks now run on every change</title>
       <link>https://yarriva.github.io/FlowSol/#details</link>

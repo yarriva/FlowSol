@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator guide · Flow.Sol</title>
+  <meta name="description" content="How to fund your project with Flow.Sol, step by step, in plain language.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · A guide to the product as it stands. It doesn't sell tokens or move real money.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./">Flow<span>.Sol</span></a><nav aria-label="Guides"><a href="./">Product</a><a href="guide-supporters.html">Supporter guide</a><a href="./#try">Try it</a></nav></div></header>
+
+  <main id="main">
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <p class="kicker">🛠️ Creator guide</p>
+        <h1>Fund your project <span class="accent">step by step.</span></h1>
+        <p class="lead">Six steps from idea to a completed project. Each one says what you do, what you'll need, and what to watch out for.</p>
+        <p><a class="btn" href="./#try" >Try it in the simulator first</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <ol class="guide-steps">
+          <li>
+            <div class="gs-icon" aria-hidden="true">🗺️</div>
+            <div>
+              <h2>Plan your first milestone</h2>
+              <p>Pick one meaningful piece of work, like a prototype, a first song or a pilot. Write down what "done" means, so supporters can check it.</p>
+              <div class="checklist"><strong>Write down</strong><ul><li>A short title</li><li>What you'll deliver</li><li>How someone can see it's delivered</li><li>How many tokens it offers, and at what price</li></ul></div>
+              <p class="tip">💡 The original guide recommends finishing the first milestone <em>before</em> you sell it. You show the work, and supporters back what already exists.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">⚙️</div>
+            <div>
+              <h2>Set up your contract</h2>
+              <p>The contract has a few settings at the top: your token's name, the total number of tokens, the first milestone and its price. You choose them once, and the total can never grow later.</p>
+              <details class="more"><summary>The settings, in plain words</summary>
+                <table class="plain">
+                  <thead><tr><th>Setting</th><th>What it means</th><th>Live example</th></tr></thead>
+                  <tbody>
+                    <tr><td>Token name and symbol</td><td>Your project's own token</td><td>FlowSol, FLW</td></tr>
+                    <tr><td>Total supply</td><td>All the tokens your project will ever have</td><td>360,000</td></tr>
+                    <tr><td>First milestone tokens</td><td>How many tokens the first step offers</td><td>90,000 (25%)</td></tr>
+                    <tr><td>First milestone price</td><td>Price of one token, in the network's coin</td><td>2.72 POL</td></tr>
+                    <tr><td>Minimum price</td><td>The floor for any future milestone</td><td>0.85 POL</td></tr>
+                    <tr><td>Purchase limit</td><td>The most coins one purchase can send</td><td>50</td></tr>
+                    <tr><td>Commitment text</td><td>A public promise supporters can read on-chain</td><td>Transparency until version 1.0.0</td></tr>
+                  </tbody>
+                </table>
+                <p class="fine">Technical names and the exact conversion to on-chain values are in the <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/ENTREPRENEUR_JOURNEY.md">configuration table</a>.</p>
+              </details>
+              <p class="warn-box">⚠️ <strong>Check your purchase size.</strong> One purchase can send at most the purchase limit. With a limit of 50 and a price of 2.72, that's about 18 tokens per purchase. Make sure a normal supporter's purchase fits.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🧪</div>
+            <div>
+              <h2>Practice before you go live</h2>
+              <p>Run your whole project on a practice network first: buy, close a milestone, open the next, complete. Practice coins are free, so mistakes cost nothing.</p>
+              <details class="more"><summary>How to practice</summary>
+                <ul>
+                  <li><strong>On your computer:</strong> the project's automated walkthrough plays a full lifecycle on a local test chain (<code>npm run walkthrough</code> in the <code>testing</code> folder).</li>
+                  <li><strong>On a public test network:</strong> use a current test network of the chain you plan to use, for example Polygon Amoy or Ethereum Sepolia. Test networks change over time, so check your wallet's and the chain's official documentation for the current one. The original guide's Goerli and Mumbai have been retired.</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🚀</div>
+            <div>
+              <h2>Launch</h2>
+              <p>Deploy the contract from the wallet you'll use to manage the project. That wallet becomes the owner. After launch the contract can't be changed.</p>
+              <div class="checklist"><strong>Before you press deploy</strong><ul><li>The practice run worked end to end</li><li>Your milestones together don't exceed the total supply</li><li>You're using your long-term wallet, with its recovery phrase kept safe</li><li>You'll keep only one milestone open at a time</li></ul></div>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🔁</div>
+            <div>
+              <h2>Run your milestones</h2>
+              <div class="mini-flow" aria-label="Milestone cycle">
+                <span>Open a milestone</span><span>Supporters back it</span><span>Deliver the work</span><span>Close it</span><span>Collect its money</span>
+              </div>
+              <p>When the work is done, close the milestone. Unsold tokens of that milestone come to you, and in the next version its money is released for you to withdraw. Then open the next milestone with its own goal and price.</p>
+              <p class="warn-box bad">⛔ <strong>Today's live contract (0.1.68) can't pay out the money raised.</strong> It stays locked in the contract. Withdrawal per milestone is part of the next version, which is in testing.</p>
+              <p class="tip">💡 Stay active. If you're silent for 180 days, the next version lets supporters hand control to the largest holder.</p>
+            </div>
+          </li>
+          <li>
+            <div class="gs-icon" aria-hidden="true">🏁</div>
+            <div>
+              <h2>Complete the project</h2>
+              <p>After the last milestone is closed, mark the project Completed. From then on no milestone can be reopened. Version 1.0.0 is the traditional label for a completed project.</p>
+              <p class="fine">Marking a project completed is part of the next version. The live contract has no way to do it.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap center-block">
+        <h2>Ready to see it move?</h2>
+        <p class="sub center">Play a full round as the creator, and switch between today's contract and the next version.</p>
+        <p class="center"><a class="btn" href="./#try">Open the simulator</a> <a class="btn ghost" href="guide-supporters.html">Read the supporter guide</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · Product in development. Nothing here is financial advice or an offer of tokens.</p></div></footer>
+</body>
+</html>
