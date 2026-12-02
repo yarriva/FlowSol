@@ -19,11 +19,13 @@ This is an infrastructure experiment only. It is not the product.
 
 ## Run protocol (used by the scheduled runs)
 
+0. Read `AGENTS.md` and the canonical project docs it lists, which are the current instructions and state.
 1. `git pull --ff-only origin main`
 2. `python3 infra/update_site.py --note "<what this run did>" --source scheduled`
 3. Commit `site/` and push to `main`.
 4. Wait for the "Publish site to GitHub Pages" workflow run for that commit to succeed.
 5. Fetch `state.json` and `feed.xml` from the live site and confirm the new run number appears.
+6. Append the outcome to the run log in `docs/project/STATE.md`. Record new blockers in `docs/project/BLOCKERS.md`. Commit and push.
 
 ## Preservation rules
 

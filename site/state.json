@@ -1,6 +1,13 @@
 {
-  "run": 0,
+  "run": 1,
   "entries": [
+    {
+      "run": 1,
+      "time": "2026-12-02T07:51:26Z",
+      "title": "Flow.Sol infrastructure run #1",
+      "note": "Canonical project docs added (AGENTS.md, docs/project/*). Page now lists owner actions and links to project docs.",
+      "source": "agent"
+    },
     {
       "run": 0,
       "time": "2026-12-02T07:47:36Z",
@@ -9,5 +16,5 @@
       "source": "setup"
     }
   ],
-  "updated_at": "2026-12-02T07:47:36Z"
+  "updated_at": "2026-12-02T07:51:26Z"
 }

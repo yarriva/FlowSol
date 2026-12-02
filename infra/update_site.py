@@ -31,6 +31,23 @@ BASE_URL = "https://yarriva.github.io/FlowSol/"
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 STATE = SITE / "state.json"
+BLOCKERS = ROOT / "docs" / "project" / "BLOCKERS.md"
+REPO_BLOB = "https://github.com/yarriva/FlowSol/blob/main/"
+OWNER_HEADING = "## דורש פעולת בעלים"
+
+
+def owner_actions() -> list[str]:
+    """Bullet lines under OWNER_HEADING in docs/project/BLOCKERS.md (first line of each bullet)."""
+    if not BLOCKERS.exists():
+        return []
+    items, inside = [], False
+    for line in BLOCKERS.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            inside = line.strip() == OWNER_HEADING
+            continue
+        if inside and line.startswith("- "):
+            items.append(line[2:].strip())
+    return items
 
 
 def now_utc() -> dt.datetime:
@@ -83,6 +100,23 @@ def render_html(state: dict) -> str:
         f'{html.escape(e["source"])}<br>{html.escape(e["note"])}</li>'
         for e in state["entries"]
     )
+    actions = owner_actions()
+    owner = (
+        "\n".join(f"      <li>{html.escape(a)}</li>" for a in actions)
+        if actions
+        else "      <li>אין כרגע פעולות שממתינות לבעלים.</li>"
+    )
+    docs = " · ".join(
+        f'<a href="{REPO_BLOB}{path}">{name}</a>'
+        for name, path in [
+            ("AGENTS", "AGENTS.md"),
+            ("מנדט", "docs/project/MANDATE.md"),
+            ("מצב", "docs/project/STATE.md"),
+            ("חסמים", "docs/project/BLOCKERS.md"),
+            ("החלטות", "docs/project/DECISIONS.md"),
+            ("ממצאים", "docs/project/FINDINGS.md"),
+        ]
+    )
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -109,6 +143,12 @@ def render_html(state: dict) -> str:
     <dt>מצב (JSON)</dt><dd><a href="{BASE_URL}state.json">{BASE_URL}state.json</a></dd>
     <dt>מאגר</dt><dd><a href="https://github.com/yarriva/FlowSol">github.com/yarriva/FlowSol</a></dd>
   </dl>
+  <h2>דורש פעולת בעלים</h2>
+  <ul id="owner-actions">
+{owner}
+  </ul>
+  <h2>מסמכי פרויקט קנוניים</h2>
+  <p id="project-docs">{docs}</p>
   <h2>היסטוריית הרצות</h2>
   <ol reversed>
 {rows}
