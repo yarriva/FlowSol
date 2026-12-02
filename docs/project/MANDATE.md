@@ -118,6 +118,13 @@ The product page is not an engineering document. It must be intuitive, inviting,
 6. **Product experience, not documentation reading.**
 These principles apply to every stage that touches the page or user-facing material (Stages 3, 5, 6, 8, 9, 10). Cycles continue. Nothing restarts.
 
+## 13. Experience concepts (owner directive, 2026-12-02)
+- **Stop polishing the current design.** The current page (experience v2) is preserved unchanged as the baseline.
+- Create **three substantially different alternatives** for the product experience. They must differ in the **interaction concept**, not only in colors and styling.
+- **One of them puts the visitor in the shoes of a creator or a supporter**, so they understand Flow.Sol by experiencing it rather than reading explanations.
+- Aim for a product with a **distinctive visual identity**, not a technology documentation site.
+- Present the alternatives for the owner's choice. Engineering development continues in parallel.
+
 ---
 
 ## History: superseded instructions (kept for the record)

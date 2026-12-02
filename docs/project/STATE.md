@@ -14,6 +14,9 @@
 - Permanent development task: hourly, fresh session per run, environment `flowsol`. The prompt is fixed (MANDATE §9). ID `trig_01VdRCKmJ1yizTBSTjnJebr6`, minute 21 of every hour UTC (D16).
 - Experiment tasks are disabled (D15).
 
+## Design freeze (D21)
+Do **not** change the visual design or layout of `web/index.html` or the guides. Concepts A, B and C are being built in `web/concepts/` by the fast chain and await the owner's choice (D22). Content corrections for factual accuracy are still allowed.
+
 ## Next actions (in order)
 1. **Continuity check (hourly run at 09:21 UTC):** the scheduled session should get the repository, acquire the lock with holder `scheduled:<session id>`, do the next action below, publish and verify. If you are that session, record the result here and close or update B3 in BLOCKERS.
 2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
