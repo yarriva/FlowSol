@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 8 (documentation, guides, illustrations, non-technical first). Stage 3 reopened for experience v2 (MANDATE §12), v2 published in cycle 9. Stages 1, 2, 4 and 5 done (2 and 5 with recorded gaps).
-**Last cycle:** 20 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 21 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,8 +19,7 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **Stage 10 (cycle 2 of max 5):** build proposal P4 from `docs/product/WHOLE_REVIEW.md`: a new page `web/tool-amounts.html` (plain numbers → exact Remix values, with a purchase-cap check), linked from `guide-deploy.html` step 7. Add a unit test that its conversion matches `ethers.parseEther`. Existing designs unchanged.
-3. **Stage 10 (cycle 3):** plain-language pass on all pages (WHOLE_REVIEW §3), wording only.
+2. **Stage 10 (cycle 3 of max 5):** plain-language pass on all pages (WHOLE_REVIEW §3), wording only: add one-line explanations of wallet, network, token, gas, deploy, milestone and contract where each first appears. Then close Stage 10 with the gaps accepted or assigned, and start the post-Stage-10 loop (MANDATE §4): revisit the stages with gaps.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -46,3 +45,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 18 | 2026-12-02 | Hourly. Stage 8 closed: `guide-deploy.html` (no-coding practice deployment), its steps verified by a test, 42/42. Quota report had no rate-limit field this cycle, so there was no overage indicator to check |
 | 19 | 2026-12-02 | Hourly. Stage 9 closed: lifecycle simulation (3 milestones, 12 supporters, 61 tx, invariants after every step, 3 seeds in CI), summary on the page. 45/45 |
 | 20 | 2026-12-02 | Hourly. Stage 10 started: WHOLE_REVIEW.md (gaps G1–G11, proposals P1–P4). Template branch coverage 82.2%, functions 100%. 49/49 |
+| 21 | 2026-12-02 | Hourly. Stage 10: amount helper P4 (`tool-amounts.html`), exact conversion tested (52/52), linked from the deploy guide. G4 resolved |

@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 12:35:30 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 13:34:40 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 21: no more counting eighteen zeros</title>
+      <link>https://yarriva.github.io/FlowSol/tool-amounts.html</link>
+      <guid isPermaLink="false">flowsol-cycle-21</guid>
+      <pubDate>Wed, 02 Dec 2026 13:34:40 +0000</pubDate>
+      <description>Creators no longer need to work out 18-decimal numbers by hand. A new amount helper turns plain entries like "30,000 tokens at 3.264" into the exact values to paste into Remix, with copy buttons, and checks the plan as you type: how many tokens one purchase can buy under the cap, how many purchases it takes to sell out, and whether the price is above the template's minimum. Its conversion is exact, it's checked against a standard library by an automated test, and it reproduces the example in the original contract's own comments. The practice deployment guide links to it.</description>
+    </item>
     <item>
       <title>Cycle 20: the whole-product review begins</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/WHOLE_REVIEW.md</link>

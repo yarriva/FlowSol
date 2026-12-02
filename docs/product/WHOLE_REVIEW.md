@@ -19,7 +19,7 @@ Started in cycle 20 (2026-12-02). This review checks the whole product against M
 | G1 | Funds rule: the owner can withdraw immediately after closing, and closing isn't proof of delivery | 5, 6 | **Disclosed, owner-review item** | Smallest change that delivers the vision (D19). Alternatives such as a waiting period or supporter objections add complexity and need an owner decision |
 | G2 | After a takeover, the new owner controls the open milestone's funds (T1) | 6 | Disclosed | Follows from the original takeover rule |
 | G3 | 50-coin purchase cap makes sell-out slow (F17, simulation) | 5, 9 | Documented as a configuration choice | Template constant. The pre-flight checklist covers it |
-| G4 | 18-decimal inputs in Remix | 5, 8 | **Open** | Needs a helper. See proposal P4 |
+| G4 | 18-decimal inputs in Remix | 5, 8 | **Resolved (cycle 21)** | `web/tool-amounts.html` (P4) converts plain numbers exactly and checks the purchase cap and price floor. Conversion tested against `ethers.parseEther` |
 | G5 | Transfer gas about 2.1× (T2) | 7 | Accepted cost | Price of a safeguard that follows transfers |
 | G6 | No live on-chain data (B4) | 3 | Blocked locally | No RPC host in the environment. Adding one needs owner approval |
 | G7 | Lab page not mirrored (L1) | — | Lab assistant | Outside this project's authority |
@@ -40,6 +40,6 @@ These go beyond the current alternatives (v2, A, B, C). Each is a proposal for t
 - **P4 · A plain-number helper.** A small page tool: type "1,000 tokens at 2.50 each" and get the exact values to paste into Remix, with a check against the purchase cap. It removes the hardest step in the creator's journey (G4) without changing any contract. *Smallest of the four. Can be built as a new page without touching the frozen designs.*
 
 ## 5. Next steps in Stage 10
-1. Build P4 as a new page `web/tool-amounts.html` and link it from the practice deployment guide (allowed: a new page, with existing designs unchanged).
+1. ~~Build P4~~ Done in cycle 21: `web/tool-amounts.html`, linked from `guide-deploy.html`.
 2. Plain-language pass (§3).
 3. Close Stage 10 with the remaining gaps accepted or assigned, then return to the stages that still have gaps (MANDATE §4).

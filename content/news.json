@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-21",
+      "time": "2026-12-02T13:34:40Z",
+      "title": "Cycle 21: no more counting eighteen zeros",
+      "description": "Creators no longer need to work out 18-decimal numbers by hand. A new amount helper turns plain entries like \"30,000 tokens at 3.264\" into the exact values to paste into Remix, with copy buttons, and checks the plan as you type: how many tokens one purchase can buy under the cap, how many purchases it takes to sell out, and whether the price is above the template's minimum. Its conversion is exact, it's checked against a standard library by an automated test, and it reproduces the example in the original contract's own comments. The practice deployment guide links to it.",
+      "link": "https://yarriva.github.io/FlowSol/tool-amounts.html"
+    },
+    {
       "guid": "flowsol-cycle-20",
       "time": "2026-12-02T12:35:30Z",
       "title": "Cycle 20: the whole-product review begins",

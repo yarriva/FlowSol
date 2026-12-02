@@ -148,6 +148,9 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - Lifecycle simulation (seed 42): 61 transactions, 22 invariant checks, all held. Raised per milestone: 506.999999999999999986, 288.99999999999999999, 363.0 coins. Withdrawn by the creator: 1158.999999999999999976. The difference from whole-coin payments is rounding dust returned to buyers (F21). Seeds 1, 42 and 2026 pass in CI. Suite **45 of 45**.
 - Observation: under the 50-coin cap, 50 random purchases sold only a small share of each milestone's allocation (about 1,159 coins in total against 90,000 + 30,000 + 60,000 FLW offered). This illustrates F17: realistic sell-out needs either many more transactions or a different cap or price configuration.
 
+## Stage 10, cycle 21
+- Amount helper: `toUnits("30000")` = `30000000000000000000000` and `toUnits("3.264")` = `3264000000000000000`, identical to the `addMilestone` example in `contracts/flow.sol`'s comment. For that milestone, the helper's cap check reports at most 15.32 tokens per purchase and at least 1,959 purchases to sell out (F17, made visible to creators).
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

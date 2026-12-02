@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amount helper · Flow.Sol</title>
+  <meta name="description" content="Type plain numbers and get the exact values to paste into Remix for a Flow.Sol milestone, with a purchase-size check.">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .tool { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px; margin-top: 18px; }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-weight: 650; }
+    .field input { font: 600 18px/1.2 system-ui, sans-serif; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; min-height: 48px; }
+    .field small { color: var(--muted); }
+    .out { display: grid; gap: 10px; }
+    .val { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; }
+    .val b { display: block; font-size: .85rem; color: var(--muted); font-weight: 650; }
+    .val code { display: block; font-size: .95rem; margin: 6px 0 8px; overflow-wrap: anywhere; background: var(--band); padding: 8px 10px; }
+    .copy { font: 600 14px system-ui, sans-serif; border: 1.5px solid var(--accent); color: var(--accent); background: #fff; border-radius: 99px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+    .err { color: var(--bad); font-weight: 650; min-height: 1.4em; }
+    @media (max-width: 860px) { .tool { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · A helper for practice networks. It doesn't connect to any wallet or contract.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="./">Flow<span>.Sol</span></a><nav aria-label="Guides"><a href="./">Product</a><a href="guide-deploy.html">Practice deployment</a><a href="guide-creators.html">Creator guide</a></nav></div></header>
+
+  <main id="main">
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <p class="kicker">🔢 Amount helper</p>
+        <h1>Type plain numbers. <span class="accent">Paste exact values.</span></h1>
+        <p class="lead">The contract counts in tiny units: one token is written as 1 followed by 18 zeros. Type your milestone in normal numbers, and copy what Remix needs.</p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap tool">
+        <form id="f" novalidate>
+          <div class="field"><label for="tokens">Tokens in this milestone</label><input id="tokens" inputmode="decimal" value="30000"><small>For example 30000</small></div>
+          <div class="field"><label for="price">Price of one token, in the network's coin</label><input id="price" inputmode="decimal" value="3.264"><small>The template's minimum is 0.85</small></div>
+          <div class="field"><label for="cap">Most coins one purchase may send</label><input id="cap" inputmode="decimal" value="50"><small>The template's setting (MAX_ETH_PER_TX) is 50</small></div>
+          <div class="field"><label for="buy">A test purchase, in coins</label><input id="buy" inputmode="decimal" value="3"><small>What you put in Remix's “Value” box before pressing buy</small></div>
+          <p class="err" id="err" aria-live="polite"></p>
+        </form>
+        <div class="out" aria-live="polite">
+          <div class="val"><b>addMilestone · tokensAllocated</b><code id="o-tokens"></code><button class="copy" data-for="o-tokens" type="button">Copy</button></div>
+          <div class="val"><b>addMilestone · price</b><code id="o-price"></code><button class="copy" data-for="o-price" type="button">Copy</button></div>
+          <div class="val"><b>Value for a test purchase</b><code id="o-buy"></code><button class="copy" data-for="o-buy" type="button">Copy</button><small class="fine">Select “wei” next to the Value box in Remix.</small></div>
+          <div class="val" id="check"></div>
+        </div>
+      </div>
+      <div class="wrap"><p class="fine">The conversion uses exact decimal arithmetic, and it's checked against the ethers library by an automated test. Practice networks only.</p></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · Nothing here is financial advice or an offer of tokens.</p></div></footer>
+  <script src="assets/amounts.js"></script>
+  <script>
+  {
+    const A = window.FlowAmounts, $ = (id) => document.getElementById(id);
+    const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
+    function run() {
+      $("err").textContent = "";
+      try {
+        const t = A.toUnits($("tokens").value), p = A.toUnits($("price").value), b = A.toUnits($("buy").value);
+        $("o-tokens").textContent = t; $("o-price").textContent = p; $("o-buy").textContent = b;
+        const maxTok = A.maxTokensPerPurchase($("cap").value, $("price").value);
+        const perBuy = Number(A.fromUnits(maxTok));
+        const total = Number($("tokens").value.replace(/,/g, ""));
+        const buys = perBuy > 0 ? Math.ceil(total / perBuy) : Infinity;
+        const floorOk = BigInt(p) >= BigInt(A.toUnits("0.85"));
+        $("check").innerHTML = `<b>Checks</b><ul>
+          <li>One purchase can buy at most <strong>${fmt(perBuy)}</strong> tokens.</li>
+          <li>Selling out this milestone needs at least <strong>${buys.toLocaleString("en-US")}</strong> purchases.${buys > 500 ? " That's a lot. Consider a higher cap or fewer tokens in this milestone." : ""}</li>
+          <li>${floorOk ? "The price is above the template's 0.85 minimum." : "<strong>The price is below the template's 0.85 minimum, so addMilestone will refuse it.</strong>"}</li></ul>`;
+      } catch (e) { $("err").textContent = e.message; }
+    }
+    $("f").addEventListener("input", run); $("f").addEventListener("submit", (e) => e.preventDefault());
+    document.querySelectorAll(".copy").forEach((btn) => btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($(btn.dataset.for).textContent); btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1200); }
+      catch { btn.textContent = "Select and copy"; }
+    }));
+    run();
+  }
+  </script>
+</body>
+</html>
