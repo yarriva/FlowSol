@@ -1,6 +1,6 @@
 {
   "product": "Flow.Sol",
-  "cycle": 16,
+  "cycle": 17,
   "current_stage": 8,
   "updated_at": "2026-12-02T09:14:09Z",
   "latest_news_guid": "flowsol-cycle-16",
@@ -20,7 +20,7 @@
     {
       "n": 3,
       "name": "End-to-end product page",
-      "status": "awaiting approval",
+      "status": "done (gaps)",
       "cycles": 4
     },
     {

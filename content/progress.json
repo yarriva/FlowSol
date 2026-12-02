@@ -1,5 +1,5 @@
 {
-  "cycle": 16,
+  "cycle": 17,
   "current_stage": 8,
   "stages": [
     {
@@ -40,7 +40,7 @@
     {
       "n": 3,
       "name": "End-to-end product page",
-      "status": "awaiting approval",
+      "status": "done (gaps)",
       "cycles": 4,
       "outputs": [
         "Three alternative experience concepts for review: an interactive story where you play the creator or the supporter, a scroll journey along a trail, and a planning workbench",
@@ -49,7 +49,7 @@
         "Earlier: FAQ, lab audit archive, accessibility and mobile pass"
       ],
       "conclusions": [
-        "The current page stays as the baseline. The owner chooses the direction for the product experience among three concepts that differ in how people interact, not only in looks."
+        "The current page and three alternative concepts are all kept. Development continues while the owner considers a direction, and new directions can be proposed in the final review."
       ]
     },
     {

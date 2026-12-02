@@ -125,6 +125,11 @@ These principles apply to every stage that touches the page or user-facing mater
 - Aim for a product with a **distinctive visual identity**, not a technology documentation site.
 - Present the alternatives for the owner's choice. Engineering development continues in parallel.
 
+## 14. Operating cadence and experience direction (owner directive, 2026-12-02)
+- Continue autonomous Flow.Sol cycles **once per hour**. **The fast chain is stopped.** Its mechanism (AGENTS.md "Fast chain", `infra/cycle_lock.py`, D18) is kept for future use and is reactivated only by an owner instruction.
+- The owner has **not yet chosen** an experience direction. **Keep all alternatives** (experience v2 at `/`, concepts A, B and C at `/concepts/`). Do **not** wait for the choice to continue development.
+- When the roadmap reaches the **whole-product review** (Stage 10, or the post-Stage-10 review), new accessibility and experience directions may be proposed, including ones different from the current alternatives.
+
 ---
 
 ## History: superseded instructions (kept for the record)

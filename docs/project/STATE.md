@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** 8 (documentation, guides, illustrations, non-technical first). Stage 3 reopened for experience v2 (MANDATE §12), v2 published in cycle 9. Stages 1, 2, 4 and 5 done (2 and 5 with recorded gaps).
-**Last cycle:** 16 (2026-12-02). Cycle 15 recorded the design-freeze directive. The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 17 (2026-12-02). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -14,11 +14,11 @@
 - Permanent development task: hourly, fresh session per run, environment `flowsol`. The prompt is fixed (MANDATE §9). ID `trig_01VdRCKmJ1yizTBSTjnJebr6`, minute 21 of every hour UTC (D16).
 - Experiment tasks are disabled (D15).
 
-## Design freeze (D21)
-Do **not** change the visual design or layout of `web/index.html` or the guides. Concepts A, B and C are published at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) and await the owner's choice (D22). Don't change them either, except to fix factual errors. Content corrections for factual accuracy are still allowed.
+## Design freeze (D21, D22, MANDATE §14)
+All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concepts/`. The owner hasn't chosen, and development doesn't wait. Do **not** restyle `web/index.html`, the guides or the concepts. Concepts A, B and C are published at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) and await the owner's choice (D22). Don't change them either, except to fix factual errors. Content corrections for factual accuracy are still allowed.
 
 ## Next actions (in order)
-1. **Continuity check (hourly run at 09:21 UTC):** the scheduled session should get the repository, acquire the lock with holder `scheduled:<session id>`, do the next action below, publish and verify. If you are that session, record the result here and close or update B3 in BLOCKERS.
+1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Stage 3:** done except a review pass after Stage 4 results (cycle 1 of max 5 used).
 3. **Stage 8 (cycle 3 of max 5):** a "first test deployment" guide for non-developers (`web/guide-deploy.html`): Remix on a current test network, in text with annotated diagrams (no real screenshots are possible here), linked from the creator guide's step 3.
 4. **Stage 9 (lifecycle simulation):** extend the interactive simulator with a third milestone outcome (an over-sized milestone rejected), and link each simulator rule to the test that proves it.
@@ -43,3 +43,4 @@ Do **not** change the visual design or layout of `web/index.html` or the guides.
 | 14 | 2026-12-02 | Stage 8: money-flow SVG (today vs. next version) on the page and in the creator guide. Fast chain paused for the hourly continuity test |
 | 15 | 2026-12-02 | Owner directive recorded: design freeze, three experience concepts (MANDATE §13, D21, D22) |
 | 16 | 2026-12-02 | Concepts A (story), B (trail) and C (workbench) published under /concepts/ with a comparison page. Baseline v2 unchanged |
+| 17 | 2026-12-02 | Owner directive: hourly only, fast chain paused (D23), keep all experience alternatives and don't wait (MANDATE §14). B3 confirmed: the fresh-session hourly run had no repository. Hourly task moved into the persistent session (D24) |

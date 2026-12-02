@@ -3,10 +3,10 @@
 Agents maintain this file. The product page automatically shows the "Requires owner action" section: each line in it starts with `- `, and only that first line is shown.
 
 ## Requires owner action
-- D22: Choose the product experience concept. The three alternatives will be at /concepts/ on the product site.
 - D3: Branch protection and the App's admin permission on FlowSol are owner-only decisions (agents may not change permissions).
 
 ## Pending on other parties (non-blocking)
+- D22: The owner may choose an experience direction (v2 at /, concepts at /concepts/). Development doesn't wait for it.
 - L1: The lab page https://yarriva.github.io/yarriva_labs/projects/flow-sol/ does not yet mirror `site/`. Syncing is the lab assistant's responsibility. Links in `site/` are absolute to https://yarriva.github.io/FlowSol/.
 - B2: The lab management documents will be provided as a copy (MANDATE §2). Until then, `docs/org/LAB_GUIDELINES.md` is the provisional source.
 - A1: Lab media assets for Flow.Sol will be provided later (MANDATE §7). Until then they are linked at their lab URLs.
@@ -19,6 +19,8 @@ Agents maintain this file. The product page automatically shows the "Requires ow
 ### B1: GitHub Pages not enabled. ✅ Resolved 2026-12-02
 The owner enabled Pages with source GitHub Actions. Re-running workflows via the API works (verified).
 
-### B3: Tools available to scheduled sessions
+### B3: Tools available to scheduled sessions. ✅ Confirmed and worked around (D24)
+- **Result 2026-12-02 09:21 UTC:** the fresh-session scheduled run had no repository (empty `/home/user`) and an invalid `GH_TOKEN`, so it did nothing. Workaround: the hourly task fires into the persistent session that holds the repository.
+- **Residual risk:** if that session is archived or can't resume, the hourly cycles stop. Recovery: attach `yarriva/FlowSol` to a routine in the claude.ai UI (owner), or start a new session with the repository selected and recreate the task from it.
 - **Evidence:** Creating a scheduled task returned "this trigger stores no MCP connectors". Unknown whether a session started by it receives the repository checkout automatically and the repository tools.
 - **Check:** The first scheduled development cycle verifies continuity: repository available, cycle lock acquired, publish verified. Record the result in STATE.

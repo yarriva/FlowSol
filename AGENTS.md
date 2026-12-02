@@ -31,8 +31,8 @@ A cycle is one meaningful unit of development work. It is not a counter update.
 9. **Verify:** the GitHub Actions run for the commit succeeds. `https://yarriva.github.io/FlowSol/`, `/feed.xml` and `/state.json` return 200 and show the new cycle. Check `https://yarriva.github.io/yarriva_labs/projects/flow-sol/` too: if it does not reflect `site/`, keep blocker L1 open and move on.
 10. **Report** to the owner in Hebrew: what was done, what was published (links), the next cycle, and blockers that need the owner.
 
-## Fast chain (owner-approved acceleration, DECISIONS D18)
-An interactive cloud session may run cycles back to back instead of waiting for the hourly task:
+## Fast chain (owner-approved acceleration, DECISIONS D18) · **PAUSED since 2026-12-02 (D23)**
+The mechanism is kept for future use. Don't run it unless the owner reactivates it in MANDATE. While it's active, an interactive cloud session may run cycles back to back instead of waiting for the hourly task:
 - Every cycle in the chain follows the full procedure above, including its own lock acquire and release, publish and verification.
 - Start the next cycle immediately when useful work is available. Add no artificial delay.
 - If the lock is held by the hourly task (exit 3 or 4), wait for it to finish and do not start in parallel.

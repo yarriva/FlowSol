@@ -10,7 +10,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 |---|---|---|---|
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
 | 2 | Capability map | done (gaps) | 1 |
-| 3 | End-to-end product page | awaiting approval (concept choice D22) | 4 |
+| 3 | End-to-end product page | done (gaps): v2 live, concepts A to C kept, direction open (D22) | 4 |
 | 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
@@ -29,7 +29,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | 6 Investor flow | The simulator's supporter role covers buying, where the money is, and the safeguard. Today's contract and the next version can be compared side by side |
 | 8 Docs and guides | Guides are written for non-technical readers, with visuals first |
 | 9 Simulation | The full lifecycle is explorable interactively, not only as a trace |
-| 10 Polish | A five-second test and a plain-language review of the whole page |
+| 10 Polish | A five-second test and a plain-language review of the whole page. New experience directions may be proposed here, beyond the current alternatives (MANDATE §14) |
 
 ## Stage 1: Study
 - **Goal:** Understand the vision, the need, the mechanics and the state of the sources.
