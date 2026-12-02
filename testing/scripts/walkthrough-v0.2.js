@@ -68,10 +68,43 @@ async function main() {
   await flow.setProjectStatus(2);
   log(n++, "Entrepreneur", "Mark the project Completed", `Status: ${(await flow.getProjectStatus()).split(".")[0]}. No milestone can be reopened.`);
 
-  const out = { generated_by: "testing/scripts/walkthrough-v0.2.js", template: await flow.getVersion(), network: "local hardhat (fictional)", steps };
+  const scenarioA = { title: "A creator delivers two milestones and completes the project", steps };
+  const scenarioB = await silentCreator(owner, supporters, F);
+  const out = { generated_by: "testing/scripts/walkthrough-v0.2.js", template: await flow.getVersion(), network: "local hardhat (fictional)", scenarios: [scenarioA, scenarioB] };
   const dest = path.join(__dirname, "..", "..", "content", "walkthrough-v0.2.json");
   fs.writeFileSync(dest, JSON.stringify(out, null, 2) + "\n");
   console.log(`\ntrace written to content/walkthrough-v0.2.json`);
+}
+
+// Scenario B: the creator goes silent. Supporters use the safeguard.
+async function silentCreator(owner, s, F) {
+  const steps = [];
+  const log = (step, actor, action, result) => {
+    steps.push({ step, actor, action, result });
+    console.log(`B${String(step).padStart(2)}. [${actor}] ${action}\n    → ${result}`);
+  };
+  const flow = await F.deploy(owner.address);
+  let n = 1;
+  await flow.connect(s[0]).buyCurrentOpenMilestoneTokens({ value: E("27.2") });
+  await flow.connect(s[1]).buyCurrentOpenMilestoneTokens({ value: E("40.8") });
+  log(n++, "Supporters", "Supporter 1 backs Milestone 0 with 27.2 coins, Supporter 2 with 40.8", `They hold ${f(await flow.balanceOf(s[0].address))} and ${f(await flow.balanceOf(s[1].address))} FLW. ${f(await flow.getMilestoneFunds(0))} coins are locked for Milestone 0.`);
+  await flow.connect(s[1]).transfer(s[2].address, E(15));
+  log(n++, "Supporter 2", "Sells all 15 FLW to Supporter 3", "The holder ranking follows the transfer: Supporter 3 now holds the most.");
+  try { await flow.connect(s[0]).triggerInactivityTakeover(); } catch (e) {
+    log(n++, "Supporter 1", "Tries to hand over control while the creator is still active", "Refused: the creator isn't inactive.");
+  }
+  await time(181);
+  log(n++, "Creator", "Goes silent for 181 days", "The 180-day inactivity threshold has passed.");
+  await flow.connect(s[0]).triggerInactivityTakeover();
+  const newOwner = await flow.owner();
+  log(n++, "Supporter 1", "Presses “hand over” (anyone may)", `Control moves to ${newOwner === s[2].address ? "Supporter 3, the largest current holder" : newOwner}. The project is paused.`);
+  try { await flow.connect(s[3]).buyCurrentOpenMilestoneTokens({ value: E("2.72") }); } catch (e) {
+    log(n++, "Supporter 4", "Tries to buy while the project is paused", "Refused: no purchases unless the project is Active.");
+  }
+  log(n++, "Anyone", "Checks the money", `${f(await flow.getMilestoneFunds(0))} coins are still locked for Milestone 0. Nothing was released, because the silent creator never closed it.`);
+  await flow.connect(s[2]).updateOwnerLastActivity();
+  log(n++, "Supporter 3 (new owner)", "Restarts the project", `Status: ${(await flow.getProjectStatus()).split(".")[0]}. The new owner now decides when Milestone 0 is done, and would receive its funds when closing it.`);
+  return { title: "The creator goes silent, and supporters use the safeguard", steps };
 }
 
 async function time(days) { await ethers.provider.send("evm_increaseTime", [days * DAY]); await ethers.provider.send("evm_mine", []); }

@@ -18,3 +18,4 @@ Status per step: **today** (deployed 0.1.68) and **target** (template v0.2 plus 
 - Closing a milestone is still the owner's decision. Nothing on-chain proves delivery. Supporters rely on published evidence and on the owner's track record (lab Stage 2: version-scoped buyer evidence).
 - The owner can withdraw a closed milestone's funds immediately.
 - `renounceOwnership` remains available (F15). Under review in Stage 7.
+- After a takeover, the new owner (the largest holder) decides when the open milestone is done and receives its locked funds (T1). Supporters should know who the largest holders are.

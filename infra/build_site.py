@@ -89,12 +89,17 @@ def render_walkthrough() -> str:
     if not p.exists():
         return "<li>Walkthrough not generated yet.</li>"
     w = json.loads(p.read_text(encoding="utf-8"))
-    return "".join(
-        f'<li><span class="wt-actor">{html.escape(s["actor"])}</span>'
-        f'<span class="wt-action">{html.escape(s["action"])}</span>'
-        f'<span class="wt-result">{html.escape(s["result"])}</span></li>'
-        for s in w["steps"]
-    )
+    scenarios = w.get("scenarios") or [{"title": "Lifecycle", "steps": w.get("steps", [])}]
+    out = []
+    for sc in scenarios:
+        items = "".join(
+            f'<li><span class="wt-actor">{html.escape(s["actor"])}</span>'
+            f'<span class="wt-action">{html.escape(s["action"])}</span>'
+            f'<span class="wt-result">{html.escape(s["result"])}</span></li>'
+            for s in sc["steps"]
+        )
+        out.append(f'<h4 class="wt-title">{html.escape(sc["title"])}</h4><ol class="walkthrough">{items}</ol>')
+    return "".join(out)
 
 
 def render_rss(news: dict, updated: dt.datetime) -> str:

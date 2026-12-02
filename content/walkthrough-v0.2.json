@@ -2,78 +2,136 @@
   "generated_by": "testing/scripts/walkthrough-v0.2.js",
   "template": "0.2.0",
   "network": "local hardhat (fictional)",
-  "steps": [
+  "scenarios": [
     {
-      "step": 1,
-      "actor": "Entrepreneur",
-      "action": "Deploy the contract with the template constants (360,000 FLW, Milestone 0 'Contract Launch': 90,000 FLW at 2.72)",
-      "result": "Version 0.2.0. All 360,000 FLW are held by the contract. Milestone 0 is open."
+      "title": "A creator delivers two milestones and completes the project",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Entrepreneur",
+          "action": "Deploy the contract with the template constants (360,000 FLW, Milestone 0 'Contract Launch': 90,000 FLW at 2.72)",
+          "result": "Version 0.2.0. All 360,000 FLW are held by the contract. Milestone 0 is open."
+        },
+        {
+          "step": 2,
+          "actor": "Supporter 1",
+          "action": "Buy Milestone 0 tokens for 27.2 coins",
+          "result": "Receives 10 FLW. Milestone 0 has raised 27.2 coins, held in the contract."
+        },
+        {
+          "step": 3,
+          "actor": "Supporter 2",
+          "action": "Buy Milestone 0 tokens for 13.6 coins",
+          "result": "Receives 5 FLW. Milestone 0 has raised 40.8 coins, held in the contract."
+        },
+        {
+          "step": 4,
+          "actor": "Supporter 3",
+          "action": "Buy Milestone 0 tokens for 40.8 coins",
+          "result": "Receives 15 FLW. Milestone 0 has raised 81.6 coins, held in the contract."
+        },
+        {
+          "step": 5,
+          "actor": "Anyone",
+          "action": "Check what the entrepreneur can withdraw while Milestone 0 is open",
+          "result": "Released funds: 0 coins. Nothing is withdrawable yet."
+        },
+        {
+          "step": 6,
+          "actor": "Entrepreneur",
+          "action": "Work delivered. Close Milestone 0",
+          "result": "30 FLW were sold. The 89,970 unsold FLW move to the entrepreneur. 81.6 coins are released."
+        },
+        {
+          "step": 7,
+          "actor": "Entrepreneur",
+          "action": "Withdraw the released funds",
+          "result": "Receives 81.6 coins. Contract balance is now 0."
+        },
+        {
+          "step": 8,
+          "actor": "Entrepreneur",
+          "action": "Publish and open Milestone 1: 30,000 FLW at 3.264",
+          "result": "Unallocated supply left: 240,000 FLW."
+        },
+        {
+          "step": 9,
+          "actor": "Entrepreneur",
+          "action": "Try to publish a 300,000 FLW milestone",
+          "result": "Rejected: allocation exceeds the remaining supply."
+        },
+        {
+          "step": 10,
+          "actor": "Supporter 4",
+          "action": "Buy Milestone 1 tokens for 32.64 coins",
+          "result": "Receives 10 FLW. Milestone 1 holds 32.64 coins."
+        },
+        {
+          "step": 11,
+          "actor": "Entrepreneur",
+          "action": "Close Milestone 1 and withdraw",
+          "result": "Milestone 1's 32.64 coins are paid out. Contract balance: 0."
+        },
+        {
+          "step": 12,
+          "actor": "Entrepreneur",
+          "action": "Mark the project Completed",
+          "result": "Status: Completed. No milestone can be reopened."
+        }
+      ]
     },
     {
-      "step": 2,
-      "actor": "Supporter 1",
-      "action": "Buy Milestone 0 tokens for 27.2 coins",
-      "result": "Receives 10 FLW. Milestone 0 has raised 27.2 coins, held in the contract."
-    },
-    {
-      "step": 3,
-      "actor": "Supporter 2",
-      "action": "Buy Milestone 0 tokens for 13.6 coins",
-      "result": "Receives 5 FLW. Milestone 0 has raised 40.8 coins, held in the contract."
-    },
-    {
-      "step": 4,
-      "actor": "Supporter 3",
-      "action": "Buy Milestone 0 tokens for 40.8 coins",
-      "result": "Receives 15 FLW. Milestone 0 has raised 81.6 coins, held in the contract."
-    },
-    {
-      "step": 5,
-      "actor": "Anyone",
-      "action": "Check what the entrepreneur can withdraw while Milestone 0 is open",
-      "result": "Released funds: 0 coins. Nothing is withdrawable yet."
-    },
-    {
-      "step": 6,
-      "actor": "Entrepreneur",
-      "action": "Work delivered. Close Milestone 0",
-      "result": "30 FLW were sold. The 89,970 unsold FLW move to the entrepreneur. 81.6 coins are released."
-    },
-    {
-      "step": 7,
-      "actor": "Entrepreneur",
-      "action": "Withdraw the released funds",
-      "result": "Receives 81.6 coins. Contract balance is now 0."
-    },
-    {
-      "step": 8,
-      "actor": "Entrepreneur",
-      "action": "Publish and open Milestone 1: 30,000 FLW at 3.264",
-      "result": "Unallocated supply left: 240,000 FLW."
-    },
-    {
-      "step": 9,
-      "actor": "Entrepreneur",
-      "action": "Try to publish a 300,000 FLW milestone",
-      "result": "Rejected: allocation exceeds the remaining supply."
-    },
-    {
-      "step": 10,
-      "actor": "Supporter 4",
-      "action": "Buy Milestone 1 tokens for 32.64 coins",
-      "result": "Receives 10 FLW. Milestone 1 holds 32.64 coins."
-    },
-    {
-      "step": 11,
-      "actor": "Entrepreneur",
-      "action": "Close Milestone 1 and withdraw",
-      "result": "Milestone 1's 32.64 coins are paid out. Contract balance: 0."
-    },
-    {
-      "step": 12,
-      "actor": "Entrepreneur",
-      "action": "Mark the project Completed",
-      "result": "Status: Completed. No milestone can be reopened."
+      "title": "The creator goes silent, and supporters use the safeguard",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Supporters",
+          "action": "Supporter 1 backs Milestone 0 with 27.2 coins, Supporter 2 with 40.8",
+          "result": "They hold 10 and 15 FLW. 68 coins are locked for Milestone 0."
+        },
+        {
+          "step": 2,
+          "actor": "Supporter 2",
+          "action": "Sells all 15 FLW to Supporter 3",
+          "result": "The holder ranking follows the transfer: Supporter 3 now holds the most."
+        },
+        {
+          "step": 3,
+          "actor": "Supporter 1",
+          "action": "Tries to hand over control while the creator is still active",
+          "result": "Refused: the creator isn't inactive."
+        },
+        {
+          "step": 4,
+          "actor": "Creator",
+          "action": "Goes silent for 181 days",
+          "result": "The 180-day inactivity threshold has passed."
+        },
+        {
+          "step": 5,
+          "actor": "Supporter 1",
+          "action": "Presses “hand over” (anyone may)",
+          "result": "Control moves to Supporter 3, the largest current holder. The project is paused."
+        },
+        {
+          "step": 6,
+          "actor": "Supporter 4",
+          "action": "Tries to buy while the project is paused",
+          "result": "Refused: no purchases unless the project is Active."
+        },
+        {
+          "step": 7,
+          "actor": "Anyone",
+          "action": "Checks the money",
+          "result": "68 coins are still locked for Milestone 0. Nothing was released, because the silent creator never closed it."
+        },
+        {
+          "step": 8,
+          "actor": "Supporter 3 (new owner)",
+          "action": "Restarts the project",
+          "result": "Status: Active. The new owner now decides when Milestone 0 is done, and would receive its funds when closing it."
+        }
+      ]
     }
   ]
 }
