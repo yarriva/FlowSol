@@ -1,36 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Flow.Sol · Infrastructure updates</title>
+    <title>Flow.Sol · Development updates</title>
     <link>https://yarriva.github.io/FlowSol/</link>
-    <description>Update feed of the Flow.Sol infrastructure experiment</description>
+    <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:13:36 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:21:24 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Cycle 1: Stage 1 study complete, product page v1 published</title>
+      <link>https://yarriva.github.io/FlowSol/#development</link>
+      <guid isPermaLink="false">flowsol-cycle-1</guid>
+      <pubDate>Wed, 02 Dec 2026 08:21:24 +0000</pubDate>
+      <description>Development started under the new mandate. Stage 1 studied the source site, the repository, the deployed FlowToken 0.1.68 contract and the lab page. Key findings: the contract has no function that releases purchase proceeds to the entrepreneur, and the 180-day inactivity takeover can't be triggered by investors. The first complete product page frame is live, with how it works, the entrepreneur and investor journeys, known limitations and the development stages. Stage 1 conclusions are awaiting owner approval.</description>
+    </item>
+    <item>
       <title>Flow.Sol infrastructure run #3</title>
-      <link>https://yarriva.github.io/FlowSol/#run-3</link>
+      <link>https://yarriva.github.io/FlowSol/</link>
       <guid isPermaLink="false">flowsol-infra-run-3</guid>
       <pubDate>Wed, 02 Dec 2026 08:13:36 +0000</pubDate>
       <description>Language policy applied: project documents, status page and RSS are now English-only.</description>
     </item>
     <item>
       <title>Flow.Sol infrastructure run #2</title>
-      <link>https://yarriva.github.io/FlowSol/#run-2</link>
+      <link>https://yarriva.github.io/FlowSol/</link>
       <guid isPermaLink="false">flowsol-infra-run-2</guid>
       <pubDate>Wed, 02 Dec 2026 07:59:01 +0000</pubDate>
       <description>GitHub Pages enabled by owner; live page, RSS and state verified. Lab page integration pending (lab assistant).</description>
     </item>
     <item>
       <title>Flow.Sol infrastructure run #1</title>
-      <link>https://yarriva.github.io/FlowSol/#run-1</link>
+      <link>https://yarriva.github.io/FlowSol/</link>
       <guid isPermaLink="false">flowsol-infra-run-1</guid>
       <pubDate>Wed, 02 Dec 2026 07:51:26 +0000</pubDate>
       <description>Canonical project docs added (AGENTS.md, docs/project/*). Page now lists owner actions and links to project docs.</description>
     </item>
     <item>
       <title>Flow.Sol infrastructure run #0</title>
-      <link>https://yarriva.github.io/FlowSol/#run-0</link>
+      <link>https://yarriva.github.io/FlowSol/</link>
       <guid isPermaLink="false">flowsol-infra-run-0</guid>
       <pubDate>Wed, 02 Dec 2026 07:47:36 +0000</pubDate>
       <description>Infrastructure created: GitHub Pages workflow, status page, RSS feed and state file.</description>

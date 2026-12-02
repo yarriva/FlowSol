@@ -1,0 +1,7 @@
+{
+  "active": false,
+  "cycle": 1,
+  "started_at": "2026-12-02T08:25:00Z",
+  "finished_at": "2026-12-02T08:21:49Z",
+  "note": "Overlap guard for development cycles. See AGENTS.md, cycle procedure step 2."
+}

@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "guid": "flowsol-cycle-1",
+      "time": "2026-12-02T08:21:24Z",
+      "title": "Cycle 1: Stage 1 study complete, product page v1 published",
+      "description": "Development started under the new mandate. Stage 1 studied the source site, the repository, the deployed FlowToken 0.1.68 contract and the lab page. Key findings: the contract has no function that releases purchase proceeds to the entrepreneur, and the 180-day inactivity takeover can't be triggered by investors. The first complete product page frame is live, with how it works, the entrepreneur and investor journeys, known limitations and the development stages. Stage 1 conclusions are awaiting owner approval.",
+      "link": "https://yarriva.github.io/FlowSol/#development"
+    },
+    {
+      "guid": "flowsol-infra-run-3",
+      "time": "2026-12-02T08:13:36Z",
+      "title": "Flow.Sol infrastructure run #3",
+      "description": "Language policy applied: project documents, status page and RSS are now English-only.",
+      "link": "https://yarriva.github.io/FlowSol/"
+    },
+    {
+      "guid": "flowsol-infra-run-2",
+      "time": "2026-12-02T07:59:01Z",
+      "title": "Flow.Sol infrastructure run #2",
+      "description": "GitHub Pages enabled by owner; live page, RSS and state verified. Lab page integration pending (lab assistant).",
+      "link": "https://yarriva.github.io/FlowSol/"
+    },
+    {
+      "guid": "flowsol-infra-run-1",
+      "time": "2026-12-02T07:51:26Z",
+      "title": "Flow.Sol infrastructure run #1",
+      "description": "Canonical project docs added (AGENTS.md, docs/project/*). Page now lists owner actions and links to project docs.",
+      "link": "https://yarriva.github.io/FlowSol/"
+    },
+    {
+      "guid": "flowsol-infra-run-0",
+      "time": "2026-12-02T07:47:36Z",
+      "title": "Flow.Sol infrastructure run #0",
+      "description": "Infrastructure created: GitHub Pages workflow, status page, RSS feed and state file.",
+      "link": "https://yarriva.github.io/FlowSol/"
+    }
+  ]
+}

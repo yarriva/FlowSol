@@ -1,0 +1,84 @@
+# Roadmap
+
+The development stages come from MANDATE §3. They do **not** replace Flow.Sol's original milestones (see the bottom of this file).
+Rules: at most 5 substantial consecutive cycles per stage, then advance. Temporary gaps are allowed and are listed per stage. After Stage 10, review the whole and return to stages with gaps.
+The machine-readable mirror shown on the product page is `content/progress.json`. Keep the two consistent.
+
+Status values: `not started` · `in progress` · `awaiting approval` · `done (gaps)` · `done`
+
+| # | Stage | Status | Cycles |
+|---|---|---|---|
+| 1 | Study: project, vision, need, sources | awaiting approval | 1 |
+| 2 | Capability map | in progress (started in cycle 1, reversible work) | 0 |
+| 3 | End-to-end product page | in progress (frame v1 published in cycle 1) | 0 |
+| 4 | Review of existing functionality | not started | 0 |
+| 5 | Entrepreneur flow: polish and accessibility | not started | 0 |
+| 6 | Investor flow: polish and accessibility | not started | 0 |
+| 7 | Code quality, reliability, security | not started | 0 |
+| 8 | Documentation, guides, illustrations | not started | 0 |
+| 9 | Full project lifecycle simulation | not started | 0 |
+| 10 | Polish the whole, close gaps | not started | 0 |
+
+---
+
+## Stage 1: Study
+- **Goal:** Understand the vision, the need, the mechanics and the state of the sources.
+- **Tasks:** Read the source site, the repository, the contract, deployment data, Git history and the lab page. Record the vision, need, mechanics, deployment facts and gaps.
+- **Outputs:** `FINDINGS.md` §S1 (S1.1–S1.7). Stage 1 conclusions on the product page.
+- **Completion criteria:** Every primary source was read or recorded as inaccessible. Vision and need are stated with quotes. Contract mechanics are mapped. Gaps are listed with impact. Conclusions are submitted for owner approval on the website.
+- **Status:** Done in cycle 1, **awaiting owner approval** (DECISIONS D10).
+- **Gaps:** Live on-chain state was not read (no RPC host in the environment, BLOCKERS B4). Lab management documents are not yet available (B2). Lab media assets were not downloaded.
+
+## Stage 2: Capability map
+- **Goal:** One map of all existing capabilities (contract functions, guides, site features, tooling) and how they relate, per role.
+- **Tasks:** Classify every contract function by role (anyone, owner, internal) and lifecycle step. Map site and guide features to those functions. Map dependencies (wallet, Remix, DEX, RPC). Mark each capability: works / partial / missing against the vision.
+- **Outputs:** `docs/product/CAPABILITIES.md`. A "Capabilities" section on the product page that reflects it.
+- **Completion criteria:** Every public and external function and every guide step appears exactly once with role, step and status. Gaps link to FINDINGS.
+- **Started:** The product page v1 contains a first role-based capability summary (cycle 1).
+
+## Stage 3: End-to-end product page
+- **Goal:** A professional product page that makes it clear at once what Flow.Sol is, the problem, how it works, the capabilities, and the entrepreneur and investor journeys. Includes the lab "in development" notice and collapsible stage sections.
+- **Tasks:** Complete the frame (done in v1), then fill gaps: lifecycle diagram, role journeys, honest limitations, live-deployment facts, FAQ, links to guides. Accessibility (semantic HTML, contrast, keyboard, mobile).
+- **Outputs:** `web/index.html`, `web/assets/*`, built into `site/`.
+- **Completion criteria:** All five questions of MANDATE §5 are answered above the fold or within one scroll. Stage sections show number, cycles, outputs and conclusions. No raw work log. Passes a basic accessibility check. Live URL verified.
+
+## Stage 4: Review of existing functionality
+- **Goal:** Verify the behavior of 0.1.68 against the vision, by tests rather than by reading only.
+- **Tasks:** Set up a local toolchain (no mainnet). Compile the unchanged 0.1.68 source. Write behavior tests for every function. Confirm or refute F1–F6.
+- **Outputs:** A test suite for the deployed version (`test/`). A findings update.
+- **Completion criteria:** Every public function is covered. F1–F6 are each confirmed or refuted by a test.
+
+## Stage 5: Entrepreneur flow
+- **Goal:** An entrepreneur can define, deploy (test networks only for us), manage and close milestones without wei arithmetic or Remix expertise.
+- **Tasks:** Define the entrepreneur journey. Remove friction (F10). Template configuration guide. Address F1 in the template (funds release) as a proposal for a new template version, without touching the deployed contract.
+- **Outputs:** Entrepreneur guide. Template improvements on a branch-free path in `main` (new versioned file, the original preserved).
+- **Completion criteria:** Each journey step has a documented, tested way to do it.
+
+## Stage 6: Investor flow
+- **Goal:** An investor can understand a project, check milestone terms and evidence, buy, and track holdings simply and safely.
+- **Tasks:** Define the investor journey. Clear unit display (POL and FLW, not wei). Risk disclosure (F1–F4). Address F2 and F3 in the template.
+- **Outputs:** Investor guide. Read-only project view design.
+- **Completion criteria:** Each journey step has a documented, tested way to do it, with risks disclosed.
+
+## Stage 7: Code quality, reliability, security
+- **Tasks:** Test coverage for the template. Static analysis. Fix F5 and F6. Consistent OpenZeppelin version. Review against common vulnerability classes.
+- **Completion criteria:** All tests pass in CI. No high-severity analysis findings remain open.
+
+## Stage 8: Documentation, guides, illustrations
+- **Tasks:** Rewrite the source-site guide steps 1–6 into maintained docs. Replace deprecated networks (F8). Diagrams.
+- **Completion criteria:** A new user can go from zero to a test-network deployment using the docs alone.
+
+## Stage 9: Lifecycle simulation
+- **Tasks:** A scripted simulation of a full project (at least 3 milestones, as the original guide recommends) on a local chain: define, activate, buy, close, add, repeat, complete. Publish the trace as an interactive or visual walkthrough.
+- **Completion criteria:** The simulation runs in CI and its output is shown on the product page.
+
+## Stage 10: Polish and gap closure
+- **Tasks:** Review the whole against MANDATE §1. Close or explicitly accept the remaining gaps.
+
+---
+
+## Flow.Sol original milestones (not replaced by the stages above)
+From the deployed contract and source site:
+- **Milestone 0, "Contract Launch"** (constructor): 90,000 FLW at 2.72 POL. "Establishing the foundational process, developing the smart contract to support milestone-based funding, writing a comprehensive user guide covering deployment, usage, and governance, executing initial marketing efforts to attract early adopters, and designing the first version of the project's logo and branding elements."
+- **Example milestone #2 in the source code comment** (`addMilestone` usage): 30,000 FLW, "Making token purchasing more accessible": purchasing via third-party intermediaries by credit card, a guide for it, refining the project page guide. 🔬 The lab observation (29,999 FLW remaining in the unfinished milestone) suggests a 30,000 FLW milestone is live. Not verified on-chain.
+- Versioning convention (source site): 0.1.0 at the first milestone deliverable, 1.0.0 at project completion, patch versions within a milestone. The guide recommends at least three milestones before 1.0.0.

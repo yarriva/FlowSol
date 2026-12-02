@@ -1,45 +1,111 @@
-# Mandate and requirements
+# Mandate: Flow.Sol development and autonomous operation
 
-These instructions were received from the CEO and remain in force until replaced. Every change to them is recorded in `DECISIONS.md`.
+**Issued:** 2026-12-02 by the CEO (received in Hebrew, recorded here in English).
+**Effect:** This mandate supersedes earlier instructions that conflict with it. It is the explicit authorization to start product development immediately.
+Organization-level rules: `docs/org/LAB_GUIDELINES.md`.
 
-## Current phase
-**Infrastructure experiment only.** Do not start product development until an explicit instruction is received and recorded here.
+## 1. Project goal
+Bring the existing Flow.Sol to maximal maturity, quality, reliability, simplicity and accessibility.
+The goal is to complete and polish the existing product, not to invent a new one. Do not add capabilities that are not necessary to realize the original vision.
 
-## Scope and permissions
+## 2. Knowledge sources
+Learn the project in depth from its original sources:
+- Source site: https://yarriva.com/Projects/FlowSol/
+- Project repository: https://github.com/yarriva/FlowSol
+- Lab project page: https://yarriva.github.io/yarriva_labs/projects/flow-sol/
+- The code, contracts, documentation, guides, development history and existing assets.
+
+The source site and the project repository are the primary sources for the vision and the functionality.
+The lab's general management documents are in `yarriva/yarriva_labs`. A copy will be provided later. Do not request broader permissions, and do not delay work waiting for them.
+
+## 3. Development stages
+1. Study the project, vision, need and sources.
+2. Map all existing capabilities and how they relate.
+3. Build a complete end-to-end product page.
+4. Review the existing functionality.
+5. Polish and make the entrepreneur's usage process accessible.
+6. Polish and make the investor's usage process accessible.
+7. Code quality, reliability and security.
+8. Complete the documentation, guides and illustrations.
+9. Simulate a full project lifecycle.
+10. Polish the whole and close the gaps.
+
+Tasks, outputs and completion criteria per stage are in `ROADMAP.md`, refined by findings.
+The development stages do not replace Flow.Sol's original milestones.
+
+## 4. Working method
+- Work in continuous autonomous cycles.
+- At most five substantial consecutive cycles per stage before moving to the next.
+- Prefer building the complete end-to-end whole before going deep into details.
+- Temporary gaps are allowed. Return to them later.
+- Do not dwell on marginal details, repeated checks or low-value improvements.
+- A local blocker stops only the action that depends on it.
+- Submit the Stage 1 conclusions for owner approval through the website.
+- Waiting for approval does not stop all activity. Continue with reversible work and preparation of the next stages, without irreversible decisions that require approval.
+- After the last stage, review the whole and return to stages with remaining gaps.
+- Do not invent tasks or features to justify activity.
+- When no meaningful work is possible, switch to periodic monitoring.
+- The recurring activity does not end automatically when a stage or task completes.
+
+## 5. Product page
+Build a professional product page at a high marketing standard that immediately makes clear:
+- what Flow.Sol is,
+- what problem it solves,
+- how it works,
+- what its capabilities are,
+- how an entrepreneur and an investor use it.
+
+First build the complete product frame, even with gaps, then fill them in gradually.
+Include illustrations, diagrams, simulations and guides as needed.
+Show the development stages in collapsible sections with the stage number, number of cycles, and current outputs and conclusions.
+Do not show a raw work log as part of the product experience.
+State clearly that the product is in development within the lab.
+
+## 6. Publishing and reporting
+At the end of every meaningful cycle:
+- update the project documents,
+- update the product page,
+- add an RSS item describing the substantive progress,
+- commit and push,
+- verify the live publication and the integrity of the outputs.
+
+Publishing URLs under this project's responsibility:
+- https://yarriva.github.io/FlowSol/
+- https://yarriva.github.io/FlowSol/feed.xml
+
+Canonical product URL in the lab: https://yarriva.github.io/yarriva_labs/projects/flow-sol/
+The lab assistant is responsible for automatically syncing the outputs to the lab URL and for merging the RSS into the central news feed.
+Also check how the outputs are reflected in the lab. If the sync is not working, document the blocker and keep working.
+
+## 7. Authority and limits
+- Responsible for Flow.Sol development, content, design and project outputs.
 - Work only in `yarriva/FlowSol`, on branch `main`.
-- Do not request write access to other repositories, including the lab repository.
-- No purchases, and no charges beyond the existing subscription.
+- Do not request write access to other repositories.
+- Do not change permissions or branch protection.
+- Do not change the source site at yarriva.com.
+- Do not change the deployed smart contract.
+- No real transactions, no mainnet deployments, no spending.
+- Preserve all code, knowledge, assets and Git history.
+- Fully replacing the previous product interface in the lab is allowed.
+- Additional assets from the lab repository will be provided later.
 
-## Product principles
-- The new output will fully replace the existing Flow.Sol visitor interface in the lab.
-- The existing design, structure and presentation do not need to be preserved.
-- **Preserve** documents, knowledge, code, original assets, deployment data and Git history.
-- Do not delete valuable material just because it is not shown on the new page.
-- **Do not change** the source site at yarriva.com or the deployed smart contract.
-- Integrating the outputs into the lab website and the central news feed is the lab assistant's responsibility. Our role is to provide permanent URLs.
+## 8. Canonical documents
+All instructions, including this one, are recorded permanently in the repository. Map: `README.md` in this folder.
+Organization-level rules are kept separate (`docs/org/`) so they can later be synced from a central source.
 
-## Language policy
-- Direct communication with the owner: Hebrew only.
-- All GitHub content (management docs, instructions, documentation, code comments, Issues, commit messages): English only.
-- All website content, public outputs, news and RSS: English only.
-- Applies to all future runs and every replacement agent. Git history is not rewritten.
+## 9. Recurring operation
+- A permanent recurring development task replaces the infrastructure experiment task.
+- Frequency: once per hour. No fixed end date. No overlapping runs. Within the subscription quota only, with no additional spending.
+- The scheduled task contains only this prompt:
+  > Read AGENTS.md and the canonical project documents. Execute the next meaningful development cycle according to the current mandate, roadmap and project state. Update the canonical documents, publish the product page and RSS, and verify deployment.
+- Every future change to instructions is made in the canonical documents, not by rewriting the scheduled task.
+- The continuity and publishing checks of the infrastructure experiment are folded into the first development cycles.
 
-## Communication, management and continuity
-- Organizational instructions come from the lab's canonical management documents. Project-specific instructions come from the project documents.
-- Decisions, requirements, findings, blockers and work state are documented in the canonical files here.
-- Outputs and conclusions are shown on the project page. Progress is reported through RSS.
-- Read the current instructions and state at the start of every run, per `AGENTS.md`. Do not rely on conversation history.
-- Do not wait for contact with another agent to do work that is already within authority.
-- Decisions that need owner approval are shown on the website and documented here.
-- Any authorized agent must be able to continue the work from the documents and files alone.
+## 10. Language policy
+See `docs/org/LAB_GUIDELINES.md` G1.
 
-## Infrastructure experiment: requirements
-1. Independent GitHub Pages infrastructure in this repository.
-2. Status page with run number and last update date and time.
-3. Valid RSS feed with a first entry.
-4. Automatic publication after commit and push.
-5. Verify that the page and RSS are reachable on the network.
-6. Three automatic runs one hour apart, in the `flowsol` cloud environment.
-7. Each run: read the previous state from GitHub, update the page, increment the counter, add an RSS entry.
-8. Verify the live publication after each run.
-9. Stop the experiment task after three successful runs.
+---
+
+## History: superseded instructions (kept for the record)
+- **2026-12-02, infrastructure experiment phase** (superseded by this mandate): "Infrastructure experiment only, no product development." Requirements: independent Pages infrastructure, status page with run number and update time, valid RSS with a first entry, automatic publish after push, network verification, three hourly automatic runs in the `flowsol` environment with state read from GitHub, live verification after each run, stop after three successful runs. Outcome: requirements 1–5 were verified. Requirements 6–9 were superseded before the first scheduled run. Continuity and publishing checks moved into the first development cycles.
+- **2026-12-02, earlier scope rules** (still in force, restated in section 7): work in `yarriva/FlowSol` on `main` only. Preserve documents, knowledge, code, original assets, deployment data and Git history. Do not change yarriva.com or the deployed contract. No purchases.

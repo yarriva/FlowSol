@@ -1,27 +1,91 @@
 # Findings
 
-Legend: ✅ verified in practice · ⛔ verified as blocked · 📄 theoretical or documented, not tested · ❓ unknown
+Legend: ✅ verified in practice · 📖 verified by reading the source · ⛔ verified as blocked · 📄 documented, not tested · ❓ unknown · 🔬 hypothesis
+
+---
+
+## Stage 1: Study of the project, vision, need and sources (cycle 1, 2026-12-02)
+
+### S1.1 Sources read
+| Source | What was read | Not accessible |
+|---|---|---|
+| https://yarriva.com/Projects/FlowSol/ | Full page text: "About", "How It Works", "System Principles", "Who Is It For", "How to Start" steps 1–6, purchase options. Linked `js/projectPage.js` (head) | Live Data values (rendered client-side from RPC); images not inspected |
+| Repository `yarriva/FlowSol` | `README.txt`, `contracts/flow.sol` (full), `contracts/flow_flattened.sol` (FlowToken part is identical to `flow.sol`), `.deploys/pinned-contracts/137/…json`, `contracts/scenario.json` (head), file tree, Git log | — |
+| Lab page https://yarriva.github.io/yarriva_labs/projects/flow-sol/ | Full text: product preview, fictional funding example, read-only contract audit, stage findings, 24 cycle-history entries (latest Cycle 30, 2026-11-27) | Linked media files not downloaded |
+| Lab management documents (`yarriva/yarriva_labs`) | — | Not accessible. A copy will be provided (MANDATE §2) |
+| Polygon chain (live state) | — | No RPC or explorer host is allowed in the environment. Live on-chain values are taken from dated lab observations only |
+
+### S1.2 Vision (from the source site, in its own words)
+- "Flow.Sol is a smart contract for managing projects on a blockchain network … a decentralized, transparent and flexible framework for managing the life cycle of a project – from funding, through meeting goals to distributing incentives."
+- "A standalone software file, independent of a managed platform."
+- Tagline: "Empowering Projects with Natural Flow". Concept: "Token per Project".
+- Principles: full transparency, milestone-based management, economic incentives ("unsold tokens are transferred to the entrepreneur only after successfully completing a milestone"), complete entrepreneur control (single owner), decentralized independence (no intermediaries or hidden fees), open source until project completion, versatility, direct connection between supporters and entrepreneurs.
+- Audiences: entrepreneurs, investors (supporters), communities.
+- The lab page framed it as: "Fund the next milestone. See where the money goes." 1.0.0 goal: "pick the work you want to back and see who can move the funds."
+
+### S1.3 Need (problem it addresses, from the sources)
+Project funding usually depends on platforms and intermediaries, and supporters can't easily see progress or what they are funding. Flow.Sol proposes funding in stages, where each milestone has its own allocation and price, everything is public on-chain, and trust is built milestone by milestone.
+
+### S1.4 How it works (📖 `contracts/flow.sol`, version 0.1.68)
+| Element | Behavior |
+|---|---|
+| Token | ERC-20 "FlowSol" (FLW). Fixed supply of 360,000, minted to the contract itself at deployment. No further minting |
+| First milestone | Created in the constructor: "Contract Launch", 90,000 FLW at 2.72 POL per token, Active |
+| Buy | `buyCurrentOpenMilestoneTokens()` (anyone, payable): buys from the first Active milestone at its price. Limits: max 50 native units per tx, max 10,000 FLW per tx, min 0.1 FLW. Excess payment is refunded |
+| Add milestone | `addMilestone(tokens, price, title, description)` (owner): price ≥ 0.85 POL. New milestones start Inactive |
+| Activate / deactivate | `setMilestoneStatus` / `updateMilestoneStatus` (owner): Active or Inactive. Completed is not settable manually |
+| Close milestone | `approveFinishMilestone(index)` (owner, only the current active one): transfers unsold tokens to the caller (owner) and marks the milestone Completed |
+| Owner activity | `updateOwnerLastActivity()` (owner). Inactivity threshold is 180 days. `getOwnerStatus()` uses 90 days for its label |
+| Top investors | Top-10 list by FLW balance, updated on purchase |
+| Read functions | `getVersion`, `getMilestone`, `getMilestoneCount`, `getActiveMilestone`, `getProjectStatus`, `getProjectCommitment`, `getFirstMilestone`, `getInitialSupply`, `tokenURI`, `getLastOwnerActivityTimestamp`, `getInactivityThreshold` |
+| Project commitment (on-chain text) | Transparency and open source until 1.0.0. Investor anonymity apart from addresses. Governance increasingly transferred to investors where applicable |
+
+### S1.5 Deployment (📖 repo data and source site, 📄 lab observations)
+- Network: Polygon (chain 137). Address `0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432`. Version 0.1.68. Launched April 2025 (source site). Previous versions: 0.1.62 on Avalanche Fuji, 0.1.64 on BNB Chain (commented addresses in the site's JS).
+- Lab observations (dated, not re-verified here): at block 97,492,642 the contract held 269,999 FLW, and the unfinished milestone had 29,999 FLW remaining. At block 97,510,984 the runtime bytecode matched the saved record (0.1.68) and the native balance was 5.984 POL.
+- Tradable on QuickSwap (FLW/USDC pool linked from the source site).
+
+### S1.6 Gaps and risks found (📖 unless marked)
+| # | Finding | Impact |
+|---|---|---|
+| F1 | **No function sends purchase proceeds (POL) to the owner.** The only outward native transfer refunds excess payment. Corroborates the lab audit ("source-backed missing funding-release capability"). | The entrepreneur cannot receive the funds raised through the contract. This is the largest gap against the vision. The deployed contract must not be changed (MANDATE §7), so any fix applies to the template and future deployments only |
+| F2 | **Inactivity takeover cannot be triggered by investors.** `checkOwnerActivity` runs only after `onlyOwner` in owner-only functions, so only the inactive owner's own call can trigger it. | The 180-day transfer to the top investor described in README and the source site is unreachable in practice |
+| F3 | The top-investor list is updated only on purchase, not on ERC-20 transfers or sales. | The ranking can be stale. The takeover target may no longer hold tokens |
+| F4 | Closing a milestone sets `tokensPurchased = tokensAllocated`. Lab Stage 1 finding: "a full milestone counter is not a sales total". | On-chain data can't distinguish sold tokens from unsold tokens transferred to the owner |
+| F5 | The refund uses `transfer()` (2,300 gas stipend). | Purchases with excess from smart-contract wallets may revert. 🔬 Not tested |
+| F6 | `ReentrancyGuard` (OpenZeppelin v4.9 path) is inherited, but `nonReentrant` is never used. The rest of OpenZeppelin is v5.x. | Mixed library versions and an unused guard. Low risk in the current code (state is updated before the refund) |
+| F7 | No tests for FlowToken. `tests/` holds Remix default templates (`Ballot_test.sol`, `storage.test.js`). `contracts/1_Storage.sol`, `2_Owner.sol` and `3_Ballot.sol` are Remix defaults. | Reliability is unproven. Needs a test suite (Stage 7) |
+| F8 | The source-site guide recommends Goerli and Mumbai test networks. 🔬 From general knowledge, both have been deprecated. | The guide needs updating in the new product documentation (Stage 8). yarriva.com itself must not be changed |
+| F9 | The source site's client JS embeds an RPC provider API key. The value is deliberately not copied here. | Exposure on a public site. Owner awareness item. Outside this project's authority to change |
+| F10 | Entrepreneur management depends on Remix and manual function calls with values in wei. | Accessibility gap for entrepreneurs (Stage 5) |
+| F11 | Investors buy via MetaMask and the source-site button, or via a DEX. Price and units are in POL with wei-level contract inputs. | Accessibility gap for investors (Stage 6) |
+
+### S1.7 Stage 1 conclusions (submitted for owner approval on the website)
+1. Flow.Sol is a single-file, open-source ERC-20 milestone-funding contract template with one live deployment (Polygon, 0.1.68). The product to mature is the template, its guides and its interface, not a new platform.
+2. The vision is coherent, but the deployed version does not deliver the central promise that funds reach the entrepreneur per milestone (F1), and the investor-protection mechanism is unreachable (F2). These are the main gaps to address in the template and to disclose clearly on the product page.
+3. The deployed contract stays unchanged. Improvements become a new template version, tested on local or test networks only (no mainnet deployment, MANDATE §7).
+4. The product page must present limitations honestly (F1–F4) next to the value proposition.
+5. Stages 5–6 should focus on removing Remix and wei-level friction for both roles. Stage 7 must start with a real test suite (F7).
+
+---
 
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|
 | Cloud environment | ✅ | Session runs on `anthropic_cloud`, with no dependency on a local computer |
-| Read, commit and push to FlowSol | ✅ | Push dry-run passed. Real push of commit `507c587` succeeded |
+| Read, commit and push to FlowSol | ✅ | Push dry-run passed. Real pushes succeeded (e.g. `507c587`) |
 | Write isolation at session level | ✅ | Push dry-run to `yarriva/connect4` and `idop1/HR` was blocked by the proxy (403) |
 | Write isolation at GitHub level | ❓ | `list_repos` reports `can_push` for 12 repositories. Source of that flag unknown |
 | Permissions on FlowSol | ✅ | API returns `admin, maintain, push, triage, pull` |
 | Outbound network | ✅ partial | In environment `flowsol` only yarriva.com, yarriva.github.io and package registries are open. example.com is blocked |
 | Actions API | ✅ | Reading runs and logs, and rerun, work through the proxy |
 | Pages API | ⛔ | The proxy blocks the path: "Access to this GitHub API path is not permitted" |
-| GitHub Pages publication | ✅ | After the owner enabled Pages: `/`, `feed.xml` (`application/xml`) and `state.json` return 200 and match the repository |
-| Automatic publish after push | ✅ | Push of `4655269` triggered run 46837194036 (success). Live site showed run=2 |
+| GitHub Pages publication | ✅ | `/`, `feed.xml` (`application/xml`) and `state.json` return 200 and match the repository |
+| Automatic publish after push | ✅ | Push of `4655269` triggered run 46837194036 (success). Live site updated |
 | RSS validity | ✅ partial | Well-formed XML and RSS 2.0 structure. Not run through the W3C Feed Validator (not reachable from this network) |
-| Scheduled task | ✅ created, 📄 not run yet | `trig_01FtZNcHkwk7bZWtKi8Jf4LW`, minute 48 of every hour, environment `flowsol` |
 | Minimum scheduling interval | 📄 | Per the tool documentation: usually one hour |
 | Sub-agents | ✅ partial | web-fetch sub-agents ran. They share the session's container and permissions |
-| Subscription quotas | ❓ | Session reports `five_hour: allowed`. Plan type and limits not verified |
+| Subscription quotas | ❓ | Session reports `five_hour: allowed`, `isUsingOverage: false`. Plan limits not verified |
 
-## Existing lab page (read 2026-12-02)
-- `https://yarriva.github.io/yarriva_labs/projects/flow-sol/` links to 14 assets under `/yarriva_labs/media/flow-sol/`. Among them: `FlowToken-0.1.68.sol`, `FlowToken-abi.json`, runtime and reserve snapshots, analysis results (`*-result.json`, `*.py`) and `provenance-README.txt`. The page also links the feed `news/feeds/flow-sol.xml` and the contract on Polygonscan at `0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432`.
-- The page states "Product preview · 1.0.0 in development" and "The 1.0.0 goal: pick the work you want to back and see who can move the funds". It contains stage labels (Stage 1: evidence scope and need. Stage 2: buyer evidence requirements) and a cycle history of 24 entries, the latest "Cycle 30 · 2026-11-27 14:55 UTC".
-- **Implication:** This material must be preserved when the page is replaced. It lives in the lab repository and has not been copied to FlowSol (see D6).
+## Existing lab page assets (read 2026-12-02)
+The lab page links 14 assets under `/yarriva_labs/media/flow-sol/` (e.g. `FlowToken-0.1.68.sol`, `FlowToken-abi.json`, runtime and reserve snapshots, analysis results and scripts, `provenance-README.txt`), the feed `news/feeds/flow-sol.xml`, and the contract on Polygonscan. These assets will be provided later (MANDATE §7). Until then the new page links to them at their existing lab URLs, so nothing is lost.

@@ -1,0 +1,47 @@
+{
+  "cycle": 1,
+  "current_stage": 1,
+  "stages": [
+    {
+      "n": 1,
+      "name": "Study: project, vision, need, sources",
+      "status": "awaiting approval",
+      "cycles": 1,
+      "outputs": [
+        "Read the source site, repository, deployed contract 0.1.68, deployment data and lab page",
+        "Vision, need and mechanics documented with source quotes",
+        "11 gaps and risks identified (F1–F11)"
+      ],
+      "conclusions": [
+        "Flow.Sol is a single-file, open-source ERC-20 milestone-funding contract template with one live deployment (Polygon, 0.1.68). The product to mature is the template, its guides and its interface.",
+        "The deployed version has no function that releases purchase proceeds to the entrepreneur, and its investor-takeover safeguard can't be triggered by investors. These are the main gaps against the vision.",
+        "The deployed contract stays unchanged. Improvements become a new template version, tested only off mainnet.",
+        "Limitations are disclosed on this page next to the value proposition.",
+        "Entrepreneur and investor journeys should remove Remix and wei-level friction. Reliability work starts with a real test suite."
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Capability map",
+      "status": "in progress",
+      "cycles": 0,
+      "outputs": ["First role-based capability summary on this page"],
+      "conclusions": []
+    },
+    {
+      "n": 3,
+      "name": "End-to-end product page",
+      "status": "in progress",
+      "cycles": 0,
+      "outputs": ["Complete page frame v1: what, problem, how it works, capabilities, journeys, limitations, stages"],
+      "conclusions": []
+    },
+    {"n": 4, "name": "Review of existing functionality", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
+    {"n": 5, "name": "Entrepreneur flow: polish and accessibility", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
+    {"n": 6, "name": "Investor flow: polish and accessibility", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
+    {"n": 7, "name": "Code quality, reliability and security", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
+    {"n": 8, "name": "Documentation, guides and illustrations", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
+    {"n": 9, "name": "Full project lifecycle simulation", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []},
+    {"n": 10, "name": "Polish the whole and close gaps", "status": "not started", "cycles": 0, "outputs": [], "conclusions": []}
+  ]
+}

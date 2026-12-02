@@ -1,34 +1,74 @@
 {
-  "run": 3,
-  "entries": [
+  "product": "Flow.Sol",
+  "cycle": 1,
+  "current_stage": 1,
+  "updated_at": "2026-12-02T08:21:24Z",
+  "latest_news_guid": "flowsol-cycle-1",
+  "stages": [
     {
-      "run": 3,
-      "time": "2026-12-02T08:13:36Z",
-      "title": "Flow.Sol infrastructure run #3",
-      "note": "Language policy applied: project documents, status page and RSS are now English-only.",
-      "source": "agent"
+      "n": 1,
+      "name": "Study: project, vision, need, sources",
+      "status": "awaiting approval",
+      "cycles": 1
     },
     {
-      "run": 2,
-      "time": "2026-12-02T07:59:01Z",
-      "title": "Flow.Sol infrastructure run #2",
-      "note": "GitHub Pages enabled by owner; live page, RSS and state verified. Lab page integration pending (lab assistant).",
-      "source": "agent"
+      "n": 2,
+      "name": "Capability map",
+      "status": "in progress",
+      "cycles": 0
     },
     {
-      "run": 1,
-      "time": "2026-12-02T07:51:26Z",
-      "title": "Flow.Sol infrastructure run #1",
-      "note": "Canonical project docs added (AGENTS.md, docs/project/*). Page now lists owner actions and links to project docs.",
-      "source": "agent"
+      "n": 3,
+      "name": "End-to-end product page",
+      "status": "in progress",
+      "cycles": 0
     },
     {
-      "run": 0,
-      "time": "2026-12-02T07:47:36Z",
-      "title": "Flow.Sol infrastructure run #0",
-      "note": "Infrastructure created: GitHub Pages workflow, status page, RSS feed and state file.",
-      "source": "setup"
+      "n": 4,
+      "name": "Review of existing functionality",
+      "status": "not started",
+      "cycles": 0
+    },
+    {
+      "n": 5,
+      "name": "Entrepreneur flow: polish and accessibility",
+      "status": "not started",
+      "cycles": 0
+    },
+    {
+      "n": 6,
+      "name": "Investor flow: polish and accessibility",
+      "status": "not started",
+      "cycles": 0
+    },
+    {
+      "n": 7,
+      "name": "Code quality, reliability and security",
+      "status": "not started",
+      "cycles": 0
+    },
+    {
+      "n": 8,
+      "name": "Documentation, guides and illustrations",
+      "status": "not started",
+      "cycles": 0
+    },
+    {
+      "n": 9,
+      "name": "Full project lifecycle simulation",
+      "status": "not started",
+      "cycles": 0
+    },
+    {
+      "n": 10,
+      "name": "Polish the whole and close gaps",
+      "status": "not started",
+      "cycles": 0
     }
   ],
-  "updated_at": "2026-12-02T08:13:36Z"
+  "urls": {
+    "page": "https://yarriva.github.io/FlowSol/",
+    "feed": "https://yarriva.github.io/FlowSol/feed.xml",
+    "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/"
+  }
 }

@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Build the Flow.Sol product site into site/.
+
+Inputs:
+  web/                    hand-written page source (index.html with build markers, assets/)
+  content/progress.json   stage progress (mirror of docs/project/ROADMAP.md)
+  content/news.json       RSS items, newest first. GUIDs are permanent: never delete or renumber
+  docs/project/BLOCKERS.md  "## Requires owner action" bullets are shown on the page
+
+Outputs (site/ is fully regenerated):
+  site/index.html, site/assets/*, site/feed.xml, site/state.json
+
+Markers replaced in web/index.html:
+  <!--BUILD:STAGES-->  <!--BUILD:OWNER_ACTIONS-->  <!--BUILD:UPDATED-->  <!--BUILD:CYCLE-->
+
+Usage: python3 infra/build_site.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import shutil
+import sys
+from email.utils import format_datetime
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+BASE_URL = "https://yarriva.github.io/FlowSol/"
+ROOT = Path(__file__).resolve().parent.parent
+WEB, CONTENT, SITE = ROOT / "web", ROOT / "content", ROOT / "site"
+BLOCKERS = ROOT / "docs" / "project" / "BLOCKERS.md"
+OWNER_HEADING = "## Requires owner action"
+
+STATUS_CLASS = {
+    "done": "done",
+    "done (gaps)": "done",
+    "awaiting approval": "review",
+    "in progress": "active",
+    "not started": "todo",
+}
+
+
+def parse(ts: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+
+
+def owner_actions() -> list[str]:
+    items, inside = [], False
+    if BLOCKERS.exists():
+        for line in BLOCKERS.read_text(encoding="utf-8").splitlines():
+            if line.startswith("## "):
+                inside = line.strip() == OWNER_HEADING
+                continue
+            if inside and line.startswith("- "):
+                items.append(line[2:].strip())
+    return items
+
+
+def render_stages(progress: dict) -> str:
+    out = []
+    for s in progress["stages"]:
+        cls = STATUS_CLASS.get(s["status"], "todo")
+        open_attr = " open" if s["n"] == progress.get("current_stage") else ""
+        outputs = "".join(f"<li>{html.escape(o)}</li>" for o in s["outputs"]) or "<li>None yet.</li>"
+        concl = "".join(f"<li>{html.escape(c)}</li>" for c in s["conclusions"])
+        concl_html = f"<h4>Conclusions</h4><ul>{concl}</ul>" if concl else ""
+        cycles = f'{s["cycles"]} cycle' + ("" if s["cycles"] == 1 else "s")
+        out.append(
+            f'<details class="stage stage-{cls}" id="stage-{s["n"]}"{open_attr}>'
+            f'<summary><span class="stage-n">{s["n"]:02d}</span>'
+            f'<span class="stage-name">{html.escape(s["name"])}</span>'
+            f'<span class="stage-meta"><span class="pill pill-{cls}">{html.escape(s["status"])}</span>'
+            f'<span class="cycles">{cycles}</span></span></summary>'
+            f'<div class="stage-body"><h4>Outputs</h4><ul>{outputs}</ul>{concl_html}</div></details>'
+        )
+    return "\n".join(out)
+
+
+def render_owner(actions: list[str]) -> str:
+    if not actions:
+        return "<li>No owner actions pending.</li>"
+    return "".join(f"<li>{html.escape(a)}</li>" for a in actions)
+
+
+def render_rss(news: dict, updated: dt.datetime) -> str:
+    items = "\n".join(
+        f"""    <item>
+      <title>{escape(i["title"])}</title>
+      <link>{escape(i.get("link", BASE_URL))}</link>
+      <guid isPermaLink="false">{escape(i["guid"])}</guid>
+      <pubDate>{format_datetime(parse(i["time"]))}</pubDate>
+      <description>{escape(i["description"])}</description>
+    </item>"""
+        for i in news["items"]
+    )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Flow.Sol · Development updates</title>
+    <link>{BASE_URL}</link>
+    <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
+    <language>en</language>
+    <lastBuildDate>{format_datetime(updated)}</lastBuildDate>
+    <atom:link href="{BASE_URL}feed.xml" rel="self" type="application/rss+xml"/>
+{items}
+  </channel>
+</rss>
+"""
+
+
+def main() -> int:
+    progress = json.loads((CONTENT / "progress.json").read_text(encoding="utf-8"))
+    news = json.loads((CONTENT / "news.json").read_text(encoding="utf-8"))
+
+    guids = [i["guid"] for i in news["items"]]
+    if len(guids) != len(set(guids)):
+        print("duplicate RSS guid in content/news.json", file=sys.stderr)
+        return 1
+
+    updated = max(parse(i["time"]) for i in news["items"])
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    for marker, value in {
+        "<!--BUILD:STAGES-->": render_stages(progress),
+        "<!--BUILD:OWNER_ACTIONS-->": render_owner(owner_actions()),
+        "<!--BUILD:UPDATED-->": f'<time datetime="{updated.isoformat().replace("+00:00", "Z")}">'
+        f'{updated.strftime("%d %b %Y, %H:%M UTC")}</time>',
+        "<!--BUILD:CYCLE-->": str(progress["cycle"]),
+    }.items():
+        if marker not in page:
+            print(f"missing marker {marker} in web/index.html", file=sys.stderr)
+            return 1
+        page = page.replace(marker, value)
+
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    shutil.copytree(WEB, SITE)
+    (SITE / "index.html").write_text(page, encoding="utf-8")
+    (SITE / "feed.xml").write_text(render_rss(news, updated), encoding="utf-8")
+    state = {
+        "product": "Flow.Sol",
+        "cycle": progress["cycle"],
+        "current_stage": progress["current_stage"],
+        "updated_at": updated.isoformat().replace("+00:00", "Z"),
+        "latest_news_guid": news["items"][0]["guid"],
+        "stages": [{k: s[k] for k in ("n", "name", "status", "cycles")} for s in progress["stages"]],
+        "urls": {"page": BASE_URL, "feed": BASE_URL + "feed.xml", "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/"},
+    }
+    (SITE / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    print(f"built site/: cycle={progress['cycle']} items={len(guids)} updated={state['updated_at']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

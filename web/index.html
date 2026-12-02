@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow.Sol · Milestone-based project funding on-chain</title>
+  <meta name="description" content="Flow.Sol is an open-source smart contract template that gives each project its own token and funds it one milestone at a time, in public, on-chain. In development at YARRIVA Experimental Labs.">
+  <link rel="alternate" type="application/rss+xml" title="Flow.Sol · Development updates" href="https://yarriva.github.io/FlowSol/feed.xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="lab-banner" role="note">
+    <strong>In development</strong> at YARRIVA Experimental Labs. This page describes the product and its progress. It does not offer tokens or execute transactions.
+  </div>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" aria-label="Flow.Sol home">Flow<span>.Sol</span></a>
+      <nav aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#journeys">For entrepreneurs &amp; investors</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#development">Development</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Open-source · ERC-20 · One token per project</p>
+          <h1>Fund projects one milestone at a time.</h1>
+          <p class="lead">Flow.Sol is a smart contract template that gives a project its own token and sells it in stages. Each milestone has its own allocation, price and description, and every purchase and completion is public on the blockchain. There's no platform, no intermediary and no hidden fee.</p>
+          <div class="cta">
+            <a class="btn" href="#how">See how it works</a>
+            <a class="btn ghost" href="https://polygonscan.com/address/0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432#code">View the live contract ↗</a>
+          </div>
+        </div>
+        <figure class="hero-card" aria-label="Example project">
+          <figcaption>Example from the original guide</figcaption>
+          <p class="card-title">A music album, 10 songs</p>
+          <dl>
+            <div><dt>Total tokens</dt><dd>10,000 at $1</dd></div>
+            <div><dt>Milestone 1</dt><dd>First song · 1,000 tokens</dd></div>
+            <div><dt>Then</dt><dd>Next song, new milestone, new price</dd></div>
+          </dl>
+          <p class="note">Supporters buy the current milestone. When it's done, the entrepreneur closes it and opens the next.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="problem-h">
+      <div class="wrap">
+        <h2 id="problem-h">The problem it addresses</h2>
+        <div class="cols3">
+          <article><h3>Funding is all-or-nothing</h3><p>Projects often raise once, up front, before anything exists. Supporters carry the whole risk from day one.</p></article>
+          <article><h3>Progress is hard to see</h3><p>Once the money is raised, supporters rarely get a clear, verifiable view of what was planned and what was delivered.</p></article>
+          <article><h3>Platforms sit in the middle</h3><p>Crowdfunding platforms set the rules, hold the relationship and take a fee. The project depends on them.</p></article>
+        </div>
+        <p class="answer"><strong>Flow.Sol's answer:</strong> split the project into milestones, sell a dedicated project token for each one at its own price, and record everything on a public chain, so trust is built step by step.</p>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 id="how-h">How it works</h2>
+        <figure class="diagram">
+          <svg viewBox="0 0 880 210" role="img" aria-labelledby="cycle-t cycle-d">
+            <title id="cycle-t">The Flow.Sol milestone cycle</title>
+            <desc id="cycle-d">Four steps in a loop: the entrepreneur creates the contract and defines milestones, supporters buy tokens of the active milestone, the entrepreneur completes and closes the milestone, then publishes and activates the next one.</desc>
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/></marker></defs>
+            <g font-family="system-ui, sans-serif" text-anchor="middle">
+              <rect x="10" y="40" width="190" height="96" rx="14" fill="#eef4ff" stroke="#2f5bd3"/>
+              <text x="105" y="74" font-size="15" font-weight="700" fill="#14213d">1 · Create</text>
+              <text x="105" y="98" font-size="13" fill="#33415c">Fixed supply minted</text>
+              <text x="105" y="116" font-size="13" fill="#33415c">First milestone defined</text>
+              <rect x="235" y="40" width="190" height="96" rx="14" fill="#eefaf3" stroke="#1f8a4c"/>
+              <text x="330" y="74" font-size="15" font-weight="700" fill="#14213d">2 · Sell</text>
+              <text x="330" y="98" font-size="13" fill="#33415c">Supporters buy at the</text>
+              <text x="330" y="116" font-size="13" fill="#33415c">milestone's fixed price</text>
+              <rect x="460" y="40" width="190" height="96" rx="14" fill="#fff6e8" stroke="#b86e00"/>
+              <text x="555" y="74" font-size="15" font-weight="700" fill="#14213d">3 · Complete</text>
+              <text x="555" y="98" font-size="13" fill="#33415c">Owner closes milestone</text>
+              <text x="555" y="116" font-size="13" fill="#33415c">Unsold tokens → owner</text>
+              <rect x="685" y="40" width="185" height="96" rx="14" fill="#f4efff" stroke="#6b3fd4"/>
+              <text x="777" y="74" font-size="15" font-weight="700" fill="#14213d">4 · Continue</text>
+              <text x="777" y="98" font-size="13" fill="#33415c">Add and activate the</text>
+              <text x="777" y="116" font-size="13" fill="#33415c">next milestone</text>
+              <path d="M200 88 H232" stroke="#5b6472" stroke-width="2" marker-end="url(#arr)"/>
+              <path d="M425 88 H457" stroke="#5b6472" stroke-width="2" marker-end="url(#arr)"/>
+              <path d="M650 88 H682" stroke="#5b6472" stroke-width="2" marker-end="url(#arr)"/>
+              <path d="M777 136 V178 H330 V140" fill="none" stroke="#5b6472" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+              <text x="555" y="198" font-size="13" fill="#5b6472">repeat until the project is complete (version 1.0.0)</text>
+            </g>
+          </svg>
+        </figure>
+        <ol class="steps">
+          <li><h3>Create the contract and issue tokens</h3><p>The entrepreneur sets the total supply and the first milestone (allocation, price, title, description) and deploys the contract. The full supply is minted to the contract itself, and no more can ever be minted.</p></li>
+          <li><h3>Sell tokens to supporters</h3><p>Anyone can buy tokens of the active milestone at its fixed price. Tokens go straight to the buyer's wallet, and any overpayment is refunded in the same transaction.</p></li>
+          <li><h3>Complete the milestone</h3><p>When the work is done, the owner closes the milestone on-chain. Unsold tokens of that milestone transfer to the owner, so the reward depends on finishing the work.</p></li>
+          <li><h3>Continue the project</h3><p>The owner publishes the next milestone with its own goals and price and activates it. A new funding round builds on the record of the previous ones.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="capabilities" aria-labelledby="cap-h">
+      <div class="wrap">
+        <h2 id="cap-h">Capabilities</h2>
+        <p class="sub">What the deployed template (version 0.1.68) provides today, by role.</p>
+        <div class="cols3">
+          <article class="cap">
+            <h3>For supporters</h3>
+            <ul>
+              <li>Buy tokens of the current milestone at a fixed on-chain price</li>
+              <li>Automatic refund of any overpayment</li>
+              <li>Per-transaction limits: 0.1 to 10,000 tokens</li>
+              <li>Read every milestone's allocation, price, sales and status</li>
+              <li>Standard ERC-20 token: hold, transfer or trade it</li>
+            </ul>
+          </article>
+          <article class="cap">
+            <h3>For the entrepreneur</h3>
+            <ul>
+              <li>Fixed total supply, set once at deployment</li>
+              <li>Add milestones at any time, with a minimum price floor</li>
+              <li>Activate or pause milestones</li>
+              <li>Close the active milestone and receive its unsold tokens</li>
+              <li>Publish an on-chain project commitment and version</li>
+            </ul>
+          </article>
+          <article class="cap">
+            <h3>Transparency &amp; safeguards</h3>
+            <ul>
+              <li>All stages and transactions are public on the blockchain</li>
+              <li>Project status: Active, Inactive, Completed, Archived</li>
+              <li>Owner activity tracking with a 180-day inactivity threshold</li>
+              <li>Top-10 holder list kept by the contract</li>
+              <li>Open source, built on OpenZeppelin</li>
+            </ul>
+          </article>
+        </div>
+        <p class="gap-note">A full capability map with each function's role and status is in progress (development stage 2).</p>
+      </div>
+    </section>
+
+    <section id="journeys" aria-labelledby="j-h">
+      <div class="wrap">
+        <h2 id="j-h">How each side uses it today</h2>
+        <div class="cols2">
+          <article class="journey">
+            <h3>Entrepreneur</h3>
+            <ol>
+              <li><strong>Plan.</strong> Choose a meaningful first milestone with measurable goals. The original guide recommends completing it before selling.</li>
+              <li><strong>Configure.</strong> Edit a few constants at the top of the contract: supply, minimum price, first milestone, commitment, token image.</li>
+              <li><strong>Test.</strong> Deploy on a test network with a wallet and simulate full cycles: buy, close, add, activate.</li>
+              <li><strong>Launch.</strong> Deploy to the chosen EVM network. The contract can't be changed after this.</li>
+              <li><strong>Run milestones.</strong> Close each finished milestone, then add and activate the next. Mark the project Completed at the end.</li>
+            </ol>
+            <p class="friction"><strong>Today's friction:</strong> management happens through Remix with raw values in wei. Making this accessible is development stage 5.</p>
+          </article>
+          <article class="journey">
+            <h3>Investor / supporter</h3>
+            <ol>
+              <li><strong>Check the project.</strong> Read the milestone's title, description, allocation, price and how much is sold.</li>
+              <li><strong>Get a wallet.</strong> For example MetaMask, funded with the network's coin (POL on Polygon).</li>
+              <li><strong>Buy.</strong> Directly from the contract at the milestone price, or on a decentralized exchange at market price.</li>
+              <li><strong>Hold and follow.</strong> Tokens sit in your wallet. Milestone progress is visible on-chain.</li>
+            </ol>
+            <p class="friction"><strong>Today's friction:</strong> units, risks and evidence of delivery are hard to read. Making this accessible is development stage 6.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="live-h">
+      <div class="wrap">
+        <h2 id="live-h">The live deployment</h2>
+        <div class="facts">
+          <div><span>Network</span><strong>Polygon</strong></div>
+          <div><span>Version</span><strong>0.1.68</strong></div>
+          <div><span>Launched</span><strong>April 2025</strong></div>
+          <div><span>Token</span><strong>FlowSol (FLW)</strong></div>
+          <div><span>Total supply</span><strong>360,000 FLW</strong></div>
+          <div><span>Milestone 0</span><strong>"Contract Launch" · 90,000 FLW at 2.72 POL</strong></div>
+        </div>
+        <p class="mono">Contract <a href="https://polygonscan.com/address/0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432#code">0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432</a></p>
+        <p class="sub">Dated lab observation, not live data: at Polygon block 97,492,642 the contract held 269,999 FLW, and the open milestone had 29,999 FLW left. Live on-chain figures will be added when a data source is available.</p>
+      </div>
+    </section>
+
+    <section id="limitations" aria-labelledby="lim-h">
+      <div class="wrap">
+        <h2 id="lim-h">Known limitations of version 0.1.68</h2>
+        <p class="sub">We found these by reading the deployed source. The deployed contract will not be changed. Fixes are being prepared for future versions of the template.</p>
+        <ul class="limits">
+          <li><strong>Raised funds stay in the contract.</strong> The contract has no function that pays purchase proceeds out to the entrepreneur. The only outgoing payment is the refund of overpayment.</li>
+          <li><strong>Investors can't trigger the inactivity safeguard.</strong> The 180-day transfer of ownership to the top holder runs only inside owner-only functions, so only the inactive owner could set it off.</li>
+          <li><strong>The top-holder list can be stale.</strong> It updates on purchases, not on token transfers or sales.</li>
+          <li><strong>"Completed" doesn't mean "sold out".</strong> Closing a milestone marks its full allocation as purchased, including unsold tokens moved to the owner.</li>
+          <li><strong>Completion isn't proof of delivery.</strong> The owner closes a milestone. Evidence that the work was delivered is not part of the contract.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="development" aria-labelledby="dev-h">
+      <div class="wrap">
+        <h2 id="dev-h">Development at the lab</h2>
+        <p class="sub">Flow.Sol is being matured stage by stage. Cycle <!--BUILD:CYCLE--> · updated <!--BUILD:UPDATED--> · <a href="https://yarriva.github.io/FlowSol/feed.xml">RSS</a></p>
+        <div class="approval" role="status">
+          <h3>Awaiting owner decision</h3>
+          <ul><!--BUILD:OWNER_ACTIONS--></ul>
+        </div>
+        <div class="stages">
+<!--BUILD:STAGES-->
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="res-h">
+      <div class="wrap">
+        <h2 id="res-h">Sources and resources</h2>
+        <ul class="resources">
+          <li><a href="https://yarriva.com/Projects/FlowSol/">Original project page and guide</a> · yarriva.com</li>
+          <li><a href="https://github.com/yarriva/FlowSol">Source code repository</a> · GitHub</li>
+          <li><a href="https://polygonscan.com/address/0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432#code">Verified contract source</a> · Polygonscan</li>
+          <li><a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-abi.json">Contract ABI</a> and <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/provenance-README.txt">audit provenance notes</a> · lab archive</li>
+          <li><a href="https://github.com/yarriva/FlowSol/tree/main/docs/project">Project documents: mandate, roadmap, findings</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a>. Product in development. Nothing on this page is financial advice or an offer of tokens.</p>
+    </div>
+  </footer>
+</body>
+</html>
