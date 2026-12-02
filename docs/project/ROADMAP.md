@@ -9,7 +9,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 | # | Stage | Status | Cycles |
 |---|---|---|---|
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
-| 2 | Capability map | done (gaps) | 1 |
+| 2 | Capability map | done | 2 |
 | 3 | End-to-end product page | done (gaps): v2 live, concepts A to C kept, direction open (D22) | 4 |
 | 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
@@ -45,7 +45,8 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 - **Outputs:** `docs/product/CAPABILITIES.md`. A "Capabilities" section on the product page that reflects it.
 - **Completion criteria:** Every public and external function and every guide step appears exactly once with role, step and status. Gaps link to FINDINGS.
 - **Status:** Done in cycle 2 (`docs/product/CAPABILITIES.md`). Criteria met for the deployed contract and the guide.
-- **Gaps (temporary):** Template-version capabilities are mapped when a template version exists. Allocation-vs-supply check in `addMilestone` and the `transferOwnership` timestamp behavior are marked 🔬, to be confirmed by Stage 4 tests.
+- **Cycle 25:** The template v0.2 capability delta was added (`CAPABILITIES.md` §7): 10 functions and events added, none removed, 7 behavior changes, open items listed. Stage 2 gap closed.
+- **Gaps (temporary, closed in cycle 25):** Template-version capabilities are mapped when a template version exists. Allocation-vs-supply check in `addMilestone` and the `transferOwnership` timestamp behavior are marked 🔬, to be confirmed by Stage 4 tests.
 
 ## Stage 3: End-to-end product page
 - **Goal:** A professional product page that makes it clear at once what Flow.Sol is, the problem, how it works, the capabilities, and the entrepreneur and investor journeys. Includes the lab "in development" notice and collapsible stage sections.

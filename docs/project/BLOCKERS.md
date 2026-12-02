@@ -13,6 +13,7 @@ Agents maintain this file. The product page automatically shows the "Requires ow
 - A1: Lab media assets for Flow.Sol will be provided later (MANDATE §7). Until then they are linked at their lab URLs.
 
 ## Local blockers (stop only the dependent action)
+- B5: GitHub Actions versions with Node 24 support can't be verified from the environment (the API for `actions/*` repositories isn't enabled for this session). The CI warns that Node 20 is deprecated, but the runner currently forces Node 24 and all workflows pass. Dependent: pinning newer action versions. Not changed blindly, to avoid breaking CI.
 - B4: There is no Polygon RPC or explorer host in the `flowsol` environment's network allowlist, so live on-chain state can't be read. Dependent: live-data display, on-chain verification. Workaround: dated lab observations. Adding a host is an environment change that requires owner approval at the time it is proposed.
 
 ## Details

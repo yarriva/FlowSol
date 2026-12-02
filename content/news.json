@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-25",
+      "time": "2026-12-02T17:33:47Z",
+      "title": "Cycle 25: the next version, mapped against the live contract",
+      "description": "The capability map now covers the next template version as well. It adds ten functions and events, including withdrawing released funds, completing a project and a safeguard any supporter can trigger, and changes seven behaviors, such as no buying while a project is paused and one open milestone at a time. Nothing was removed, so tools written for the live contract keep working. The map also lists what the next version still doesn't solve, starting with the fact that closing a milestone remains the creator's call.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md"
+    },
+    {
       "guid": "flowsol-cycle-24",
       "time": "2026-12-02T16:33:45Z",
       "title": "Cycle 24: three options for when a creator can take the money",

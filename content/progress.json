@@ -1,5 +1,5 @@
 {
-  "cycle": 24,
+  "cycle": 25,
   "current_stage": 10,
   "stages": [
     {
@@ -24,12 +24,13 @@
     {
       "n": 2,
       "name": "Capability map",
-      "status": "done (gaps)",
-      "cycles": 1,
+      "status": "done",
+      "cycles": 2,
       "outputs": [
         "Capability map of the deployed contract: every function and event by role, lifecycle step and status",
         "The original guide's six steps mapped to the functions they rely on",
-        "Five new source-level findings (F12–F16)"
+        "Five new source-level findings (F12–F16)",
+        "Capability map of the next version: what was added and changed against the live contract, with nothing removed"
       ],
       "conclusions": [
         "Two capabilities that the vision or guide promise are missing in the deployed version: releasing raised funds to the entrepreneur, and marking a project completed (the guide's setProjectStatus doesn't exist).",

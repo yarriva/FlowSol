@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 16:33:45 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 17:33:47 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 25: the next version, mapped against the live contract</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md</link>
+      <guid isPermaLink="false">flowsol-cycle-25</guid>
+      <pubDate>Wed, 02 Dec 2026 17:33:47 +0000</pubDate>
+      <description>The capability map now covers the next template version as well. It adds ten functions and events, including withdrawing released funds, completing a project and a safeguard any supporter can trigger, and changes seven behaviors, such as no buying while a project is paused and one open milestone at a time. Nothing was removed, so tools written for the live contract keep working. The map also lists what the next version still doesn't solve, starting with the fact that closing a milestone remains the creator's call.</description>
+    </item>
     <item>
       <title>Cycle 24: three options for when a creator can take the money</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/FUNDS_RULE_OPTIONS.md</link>

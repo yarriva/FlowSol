@@ -1,9 +1,9 @@
 {
   "product": "Flow.Sol",
-  "cycle": 24,
+  "cycle": 25,
   "current_stage": 10,
-  "updated_at": "2026-12-02T16:33:45Z",
-  "latest_news_guid": "flowsol-cycle-24",
+  "updated_at": "2026-12-02T17:33:47Z",
+  "latest_news_guid": "flowsol-cycle-25",
   "stages": [
     {
       "n": 1,
@@ -14,8 +14,8 @@
     {
       "n": 2,
       "name": "Capability map",
-      "status": "done (gaps)",
-      "cycles": 1
+      "status": "done",
+      "cycles": 2
     },
     {
       "n": 3,

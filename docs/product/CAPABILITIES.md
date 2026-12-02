@@ -62,3 +62,37 @@ Wallet (MetaMask) · EVM network (Polygon for the live deployment) · Remix IDE 
 - **Entrepreneur:** can't receive raised funds (F1). Can't mark the project complete (F12). Manages in wei through Remix (F10).
 - **Investor:** safeguard unreachable (F2) and its ranking stale (F3). Purchases continue on a paused project (F16). "Completed" ≠ sold (F4). No delivery evidence.
 - **Everyone:** status texts can be misleading or revert (F13).
+
+---
+
+## 7. Template v0.2.0 (testing only): capability map delta
+Cycle 25 (2026-12-02). Source: `templates/v0.2/FlowSol.sol` and its compiled ABI, compared with the deployed ABI. **Nothing was removed.** Every 0.1.68 function and event still exists, so tools built for 0.1.68 keep working.
+
+### Added
+| Function or event | Role | Lifecycle step | What it does | Status vs. vision | Test |
+|---|---|---|---|---|---|
+| `withdrawReleasedFunds()` | Owner | Funding release | Pays the owner the funds released by closed milestones (pull, `nonReentrant`) | **works** (F1 closed) | template tests F1 fix, lifecycle |
+| `getMilestoneFunds(i)` | Anyone | Read | Funds raised by milestone `i` | works | F1 fix |
+| `getReleasedFunds()` | Anyone | Read | Released, not yet withdrawn | works | F1 fix |
+| `getUnallocatedTokens()` | Anyone | Read | Supply not yet assigned to a milestone | works | F19 fix |
+| `setProjectStatus(status)` | Owner | Completion | Completed or Archived, after no milestone is active | **works** (F12 closed) | F12 fix |
+| `triggerInactivityTakeover()` | **Anyone** | Safeguard | After 180 days of owner inactivity, ownership goes to the largest listed holder (not the owner). Fresh clock | **works** (F2 closed) | F2 fix, T2 randomized |
+| `FundsReleased`, `FundsWithdrawn` | Event | Funding | Money movements on close and withdrawal | works | F1 fix |
+| `MilestoneClosed(index, sold, unsold)` | Event | Complete | Real sales at closing time | works (F4 visible, F14 closed) | F14 fix |
+| `MilestoneStatusChanged` | Event | Continue | Activation and pause | works (F14 closed) | F14 fix |
+
+### Changed behavior (same names)
+| Function | 0.1.68 | v0.2.0 |
+|---|---|---|
+| `buyCurrentOpenMilestoneTokens` | Allowed while paused. Refund via `transfer` | Requires an Active project (F16). Refund via `call` (F5). Credits funds to the milestone (F1) |
+| `addMilestone` | No supply check | Rejects allocations over the remaining supply (F19) |
+| `setMilestoneStatus` / `updateMilestoneStatus` | Several can be Active | One Active at a time (F18). Closed projects can't reopen (F12) |
+| `approveFinishMilestone` | Moves unsold tokens. Counter filled | Same, plus releases the milestone's funds and emits `MilestoneClosed` |
+| `renounceOwnership` | Allowed | Reverts (F15) |
+| `getOwnerStatus` | Wrong period, reverts after 270 days | Counts to 180 days, never reverts (F13) |
+| ERC-20 transfers | Ranking ignores them | Ranking follows them, owner excluded (F3, T2) |
+
+### Still partial or open in v0.2
+- Closing a milestone is still the owner's decision, and there's no proof of delivery (G1, D25).
+- The 50-coin cap per purchase is unchanged. It's a configuration choice (F17, amount helper).
+- After a takeover, the new owner controls the open milestone's funds (T2 in FINDINGS, disclosed).
