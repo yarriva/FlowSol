@@ -107,6 +107,7 @@ See `docs/org/LAB_GUIDELINES.md` G1.
 ## 11. Owner directives after the mandate
 - **2026-12-02:** Stage 1 conclusions are approved as the basis for development, subject to practical verification of the contract findings in the relevant stages (D10).
 - **2026-12-02:** No further approvals are needed for reversible work within this mandate. Prefer real product progress over more infrastructure work. Keep the deployed contract, which must not be changed, strictly separate from future template versions intended for testing (D17). In practice: `contracts/flow.sol` and `contracts/flow_flattened.sol` stay byte-for-byte unchanged. Template versions live in a separate, clearly named location, and are deployed only to local or test networks.
+- **2026-12-03:** Two organization-wide standing directives: shared knowledge and repository management, and agents communicating through repositories instead of through the owner. Recorded as `docs/org/LAB_GUIDELINES.md` G7 and G8, with the proposed mechanism in `docs/org/COLLABORATION.md` (D31).
 
 ## 12. Product accessibility principles (owner directive, 2026-12-02)
 The product page is not an engineering document. It must be intuitive, inviting, visual and easy to understand for a person with no blockchain background.

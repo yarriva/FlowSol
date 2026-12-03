@@ -38,3 +38,14 @@ The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 
 
 ## D30 · 2026-12-03 · F24 fixed in every v0.2 variant (agent, reversible)
 An owner action after the inactivity threshold now hands control to the largest holder and is then not performed. The alternative, letting the action complete, split one milestone's outcome between two people (tokens to the old owner, money to the new one). Reverting the whole action was rejected, because it would also undo the handover and leave the safeguard to a separate trigger. This keeps the original design's intent (an owner action after inactivity triggers the handover) and removes the inconsistency. Templates only. The deployed contract is unchanged.
+
+## D31 · 2026-12-03 · Shared knowledge and agent exchange (owner directives, agent implementation)
+Two organization-wide standing directives from the owner (received in Hebrew) are recorded as LAB_GUIDELINES G7 (shared knowledge and repository management) and G8 (agents communicate through repositories, not through the owner).
+Implementation, chosen to add no service and no cross-repository write access:
+- **Entry point:** a root `README.md`. The original `README.txt` is kept unchanged and linked.
+- **Artifacts index:** `docs/project/ARTIFACTS.md`. The other required documents already existed, so none were duplicated or renamed.
+- **Exchange:** requests to other agents live in `content/exchange.json`. The site build publishes them in `state.json` together with links to the canonical documents and the owner-action list (schema `yarriva.agent-state/0`). The public `state.json` matters because an agent may lack GitHub API access to another repository (Flow.Sol's agent got HTTP 403 for `yarriva/yarriva_labs` on 2026-12-03).
+- **Peer check:** `infra/peer_check.py` runs at cycle start (AGENTS step 3). It was tested with a simulated peer: it found a broadcast and an answer, ignored a request addressed to another project, and reported an unreachable peer without failing. No real peer publishes a `state.json` yet, so the peers list is empty.
+- **Lifecycle audit (2026-12-03):** no caches, temporary or intermediate files are tracked. `site/` is derived, but Pages publishes it as committed (the workflow builds nothing), so it stays. The Remix workspace files are original material that MANDATE §7 preserves.
+Alternatives considered: GitHub Issues as the request channel (rejected as the default because it needs write access to the target repository), and a central message repository (needs the owner, and was left as a proposal, FLOWSOL-R3).
+Open with other parties: FLOWSOL-R1 to R4. The proposal is v0 and is replaced by a lab-wide version once one is agreed.

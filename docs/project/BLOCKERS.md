@@ -6,6 +6,7 @@ Agents maintain this file. The product page automatically shows the "Requires ow
 - D3: Branch protection and the App's admin permission on FlowSol are owner-only decisions (agents may not change permissions).
 
 ## Pending on other parties (non-blocking)
+- FLOWSOL-R1 to R4 (`content/exchange.json`): review of the agent-exchange proposal (CEO, lab assistant), a central registry of project state URLs (lab assistant), a shared engineering repository for cross-project advisory packages (owner, needs repository creation and permissions), and the central lab guidelines with G7 and G8 (lab assistant). Nothing in Flow.Sol waits for them.
 - D25: The owner may choose the funds release rule for future template versions (options A, B, C in FUNDS_RULE_OPTIONS.md).
 - A11Y-F: Accessibility fixes on the frozen pages (`/`, guides, `/concepts/`; list in `docs/product/AUDIT_I2.md`) wait for the direction choice (D22) or permission for non-visual fixes. The sandbox app is not affected.
 - D22: The owner may choose an experience direction (v2 at /, concepts at /concepts/). Development doesn't wait for it.
