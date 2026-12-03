@@ -166,6 +166,9 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - Comparable gas table (`testing/test/gas-compare.test.js`), same actions on every version. 0.1.68: first buy 198,974 · repeat 99,527 · transfer to a new holder 51,592. 0.2.0 and the configurable variant: 159,804 · 70,620 · 110,184. P-S1: 184,494 · 78,210 · 68,718. The page claims ("buying is cheaper", "a transfer to a new holder costs about twice") hold, and the test now guards them.
 - **CI gap found:** the test workflow wasn't triggered by changes under `templates/`, so a template-only change would have skipped the tests and the Slither gate, contrary to the page's "run on every change". Fixed (`templates/**` added).
 
+## Iteration 2 · I2-8, cycle 38
+- **F24 (bug, all v0.2 variants, fixed):** `checkOwnerActivity` ran the takeover and then continued the function body. A creator returning after 180+ days who closed the open milestone completed the close, kept its unsold tokens, and its released money became withdrawable only by the new owner. An owner-only action also ran for an address that was no longer the owner. Fix: the modifier returns without running the body when a takeover happens (reverting would undo the handover). Tests: `testing/test/f24-late-owner.test.js` (8, for v0.2, the delay proposal, configurable and committed). 84/84. Found while mapping checks for the "Why?" explainer (A11Y_RESEARCH R1).
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

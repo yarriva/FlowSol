@@ -29,7 +29,12 @@ export async function openSession() {
       const from = sb.accounts[a.from || 0].address;
       const args = (a.args || []).map((x) => (x && typeof x === "object" && "$big" in x ? BigInt(x.$big) : x)); // big numbers are stored as { $big: "123" }
       const r = await sb.call(a.fn, args, { from, value: a.value ? BigInt(a.value) : 0n });
-      timeline.push({ t: sb.time(), who: sb.accounts[a.from || 0].name, text: a.label || a.fn, ok: r.ok, error: r.error, logs: r.ok ? r.logs : [] });
+      const who = sb.accounts[a.from || 0].name;
+      /* F24: an owner action after 180+ days of inactivity hands control over and is then not performed */
+      const ho = r.ok && a.fn !== "triggerInactivityTakeover" ? r.logs.find((l) => l.name === "OwnershipTransferredToInvestor") : null;
+      if (ho) r.handedTo = sb.accounts.find((x) => x.address.toLowerCase() === ho.args[0].toLowerCase())?.name || ho.args[0];
+      const text = (a.label || a.fn) + (ho ? `: not performed. The owner had been inactive for more than 180 days, so control passed to ${r.handedTo} instead` : "");
+      timeline.push({ t: sb.time(), who, whoName: who, fn: a.fn, value: a.value || null, text, ok: r.ok, error: r.error, logs: r.ok ? r.logs : [] });
       if (record && r.ok) { data.actions.push(a); persist(data); }
       return r;
     }

@@ -50,6 +50,8 @@
   <script type="module">
     import { mountBar } from "./bar.js";
     import { keepFocusAndAnnounce } from "./a11y.js";
+    import { whyHtml, WHY_CSS } from "./why.js";
+    document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
     import { openSession, explain, B } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
@@ -59,12 +61,13 @@
     const S = await openSession();
     if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project yet</h1><p class="lead">Create one in five plain steps, then manage it here.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
     const { sb } = S, f = (v) => fmt(Number(sb.units.format(v)));
+    const WHYCTX = { fmt: f, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
     const STATUS = ["Open", "Paused", "Closed"];
     function confirmDlg(title, body) { return new Promise((res) => { $("dlg-t").textContent = title; $("dlg-b").textContent = body; $("dlg").showModal(); const done = (v) => { $("dlg").close(); $("dlg-yes").onclick = $("dlg-no").onclick = null; res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); }); }
     async function doAct(a, title, body) {
       if (title && !(await confirmDlg(title, body))) return;
       const r = await S.act(a);
-      lastNote = r.ok ? { t: `Done: ${a.label || a.fn}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
+      lastNote = r.ok && r.handedTo ? { t: `Not done: you had been inactive for more than 180 days, so this action handed control to ${r.handedTo} instead.`, c: "var(--bad)" } : r.ok ? { t: `Done: ${a.label || a.fn}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
       await render();
     }
     let lastNote = { t: "", c: "" };
@@ -110,7 +113,7 @@
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
               <button id="crowd">Supporters buy into the open milestone</button><button id="d30">+30 days</button><button id="d181">+181 days</button></div>
               <p class="fine">Helpers stand in for supporters and the passing of time. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
-            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
+            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
           </div>
         </div>`;
       document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.close]; doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `Close it only if the work is delivered. Its ${f(m.funds)} coins become yours to collect, and its unsold tokens move to you. A closed milestone can't be reopened.`); });

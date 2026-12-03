@@ -30,4 +30,6 @@ export const SCENARIOS = [
       days(181, "Six months pass with no word from the creator"), { fn: "triggerInactivityTakeover", from: 1, label: "Sam handed control to the largest holder" }] },
   { id: "selfdeal", title: "A creator buys their own milestone", blurb: "A known risk (S3): the creator buys their own tokens to look popular. If they close the milestone, the money comes straight back to them. The supporter app shows how much the owner's wallet bought.", open: "support.html", config: base,
     actions: [buy(0, 300, "Maya (creator)"), buy(0, 300, "Maya (creator)"), buy(1, 30, "Sam")] },
+  { id: "latereturn", title: "The creator comes back too late", blurb: "The creator is silent for six months, then returns and tries to close the milestone. The close isn't performed: control passes to the largest holder, who decides from now on.", open: "console.html", config: base,
+    actions: [buy(1, 300, "Sam"), buy(2, 120, "Noa"), days(181, "Six months pass with no word from the creator"), { ...close(0, "Ovens and permits"), label: "Maya tried to close “Ovens and permits”" }] },
 ];

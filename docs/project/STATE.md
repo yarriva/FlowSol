@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** Iteration 2, stage I2-8 (original accessibility research). MANDATE §15.
-**Last cycle:** 37 (2026-12-03). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Last cycle:** 38 (2026-12-03). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,7 +19,7 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **I2-8 (cycle 1 of max 3), original accessibility research:** find and test at least one new way to make Flow.Sol usable beyond concepts A–D and the sandbox. Candidates: (a) **plain-sentence actions**: type "Sam puts 30 coins into the open milestone" and see the exact contract call and its outcome before it runs; (b) **a shareable project card**: one URL that opens a ready project in the sandbox (export as a link, not a text blob); (c) **explain any past action**: click a timeline entry and see what the contract checked and why it allowed or refused it. Pick one, build it under `/app/`, test it (e2e plus axe), and write notes in `docs/product/A11Y_RESEARCH.md`.
+2. **I2-8 (cycle 2 of max 3):** build R3 (a shareable link that opens a ready project: the session encoded in the URL fragment, so nothing leaves the browser, with size limits and validation) or R2 (plain-sentence actions with a preview of the exact call). Prefer R3: it also serves I2-9 (links from `/` and the guides straight into a prepared project). Test with e2e and axe, and record in `A11Y_RESEARCH.md`.
 3. **Then I2-9 (integration into `/`) and I2-10 (iteration 2 whole review)** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
 
 ## Cycle log
@@ -63,3 +63,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 35 | 2026-12-03 | Hourly. I2-6 done (gaps): P-S1 prototype `templates/v0.2-committed/` (takeover by committed tokens, closes S1 and S2, +15% purchase gas, D29 kept as a proposal), 71/71, Slither 0. Supporter app shows the owner's share of purchases and the price floor. Wizard floor hint corrected. e2e passing |
 | 36 | 2026-12-03 | Hourly. I2-7 cycle 1: a11y audit (axe and keyboard) with `/app/` at 0 violations. Fixed near-invisible money figures, focus loss, live announcements (`web/app/a11y.js`), contrast and landmarks. Claims: sandbox "real contract" wording, F22 disclosed on `/` and in the supporter guide. Frozen-page issues recorded (A11Y-F) |
 | 37 | 2026-12-03 | Hourly. I2-7 done (gaps): claim-by-claim audit of `/` and the guides. False claim found and fixed: CI skipped template-only changes (`templates/**` added). Gas claims guarded by `gas-compare.test.js` (76/76). Own S7 gas note corrected. FAQ links to the sandbox |
+| 38 | 2026-12-03 | Hourly. I2-8 cycle 1: R1 "Why?" explainer on every past action (checks in order, plus changes from events). It exposed F24 (a late owner action continued after the takeover, splitting tokens and money), fixed in every v0.2 variant (D30), 84/84, Slither 0, engine rebuilt. Scenario "The creator comes back too late". e2e and axe passing |

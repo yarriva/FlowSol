@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 04:34:48 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 05:37:34 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 38: ask “why?” about any action — and a bug it uncovered</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-38</guid>
+      <pubDate>Thu, 03 Dec 2026 05:37:34 +0000</pubDate>
+      <description>Every action in the sandbox now has a "Why?" button. It lists what the contract checked, in the order it checks: which checks passed, which one refused the action, and which were never reached. It also lists what actually changed, read from the contract's own records: who received tokens, what money was released or paid, who took control. Writing these explanations surfaced a real bug in the next template version. If a creator came back after six months of silence and closed their milestone, the safety net handed control to the largest supporter, but the close still went through: the creator kept the unsold tokens while the milestone's money went to the new owner. Now the handover happens and the late action stops. You can play this as a new scenario, "The creator comes back too late". The live contract is unchanged.</description>
+    </item>
     <item>
       <title>Cycle 37: every claim on the page, checked against a test or a source</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/AUDIT_I2.md</link>

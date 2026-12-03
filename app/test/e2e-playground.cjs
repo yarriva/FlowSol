@@ -6,10 +6,12 @@ const { chromium } = require('playwright'); const http=require('http'),fs=requir
 const root='/home/user/flowsol/site'; const types={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(8128);
 (async () => { const o=process.argv[2]||'/tmp'; const b = await chromium.launch(); const ctx=await b.newContext({viewport:{width:1280,height:1000}}); const p = await ctx.newPage(); const e=[]; p.on('pageerror',x=>e.push(x.message)); p.on('dialog',d=>d.accept()); const R={};
- for (const id of ['healthy','silent','oversized','slowsale','sockpuppet','selfdeal']) {
+ for (const id of ['healthy','silent','oversized','slowsale','sockpuppet','selfdeal','latereturn']) {
    await p.goto('http://localhost:8128/app/play.html'); await p.click(`[data-id="${id}"]`); await p.waitForURL(/console|support/,{timeout:60000}); await p.waitForSelector('.playbar'); await p.waitForTimeout(400);
    R[id]={url:p.url().split('/').pop(), note:await p.textContent('#note'), sub:(await p.textContent('.sub')).slice(0,110), fine:(await p.$$eval('.open-ms ~ .fine, .box .fine', (n) => n.map((x) => x.textContent).join(' | '))).slice(0,400)};
-   if(id==='healthy') await p.screenshot({path:o+'/play-healthy.png'});
+   if(id==='latereturn'){ await p.click('details.whyd >> nth=0'); R[id].why=(await p.textContent('details.whyd >> nth=0')).replace(/\s+/g,' ').slice(0,700); R[id].tl=(await p.textContent('.tl')).replace(/\s+/g,' ').slice(0,300); }
+  if(id==='slowsale'){ await p.fill('#tamt','99999'); await p.click('#give'); await p.waitForTimeout(600); const d=p.locator('.hist details.whyd').first(); await d.click(); R.refusedWhy=(await d.textContent()).replace(/\s+/g,' ').slice(0,600); }
+  if(id==='healthy') await p.screenshot({path:o+'/play-healthy.png'});
  }
  // playbar: time travel + export/import + reset
  await p.click('.playbar [data-d="30"]'); await p.waitForTimeout(400); R.dateAfter=await p.textContent('.playbar');
@@ -18,5 +20,5 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  await p.click('#pb-import'); await p.fill('dialog textarea',exp); await p.click('dialog #go'); await p.waitForSelector('.playbar'); R.importOk=(await p.textContent('.sub')).slice(0,80);
  await p.click('#pb-reset'); await p.waitForURL(/app\/$/); R.reset=p.url();
  const m=await ctx.newPage(); await m.setViewportSize({width:390,height:844}); await m.goto('http://localhost:8128/app/play.html'); R.ov=await m.evaluate(()=>document.documentElement.scrollWidth>innerWidth); R.e=e;
- const fail = R.e.length || R.ov || !/refused/.test(R.oversized.note) || !/Completed/.test(R.healthy.sub) || !/run by Sam/.test(R.silent.sub) || !/run by Tal/.test(R.sockpuppet.sub) || !/\(95\.2%\) were bought by the project owner/.test(R.selfdeal.fine) || !/None of the sold tokens/.test(R.slowsale.fine);
+ const fail = R.e.length || R.ov || !/refused/.test(R.oversized.note) || !/Completed/.test(R.healthy.sub) || !/run by Sam/.test(R.silent.sub) || !/run by Tal/.test(R.sockpuppet.sub) || !/\(95\.2%\) were bought by the project owner/.test(R.selfdeal.fine) || !/None of the sold tokens/.test(R.slowsale.fine) || !/✓ The receiver is a valid address.*✗ You hold enough tokens/.test(R.refusedWhy) || !/not performed/.test(R.latereturn.tl) || !/That happened here/.test(R.latereturn.why);
  console.log(JSON.stringify(R,null,1)); await b.close(); srv.close(); process.exit(fail ? 1 : 0); })();

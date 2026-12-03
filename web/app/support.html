@@ -40,6 +40,8 @@
   <script type="module">
     import { mountBar } from "./bar.js";
     import { keepFocusAndAnnounce } from "./a11y.js";
+    import { whyHtml, WHY_CSS } from "./why.js";
+    document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
     import { openSession, explain } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
@@ -48,6 +50,7 @@
     const S = await openSession();
     if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project to support yet</h1><p class="lead">Create one first. It takes five plain steps.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
     const { sb } = S, f = (v) => fmt(Number(sb.units.format(v))), cfg = S.data.config;
+    const WHYCTX = { fmt: f, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
     let me = 1, note = { t: "", c: "" };
     try { me = Number(sessionStorage.getItem("flowsol.me") || 1) || 1; } catch {}
     const dlg = (t, b) => new Promise((res) => { $("dlg-t").textContent = t; $("dlg-b").textContent = b; $("dlg").showModal(); const done = (v) => { $("dlg").close(); res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); });
@@ -108,7 +111,7 @@
             <div><span>🔓 Released, not yet collected by the creator</span><strong>${f(released)}</strong></div>
             <div><span>In the contract in total</span><strong>${f(held)}</strong></div></div>
             <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery.</p></div>
-          <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
+          <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
         </div></div>`;
       $("note").textContent = note.t; $("note").style.color = note.c;
       document.querySelectorAll("[data-me]").forEach((b) => b.onclick = async () => { me = +b.dataset.me; try { sessionStorage.setItem("flowsol.me", me); } catch {} note = { t: "", c: "" }; await render(); });

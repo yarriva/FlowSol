@@ -34,6 +34,7 @@ pragma solidity ^0.8.29;
 //   F15 renounceOwnership() is disabled: abandoning the contract would freeze every milestone
 //   F14 MilestoneStatusChanged and MilestoneClosed events make every milestone transition traceable
 //       getOwnerStatus() uses OpenZeppelin Strings instead of a custom uint2str
+//   F24 an owner action after the inactivity threshold hands control over and is then not performed
 //   T2  the top-holder list is unsorted and packed (one slot per entry). The largest holder is found by a scan at takeover
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -152,8 +153,10 @@ contract FlowToken is ERC20, Ownable, ReentrancyGuard {
         _;
     }
     
+    // v0.2 (F24): if this call hands control to the largest holder, the old owner's action is not performed.
+    // (Reverting would also undo the handover, so the function returns without running its body.)
     modifier checkOwnerActivity() {
-        _takeoverIfInactive();
+        if (_takeoverIfInactive()) return;
         _;
     }
 

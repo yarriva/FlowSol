@@ -14,7 +14,7 @@ Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps a
 | I2-5 | Lifecycle playground | Switch personas, advance time, run preset scenarios end to end | Persona switcher, time controls, scenario presets, save and restore | A full lifecycle including the takeover can be played without leaving the page | **done (gaps)** | 1 |
 | I2-6 | Scenarios: use cases, failures, security, economics | Examine varied cases and their consequences | Scenario library with tests (griefing, cap economics, rounding, takeover games, over-allocation, price choices) and plain-language write-ups | Each scenario reproducible in the playground and covered by a test | **done (gaps)** | 2 |
 | I2-7 | Self-critique of iteration 1 | Review the agent's own outputs for errors, weak claims and accessibility | An a11y audit (automated plus a manual checklist), a claims audit of the pages and docs, and fixes to factual errors | Every page passes the automated a11y checks. Every public claim has a source or a test | **done (gaps)** | 2 |
-| I2-8 | Original accessibility research | New ways to make the product accessible, beyond concepts A–D | Prototypes and notes | At least one tested new direction | not started | 0 |
+| I2-8 | Original accessibility research | New ways to make the product accessible, beyond concepts A–D | Prototypes and notes | At least one tested new direction | in progress | 1 |
 | I2-9 | Integration | Make the app reachable from the product site while keeping all alternatives | Entry points, guides updated to the app, RSS | A visitor reaches the app from `/` in one click | not started | 0 |
 | I2-10 | Whole review, iteration 2 | Review against MANDATE §1 and §15 | Review document and the next iteration's plan | Gaps accepted or assigned | not started | 0 |
 
@@ -35,6 +35,8 @@ Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps a
 **I2-7 progress (cycle 36):** `docs/product/AUDIT_I2.md`. The sandbox app has 0 axe violations (WCAG A/AA) at 1280 and 390 px, after fixing near-invisible text in the supporter app's money panel, focus loss after every action, unreliable status announcements (`web/app/a11y.js`), contrast and landmarks. Claims fixed: "the real contract" wording in the sandbox, "next version" inside the sandbox, and the safeguard gap F22 disclosed on `/` and in the supporter guide. Frozen pages: issues recorded and held under the design freeze. Remaining: a full claim-by-claim audit.
 
 **I2-7 result (cycle 37):** a claim-by-claim audit of `/`, the guides and the amount helper (table in `AUDIT_I2.md`). It found one false public claim: CI didn't run on template-only changes, contrary to "run on every change". Fixed. It also found one overstated agent note (S7 gas), corrected. The gas claims on `/` are now guarded by `testing/test/gas-compare.test.js` (76/76). The FAQ links to the sandbox. Gaps: a11y on the frozen pages (A11Y-F), no screen-reader listening test, two unmeasured statements kept as marked estimates or sources.
+
+**I2-8 progress (cycle 38):** R1 "Why?" on every past action (`web/app/why.js`, `docs/product/A11Y_RESEARCH.md`): the contract's checks in order (✓, ✗, not reached) plus what changed, from the event records. CI drift test, e2e passing on the ✗ and handover paths, axe 0 with panels open. It exposed and led to fixing F24 (D30), 84/84. New playground scenario "The creator comes back too late".
 
 ## Iteration 1 (complete)
 

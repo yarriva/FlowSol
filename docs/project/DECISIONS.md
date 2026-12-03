@@ -35,3 +35,6 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
+
+## D30 · 2026-12-03 · F24 fixed in every v0.2 variant (agent, reversible)
+An owner action after the inactivity threshold now hands control to the largest holder and is then not performed. The alternative, letting the action complete, split one milestone's outcome between two people (tokens to the old owner, money to the new one). Reverting the whole action was rejected, because it would also undo the handover and leave the safeguard to a separate trigger. This keeps the original design's intent (an owner action after inactivity triggers the handover) and removes the inconsistency. Templates only. The deployed contract is unchanged.
