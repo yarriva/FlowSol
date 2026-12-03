@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 12:35:11 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 13:36:53 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 46: keep several sandbox projects, and keep your mistakes too</title>
+      <link>https://yarriva.github.io/FlowSol/app/</link>
+      <guid isPermaLink="false">flowsol-cycle-46</guid>
+      <pubDate>Thu, 03 Dec 2026 13:36:53 +0000</pubDate>
+      <description>The sandbox no longer throws a project away when you start another one. Whenever you create a new project, open a shared link, play a story, import or start again, the project you had open is put aside under "Projects" in the sandbox tools, with its last step and when you left it. You can go back to any of them, or delete the ones you don't need. Up to twelve are kept, only in your browser. Attempts that the contract refused now also stay in your history after a reload, each with its plain reason and the "Why?" view, so you can come back to what went wrong.</description>
+    </item>
     <item>
       <title>Cycle 45: after a handover, the story goes on</title>
       <link>https://yarriva.github.io/FlowSol/app/play.html</link>

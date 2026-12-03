@@ -54,9 +54,9 @@ Cycle 42, 2026-12-03. Checks iteration 2 against MANDATE §1 (maturity, quality,
 |---|---|---|
 | G-B6 | No browser tests in CI. e2e and axe run only locally | I3-2: try the runner's preinstalled Chrome with the existing Playwright scripts. Revert if it's heavy or flaky |
 | G-SR | No screen-reader listening test, no real-person test | Owner check (an agent can't do it). The owner's own trial (§16) is the first real-person test |
-| G-1P | One sandbox project per browser | I3-3 |
+| G-1P | One sandbox project per browser | **Resolved in cycle 46:** earlier projects are kept under Projects (up to 12) | I3-3 |
 | G-R2 | R2 plain-sentence actions not built | I3-4 |
-| G-HIST | Refused attempts are lost from history after a reload | I3-3 |
+| G-HIST | Refused attempts are lost from history after a reload | **Resolved in cycle 46:** refused attempts are recorded and replayed | I3-3 |
 | G-NEWOWNER | (Found in cycle 43.) After a handover the sandbox has no interface for the new owner: the console acts only as the creator, so buying stays paused. **Resolved in cycle 45:** the console acts as the current owner, so the new owner can restart, close and collect | I3-3 |
 | G-PS1 | P-S1 (committed weight for the safeguard) prototyped, not adopted | Owner decision. Stays disclosed (F22) |
 | G-D22 | Experience direction (v2 and concepts) | Owner. Concepts kept unchanged |

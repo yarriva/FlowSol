@@ -6,13 +6,28 @@ const A = () => window.FlowAmounts;
 
 export function loadSaved() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } }
 function persist(data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} }
-export function clearSaved() { try { localStorage.removeItem(KEY); } catch {} }
+// I3-3: earlier projects are kept on a shelf in this browser. Whatever replaces the current project
+// (a new wizard project, an opened link, a story, an import, a reset) first moves it to the shelf.
+const SHELF = "flowsol.projects.v1", SHELF_MAX = 12;
+export function listShelf() { try { const l = JSON.parse(localStorage.getItem(SHELF) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } }
+function writeShelf(l) { try { localStorage.setItem(SHELF, JSON.stringify(l.slice(0, SHELF_MAX))); } catch {} }
+export function shelveCurrent() {
+  const cur = loadSaved(); if (!cur || !cur.config) return;
+  const json = JSON.stringify(cur), l = listShelf().filter((x) => JSON.stringify(x.data) !== json);
+  const lastLabel = [...(cur.actions || [])].reverse().find((x) => x && x.label && !("advance" in x))?.label || "";
+  l.unshift({ name: String(cur.config.project || "Untitled project").slice(0, 120), last: String(lastLabel).slice(0, 120), steps: (cur.actions || []).length, savedAt: Date.now(), data: cur });
+  writeShelf(l);
+}
+export function replaceCurrent(data) { shelveCurrent(); persist(data); }
+export function restoreFromShelf(i) { const l = listShelf(), it = l[i]; if (!it) return false; l.splice(i, 1); writeShelf(l); replaceCurrent(it.data); return true; }
+export function removeFromShelf(i) { const l = listShelf(); l.splice(i, 1); writeShelf(l); }
+export function clearSaved() { shelveCurrent(); try { localStorage.removeItem(KEY); } catch {} }
 
 export function configFromWizard(st) {
   const U = (v) => A().toUnits(v); // decimal strings, JSON-safe
   return { project: st.project, name: st.token, symbol: st.symbol.toUpperCase(), totalSupply: U(st.supply), minPrice: U(st.minPrice), commitment: st.commitment, firstTokens: U(st.m0tokens), firstPrice: U(st.m0price), firstTitle: st.m0title, firstDescription: st.m0desc, maxCoinsPerPurchase: U(st.cap) };
 }
-export function saveNew(config) { persist({ config, actions: [] }); }
+export function saveNew(config) { replaceCurrent({ config, actions: [] }); }
 
 const big = (c) => ({ ...c, totalSupply: BigInt(c.totalSupply), minPrice: BigInt(c.minPrice), firstTokens: BigInt(c.firstTokens), firstPrice: BigInt(c.firstPrice), maxCoinsPerPurchase: BigInt(c.maxCoinsPerPurchase) });
 
@@ -35,7 +50,8 @@ export async function openSession() {
       if (ho) r.handedTo = sb.accounts.find((x) => x.address.toLowerCase() === ho.args[0].toLowerCase())?.name || ho.args[0];
       const text = (a.label || a.fn) + (ho ? `: not performed. The owner had been inactive for more than 180 days, so control passed to ${r.handedTo} instead` : "");
       timeline.push({ t: sb.time(), who, whoName: who, fn: a.fn, value: a.value || null, text, ok: r.ok, error: r.error, logs: r.ok ? r.logs : [] });
-      if (record && r.ok) { data.actions.push(a); persist(data); }
+      /* I3-3: refused attempts are recorded too. Replay is deterministic, so they are refused again at the same point and stay in the history. */
+      if (record) { data.actions.push(r.ok ? a : { ...a, refused: true }); persist(data); }
       return r;
     }
     if (record) { data.actions.push(a); persist(data); }
@@ -64,4 +80,4 @@ const PLAIN = {
   "Renouncing ownership is disabled": "Giving up ownership is disabled, to protect supporters.",
 };
 export const B = (v) => ({ $big: String(v) });
-export const explain = (reason) => PLAIN[reason] || (reason?.startsWith("OwnableUnauthorizedAccount") ? "Only the project owner can do this." : reason?.startsWith("Error: Payment too low") ? "That payment is too small to buy the minimum of 0.1 tokens." : reason || "The contract refused this action.");
+export const explain = (reason) => PLAIN[reason] || (reason?.startsWith("OwnableUnauthorizedAccount") ? "Only the project owner can do this." : reason?.startsWith("ERC20InsufficientBalance") ? "You don't hold that many tokens." : reason?.startsWith("ERC20InvalidReceiver") ? "That isn't a valid receiver." : reason?.startsWith("Error: Payment too low") ? "That payment is too small to buy the minimum of 0.1 tokens." : reason || "The contract refused this action.");

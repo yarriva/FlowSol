@@ -410,3 +410,14 @@ nav[aria-label="Sandbox"] a { white-space: nowrap; }
 }
 .app .note:empty { margin: 0; min-height: 0; padding: 0; }
 @media (max-width: 480px) { table.plain { width: 100%; table-layout: fixed; font-size: .86rem; } table.plain th, table.plain td { overflow-wrap: anywhere; hyphens: auto; padding-left: 6px; padding-right: 6px; } }
+/* I3-3 projects shelf dialog */
+dialog .shelf { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; max-height: 50vh; overflow-y: auto; }
+dialog .shelf li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--inset); }
+dialog .shelf li.cur { border-color: rgba(116, 228, 198, .45); }
+dialog .shelf small { display: block; color: var(--muted); }
+dialog .shelf span { display: flex; gap: 6px; flex: 0 0 auto; }
+/* Buttons in dialogs added to the page by the sandbox tools (Share link, Export, Import, Projects) */
+dialog button { font: 600 14px var(--font); min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
+dialog button:hover { background: rgba(255, 255, 255, .06); border-color: rgba(116, 228, 198, .45); }
+dialog button.primary, dialog button#go, dialog button#cp { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+dialog button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
