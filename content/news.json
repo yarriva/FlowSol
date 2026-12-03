@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-36",
+      "time": "2026-12-03T03:36:52Z",
+      "title": "Cycle 36: checking our own work — accessibility and honesty fixes",
+      "description": "We audited the sandbox with an automated accessibility checker and by using it with the keyboard only. It found real problems, now fixed. In the supporter app, the numbers showing where the money is were white on a light background and practically invisible. After every action, keyboard focus jumped back to the top of the page, and status messages might not have been read aloud by screen readers. All five sandbox pages now pass the checks on desktop and phone widths. We also corrected our own wording. The sandbox said it runs \"the real contract\", which could be read as the one live on Polygon, when it actually runs the next template version. And the safety-net weakness found two cycles ago is now stated on the product page and in the supporter guide, not only in the technical notes. Accessibility issues on the main page, guides and concepts are listed and wait for the design direction.",
+      "link": "https://yarriva.github.io/FlowSol/app/support.html"
+    },
+    {
       "guid": "flowsol-cycle-35",
       "time": "2026-12-03T02:35:32Z",
       "title": "Cycle 35: closing the safety-net loopholes, and showing when the creator buys their own tokens",

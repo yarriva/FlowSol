@@ -40,7 +40,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: your project lives only in this browser tab, with pretend coins. No wallet, no public network, no real money.</div>
+  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: your project lives only in this browser tab, with pretend coins. No wallet, no public network, no real money.</aside>
   <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="../">Product</a><a href="console.html">Creator console</a><a href="support.html">Supporter app</a><a href="play.html">Scenarios</a><a href="check.html">Engine check</a><a href="../concepts/">Concepts</a></nav></div></header>
 
   <main id="main">
@@ -120,7 +120,7 @@
       e.preventDefault();
       const err = STEPS[step].check(); if (err) { $("msg").textContent = err; return; }
       if (step < STEPS.length - 1) { step++; render(); $("form").querySelector("input,textarea,button")?.focus(); return; }
-      $("next").disabled = true; $("msg").style.color = "var(--muted)"; $("msg").textContent = "Creating your project on the real contract…";
+      $("next").disabled = true; $("msg").style.color = "var(--muted)"; $("msg").textContent = "Creating your project on the template 0.2 contract code…";
       try {
         const { saveNew, configFromWizard, openSession } = await import("./session.js");
         saveNew(configFromWizard(st));

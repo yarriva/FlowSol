@@ -17,7 +17,7 @@
     .ms.open { border-color: var(--accent); box-shadow: 0 0 0 3px #e7ecff; } .ms.done { background: #f3fbf5; }
     .ms-h { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
     .chip { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: #eef1f7; color: var(--muted); }
-    .open .chip { background: var(--accent); color: #fff; } .done .chip { background: var(--ok); color: #fff; }
+    .open .chip { background: var(--accent); color: #fff; } .done .chip { background: #237032; color: #fff; }
     .bar { height: 10px; background: #edf0f6; border-radius: 99px; overflow: hidden; margin: 8px 0 4px; }
     .bar i { display: block; height: 100%; background: var(--accent); }
     .ms small { color: var(--muted); }
@@ -39,7 +39,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the real contract code, running in this browser, with pretend coins. Nothing here touches a real network.</div>
+  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins. Nothing here touches a real network.</aside>
   <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html" aria-current="page">Creator console</a><a href="support.html">Supporter app</a><a href="check.html">Engine check</a></nav></div></header>
   <main id="main"><section><div class="wrap">
     <div id="app"><p>Opening your project…</p></div>
@@ -49,6 +49,8 @@
   <script src="../assets/amounts.js"></script>
   <script type="module">
     import { mountBar } from "./bar.js";
+    import { keepFocusAndAnnounce } from "./a11y.js";
+    keepFocusAndAnnounce(document.getElementById("app"));
     import { openSession, explain, B } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -108,7 +110,7 @@
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
               <button id="crowd">Supporters buy into the open milestone</button><button id="d30">+30 days</button><button id="d181">+181 days</button></div>
               <p class="fine">Helpers stand in for supporters and the passing of time. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
-            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed>${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
+            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
           </div>
         </div>`;
       document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.close]; doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `Close it only if the work is delivered. Its ${f(m.funds)} coins become yours to collect, and its unsold tokens move to you. A closed milestone can't be reopened.`); });
