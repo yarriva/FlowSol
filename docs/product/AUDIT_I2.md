@@ -32,7 +32,29 @@ The design freeze (D21, MANDATE §13–14) allows only factual corrections on th
 | Concept C | The close button below contrast (3 nodes) |
 | Concept D | Low-contrast card label · empty table header · no `main` landmark |
 
+## Claim-by-claim audit (cycle 37)
+Scope: the visible text of `/`, the creator, supporter and deploy guides, and the amount helper (443 text lines extracted from the built site). Every factual claim was matched to a test, a finding or a source. The stage history on `/` is dated per stage and was checked only for internal consistency.
+
+| Claim (where) | Basis | Verdict |
+|---|---|---|
+| Money stays locked in the live contract; only sub-unit rounding is returned (`/`, guides) | `deployed-0.1.68.test.js` F1, F21 | ✅ |
+| Supporters can't trigger the live safeguard; the holder list ignores transfers (`/`, supporter guide) | F2, F3 tests | ✅ |
+| Buying continues while paused; several milestones open, purchases go to the earliest; no supply check; "sold" includes unsold on close (`/`, supporter guide) | F16, F18, F19, F4 tests | ✅ |
+| About 18 tokens per purchase (50 coins at 2.72) (`/`, guides) | 50 / 2.72 = 18.38; `MAX_ETH_PER_TX = 50 ether` | ✅ |
+| The template's minimum price is 0.85 and the purchase limit 50 (amount helper) | `MIN_TOKEN_PRICE_POL`, `MAX_ETH_PER_TX` in both sources | ✅ |
+| The published source compiles to the live bytecode (`/`) | Provenance test, cycle 4 | ✅ |
+| Dated balance at block 97,492,642 (`/`) | Lab observation, labeled as not live | ✅ (dated) |
+| Next version: release per milestone, completion, supply check, one open milestone, no buying while paused, takeover by anyone, refunds via call (`/`, guides) | `template-v0.2.test.js` | ✅ |
+| The safeguard can be captured (`/`, supporter guide) | `scenarios.test.js` S1, S2 | ✅ (added cycle 36) |
+| "Buying is cheaper than today; a transfer to a new holder costs about twice; the extra cost was cut almost in half" (`/`) | `gas-compare.test.js`: first buy 159,804 vs 198,974; transfer to a new holder 110,184 vs 51,592 (2.1×); 197k to 108k (−45%) | ✅ now guarded by a test |
+| "Tests and the scanner run on every change, for both versions" (`/`) | `.github/workflows/tests.yml` | ❌ **Template-only changes didn't trigger the workflow.** Fixed: `templates/**` added |
+| Tokens can be traded on an exchange (`/`, supporter guide) | QuickSwap FLW/USDC pool linked from the source site (FINDINGS S1) | ✅ (source, not re-checked live: B4) |
+| Live values on the source site's live panel (supporter guide) | CAPABILITIES (live data panel on yarriva.com) | ✅ (source) |
+| Goerli and Mumbai are retired; use Amoy or Sepolia (guides) | General knowledge, not verifiable from the environment | ⚠️ The deploy guide already says to check official documentation |
+| "About 20 minutes" for the first test deployment (deploy guide) | An estimate, not measured | ⚠️ Unmeasured estimate. Kept, because "about" marks it |
+| "Creators today need Remix" (FAQ on `/`) | True for real deployment, but incomplete since the sandbox exists | ✏️ Updated: links to the sandbox |
+| My own S7 note: "about 167k gas per purchase" (SCENARIOS, FINDINGS) | `gas-compare.test.js` | ❌ Overstated (true only for the first purchase). Corrected |
+
 ## Not done
-- A systematic claim-by-claim audit of every page against tests (only the sandbox, safeguard and price-floor claims were checked this cycle).
 - Listening tests with a real screen reader.
 - Automated a11y checks in CI (B6: no browser in CI).

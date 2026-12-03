@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-37",
+      "time": "2026-12-03T04:34:48Z",
+      "title": "Cycle 37: every claim on the page, checked against a test or a source",
+      "description": "We went through every factual statement on the product page and the guides and matched each one to an automated test, a recorded finding or a source. Most held. One didn't: the page says the automated tests and the security scanner run on every change, but a change touching only the next template's files would have skipped them. That's fixed. We also found that one of our own notes overstated the fee per purchase, because it measured only the very first purchase into a project. A new side-by-side fee table for all versions now backs the page's claims about fees and checks them on every build. The FAQ now points first-time creators to the sandbox, where they can try the whole cycle without installing anything.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/AUDIT_I2.md"
+    },
+    {
       "guid": "flowsol-cycle-36",
       "time": "2026-12-03T03:36:52Z",
       "title": "Cycle 36: checking our own work — accessibility and honesty fixes",

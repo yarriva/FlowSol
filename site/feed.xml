@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 03:36:52 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 04:34:48 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 37: every claim on the page, checked against a test or a source</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/AUDIT_I2.md</link>
+      <guid isPermaLink="false">flowsol-cycle-37</guid>
+      <pubDate>Thu, 03 Dec 2026 04:34:48 +0000</pubDate>
+      <description>We went through every factual statement on the product page and the guides and matched each one to an automated test, a recorded finding or a source. Most held. One didn't: the page says the automated tests and the security scanner run on every change, but a change touching only the next template's files would have skipped them. That's fixed. We also found that one of our own notes overstated the fee per purchase, because it measured only the very first purchase into a project. A new side-by-side fee table for all versions now backs the page's claims about fees and checks them on every build. The FAQ now points first-time creators to the sandbox, where they can try the whole cycle without installing anything.</description>
+    </item>
     <item>
       <title>Cycle 36: checking our own work — accessibility and honesty fixes</title>
       <link>https://yarriva.github.io/FlowSol/app/support.html</link>

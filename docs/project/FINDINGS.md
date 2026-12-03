@@ -160,7 +160,11 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - **F22 (gap, template v0.2 and the configurable variant):** the inactivity safeguard ranks by current balance, so it can be captured. (a) Anyone can buy the most tokens after the threshold and take control at once (S1). (b) The creator receives unsold tokens on close, can transfer them to a second wallet, and that wallet wins the takeover (S2), which bypasses the owner exclusion. Proposal P-S1 in `docs/product/SCENARIOS.md`.
 - **F23 (risk, disclosed):** the owner can buy their own milestone and get the money back on close, at the cost of gas only (S3). Later milestones can be priced down to the floor (S4).
 - F22 follow-up (cycle 35): proposal P-S1 closes both paths in tests (`templates/v0.2-committed/`, D29). Residual: a purchase just before the threshold. F23 follow-up: the supporter app shows the owner's share of purchases (P-S3) and the price floor (S4).
-- Confirmed as expected: closing an empty milestone (S5), rounding dust of at most 1 wei per purchase (S6). Cap economics measured (S7): the live configuration needs 4,896 purchases to sell its first milestone, at about 167k gas each.
+- Confirmed as expected: closing an empty milestone (S5), rounding dust of at most 1 wei per purchase (S6). Cap economics measured (S7): the live configuration needs 4,896 purchases to sell its first milestone, (corrected in cycle 37: about 160k gas only for the first purchase into a project, then about 135k for a new buyer and 71k for a repeat buyer).
+
+## Iteration 2 · I2-7, cycle 37 (claims audit)
+- Comparable gas table (`testing/test/gas-compare.test.js`), same actions on every version. 0.1.68: first buy 198,974 · repeat 99,527 · transfer to a new holder 51,592. 0.2.0 and the configurable variant: 159,804 · 70,620 · 110,184. P-S1: 184,494 · 78,210 · 68,718. The page claims ("buying is cheaper", "a transfer to a new holder costs about twice") hold, and the test now guards them.
+- **CI gap found:** the test workflow wasn't triggered by changes under `templates/`, so a template-only change would have skipped the tests and the Slither gate, contrary to the page's "run on every change". Fixed (`templates/**` added).
 
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
