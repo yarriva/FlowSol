@@ -28,6 +28,6 @@ export const SCENARIOS = [
   { id: "sockpuppet", title: "A creator keeps control through a second wallet", blurb: "A known weakness (S2): the creator moves unsold tokens to a second wallet, goes silent, and that wallet wins the handover.", open: "support.html", config: base,
     actions: [buy(1, 150, "Sam"), close(0, "Ovens and permits"), collect, { fn: "transfer", args: [addr(8), T(1900)], label: "Maya moved 1,900 tokens to Tal (her second wallet)" },
       days(181, "Six months pass with no word from the creator"), { fn: "triggerInactivityTakeover", from: 1, label: "Sam handed control to the largest holder" }] },
-  { id: "selfdeal", title: "A creator buys their own milestone", blurb: "A known risk (S3): the creator buys their own tokens to look popular, closes, and gets the money straight back.", open: "console.html", config: base,
-    actions: [buy(0, 300, "Maya (creator)"), buy(0, 300, "Maya (creator)"), buy(1, 30, "Sam"), close(0, "Ovens and permits"), collect] },
+  { id: "selfdeal", title: "A creator buys their own milestone", blurb: "A known risk (S3): the creator buys their own tokens to look popular. If they close the milestone, the money comes straight back to them. The supporter app shows how much the owner's wallet bought.", open: "support.html", config: base,
+    actions: [buy(0, 300, "Maya (creator)"), buy(0, 300, "Maya (creator)"), buy(1, 30, "Sam")] },
 ];

@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-35",
+      "time": "2026-12-03T02:35:32Z",
+      "title": "Cycle 35: closing the safety-net loopholes, and showing when the creator buys their own tokens",
+      "description": "Last cycle found two ways to capture the safety net that hands control to supporters when a creator goes silent. This cycle tests a fix: control goes to whoever holds the most tokens they bought from the project themselves, while the creator was still active. Tokens passed to a second wallet don't count, and neither do tokens bought after the creator went silent. In tests both loopholes are closed, at the cost of about 15% more fee per purchase. One gap remains: a big purchase just before the deadline still counts. The fix is kept as a separate proposal and isn't adopted yet. In the sandbox, the supporter app now tells you how much of a milestone the creator's own wallet bought, and warns when later milestones may be cheaper than the one you're looking at.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html"
+    },
+    {
       "guid": "flowsol-cycle-34",
       "time": "2026-12-03T01:36:06Z",
       "title": "Cycle 34: what can go wrong — seven tested scenarios, two new stories to play",

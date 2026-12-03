@@ -17,6 +17,18 @@ Cycle 34 (2026-12-03). Every scenario is a passing test in `testing/test/scenari
 - **P-S3 · Show the owner's share of purchases** in the supporter app ("x% of this milestone was bought by the creator's wallet"). It can be computed from `Transfer` events from the contract to the owner's address. A UI-only change.
 - **P-S4 · Optional non-decreasing price rule** (`price ≥ previous milestone's price`) as a template setting. A trade-off: it protects early supporters, and it removes the flexibility to lower the price when demand is weak.
 
+## Results of the proposals (cycle 35)
+- **P-S1 prototyped** in `templates/v0.2-committed/` (not adopted, not deployed), 7 tests in `testing/test/proposal-committed.test.js`:
+  - S2 closed: a wallet that only received transfers has 0 weight, so Sam (the real supporter) gets control.
+  - S1 closed: a purchase made after the threshold still buys tokens, but carries no takeover weight.
+  - **Residual:** a large purchase just *before* the threshold (day 179) still wins. A minimum holding period would narrow this, at the cost of more complexity.
+  - F3 intent kept: a seller loses weight, and a secondary-market buyer gains none.
+  - Cost: about 191k gas per purchase vs 167k (+15%, one extra storage write). Transfers are unchanged in kind.
+  - Trade-off to disclose: people who bought on a secondary market can never receive control.
+- **P-S3 done** in the supporter app: the open milestone shows the share of sold tokens bought by the wallet that owned the project at the time (computed from the recorded events), and states that a second wallet can't be detected.
+- **S4 disclosed:** the supporter app shows the price floor when it's below the open milestone's price. The wizard's floor hint was corrected (it said the floor "protects early supporters", but it only limits how cheap later rounds can be). A plan check shows the possible extra percentage of tokens for later supporters.
+
 ## How to reproduce
 - Tests: `cd testing && npx hardhat test test/scenarios.test.js`.
-- Playground: `/app/play.html` → "Sock puppet" and "Self-dealing".
+- Playground: `/app/play.html` → "A creator keeps control through a second wallet" and "A creator buys their own milestone" (opens the supporter app with the owner's share shown).
+- Proposal tests: `npx hardhat test test/proposal-committed.test.js`.

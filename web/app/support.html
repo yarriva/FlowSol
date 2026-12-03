@@ -66,6 +66,13 @@
       const released = await sb.read("getReleasedFunds"), held = await sb.balanceOf(sb.contract);
       const cap = BigInt(cfg.maxCoinsPerPurchase);
       const mine = S.timeline.filter((e) => e.who === acc.name);
+      /* P-S3: tokens of the open milestone bought by whoever owned the project at the time (from recorded events) */
+      let ownerBought = 0n;
+      if (open) { const C = sb.contract.toLowerCase(); let cur = 0, own = sb.accounts[0].address.toLowerCase();
+        for (const e of S.timeline) { const L = e.logs || []; const closing = L.some((l) => l.name === "MilestoneClosed");
+          for (const l of L) { if (l.name === "OwnershipTransferred") own = l.args[1].toLowerCase(); if (l.name === "MilestoneStatusChanged" && l.args[1] === "0") cur = Number(l.args[0]);
+            if (!closing && l.name === "Transfer" && l.args[0].toLowerCase() === C && l.args[1].toLowerCase() === own && cur === open.i) ownerBought += BigInt(l.args[2]); } } }
+      const floor = BigInt(cfg.minPrice);
       $("app").innerHTML = `
         <p class="kicker">🙋 Supporter app · you are ${esc(acc.name)}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(cfg.project)}</h1>
@@ -77,6 +84,8 @@
             <div class="open-ms"><strong>${open.i + 1}. ${esc(open.title)}</strong><p style="margin:.3em 0">${esc(open.description)}</p>
             <div class="bar"><i style="width:${open.tokensAllocated > 0n ? Number((open.tokensPurchased * 1000n) / open.tokensAllocated) / 10 : 0}%"></i></div>
             <small>${f(open.tokensPurchased)} of ${f(open.tokensAllocated)} tokens sold · ${f(open.price)} coins each · ${f(open.funds)} coins locked for this milestone</small></div>
+            <p class="fine">${ownerBought > 0n ? `⚠️ ${f(ownerBought)} of the ${f(open.tokensPurchased)} sold tokens (${Number((ownerBought * 1000n) / (open.tokensPurchased || 1n)) / 10}%) were bought by the project owner's own wallet. The owner gets that money back when closing the milestone, so it isn't outside demand.` : `None of the sold tokens were bought by the project owner's own wallet.`} A second wallet the owner controls can't be detected.</p>
+            ${floor < open.price ? `<p class="fine">Later milestones may be priced as low as ${f(floor)} coin${floor === 10n ** 18n ? "" : "s"} per token, so a later supporter could get more tokens for the same coins.</p>` : ""}
             <div class="f"><label for="amt">How many coins do you want to put in?</label><input id="amt" inputmode="decimal" value="${esc(sb.units.format(cap < 10n ** 19n ? cap : 10n ** 19n))}"></div>
             <div class="quote" id="quote" aria-live="polite"></div>
             <div class="tools" style="margin-top:10px"><button class="primary" id="buy">Buy tokens</button></div>`
