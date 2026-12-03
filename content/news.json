@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-50",
+      "time": "2026-12-03T17:35:33Z",
+      "title": "Cycle 50: on a phone, the buy box is on the first screen",
+      "description": "Two small changes for people on phones. The sandbox's navigation now fits the screen, so \"Say it\" and \"Stories\" are no longer hidden past the edge. And in the supporter app the place where you choose how much to put in now appears on the first screen, instead of a long scroll down: the status line is shorter, the plain-words explanation of coins and tokens folds away on small screens (tap to open it), and the two risk notes now sit between the price you'll get and the Buy button, so you still see them before you buy. An automatic check now keeps it that way on every change.",
+      "link": "https://yarriva.github.io/FlowSol/app/support.html"
+    },
+    {
       "guid": "flowsol-cycle-49",
       "time": "2026-12-03T16:36:31Z",
       "title": "Cycle 49: a five-minute kit for trying Flow.Sol with someone",

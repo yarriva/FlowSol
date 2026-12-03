@@ -39,8 +39,8 @@ Cycle 48, 2026-12-03. Iteration 3 ("from usable to comfortable", cycles 43–47,
 | # | Gap | Decision |
 |---|---|---|
 | G-PERSON | No real person has used the product (G-SR, G9) | **I4-1:** a five-minute test kit the owner can run with anyone, no tools needed |
-| G-NAV | On a phone the sandbox navigation has 7 items in a sliding row; "Say it" and "Stories" start off-screen | I4-2 |
-| G-BUY | The supporter's buy field starts at 1,275 px on a phone | I4-2 |
+| G-NAV | On a phone the sandbox navigation has 7 items in a sliding row; "Say it" and "Stories" start off-screen | **Resolved in cycle 50** (I4-2) |
+| G-BUY | The supporter's buy field starts at 1,275 px on a phone | **Resolved in cycle 50:** 799 px (I4-2) |
 | G-SAY | "Say it" knows a small English grammar | Kept as a prototype until people have tried it (I4-1 includes it) |
 | G-PS1, G-D22, G-LIVE | Owner decisions and the unchangeable live contract | Unchanged (REVIEW_I2 §6) |
 | A11Y-F | The concepts keep their own accessibility issues | Kept unchanged as alternatives (D22) |

@@ -421,3 +421,12 @@ dialog button { font: 600 14px var(--font); min-height: 36px; padding: 0 14px; b
 dialog button:hover { background: rgba(255, 255, 255, .06); border-color: rgba(116, 228, 198, .45); }
 dialog button.primary, dialog button#go, dialog button#cp { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 dialog button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* I4-2 phone polish: the sandbox navigation fits a phone without hidden items (the logo links to the product page) */
+@media (max-width: 640px) {
+  nav[aria-label="Sandbox"] a[href="../"] { display: none; }
+  nav[aria-label="Sandbox"] .nav-long { display: none; }
+  nav[aria-label="Sandbox"] a { padding-left: 9px; padding-right: 9px; }
+}
+.app details.orient > summary { cursor: pointer; }
+.app details.orient > p { margin: 6px 0 0; }
+@media (max-width: 640px) { .app .next-step.to-buy { display: none; } }

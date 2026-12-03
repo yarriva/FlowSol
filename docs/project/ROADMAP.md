@@ -8,7 +8,7 @@ Goal: evidence from people, and a phone experience without crowding. Source: `do
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I4-1 | Five-minute test kit | A page the owner can use with anyone: three tasks, what to watch for, notes that become a copyable summary, nothing uploaded | The kit page passes the axe gate and e2e, and its summary contains every note typed | **done** (cycle 49: `/kit.html`) | 1 |
-| I4-2 | Phone polish | Shorter sandbox navigation on phones; the buy field within the first screen after the "Next" card | `measure.cjs`: buy field above 844 px on 390×844; navigation without off-screen items; axe 0 | not started | 0 |
+| I4-2 | Phone polish | Shorter sandbox navigation on phones; the buy field within the first screen after the "Next" card | `measure.cjs`: buy field above 844 px on 390×844; navigation without off-screen items; axe 0 | **done** (cycle 50: buy field 799 px, nav fits; now a CI gate) | 1 |
 | I4-3 | Whole review, iteration 4 | Review against MANDATE §1, §15, §16 and any reported test results | Gaps accepted or assigned | not started | 0 |
 
 ---

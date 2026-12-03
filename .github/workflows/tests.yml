@@ -78,8 +78,10 @@ jobs:
           echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
       - name: End-to-end (every story, the playground bar, share links, prepared links on / and the guides)
         run: mkdir -p ../e2e-shots && node test/e2e-playground.cjs ../e2e-shots | tee ../e2e-shots/e2e.json
-      - name: Accessibility gate (axe, 10 pages at 1280 and 390)
+      - name: Accessibility gate (axe on the product, guide, kit and sandbox pages at 1280 and 390)
         run: node test/a11y-browser.cjs
+      - name: Phone layout gate (390x844 - buy field in the first screen, navigation fits)
+        run: node test/measure.cjs
       - name: Keep the e2e result
         if: always()
         uses: actions/upload-artifact@v4

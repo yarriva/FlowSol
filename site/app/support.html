@@ -34,7 +34,7 @@
 <body class="app">
   <a class="skip" href="#main">Skip to content</a>
   <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. It runs the next version of the contract, not the one live today.</aside>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html">Creator</a><a href="support.html" aria-current="page">Supporter</a><a href="say.html">Say it</a><a href="play.html">Stories</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New<span class="nav-long"> project</span></a><a href="console.html">Creator</a><a href="support.html" aria-current="page">Supporter</a><a href="say.html">Say it</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main"><section><div class="wrap"><div id="app"><p>Opening the project…</p></div></div></section></main>
   <dialog id="dlg"><h3 id="dlg-t"></h3><p id="dlg-b"></p><div class="tools" style="justify-content:flex-end"><button id="dlg-no">Cancel</button><button class="primary" id="dlg-yes">Confirm</button></div></dialog>
   <script src="../assets/amounts.js"></script>
@@ -90,9 +90,9 @@
       $("app").innerHTML = `
         <p class="kicker">Supporter app · you are ${esc(acc.name)}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(cfg.project)}</h1>
-        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)} · last owner activity ${idleDays} day${idleDays === 1 ? "" : "s"} ago</p>
-        <div class="next-step" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p><a class="btn small ghost" href="${next.href[0]}">${esc(next.href[1])}</a></div>
-        <p class="orient"><b>In plain words:</b> <em>coins</em> are your pretend money. Buying turns them into the project's <em>tokens</em>, and the coins stay locked until the creator closes the step. Tap a name to be someone else.</p>
+        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)}</p>
+        <div class="next-step${next.href[0] === "#amt" ? " to-buy" : ""}" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p><a class="btn small ghost" href="${next.href[0]}">${esc(next.href[1])}</a></div>
+        <details class="orient" id="orient"><summary><b>In plain words:</b> coins and tokens</summary><p><em>coins</em> are your pretend money. Buying turns them into the project's <em>tokens</em>, and the coins stay locked until the creator closes the step. Tap a name to be someone else.</p></details>
         <div class="who" role="group" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button data-me="${k + 1}" aria-pressed="${k + 1 === me}">${esc(a.name)}</button>`).join("")}</div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="sup"><div>
@@ -100,10 +100,10 @@
             <div class="open-ms"><strong>${open.i + 1}. ${esc(open.title)}</strong><p style="margin:.3em 0">${esc(open.description)}</p>
             <div class="bar"><i style="width:${open.tokensAllocated > 0n ? Number((open.tokensPurchased * 1000n) / open.tokensAllocated) / 10 : 0}%"></i></div>
             <small>${f(open.tokensPurchased)} of ${f(open.tokensAllocated)} tokens sold · ${f(open.price)} coins each · ${f(open.funds)} coins locked for this milestone</small></div>
-            <p class="fine">${ownerBought > 0n ? `⚠️ ${f(ownerBought)} of the ${f(open.tokensPurchased)} sold tokens (${Number((ownerBought * 1000n) / (open.tokensPurchased || 1n)) / 10}%) were bought by the project owner's own wallet. The owner gets that money back when closing the milestone, so it isn't outside demand.` : `None of the sold tokens were bought by the project owner's own wallet.`} A second wallet the owner controls can't be detected.</p>
-            ${floor < open.price ? `<p class="fine">Later milestones may be priced as low as ${f(floor)} coin${floor === 10n ** 18n ? "" : "s"} per token, so a later supporter could get more tokens for the same coins.</p>` : ""}
             <div class="f"><label for="amt">How many coins do you want to put in?</label><input id="amt" inputmode="decimal" value="${esc(sb.units.format(cap < 10n ** 19n ? cap : 10n ** 19n))}"></div>
             <div class="quote" id="quote" aria-live="polite"></div>
+            <p class="fine">${ownerBought > 0n ? `⚠️ ${f(ownerBought)} of the ${f(open.tokensPurchased)} sold tokens (${Number((ownerBought * 1000n) / (open.tokensPurchased || 1n)) / 10}%) were bought by the project owner's own wallet. The owner gets that money back when closing the milestone, so it isn't outside demand.` : `None of the sold tokens were bought by the project owner's own wallet.`} A second wallet the owner controls can't be detected.</p>
+            ${floor < open.price ? `<p class="fine">Later milestones may be priced as low as ${f(floor)} coin${floor === 10n ** 18n ? "" : "s"} per token, so a later supporter could get more tokens for the same coins.</p>` : ""}
             <div class="tools" style="margin-top:10px"><button class="primary" id="buy">Buy tokens</button></div>`
             : `<p>No milestone is open for buying right now${/^(Completed|Archived)/.test(status) ? ", because the project is " + esc(status.toLowerCase()) : ""}.</p>`}</div>
           <div class="box"><h2>Give tokens to another supporter</h2>
@@ -125,6 +125,7 @@
           <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
         </div></div>`;
       $("note").textContent = note.t; $("note").style.color = note.c;
+      if ($("orient") && matchMedia("(min-width: 641px)").matches) $("orient").open = true;
       document.querySelectorAll('.next-step a[href^="#"]').forEach((a) => a.onclick = (ev) => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; ev.preventDefault(); t.scrollIntoView({ block: "center" }); t.focus(); });
       document.querySelectorAll("[data-me]").forEach((b) => b.onclick = async () => { me = +b.dataset.me; try { sessionStorage.setItem("flowsol.me", me); } catch {} note = { t: "", c: "" }; await render(); });
       if (open) {
