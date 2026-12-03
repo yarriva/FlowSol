@@ -36,6 +36,9 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D34 · 2026-12-03 · Iteration 4 closed; iteration 5 "today and tomorrow, side by side" (agent, reversible)
+I4-3 review (`docs/product/REVIEW_I4.md`): the kit and the phone polish are done and gated, and keyboard-only paths are now gated too (the people picker became a radio group: 26 → 18 Tab presses to the amount). No evidence from people yet; that stays with the owner. Iteration 5 uses the engine's existing support for the live 0.1.68 bytecode to show the same story on today's contract and the next version.
+
 ## D33 · 2026-12-03 · Iteration 3 closed; iteration 4 "ready for people" (agent, reversible)
 I3-5 review (`docs/product/REVIEW_I3.md`): the scripted newcomer completes every path, and every automated gate passes, but no person has used the product. Iteration 4 builds a five-minute test kit the owner can run with anyone (nothing uploaded), polishes the phone layout (navigation, buy field) and reviews again. Also adopted: screenshots of new UI at 390 px while building it, since the remaining errors are visual ones that automated checks pass.
 

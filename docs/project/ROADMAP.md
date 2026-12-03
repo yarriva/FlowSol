@@ -1,6 +1,19 @@
 # Roadmap
 
-> **Iteration 4 is active (agent plan under MANDATE §15 authority, D33).** Iterations 1–3 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 5 is active (agent plan under MANDATE §15 authority, D34).** Iterations 1–4 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 5: today and tomorrow, side by side, on the real code
+Goal: people see for themselves what the live contract does differently from the next version. Source: `docs/product/REVIEW_I4.md`.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I5-1 | Same story, two contracts | Play the same actions on the live 0.1.68 bytecode and the next version, step by step, differences in plain words | Node tests against both bytecodes; e2e; axe gate | not started | 0 |
+| I5-2 | Link it | Link the comparison from the places that describe today's limits | Each link checked (D32) | not started | 0 |
+| I5-3 | Whole review, iteration 5 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+
+---
+
+> Iteration 4 (complete, cycles 49–51).
 
 ## Iteration 4: ready for people
 Goal: evidence from people, and a phone experience without crowding. Source: `docs/product/REVIEW_I3.md`.
@@ -9,7 +22,7 @@ Goal: evidence from people, and a phone experience without crowding. Source: `do
 |---|---|---|---|---|---|
 | I4-1 | Five-minute test kit | A page the owner can use with anyone: three tasks, what to watch for, notes that become a copyable summary, nothing uploaded | The kit page passes the axe gate and e2e, and its summary contains every note typed | **done** (cycle 49: `/kit.html`) | 1 |
 | I4-2 | Phone polish | Shorter sandbox navigation on phones; the buy field within the first screen after the "Next" card | `measure.cjs`: buy field above 844 px on 390×844; navigation without off-screen items; axe 0 | **done** (cycle 50: buy field 799 px, nav fits; now a CI gate) | 1 |
-| I4-3 | Whole review, iteration 4 | Review against MANDATE §1, §15, §16 and any reported test results | Gaps accepted or assigned | not started | 0 |
+| I4-3 | Whole review, iteration 4 | Review against MANDATE §1, §15, §16 and any reported test results | Gaps accepted or assigned | **done** (cycle 51, `docs/product/REVIEW_I4.md`) | 1 |
 
 ---
 

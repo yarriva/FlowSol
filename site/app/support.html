@@ -12,7 +12,7 @@
     .box h2 { font-size: 1.3rem; margin-bottom: 10px; }
     .who { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 18px; }
     .who button { font: 600 14px var(--font); min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; }
-    .who button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .who button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
     .open-ms { border: 2px solid var(--accent); border-radius: 14px; padding: 14px; }
     .bar { height: 10px; background: var(--track); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; } .bar i { display: block; height: 100%; background: var(--accent); }
     .f { display: grid; gap: 4px; margin: 10px 0; } .f input { font: 600 18px var(--font); padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; width: 100%; min-height: 48px; }
@@ -93,7 +93,7 @@
         <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)}</p>
         <div class="next-step${next.href[0] === "#amt" ? " to-buy" : ""}" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p><a class="btn small ghost" href="${next.href[0]}">${esc(next.href[1])}</a></div>
         <details class="orient" id="orient"><summary><b>In plain words:</b> coins and tokens</summary><p><em>coins</em> are your pretend money. Buying turns them into the project's <em>tokens</em>, and the coins stay locked until the creator closes the step. Tap a name to be someone else.</p></details>
-        <div class="who" role="group" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button data-me="${k + 1}" aria-pressed="${k + 1 === me}">${esc(a.name)}</button>`).join("")}</div>
+        <div class="who" role="radiogroup" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button role="radio" data-me="${k + 1}" aria-checked="${k + 1 === me}" tabindex="${k + 1 === me ? 0 : -1}">${esc(a.name)}</button>`).join("")}</div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="sup"><div>
           <div class="box"><h2>Back the open milestone</h2>${open ? `
@@ -127,7 +127,11 @@
       $("note").textContent = note.t; $("note").style.color = note.c;
       if ($("orient") && matchMedia("(min-width: 641px)").matches) $("orient").open = true;
       document.querySelectorAll('.next-step a[href^="#"]').forEach((a) => a.onclick = (ev) => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; ev.preventDefault(); t.scrollIntoView({ block: "center" }); t.focus(); });
-      document.querySelectorAll("[data-me]").forEach((b) => b.onclick = async () => { me = +b.dataset.me; try { sessionStorage.setItem("flowsol.me", me); } catch {} note = { t: "", c: "" }; await render(); });
+      const pick = async (k, focus) => { me = k; try { sessionStorage.setItem("flowsol.me", me); } catch {} note = { t: "", c: "" }; await render(); if (focus) document.querySelector(`[data-me="${me}"]`)?.focus(); };
+      document.querySelectorAll("[data-me]").forEach((b) => b.onclick = () => pick(+b.dataset.me, true));
+      /* I4-3: one Tab stop for the people; arrow keys, Home and End move between them (radio group pattern) */
+      document.querySelector(".who").onkeydown = (ev) => { const n = sb.accounts.length - 1, step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+        const k = step ? ((me - 1 + step + n) % n) + 1 : ev.key === "Home" ? 1 : ev.key === "End" ? n : 0; if (!k) return; ev.preventDefault(); pick(k, true); };
       if (open) {
         const quote = () => { try { const v = BigInt(A.toUnits($("amt").value)); if (v === 0n) throw new Error("Enter an amount above zero."); if (v > cap) { $("quote").textContent = `That's more than one purchase may send (${f(cap)} coins). Split it into several purchases.`; return null; } const t = (v * 10n ** 18n) / open.price; const left = open.tokensAllocated - open.tokensPurchased; if (t < 10n ** 17n) { $("quote").textContent = "That's too little: the minimum is 0.1 tokens."; return null; } if (t > left) { $("quote").textContent = `Only ${f(left)} tokens are left in this milestone.`; return null; } $("quote").textContent = `You'd get about ${f(t)} tokens. The whole amount buys tokens, and only rounding dust comes back. The money stays locked for this milestone until the creator closes it.`; return v; } catch (e) { $("quote").textContent = e.message; return null; } };
         $("amt").oninput = quote; quote();

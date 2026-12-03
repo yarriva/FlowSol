@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 17:35:33 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 18:36:22 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 51: the fourth round reviewed, and a smoother path for keyboard users</title>
+      <link>https://yarriva.github.io/FlowSol/app/support.html</link>
+      <guid isPermaLink="false">flowsol-cycle-51</guid>
+      <pubDate>Thu, 03 Dec 2026 18:36:22 +0000</pubDate>
+      <description>This cycle reviewed the fourth round of work (the test kit and the phone layout) and tried something no automatic check covered yet: using the sandbox with the keyboard alone. Everything could be done, but backing a project took 26 presses of the Tab key, nine of them just to pass the row of people you can switch between. That row now works like a set of radio buttons: one Tab to reach it and the arrow keys to move between people, which brings it down to 18. An automatic check now covers it. Next, the sandbox will show the same story on the contract that's live today and on the next version, side by side, using the real code of both.</description>
+    </item>
     <item>
       <title>Cycle 50: on a phone, the buy box is on the first screen</title>
       <link>https://yarriva.github.io/FlowSol/app/support.html</link>
