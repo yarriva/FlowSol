@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 20:34:40 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 21:35:34 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 54: a correction to the silent-creator story</title>
+      <link>https://yarriva.github.io/FlowSol/app/compare.html#silent</link>
+      <guid isPermaLink="false">flowsol-cycle-54</guid>
+      <pubDate>Thu, 03 Dec 2026 21:35:34 +0000</pubDate>
+      <description>This cycle reviewed the fifth round of work and checked every claim on the today-vs-next page against the source of the live contract. One story was incomplete. It said that today nothing can be done when the creator goes silent. Supporters indeed can't act, but the story stopped too early. In today's contract, the handover happens when the silent creator comes back and uses the contract: control passes to the top supporter and the project is paused, yet the creator's action still goes through. In our example the milestone closes and the creator receives its unsold tokens. The story now includes that step, run on the real code of both contracts, and an automatic test pins it. Next: two more real differences, and a check that the simple simulator on the home page agrees with the real code.</description>
+    </item>
     <item>
       <title>Cycle 53: from the warning to the proof</title>
       <link>https://yarriva.github.io/FlowSol/#risks</link>

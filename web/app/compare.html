@@ -53,7 +53,7 @@
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const SUM = {
       money: "Today, the money stays locked in the contract: version 0.1.68 has no way to pay it out, not even to the creator. In the next version the creator collects it once the milestone is done.",
-      silent: "Today, nothing can be done: version 0.1.68 has no way for supporters to act when the creator disappears. In the next version a supporter can trigger the handover after 180 days, and the project passes to the largest holder and is paused.",
+      silent: "Today, supporters can't act. The handover happens only when the silent creator comes back and uses the contract: control then passes to the top supporter and the project is paused, yet the creator's action still goes through (here the milestone closes and Maya receives its unsold tokens). In the next version a supporter can trigger the handover after 180 days: the project passes to the largest holder and is paused, and the returning creator is refused.",
       end: "Today, a project can't be marked complete. The next version lets the creator close it.",
     };
     const LABEL = { held: "Money in the contract", owner: "Owner", status: "Project" };

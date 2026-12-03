@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-54",
+      "time": "2026-12-03T21:35:34Z",
+      "title": "Cycle 54: a correction to the silent-creator story",
+      "description": "This cycle reviewed the fifth round of work and checked every claim on the today-vs-next page against the source of the live contract. One story was incomplete. It said that today nothing can be done when the creator goes silent. Supporters indeed can't act, but the story stopped too early. In today's contract, the handover happens when the silent creator comes back and uses the contract: control passes to the top supporter and the project is paused, yet the creator's action still goes through. In our example the milestone closes and the creator receives its unsold tokens. The story now includes that step, run on the real code of both contracts, and an automatic test pins it. Next: two more real differences, and a check that the simple simulator on the home page agrees with the real code.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html#silent"
+    },
+    {
       "guid": "flowsol-cycle-53",
       "time": "2026-12-03T20:34:40Z",
       "title": "Cycle 53: from the warning to the proof",

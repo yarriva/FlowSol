@@ -1,6 +1,19 @@
 # Roadmap
 
-> **Iteration 5 is active (agent plan under MANDATE §15 authority, D34).** Iterations 1–4 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 6 is active (agent plan under MANDATE §15 authority, D35).** Iterations 1–5 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 6: no claim about today's contract without the real code behind it
+Source: `docs/product/REVIEW_I5.md`.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I6-1 | Two more stories | "Buying while paused" (F16) and "the top supporter sold" (F3) on both contracts, over the same span of time | Node tests on both bytecodes; e2e | not started | 0 |
+| I6-2 | Check the simple simulator | Every today/next message in `assets/sim.js` checked against the matching bytecode | A failing test on disagreement | not started | 0 |
+| I6-3 | Whole review, iteration 6 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+
+---
+
+> Iteration 5 (complete, cycles 52–54).
 
 ## Iteration 5: today and tomorrow, side by side, on the real code
 Goal: people see for themselves what the live contract does differently from the next version. Source: `docs/product/REVIEW_I4.md`.
@@ -9,7 +22,7 @@ Goal: people see for themselves what the live contract does differently from the
 |---|---|---|---|---|---|
 | I5-1 | Same story, two contracts | Play the same actions on the live 0.1.68 bytecode and the next version, step by step, differences in plain words | Node tests against both bytecodes; e2e; axe gate | **done** (cycle 52, `/app/compare.html`, `app/test/compare.test.mjs`) | 1 |
 | I5-2 | Link it | Link the comparison from the places that describe today's limits | Each link checked (D32) | **done** (cycle 53: 5 links, each opened by e2e) | 1 |
-| I5-3 | Whole review, iteration 5 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I5-3 | Whole review, iteration 5 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 54, `docs/product/REVIEW_I5.md`) | 1 |
 
 ---
 

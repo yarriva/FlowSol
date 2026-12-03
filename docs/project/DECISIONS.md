@@ -36,6 +36,9 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D35 · 2026-12-03 · Iteration 5 closed; iteration 6 "no claim about today's contract without the real code" (agent, reversible)
+I5-3 review (`docs/product/REVIEW_I5.md`). Re-reading the comparison against the 0.1.68 source found the silent-creator story incomplete: today the handover does happen when the creator returns, and the creator's action still goes through. Fixed and pinned by a test. Rule adopted: each comparison story runs over the same span of time on both contracts, including the step after the obvious one. Iteration 6 adds two more real differences (F16, F3) and checks the home simulator's today/next messages against the bytecodes.
+
 ## D34 · 2026-12-03 · Iteration 4 closed; iteration 5 "today and tomorrow, side by side" (agent, reversible)
 I4-3 review (`docs/product/REVIEW_I4.md`): the kit and the phone polish are done and gated, and keyboard-only paths are now gated too (the people picker became a radio group: 26 → 18 Tab presses to the amount). No evidence from people yet; that stays with the owner. Iteration 5 uses the engine's existing support for the live 0.1.68 bytecode to show the same story on today's contract and the next version.
 

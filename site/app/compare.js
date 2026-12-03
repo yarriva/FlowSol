@@ -22,11 +22,12 @@ export const STORIES = [
   {
     id: "silent",
     title: "The creator goes silent. Can supporters act?",
-    question: "Sam and Noa back the project. Then Maya disappears for more than 180 days.",
+    question: "Sam and Noa back the project. Then Maya disappears for more than 180 days, and later comes back.",
     steps: [
       { who: 1, say: "Sam backs the project with 27.2 coins", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
       { who: 2, say: "Noa backs the project with 5.44 coins", fn: "buyCurrentOpenMilestoneTokens", value: "5.44" },
       { wait: 181, who: 2, say: "181 days later, Noa asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+      { who: 0, say: "Maya comes back and marks the first milestone as done", fn: "approveFinishMilestone", args: [0] },
     ],
   },
   {

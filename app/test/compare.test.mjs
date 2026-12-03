@@ -21,6 +21,22 @@ test("silent: today supporters can't act, next the project passes to the largest
   assert.deepEqual(a.rows[2].after, { held: "32.64", owner: "Maya", status: "Active" });
   assert.equal(b.rows[2].ok, true, b.rows[2].error);
   assert.deepEqual(b.rows[2].after, { held: "32.64", owner: "Sam", status: "Paused" });
+  // the creator returns: today her own action hands over control and still goes through; next, she is refused
+  assert.equal(a.rows[3].ok, true, a.rows[3].error);
+  assert.deepEqual(a.rows[3].after, { held: "32.64", owner: "Sam", status: "Paused" });
+  assert.equal(b.rows[3].ok, false);
+  assert.match(b.rows[3].error, /^OwnableUnauthorizedAccount/);
+});
+
+test("silent, today: the returning creator's close completes and she receives the unsold tokens", async () => {
+  const s = await createSandbox({ version: "0.1.68" }); const [maya, sam] = s.accounts;
+  await s.call("buyCurrentOpenMilestoneTokens", [], { from: sam.address, value: s.units.parse("27.2") });
+  s.advance(181 * 86400);
+  const r = await s.call("approveFinishMilestone", [0]);
+  assert.ok(r.ok, r.error);
+  assert.ok(r.logs.some((l) => l.name === "OwnershipTransferredToInvestor"));
+  assert.equal((await s.read("getMilestone", [0]))[5], 2n); // Completed
+  assert.equal(await s.read("balanceOf", [maya.address]), s.units.parse("89990"));
 });
 
 test("end: today a project can't be completed, next the creator completes it", async () => {
