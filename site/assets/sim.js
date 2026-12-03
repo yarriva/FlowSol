@@ -100,7 +100,7 @@
     S.status = "paused";
     S.owner = S.mine >= S.crowd ? "you" : "crowd";
     const who = S.owner === "you" ? "you, the largest holder," : "the largest holder";
-    say(`Six months of silence. A supporter presses “hand over”. Control moves to ${who} and the project is paused until the new owner restarts it. Money released before stays with the original creator. Money for the open step stays locked.`, "good");
+    say(`Six months of silence. A supporter presses “hand over”. Control moves to ${who} and the project is paused until the new owner restarts it. Money the creator already withdrew stays theirs, but money released and not yet withdrawn now goes to the new owner. Money for the open step stays locked.`, "good");
   }
 
   function setRole(r) { S.role = r; render(); }

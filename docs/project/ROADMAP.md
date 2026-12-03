@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I5.md`.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I6-1 | Two more stories | "Buying while paused" (F16) and "the top supporter sold" (F3) on both contracts, over the same span of time | Node tests on both bytecodes; e2e | **done** (cycle 55: stories `paused` and `sold`, watched values) | 1 |
-| I6-2 | Check the simple simulator | Every today/next message in `assets/sim.js` checked against the matching bytecode | A failing test on disagreement | not started | 0 |
+| I6-2 | Check the simple simulator | Every today/next message in `assets/sim.js` checked against the matching bytecode | A failing test on disagreement | **done** (cycle 56, `app/test/sim-claims.test.mjs`; found and corrected one wrong claim) | 1 |
 | I6-3 | Whole review, iteration 6 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ---

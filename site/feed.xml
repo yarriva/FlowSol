@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 22:35:42 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 23:36:12 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 56: a correction about money after a handover</title>
+      <link>https://yarriva.github.io/FlowSol/guide-creators.html</link>
+      <guid isPermaLink="false">flowsol-cycle-56</guid>
+      <pubDate>Thu, 03 Dec 2026 23:36:12 +0000</pubDate>
+      <description>The simple simulator on the home page now has an automatic check: each thing it says about what a contract does is tested against the real code of that contract, and any new message must be classified before it can ship. The check found one wrong statement, published since early in the project. It said that if control of a project passes to a supporter, money already released stays with the original creator. In the next version, that's true only for money the creator has already withdrawn. Released money still in the contract goes to the new owner, because only the current owner can withdraw. The simulator, the product details and the project's findings are corrected, and the creator guide now advises withdrawing soon after closing a milestone. The contract itself is unchanged.</description>
+    </item>
     <item>
       <title>Cycle 55: two more differences between today's contract and the next</title>
       <link>https://yarriva.github.io/FlowSol/app/compare.html#paused</link>

@@ -126,6 +126,7 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 ## Stage 6, cycle 10
 - Recorded scenario B ("the creator goes silent") on template v0.2: the ranking follows a resale, an early takeover is refused, a takeover after 181 days moves control to the largest current holder, a purchase while paused is refused, and the new owner restarts the project.
 - **T1 (template v0.2, design consequence):** after a takeover, the new owner (a supporter) decides when the open milestone is done, and receives its locked funds on closing. Funds already released before the takeover stay with the original owner. This follows from D19 plus the original takeover rule. It's disclosed on the page and in the investor journey, and is an owner-review item. It is not a bug.
+  - **Correction (cycle 56):** "stay with the original owner" holds only for money the creator already withdrew. Released money not yet withdrawn at the takeover is withdrawable only by the new owner, because `withdrawReleasedFunds` is `onlyOwner` and pays `owner()`. Checked on the v0.2.0 bytecode (`app/test/sim-claims.test.mjs`). This is the same mechanism F24 describes. The page, the simulator and the creator guide were corrected.
 
 ## Stage 7: Code quality, reliability, security (cycle 11, 2026-12-02)
 - Slither 0.11.6 on both contracts: **no actionable high or medium issue** in Flow.Sol's own code. All high and medium hits are false positives or intentional (triage in `docs/product/SECURITY_REVIEW.md`).
