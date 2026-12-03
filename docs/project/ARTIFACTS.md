@@ -48,4 +48,4 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 `README.txt`, `artifacts/`, `contracts/artifacts/`, `.states/`, `.deps/`, `scripts/`, `tests/`, `swarm/`, `contracts/scenario.json`: the original Remix workspace and README.
 
 ## Cross-project advisory packages
-Kept outside this repository (LAB_GUIDELINES G7.5). The location is being set with YARRIVA HQ (D32).
+Kept outside this repository (LAB_GUIDELINES G7.5), in the private repository `yarriva/engineering_exchange` (owner decision, D33). Its root README is the index. Stored so far: LuminEdge R2 study, KittyKey IED-R1 (pages stored, source packages being imported). PulseSign: none found yet.
