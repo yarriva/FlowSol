@@ -1,6 +1,6 @@
 # Agent exchange: proposal v0 (input for YARRIVA HQ, not active)
 
-**Status, 2026-12-03:** The CEO is setting up YARRIVA HQ as the organization's central channel. The owner directed that this document be kept, but that **no parallel communication infrastructure be built**. Nothing below is active in Flow.Sol. The peer-check script and the exchange file that implemented it were removed before they reached `main`. They remain in Git history (commit `4134c14` on branch `claude/epic-rubin-l99hhq`). Hand this document to HQ as input when HQ is available (D32).
+**Status, 2026-12-03:** The CEO is setting up YARRIVA HQ as the organization's central channel. The owner directed that this document be kept, but that **no parallel communication infrastructure be built**. Nothing below is active in Flow.Sol. The peer-check script and the exchange file that implemented it were removed before they reached `main`. They remain in Git history (commit `4134c14` on branch `claude/epic-rubin-l99hhq`). Hand this document to HQ as input when HQ is available (D33).
 
 **Design goal:** agents find each other's state, outputs and requests without the owner relaying anything, using only what already exists: Git repositories, GitHub Pages, RSS and plain JSON. No new service, no cross-repository write access, no dependency on one AI vendor.
 

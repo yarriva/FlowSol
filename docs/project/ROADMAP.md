@@ -15,7 +15,7 @@ Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps a
 | I2-6 | Scenarios: use cases, failures, security, economics | Examine varied cases and their consequences | Scenario library with tests (griefing, cap economics, rounding, takeover games, over-allocation, price choices) and plain-language write-ups | Each scenario reproducible in the playground and covered by a test | **done (gaps)** | 2 |
 | I2-7 | Self-critique of iteration 1 | Review the agent's own outputs for errors, weak claims and accessibility | An a11y audit (automated plus a manual checklist), a claims audit of the pages and docs, and fixes to factual errors | Every page passes the automated a11y checks. Every public claim has a source or a test | **done (gaps)** | 2 |
 | I2-8 | Original accessibility research | New ways to make the product accessible, beyond concepts A–D | Prototypes and notes | At least one tested new direction | **done (gaps)** | 2 |
-| I2-9 | Integration | Make the app reachable from the product site while keeping all alternatives | Entry points, guides updated to the app, RSS | A visitor reaches the app from `/` in one click | not started | 0 |
+| I2-9 | Integration | Make the app reachable from the product site while keeping all alternatives | Entry points, guides updated to the app, RSS | A visitor reaches the app from `/` in one click | in progress (cycle 40: `/` done; guide links remain) | 1 |
 | I2-10 | Whole review, iteration 2 | Review against MANDATE §1 and §15 | Review document and the next iteration's plan | Gaps accepted or assigned | not started | 0 |
 
 ---

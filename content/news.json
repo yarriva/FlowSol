@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-40",
+      "time": "2026-12-03T07:37:05Z",
+      "title": "Cycle 40: a new look, and an easier way into the sandbox",
+      "description": "Flow.Sol has a new design: calm, dark surfaces instead of glaring white, clearer type, and one shared look across the product page, the guides and the sandbox. The home page now opens with a small moving picture of the idea: money from supporters waits in a pot and reaches the creator one step at a time. Below it are three doors into the sandbox: start your own project, back a ready-made one, or watch a story play out. No wallet and no real money are needed; everything runs in your browser with pretend coins. Nothing about the contracts or the sandbox's abilities changed, and every existing feature was tested again after the redesign. The four design concepts remain available as alternatives.",
+      "link": "https://yarriva.github.io/FlowSol/"
+    },
+    {
       "guid": "flowsol-cycle-39",
       "time": "2026-12-03T06:35:24Z",
       "title": "Cycle 39: share a whole sandbox project as one link",

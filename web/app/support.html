@@ -7,33 +7,33 @@
   <link rel="stylesheet" href="../assets/style.css">
   <style>
     .sup { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-    .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
     .box h2 { font-size: 1.3rem; margin-bottom: 10px; }
     .who { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 18px; }
-    .who button { font: 600 14px system-ui, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; }
-    .who button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .who button { font: 600 14px var(--font); min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; }
+    .who button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
     .open-ms { border: 2px solid var(--accent); border-radius: 14px; padding: 14px; }
-    .bar { height: 10px; background: #edf0f6; border-radius: 99px; overflow: hidden; margin: 8px 0 4px; } .bar i { display: block; height: 100%; background: var(--accent); }
-    .f { display: grid; gap: 4px; margin: 10px 0; } .f input { font: 600 18px system-ui, sans-serif; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; width: 100%; min-height: 48px; }
+    .bar { height: 10px; background: var(--track); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; } .bar i { display: block; height: 100%; background: var(--accent); }
+    .f { display: grid; gap: 4px; margin: 10px 0; } .f input { font: 600 18px var(--font); padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; width: 100%; min-height: 48px; }
     .quote { background: var(--band); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
     .tools { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tools button { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
-    .tools button.primary { background: var(--accent); color: #fff; }
+    .tools button { font: 600 15px var(--font); min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; }
+    .tools button.primary { background: var(--accent); color: var(--on-accent); }
     .tools button.warn { border-color: var(--warn); color: var(--warn); }
     .kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; } .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 650; text-align: right; }
     .money { display: grid; gap: 6px; background: none; color: var(--ink); padding: 0; } .money div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--band); }
     .note { min-height: 1.4em; font-weight: 650; }
     .hist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .92rem; } .hist li { padding: 8px 10px; border-radius: 10px; background: var(--band); }
-    .risk { background: #fff6e8; border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 12px; font-size: .93rem; }
-    dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 480px; box-shadow: 0 20px 60px #0004; } dialog::backdrop { background: #0006; }
+    .risk { background: var(--warn-bg); border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 12px; font-size: .93rem; }
+    dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 480px; box-shadow: 0 30px 80px rgba(0,0,0,.6); } 
     .empty { text-align: center; padding: 40px 10px; }
     @media (max-width: 900px) { .sup { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body class="app">
   <a class="skip" href="#main">Skip to content</a>
   <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins. No wallet and no real network.</aside>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html">Creator console</a><a href="support.html" aria-current="page">Supporter app</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html">Creator</a><a href="support.html" aria-current="page">Supporter</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main"><section><div class="wrap"><div id="app"><p>Opening the project…</p></div></div></section></main>
   <dialog id="dlg"><h3 id="dlg-t"></h3><p id="dlg-b"></p><div class="tools" style="justify-content:flex-end"><button id="dlg-no">Cancel</button><button class="primary" id="dlg-yes">Confirm</button></div></dialog>
   <script src="../assets/amounts.js"></script>
@@ -79,9 +79,10 @@
             if (!closing && l.name === "Transfer" && l.args[0].toLowerCase() === C && l.args[1].toLowerCase() === own && cur === open.i) ownerBought += BigInt(l.args[2]); } } }
       const floor = BigInt(cfg.minPrice);
       $("app").innerHTML = `
-        <p class="kicker">🙋 Supporter app · you are ${esc(acc.name)}</p>
+        <p class="kicker">Supporter app · you are ${esc(acc.name)}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(cfg.project)}</h1>
         <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)} · last owner activity ${idleDays} day${idleDays === 1 ? "" : "s"} ago</p>
+        <p class="orient"><b>In plain words:</b> you have pretend <em>coins</em> to spend. Backing the open milestone turns them into this project's <em>tokens</em>. Your coins wait, locked, until the creator says the step is done. Switch people below to see the project through someone else's eyes.</p>
         <div class="who" role="group" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button data-me="${k + 1}" aria-pressed="${k + 1 === me}">${esc(a.name)}</button>`).join("")}</div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="sup"><div>

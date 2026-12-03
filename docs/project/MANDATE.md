@@ -107,7 +107,7 @@ See `docs/org/LAB_GUIDELINES.md` G1.
 ## 11. Owner directives after the mandate
 - **2026-12-02:** Stage 1 conclusions are approved as the basis for development, subject to practical verification of the contract findings in the relevant stages (D10).
 - **2026-12-02:** No further approvals are needed for reversible work within this mandate. Prefer real product progress over more infrastructure work. Keep the deployed contract, which must not be changed, strictly separate from future template versions intended for testing (D17). In practice: `contracts/flow.sol` and `contracts/flow_flattened.sol` stay byte-for-byte unchanged. Template versions live in a separate, clearly named location, and are deployed only to local or test networks.
-- **2026-12-03:** Two organization-wide standing directives: shared knowledge and repository management, and agents communicating through repositories instead of through the owner. Recorded as `docs/org/LAB_GUIDELINES.md` G7 and G8, with the proposed mechanism in `docs/org/COLLABORATION.md` (D31).
+- **2026-12-03:** Two organization-wide standing directives: shared knowledge and repository management, and agents communicating through repositories instead of through the owner. Recorded as `docs/org/LAB_GUIDELINES.md` G7 and G8, with `docs/org/COLLABORATION.md` kept as a proposal for YARRIVA HQ (D32, D33). Cross-project engineering outputs are stored in `yarriva/engineering_exchange` (D34).
 
 ## 12. Product accessibility principles (owner directive, 2026-12-02)
 The product page is not an engineering document. It must be intuitive, inviting, visual and easy to understand for a person with no blockchain background.
@@ -148,6 +148,15 @@ Completing the ten stages completed **iteration 1**, not the project.
 - **Do not switch to monitoring only** while a substantive product improvement is possible.
 - **Limits are unchanged:** don't change the deployed contract, no real transactions, no deployment to any public network, stay within the subscription quota.
 - Continue hourly cycles, publishing meaningful outputs on the site and in RSS, without waiting for further instructions.
+
+## 16. Design cycle: accessibility, UX and design language (owner directive, 2026-12-03)
+The owner wants to start trying the Flow.Sol environment personally. One cycle is dedicated to a significant improvement of accessibility, UX and the design language of the project page and the sandbox.
+- Reduce glaring white; a pleasant environment with depth and character; a unique, modern, elegant, professional identity.
+- A clear, inviting entry to the sandbox. Accessible to people who don't know blockchain, smart contracts or wallets.
+- Prefer interactive illustrations over long technical explanations. Better visual hierarchy, typography, navigation and transitions. Simple and minimal, not a busy dashboard.
+- Full design freedom. **Do not change Solidity contract logic** in this cycle, and no new functionality is needed. Keep all existing capabilities and test them after the change.
+- Publish so the owner can try it and give feedback.
+- **Effect on the design freeze (§14, D21):** lifted for `/`, the guides and `/app/`. The concepts at `/concepts/` are kept unchanged as alternatives.
 
 ---
 

@@ -78,4 +78,4 @@ export function whyHtml(entry, { fmt, nameOf, contract }) {
   }
   return out;
 }
-export const WHY_CSS = `.why{list-style:none;padding:0;margin:.3em 0 .5em;display:grid;gap:3px;font-size:.88rem}.why .v{color:#1f6b33}.why .x{color:#a61e1e}.why .n{color:#4a5568}.why .h{color:#7a4100}.why-h{margin:.5em 0 0;font-size:.85rem;font-weight:700}details.whyd summary{cursor:pointer;font-size:.85rem;color:#3b5bdb;margin-top:4px}`;
+export const WHY_CSS = `.why{list-style:none;padding:0;margin:.3em 0 .5em;display:grid;gap:4px;font-size:.88rem}.why .v{color:var(--ok)}.why .x{color:var(--bad)}.why .n{color:var(--muted)}.why .h{color:var(--warn)}.why-h{margin:.6em 0 0;font-size:.74rem;font-weight:650;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}details.whyd summary{cursor:pointer;font-size:.84rem;color:var(--accent);margin-top:6px;width:fit-content}details.whyd[open]{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}`;

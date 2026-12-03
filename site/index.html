@@ -11,53 +11,113 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="lab-banner" role="note">
+  <aside class="lab-banner" aria-label="Lab notice">
     <strong>In development</strong> at YARRIVA Experimental Labs · This page explains and simulates the product. It doesn't sell tokens or move real money.
-  </div>
+  </aside>
 
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#top" aria-label="Flow.Sol home">Flow<span>.Sol</span></a>
       <nav aria-label="Sections">
-        <a href="#try">Try it</a>
-        <a href="#roles">Creators &amp; supporters</a>
-        <a href="guide-creators.html">Guides</a>
+        <a href="#how">How it works</a>
+        <a href="#try">Simulator</a>
+        <a href="#roles">Guides</a>
         <a href="#risks">Risks</a>
         <a href="#details">Under the hood</a>
         <a href="#development">Progress</a>
+        <a class="nav-cta" href="app/">Open the sandbox</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- 1. Five-second hero -->
+    <!-- 1. Hero -->
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div>
-          <h1>Fund your project <span class="accent">one step at a time.</span></h1>
-          <p class="lead">Split a project into milestones. Supporters back the next step, and see exactly what their money is for. The money is unlocked step by step as the work gets done.</p>
+          <p class="kicker">Milestone funding, in the open</p>
+          <h1>Fund the work, <span class="accent">one step at a time.</span></h1>
+          <p class="lead">Break a project into milestones. Supporters back the step that's open now, and its money is unlocked only when that step is delivered. No platform in the middle.</p>
           <div class="cta">
-            <a class="btn" href="#try" data-role-link="creator">I have a project</a>
-            <a class="btn ghost" href="#try" data-role-link="supporter">I want to support one</a>
+            <a class="btn" href="app/">Try the sandbox <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#how">See how it works</a>
           </div>
-          <p class="hero-note">No platform in the middle · No hidden fees · Every step public</p>
+          <p class="hero-note"><span>No wallet needed</span><span>Pretend coins only</span><span>Runs in your browser</span></p>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="mini-ms done"><span>Step 1 · Prototype</span><b style="--p:100%"></b><em>Funded · Delivered</em></div>
-          <div class="mini-ms live"><span>Step 2 · First batch</span><b style="--p:64%"></b><em>64% funded · Open now</em></div>
-          <div class="mini-ms"><span>Step 3 · Launch</span><b style="--p:0%"></b><em>Opens after step 2</em></div>
+        <div class="flow-art">
+          <svg viewBox="0 0 560 440" role="img" aria-labelledby="art-t">
+            <title id="art-t">A project as a path of three milestones. The first is delivered and its money released, the second is open and 64% funded, the third opens next.</title>
+            <defs><linearGradient id="flowGrad" x1="0" x2="1"><stop offset="0" stop-color="#74e4c6"/><stop offset="1" stop-color="#8fd0ff"/></linearGradient></defs>
+            <path class="track" d="M44 360 C 160 360, 180 238, 290 222 S 430 92, 520 74"/>
+            <path class="lit" id="litPath" d="M44 360 C 160 360, 180 238, 290 222"/>
+            <circle class="coin" r="4.5"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0s" path="M44 360 C 160 360, 180 238, 290 222"/></circle>
+            <circle class="coin" r="3.5" opacity=".8"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M44 360 C 160 360, 180 238, 290 222"/></circle>
+            <circle class="node-done" cx="44" cy="360" r="11"/>
+            <path d="M38.5 360 l4 4 l7.5 -8" fill="none" stroke="#04231c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="halo" cx="290" cy="222" r="14"/>
+            <circle class="node-live" cx="290" cy="222" r="11"/>
+            <circle class="node-next" cx="520" cy="74" r="10"/>
+            <text class="lbl-a" x="30" y="392">STEP 1 · DELIVERED</text>
+            <text class="lbl" x="30" y="413">Prototype</text>
+            <text class="lbl-s" x="30" y="432">Money released to the creator</text>
+            <g transform="translate(312 236)">
+              <rect width="214" height="86" rx="14" fill="#172a31" stroke="rgba(205,232,224,.22)"/>
+              <text class="lbl-a" x="16" y="26">STEP 2 · OPEN NOW</text>
+              <text class="lbl" x="16" y="48">First batch</text>
+              <rect x="16" y="60" width="182" height="7" rx="3.5" fill="rgba(255,255,255,.08)"/>
+              <rect x="16" y="60" width="116" height="7" rx="3.5" fill="url(#flowGrad)"/>
+              <text class="lbl-s" x="198" y="80" text-anchor="end">64% funded · locked</text>
+            </g>
+            <text class="lbl-g" x="520" y="40" text-anchor="end">STEP 3 · NEXT</text>
+            <text class="lbl" x="494" y="80" text-anchor="end">Launch</text>
+          </svg>
         </div>
       </div>
     </section>
 
-    <!-- 2. Three pictures -->
-    <section class="band" aria-labelledby="how-h">
+    <!-- 2. Doors into the sandbox -->
+    <section class="band" id="sandbox" aria-labelledby="sb-h">
       <div class="wrap">
-        <h2 id="how-h" class="center">How it works</h2>
+        <div class="section-head">
+          <p class="kicker">The sandbox</p>
+          <h2 id="sb-h">Learn it by doing it.</h2>
+          <p class="sub center">A private playground with the real contract logic and pretend coins. Pick where to start. You can switch sides any time.</p>
+        </div>
+        <div class="doors">
+          <a class="door" href="app/">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>I have a project</h3>
+            <p>Set it up in five plain steps, then run it: open milestones, close them, collect the money.</p>
+            <span class="go">Start a project <span class="arr" aria-hidden="true">→</span></span>
+          </a>
+          <a class="door gold" href="app/open.html">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.4-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></span>
+            <h3>I want to back one</h3>
+            <p>Join a community bakery's open milestone as a supporter. See what you get, and where your money waits.</p>
+            <span class="go">Back the bakery <span class="arr" aria-hidden="true">→</span></span>
+          </a>
+          <a class="door sky" href="app/play.html">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+            <h3>Show me a story</h3>
+            <p>Play a ready-made situation: a healthy project, a creator who goes silent, a loophole. Then take over.</p>
+            <span class="go">Pick a story <span class="arr" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="doors-note">Everything runs in this browser. No sign-up, no wallet, nothing sent anywhere.</p>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-h">Three moves, repeated until it's built.</h2>
+        </div>
         <ol class="pics">
-          <li><div class="pic" aria-hidden="true">🧩</div><h3>Split it into steps</h3><p>The creator breaks the project into milestones, each with a goal and a price.</p></li>
-          <li><div class="pic" aria-hidden="true">🤝</div><h3>Back the next step</h3><p>Supporters fund the step that's open now, and get the project's own tokens in return: digital tokens that sit in their wallet.</p></li>
-          <li><div class="pic" aria-hidden="true">🔓</div><h3>Deliver, then unlock</h3><p>When the step is done, it's closed and its money is released. Then the next step opens.</p></li>
+          <li><h3>Split it into steps</h3><p>The creator breaks the project into milestones, each with a goal and a price.</p></li>
+          <li><h3>Back the next step</h3><p>Supporters fund the step that's open now, and get the project's own tokens in return: digital tokens that sit in their wallet.</p></li>
+          <li><h3>Deliver, then unlock</h3><p>When the step is done, it's closed and its money is released. Then the next step opens.</p></li>
         </ol>
         <figure class="flow-fig">
           <img src="assets/money-flow.svg" alt="Where the money goes. Next version: supporters pay, the money is locked for the open milestone, released when the creator closes it, then withdrawn by the creator. Live today: supporters pay and the money stays in the contract with no way out." width="900" height="360">
@@ -67,16 +127,19 @@
     </section>
 
     <!-- 3. Interactive simulator -->
-    <section id="try" aria-labelledby="try-h">
+    <section class="band" id="try" aria-labelledby="try-h">
       <div class="wrap">
-        <h2 id="try-h" class="center">Try a funding round</h2>
-        <p class="sub center">A pretend project with pretend money. Pick a side and play it through.</p>
+        <div class="section-head">
+          <p class="kicker">Sixty-second simulator</p>
+          <h2 id="try-h">Play one funding round.</h2>
+          <p class="sub center">A pretend album, pretend dollars. Back it, close a step, or skip six months of silence, and watch where the money goes.</p>
+        </div>
 
         <div class="sim" id="sim">
           <div class="sim-bar">
             <div class="seg" role="radiogroup" aria-label="Your role">
-              <button type="button" role="radio" aria-checked="false" data-role="supporter">🙋 Supporter</button>
-              <button type="button" role="radio" aria-checked="false" data-role="creator">🛠️ Creator</button>
+              <button type="button" role="radio" aria-checked="false" data-role="supporter">Supporter</button>
+              <button type="button" role="radio" aria-checked="false" data-role="creator">Creator</button>
             </div>
             <div class="seg" role="radiogroup" aria-label="Contract version">
               <button type="button" role="radio" aria-checked="false" data-version="next" title="Template 0.2, in testing">Next version</button>
@@ -88,7 +151,7 @@
           <div class="sim-grid">
             <div class="sim-project">
               <p class="sim-kicker">Example project, from the original guide</p>
-              <h3>🎵 A music album, 3 songs</h3>
+              <h3>A music album, three songs</h3>
               <div id="sim-milestones"></div>
             </div>
 
@@ -130,12 +193,15 @@
     </section>
 
     <!-- 4. Two perspectives -->
-    <section class="band" id="roles" aria-labelledby="roles-h">
+    <section id="roles" aria-labelledby="roles-h">
       <div class="wrap">
-        <h2 id="roles-h" class="center">Built for both sides</h2>
+        <div class="section-head">
+          <p class="kicker">Two sides, one record</p>
+          <h2 id="roles-h">Built for both sides.</h2>
+        </div>
         <div class="cols2">
           <article class="role-card">
-            <h3>🛠️ If you're a creator</h3>
+            <h3>If you're a creator</h3>
             <ul class="ticks">
               <li>Raise money for the next step, not the whole dream up front</li>
               <li>Show supporters a clear plan they can follow</li>
@@ -151,11 +217,11 @@
                 <li><strong>Deliver</strong>, close the milestone, and collect its money (next version).</li>
                 <li><strong>Repeat</strong> with the next milestone, then mark the project complete.</li>
               </ol>
-              <p><a class="btn small" href="guide-creators.html">Read the creator guide</a></p>
+              <p class="cta"><a class="btn small" href="app/" data-role-link="creator">Start a project in the sandbox</a> <a class="btn small ghost" href="guide-creators.html">Read the creator guide</a></p>
             </details>
           </article>
           <article class="role-card">
-            <h3>🙋 If you're a supporter</h3>
+            <h3>If you're a supporter</h3>
             <ul class="ticks">
               <li>Back a specific step you understand, not a vague promise</li>
               <li>See where the money is at every moment</li>
@@ -170,7 +236,7 @@
                 <li><strong>Follow progress</strong>: everything is public.</li>
                 <li><strong>If the creator disappears</strong> for 6 months, any supporter can hand control to the largest holder (next version).</li>
               </ol>
-              <p><a class="btn small" href="guide-supporters.html">Read the supporter guide</a></p>
+              <p class="cta"><a class="btn small" href="app/open.html">Back a sandbox project</a> <a class="btn small ghost" href="guide-supporters.html">Read the supporter guide</a></p>
             </details>
           </article>
         </div>
@@ -178,9 +244,12 @@
     </section>
 
     <!-- 5. Honest risks, plain language -->
-    <section id="risks" aria-labelledby="risks-h">
+    <section class="band" id="risks" aria-labelledby="risks-h">
       <div class="wrap">
-        <h2 id="risks-h" class="center">Know before you rely on it</h2>
+        <div class="section-head">
+          <p class="kicker">Honest limits</p>
+          <h2 id="risks-h">Know before you rely on it.</h2>
+        </div>
         <div class="risk-grid">
           <div class="risk high"><h3>The live contract can't pay creators</h3><p>In today's version (0.1.68), money raised stays locked in the contract. The next version fixes this, but it's still in testing.</p></div>
           <div class="risk"><h3>"Done" is the creator's word</h3><p>The creator decides when a step is complete. Nothing on the blockchain proves the work was delivered.</p></div>
@@ -204,10 +273,13 @@
     </section>
 
     <!-- 6. Under the hood: everything technical, collapsed -->
-    <section class="band" id="details" aria-labelledby="details-h">
+    <section id="details" aria-labelledby="details-h">
       <div class="wrap">
-        <h2 id="details-h" class="center">Under the hood</h2>
-        <p class="sub center">For the curious and the technical. Open what you need.</p>
+        <div class="section-head">
+          <p class="kicker">For the curious</p>
+          <h2 id="details-h">Under the hood.</h2>
+          <p class="sub center">The technical detail, folded away. Open what you need.</p>
+        </div>
         <div class="stack">
           <details class="more wide glossary"><summary>Words used here, in plain language</summary>
             <dl class="gloss">
@@ -261,7 +333,7 @@
           </details>
           <details class="more wide"><summary>Security and quality checks</summary>
             <ul>
-              <li><strong>41 automated tests</strong> run on every change, for both the live contract and the next version. A security scanner also blocks any new medium- or high-severity issue in the next version.</li>
+              <li><strong>84 automated contract tests</strong> run on every change, for both the live contract and the next version. A security scanner also blocks any new medium- or high-severity issue in the next version.</li>
               <li><strong>Static analysis (Slither):</strong> no actionable high or medium issue in Flow.Sol's own code. Every flagged item was reviewed, and each is a false positive or intentional.</li>
               <li><strong>Next version hardening:</strong> the owner can't abandon the contract, and closing a milestone now records how many tokens were really sold.</li>
               <li><strong>Cost of the safety net:</strong> in the next version, buying is cheaper than today, but sending tokens to someone new costs about twice the fee, because the holder list that powers the safeguard is updated. We cut that extra cost by almost half.</li>
@@ -286,9 +358,12 @@
     </section>
 
     <!-- 7. FAQ -->
-    <section id="faq" aria-labelledby="faq-h">
+    <section class="band" id="faq" aria-labelledby="faq-h">
       <div class="wrap">
-        <h2 id="faq-h" class="center">Questions people ask</h2>
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-h">Questions people ask.</h2>
+        </div>
         <div class="faq">
           <details><summary>Do I need to understand blockchain to use this?</summary><p>To support a project you need a crypto wallet such as MetaMask and some of the network's coin. Creators today need a developer tool called Remix to deploy for real. To try the whole cycle first, the <a href="app/">sandbox</a> needs nothing installed: create a project, back it and play it through, with pretend coins.</p></details>
           <details><summary>What do supporters get?</summary><p>The project's own tokens, at the fixed price of the open milestone. They go straight to the supporter's wallet and can be held, transferred or traded.</p></details>
@@ -302,10 +377,13 @@
     </section>
 
     <!-- 8. Development progress -->
-    <section class="band" id="development" aria-labelledby="dev-h">
+    <section id="development" aria-labelledby="dev-h">
       <div class="wrap">
-        <h2 id="dev-h" class="center">Development at the lab</h2>
-        <p class="sub center">Cycle 39 · updated <time datetime="2026-12-03T06:35:24Z">03 Dec 2026, 06:35 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">follow via RSS</a></p>
+        <div class="section-head">
+          <p class="kicker">Built in the open</p>
+          <h2 id="dev-h">Development at the lab.</h2>
+        </div>
+        <p class="sub center">Cycle 40 · updated <time datetime="2026-12-03T07:37:05Z">03 Dec 2026, 07:37 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">follow via RSS</a></p>
         <div class="approval" role="status">
           <h3>Awaiting owner decision</h3>
           <ul><li>D3: Branch protection and the App&#x27;s admin permission on FlowSol are owner-only decisions (agents may not change permissions).</li></ul>
@@ -331,6 +409,7 @@
       <p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · Product in development. Nothing here is financial advice or an offer of tokens.</p>
     </div>
   </footer>
+  <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("animateMotion").forEach((a) => a.parentNode.remove());</script>
   <script src="assets/sim.js" defer></script>
 </body>
 </html>

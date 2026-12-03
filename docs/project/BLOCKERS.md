@@ -6,9 +6,9 @@ Agents maintain this file. The product page automatically shows the "Requires ow
 - D3: Branch protection and the App's admin permission on FlowSol are owner-only decisions (agents may not change permissions).
 
 ## Pending on other parties (non-blocking)
-- HQ1: YARRIVA HQ (being set up by the CEO) is the organization's channel and shared location. When it is available, hand it `docs/org/COLLABORATION.md` as input, tell it that cross-project packages are stored in `yarriva/engineering_exchange` (D33), and merge G7 and G8 into the central guidelines (D32). Nothing in Flow.Sol waits for it.
+- HQ1: YARRIVA HQ (being set up by the CEO) is the organization's channel and shared location. When it is available, hand it `docs/org/COLLABORATION.md` as input, tell it that cross-project packages are stored in `yarriva/engineering_exchange` (D34), and merge G7 and G8 into the central guidelines (D33). Nothing in Flow.Sol waits for it.
 - D25: The owner may choose the funds release rule for future template versions (options A, B, C in FUNDS_RULE_OPTIONS.md).
-- A11Y-F: Accessibility fixes on the frozen pages (`/`, guides, `/concepts/`; list in `docs/product/AUDIT_I2.md`) wait for the direction choice (D22) or permission for non-visual fixes. The sandbox app is not affected.
+- A11Y-F: Accessibility issues remaining on `/concepts/` (list in `docs/product/AUDIT_I2.md`) wait for the direction choice (D22); the concepts are kept unchanged as alternatives. `/`, the guides and the sandbox were fixed in cycle 40 (axe 0).
 - D22: The owner may choose an experience direction (v2 at /, concepts at /concepts/). Development doesn't wait for it.
 - L1: The lab page https://yarriva.github.io/yarriva_labs/projects/flow-sol/ does not yet mirror `site/`. Syncing is the lab assistant's responsibility. Links in `site/` are absolute to https://yarriva.github.io/FlowSol/.
 - B2: The lab management documents will be provided as a copy (MANDATE §2). Until then, `docs/org/LAB_GUIDELINES.md` is the provisional source.
