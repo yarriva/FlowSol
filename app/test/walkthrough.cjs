@@ -1,10 +1,7 @@
 // Newcomer walkthrough (I2-10, REVIEW_I2.md): creator and supporter paths at 390x844 and 1280x900, screenshots and a log.
 // Usage: node app/test/walkthrough.cjs <out-dir>   (serves site/ on port 8131). Measurements for I3-1: app/test/measure.cjs.
-const { chromium } = require('playwright'); const http=require('http'),fs=require('fs'),path=require('path');
-const root='/home/user/flowsol/site', out=process.argv[2];
-const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.xml':'application/xml','.png':'image/png'};
-const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0].split('#')[0]); if(p.endsWith('/'))p+='index.html'; const f=path.join(root,p); fs.readFile(f,(e,d)=>{ if(e){r.writeHead(404);r.end();return;} r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'}); r.end(d);});}).listen(8131);
-(async()=>{ const b=await chromium.launch(); const log={};
+const { serve, launch } = require('./browser-common.cjs'); const fs=require('fs'); const out=process.argv[2]; const srv=serve(8131);
+(async()=>{ const b=await launch(); const log={};
  for (const [W,H,tag] of [[390,844,'m'],[1280,900,'d']]) {
   const ctx=await b.newContext({viewport:{width:W,height:H}}); const p=await ctx.newPage(); const err=[]; p.on('pageerror',x=>err.push(x.message)); p.on('console',m=>{if(m.type()==='error')err.push(m.text())});
   let n=0; const shot=async(name,full=false)=>{ await p.waitForTimeout(400); await p.screenshot({path:`${out}/${tag}-${String(++n).padStart(2,'0')}-${name}.png`,fullPage:full}); };

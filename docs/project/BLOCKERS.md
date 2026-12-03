@@ -15,7 +15,7 @@ Agents maintain this file. The product page automatically shows the "Requires ow
 - A1: Lab media assets for Flow.Sol will be provided later (MANDATE §7). Until then they are linked at their lab URLs.
 
 ## Local blockers (stop only the dependent action)
-- B6: Browser end-to-end tests of the sandbox apps can't run in CI without installing a browser there (heavy, and the setup is unverified). Workaround: `app/test/e2e-playground.cjs` runs locally in the agent environment each time the apps change. The engine logic itself is covered in CI by `app/test/engine.test.mjs`.
+- B6 (resolved in cycle 44, kept for the record): browser tests now run in CI (job `browser` in `tests.yml`) with the runner's preinstalled Chrome through `playwright-core`, no browser download. If the runner image ever drops Chrome, the job fails at "Find the runner's Chrome"; the fallback is `npx playwright-core install chromium` in that job.
 - B5: GitHub Actions versions with Node 24 support can't be verified from the environment (the API for `actions/*` repositories isn't enabled for this session). The CI warns that Node 20 is deprecated, but the runner currently forces Node 24 and all workflows pass. Dependent: pinning newer action versions. Not changed blindly, to avoid breaking CI.
 - B4: There is no Polygon RPC or explorer host in the `flowsol` environment's network allowlist, so live on-chain state can't be read. Dependent: live-data display, on-chain verification. Workaround: dated lab observations. Adding a host is an environment change that requires owner approval at the time it is proposed.
 

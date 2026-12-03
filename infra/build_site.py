@@ -98,7 +98,7 @@ def render_walkthrough() -> str:
             f'<span class="wt-result">{html.escape(s["result"])}</span></li>'
             for s in sc["steps"]
         )
-        out.append(f'<h4 class="wt-title">{html.escape(sc["title"])}</h4><ol class="walkthrough">{items}</ol>')
+        out.append(f'<h3 class="wt-title">{html.escape(sc["title"])}</h3><ol class="walkthrough">{items}</ol>')
     return "".join(out)
 
 
@@ -116,7 +116,7 @@ def render_simulation() -> str:
         for i, st in enumerate(s["steps"])
     )
     return (
-        f'<h4 class="wt-title">Full lifecycle simulation: {s["milestones"]} milestones, {s["supporters"]} supporters, {s["transactions"]} transactions</h4>'
+        f'<h3 class="wt-title">Full lifecycle simulation: {s["milestones"]} milestones, {s["supporters"]} supporters, {s["transactions"]} transactions</h3>'
         f'<p class="fine">Raised per milestone (coins): {html.escape(raised)}. Withdrawn by the creator: {float(s["totalWithdrawn"]):,.2f}. '
         f'Final status: {html.escape(s["finalStatus"])}. Money and token-supply checks {ok} ({s["invariantChecks"]} checks).</p>'
         f'<ol class="walkthrough">{rows}</ol>'

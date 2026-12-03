@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-44",
+      "time": "2026-12-03T11:39:27Z",
+      "title": "Cycle 44: every change is now checked in a real browser",
+      "description": "Until now, the browser checks of the sandbox and the accessibility checks of the pages ran only on the agent's own machine. They now run automatically on GitHub for every change: a real browser plays every sandbox story, opens every ready-made project link on the home page and the guides, and checks ten pages on a desktop and a phone screen for accessibility problems, text that runs off the screen and page errors. Its first run found three problems that the earlier checks had missed, all now fixed: the creator guide was slightly wider than a phone screen (caused by buttons added two cycles ago), a settings table in the same guide didn't fit a phone, and a heading level on the home page was skipped, which matters to people using screen readers.",
+      "link": "https://yarriva.github.io/FlowSol/guide-creators.html"
+    },
+    {
       "guid": "flowsol-cycle-43",
       "time": "2026-12-03T10:39:26Z",
       "title": "Cycle 43: the sandbox now tells you what to do next",

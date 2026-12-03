@@ -8,6 +8,7 @@ on:
       - "app/**"
       - "contracts/**"
       - "templates/**"
+      - "site/**"
       - ".github/workflows/tests.yml"
   workflow_dispatch:
 
@@ -53,3 +54,36 @@ jobs:
       - run: npm run prepare-sources
       # Gate: template versions only (the deployed contract is reviewed, not changed). Medium and above fail.
       - run: slither . --compile-force-framework hardhat --filter-paths "node_modules|sources/helpers|sources/deployed" --exclude-informational --exclude-low --exclude-optimization --fail-medium
+
+  # Browser checks of the published site/ (I3-2, BLOCKERS B6): e2e of every sandbox story and prepared link, and the axe gate.
+  # Uses the runner's preinstalled Chrome through playwright-core, so no browser is downloaded.
+  browser:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Find the runner's Chrome
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          test -n "$CHROME" || { echo "No Chrome on this runner"; exit 1; }
+          "$CHROME" --version
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+      - name: End-to-end (every story, the playground bar, share links, prepared links on / and the guides)
+        run: mkdir -p ../e2e-shots && node test/e2e-playground.cjs ../e2e-shots | tee ../e2e-shots/e2e.json
+      - name: Accessibility gate (axe, 10 pages at 1280 and 390)
+        run: node test/a11y-browser.cjs
+      - name: Keep the e2e result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-result
+          path: e2e-shots/
+          retention-days: 7

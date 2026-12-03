@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 10:39:26 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 11:39:27 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 44: every change is now checked in a real browser</title>
+      <link>https://yarriva.github.io/FlowSol/guide-creators.html</link>
+      <guid isPermaLink="false">flowsol-cycle-44</guid>
+      <pubDate>Thu, 03 Dec 2026 11:39:27 +0000</pubDate>
+      <description>Until now, the browser checks of the sandbox and the accessibility checks of the pages ran only on the agent's own machine. They now run automatically on GitHub for every change: a real browser plays every sandbox story, opens every ready-made project link on the home page and the guides, and checks ten pages on a desktop and a phone screen for accessibility problems, text that runs off the screen and page errors. Its first run found three problems that the earlier checks had missed, all now fixed: the creator guide was slightly wider than a phone screen (caused by buttons added two cycles ago), a settings table in the same guide didn't fit a phone, and a heading level on the home page was skipped, which matters to people using screen readers.</description>
+    </item>
     <item>
       <title>Cycle 43: the sandbox now tells you what to do next</title>
       <link>https://yarriva.github.io/FlowSol/app/</link>

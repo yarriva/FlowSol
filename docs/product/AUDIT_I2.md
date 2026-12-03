@@ -58,3 +58,9 @@ Scope: the visible text of `/`, the creator, supporter and deploy guides, and th
 ## Not done
 - Listening tests with a real screen reader.
 - Automated a11y checks in CI (B6: no browser in CI).
+
+## Browser gate in CI (cycle 44)
+`app/test/a11y-browser.cjs` (axe 4.14.1, WCAG 2.1 A/AA and best practice) now runs in CI on `/`, the four guide pages and the five sandbox pages at 1280 and 390, with every `<details>` opened, and also fails on horizontal overflow and page errors. On its first run it found three issues that the earlier local checks missed, because those didn't open `<details>` or check overflow on the guides:
+- `heading-order` on `/`: recorded-run titles were `<h4>` directly under an `<h2>` (since iteration 1). Now `<h3>`, same look.
+- Horizontal overflow of the creator guide on a phone, **introduced in cycle 41**: the new "try it" buttons don't wrap, and the steps grid used `1fr`, which grows to its widest content. Buttons now wrap, the grid uses `minmax(0, 1fr)`.
+- The same guide's settings table was wider than a phone screen. It now uses a fixed layout with hyphenation below 480 px.

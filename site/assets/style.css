@@ -257,7 +257,7 @@ details.more.wide { max-width: 920px; margin: 0 auto; }
 .wt-actor { grid-row: 1 / span 2; font-size: .72rem; font-weight: 650; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding-top: 4px; }
 .wt-action { font-weight: 600; }
 .wt-result { grid-column: 3; color: var(--muted); font-size: .9rem; }
-.wt-title { margin: 18px 0 8px; }
+.wt-title { margin: 18px 0 8px; font-size: 1rem; }
 .resources li { margin-bottom: .4em; }
 
 /* FAQ */
@@ -286,8 +286,9 @@ footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--muted)
 
 /* ---------- Guides ---------- */
 .guide-hero { padding-bottom: 36px; }
-.guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 0 auto; max-width: 880px; display: grid; gap: 18px; }
-.guide-steps > li { counter-increment: g; display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 24px; }
+.guide-steps { list-style: none; counter-reset: g; padding: 0; margin: 0 auto; max-width: 880px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.guide-steps > li { counter-increment: g; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 24px; }
+@media (max-width: 480px) { .guide-steps > li { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 18px; } .guide-steps .gs-icon { width: 44px; height: 44px; font-size: 1.4rem; } }
 .gs-icon { font-size: 1.8rem; width: 56px; height: 56px; display: grid; place-items: center; background: var(--inset); border: 1px solid var(--line); border-radius: 16px; position: relative; }
 .gs-icon::after { content: counter(g); position: absolute; top: -9px; right: -9px; background: var(--accent); color: var(--on-accent); font-size: .74rem; font-weight: 750; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
 .guide-steps h2 { font-size: 1.5rem; }
@@ -388,6 +389,7 @@ dialog::backdrop { background: rgba(3, 8, 10, .7); backdrop-filter: blur(3px); }
 
 /* Guide "try it" links into a prepared sandbox situation (I2-9) */
 .try-it { margin: 14px 0 4px; }
+.try-it .btn { white-space: normal; text-align: left; max-width: 100%; }
 
 /* I3-1 guided first run: one plain next step, and a slimmer sandbox on phones */
 .app .next-step { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 14px 0 6px; padding: 14px 18px;
@@ -407,3 +409,4 @@ nav[aria-label="Sandbox"] a { white-space: nowrap; }
   .app .who button { flex: 0 0 auto; }
 }
 .app .note:empty { margin: 0; min-height: 0; padding: 0; }
+@media (max-width: 480px) { table.plain { width: 100%; table-layout: fixed; font-size: .86rem; } table.plain th, table.plain td { overflow-wrap: anywhere; hyphens: auto; padding-left: 6px; padding-right: 6px; } }
