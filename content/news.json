@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-41",
+      "time": "2026-12-03T08:36:34Z",
+      "title": "Cycle 41: the guides now open the sandbox right where they are",
+      "description": "The creator and supporter guides now link straight into ready-made situations in the sandbox. From \"Run your milestones\" you can close a milestone that supporters have already backed. From the note on staying active you can see what happens when a creator comes back after six months of silence. From \"If the creator goes silent\" you can press \"hand over\" yourself and watch control move to the largest holder. Each link carries the whole project inside it and opens in your own browser with pretend coins. This cycle also fixes a mistake from the previous one: the home page's \"I want to back one\" door opened an empty page instead of a project. It now opens a small bakery project that three supporters have already backed.",
+      "link": "https://yarriva.github.io/FlowSol/guide-supporters.html"
+    },
+    {
       "guid": "flowsol-cycle-40",
       "time": "2026-12-03T07:37:05Z",
       "title": "Cycle 40: a new look, and an easier way into the sandbox",

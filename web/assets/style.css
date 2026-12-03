@@ -385,3 +385,6 @@ dialog::backdrop { background: rgba(3, 8, 10, .7); backdrop-filter: blur(3px); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .flow-art .lit { stroke-dashoffset: 0; }
 }
+
+/* Guide "try it" links into a prepared sandbox situation (I2-9) */
+.try-it { margin: 14px 0 4px; }

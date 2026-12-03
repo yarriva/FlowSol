@@ -15,10 +15,10 @@
   <main id="main">
     <section class="hero guide-hero">
       <div class="wrap">
-        <p class="kicker">🛠️ Creator guide</p>
+        <p class="kicker">Creator guide</p>
         <h1>Fund your project <span class="accent">step by step.</span></h1>
         <p class="lead">Six steps from idea to a completed project. Each one says what you do, what you'll need, and what to watch out for.</p>
-        <p><a class="btn" href="./#try" >Try it in the simulator first</a></p>
+        <p><a class="btn" href="app/">Try it in the sandbox first <span class="arr" aria-hidden="true">→</span></a> <a class="btn ghost" href="./#try">Or the quick simulator</a></p>
         <details class="more glossary"><summary>Words used here, in plain language</summary>
             <dl class="gloss">
               <div><dt>Blockchain</dt><dd>A public record that many computers keep together. Anyone can read it, and no one can quietly change it.</dd></div>
@@ -81,6 +81,7 @@
                 <ul>
                   <li><strong>On your computer:</strong> the project's automated walkthrough plays a full lifecycle on a local test chain (<code>npm run walkthrough</code> in the <code>testing</code> folder).</li>
                   <li><strong>On a public test network:</strong> use a current test network of the chain you plan to use, for example Polygon Amoy or Ethereum Sepolia. Test networks change over time, so check your wallet's and the chain's official documentation for the current one. The original guide's Goerli and Mumbai have been retired.</li>
+                  <li><strong>In your browser, right now:</strong> <a href="app/">the sandbox</a> creates your project on the next version's contract with pretend coins. No wallet, nothing to install.</li>
                   <li><strong>Step by step, no coding:</strong> <a href="guide-deploy.html">your first test deployment</a>.</li>
                 </ul>
               </details>
@@ -102,9 +103,11 @@
                 <span>Open a milestone</span><span>Supporters back it</span><span>Deliver the work</span><span>Close it</span><span>Collect its money</span>
               </div>
               <p>When the work is done, close the milestone. Unsold tokens of that milestone come to you, and in the next version its money is released for you to withdraw. Then open the next milestone with its own goal and price.</p>
+              <p class="try-it"><a class="btn small ghost" href="app/open.html#v1.console.nZJPb9swDMW_CsGzMOQPiq2-de11a7AG2GHYQVbomKskChLtzgjy3QelXZMB7oBNNwmP7_co8oBOYsd7bA6Ysvwgp9jgDTgJYYisE7T2kfKEBqMNhA1-PN1hK48U0WCZQiu-vn-5Q4O1jjVQrDZfCdLQei49pF5UCti4g0yOOGmBTjLQWM2KUoKWOskEzkvhuAfWd2iw41x0y-or-n6k-OyRKAfW8ltwR8VlTsoSa5JhAn0SkFf5nhS0J-jJeu1fqqu9ilr_MKTkJ2zww2LuoMHAcZPZ1QzLWcFzzPolBRtcveVzkr06Xc2i7M9b4Vg2lDdDdr0tVbueNTwatK42XbD5dsCuNt8O0-2QM0W9TxQ_saeiEuklm8EuS8BmaXC0fnjb2qC3LdW5PtgArQz7Xk8DWy8W4GpAPJp_Qq7OyJnO_0B-FnuJXF79J3J9Rl7_nXgz8iXx-hJod6ONdWLL96u6IeeqLQeCICOddvnJ5h2sFrCzU8Hj9-Mv">Close a milestone in the sandbox <span class="arr" aria-hidden="true">→</span></a></p>
               <figure class="flow-fig"><img src="assets/money-flow.svg" alt="Where the money goes, today and in the next version" width="900" height="360"></figure>
               <p class="warn-box bad">⛔ <strong>Today's live contract (0.1.68) can't pay out the money raised.</strong> It stays locked in the contract. Withdrawal per milestone is part of the next version, which is in testing.</p>
               <p class="tip">💡 Stay active. If you're silent for 180 days, the next version lets supporters hand control to the largest holder.</p>
+              <p class="try-it"><a class="btn small ghost" href="app/open.html#v1.console.lZIxbxsxDIX_CsFZKO7sJghua5O1jZEE6FB00Mk8S40kChJl52D4vxdy0tTDZag2CY_feyR1RMNxcjscjpgy_yYjOOAXMBxCjU5mGPUz5RkVRh0IB_x6vsMTP1NEhWUOI_v2_nCHCludk0CxYX4QpDp6Vywky8IFdNxCJkMuSYGJM9C-wYpQgpEmzgTGc3FxB04-ocLJ5SJPTnyzvt9TfGUkysFJ-Su4o2KyS-I4tiR1Bjkw8Lt8RwJiCSxpL_atuuGFRfvHmpKfccCbbumgwuDiJjvTMvSLgteYbSQFB1x9xDnL3klXi1b65ZZdLBvKm5qN1aVp14vAk0JtWtMFh59HnFrzY51va84U5T5R_OY8FeFIb9kUTpkDDr3Cvfb1Y7RCr0dqe33UAUauOyvnha27DkwLiCf1X5arf5b90oAuLL-zvrTsV5eWervXsQ2wv7pe33zuuouo7gUCR7EFki4FDk4sRIYD5y20FOdPYDJp4YynX6c_">See what happens if you come back too late <span class="arr" aria-hidden="true">→</span></a></p>
             </div>
           </li>
           <li>
@@ -122,8 +125,8 @@
     <section class="band">
       <div class="wrap center-block">
         <h2>Ready to see it move?</h2>
-        <p class="sub center">Play a full round as the creator, and switch between today's contract and the next version.</p>
-        <p class="center"><a class="btn" href="./#try">Open the simulator</a> <a class="btn ghost" href="guide-supporters.html">Read the supporter guide</a></p>
+        <p class="sub center">Create your own project in the sandbox, or play a quick round in the simulator and switch between today's contract and the next version.</p>
+        <p class="center"><a class="btn" href="app/">Open the sandbox <span class="arr" aria-hidden="true">→</span></a> <a class="btn ghost" href="./#try">Open the simulator</a> <a class="btn ghost" href="guide-supporters.html">Read the supporter guide</a></p>
       </div>
     </section>
   </main>

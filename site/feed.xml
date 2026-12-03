@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 07:37:05 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 08:36:34 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 41: the guides now open the sandbox right where they are</title>
+      <link>https://yarriva.github.io/FlowSol/guide-supporters.html</link>
+      <guid isPermaLink="false">flowsol-cycle-41</guid>
+      <pubDate>Thu, 03 Dec 2026 08:36:34 +0000</pubDate>
+      <description>The creator and supporter guides now link straight into ready-made situations in the sandbox. From "Run your milestones" you can close a milestone that supporters have already backed. From the note on staying active you can see what happens when a creator comes back after six months of silence. From "If the creator goes silent" you can press "hand over" yourself and watch control move to the largest holder. Each link carries the whole project inside it and opens in your own browser with pretend coins. This cycle also fixes a mistake from the previous one: the home page's "I want to back one" door opened an empty page instead of a project. It now opens a small bakery project that three supporters have already backed.</description>
+    </item>
     <item>
       <title>Cycle 40: a new look, and an easier way into the sandbox</title>
       <link>https://yarriva.github.io/FlowSol/</link>

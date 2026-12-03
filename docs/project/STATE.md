@@ -20,8 +20,8 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I2-9 (remaining):** the home page already reaches the sandbox in one click (nav button, hero, three doors incl. a share link). Still to do: links from the creator, supporter and deploy guides, where a guide describes a situation, to a prepared project via an R3 share link (silent creator, late return). Check each link resolves (curl) and opens the right state (e2e).
-4. **Then I2-10 (iteration 2 whole review)** (ROADMAP Iteration 2), published with an RSS item. Keep `/concepts/` unchanged.
+3. **I2-10 (iteration 2 whole review)** (ROADMAP Iteration 2): review against MANDATE §1, §15 and §16 with fresh eyes, including the cycle 40 design on real use paths, and plan the next iteration. Published with an RSS item. Keep `/concepts/` unchanged.
+4. **Then** the next iteration's plan from I2-10.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -67,3 +67,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 38 | 2026-12-03 | Hourly. I2-8 cycle 1: R1 "Why?" explainer on every past action (checks in order, plus changes from events). It exposed F24 (a late owner action continued after the takeover, splitting tokens and money), fixed in every v0.2 variant (D30), 84/84, Slither 0, engine rebuilt. Scenario "The creator comes back too late". e2e and axe passing |
 | 39 | 2026-12-03 | Hourly. I2-8 done (gaps): R3 "a project in a link" (Share link, `/app/open.html`, nothing uploaded, full validation shared with Import, wizard length limits). CI 9/9 (app), e2e cross-context and corrupted-link refusal, axe 0 |
 | 40 | 2026-12-03 | Owner design cycle (MANDATE §16, D31): "Dusk" design language for `/`, guides and `/app/` (dark depth, self-hosted Fraunces and Inter, animated money-flow hero, three sandbox doors, unified sandbox nav, plain-words orientation lines). No contract or feature change. e2e all scenarios, axe 0 on `/`, guides and `/app/` at 1280 and 390, app 9/9, contracts 84/84 |
+| 41 | 2026-12-03 | Hourly. I2-9 done: the guides link into prepared sandbox situations through share links (close a milestone, come back too late, hand over after silence, back a project), guide CTAs point to the sandbox with the simulator kept as a second option. Fixed a cycle 40 defect: the home page "back a project" links opened `open.html` without a project (the link data was never written in). e2e now opens every prepared link on `/` and the guides and performs the handover through the guide link. axe 0, app 9/9 |
