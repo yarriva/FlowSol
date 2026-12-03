@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-55",
+      "time": "2026-12-03T22:35:42Z",
+      "title": "Cycle 55: two more differences between today's contract and the next",
+      "description": "The today-vs-next page has two new stories, both run on the real code of both contracts. In the first, the creator comes back after six months and adds a milestone. Today, the contract pauses the project and hands it to the top supporter, yet still adds the milestone and keeps taking new supporters' money while the project is paused. The next version also hands the project over, but doesn't carry out the creator's action and refuses payments while paused. In the second, the top supporter passes all his tokens to someone else. Today, control still goes to him, though he holds nothing. In the next version it goes to the largest holder. Building this showed that \"Done\" was the wrong word for a call the contract accepts without carrying it out. Results now say \"Accepted by the contract\", and each story shows the values that reveal what really happened, such as the number of milestones or who holds the tokens.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html#paused"
+    },
+    {
       "guid": "flowsol-cycle-54",
       "time": "2026-12-03T21:35:34Z",
       "title": "Cycle 54: a correction to the silent-creator story",

@@ -54,6 +54,8 @@
     const SUM = {
       money: "Today, the money stays locked in the contract: version 0.1.68 has no way to pay it out, not even to the creator. In the next version the creator collects it once the milestone is done.",
       silent: "Today, supporters can't act. The handover happens only when the silent creator comes back and uses the contract: control then passes to the top supporter and the project is paused, yet the creator's action still goes through (here the milestone closes and Maya receives its unsold tokens). In the next version a supporter can trigger the handover after 180 days: the project passes to the largest holder and is paused, and the returning creator is refused.",
+      paused: "Today, Maya's return pauses the project and hands it to Sam, yet her new milestone is still added and the contract keeps taking Lea's money while the project is paused. In the next version Maya's return also hands the project to Sam, but her own action is not carried out (the milestone count stays at 1), and nobody can pay in while the project is paused. Both contracts report that Maya's call was accepted, so the milestone count is what tells them apart.",
+      sold: "Today, the contract's list of top supporters is only updated by purchases, so it still names Sam after he has passed all his tokens on. When Maya comes back, control goes to Sam, who no longer holds a single token. In the next version the ranking follows every transfer, so Noa's request hands the project to Avi, the largest holder, and Maya's return is refused.",
       end: "Today, a project can't be marked complete. The next version lets the creator close it.",
     };
     const LABEL = { held: "Money in the contract", owner: "Owner", status: "Project" };
@@ -62,9 +64,10 @@
 
     const side = (v, r, diffs) => {
       const cls = r.missing ? "none" : r.ok ? "ok" : "bad";
-      const what = r.missing ? "Not possible: this contract has no such action." : r.ok ? "Done." : "Refused: " + explain(r.error);
+      const what = r.missing ? "Not possible: this contract has no such action." : r.ok ? "Accepted by the contract." : "Refused: " + explain(r.error);
       const dl = Object.keys(LABEL).map((k) => { const d = diffs.includes(KEYS[k]) ? ' class="diff"' : ""; return `<dt${d}>${LABEL[k]}</dt><dd${d}>${esc(k === "held" ? r.after[k] + " coins" : r.after[k])}</dd>`; }).join("");
-      return `<div class="side ${cls}"><h4>${esc(v.label)}</h4><p class="what">${esc(what)}</p><dl>${dl}</dl></div>`;
+      const ex = Object.entries(r.after.extra || {}).map(([k, v]) => { const d = diffs.includes(k) ? ' class="diff"' : ""; return `<dt${d}>${esc(k)}</dt><dd${d}>${esc(v)}</dd>`; }).join("");
+      return `<div class="side ${cls}"><h4>${esc(v.label)}</h4><p class="what">${esc(what)}</p><dl>${dl}${ex}</dl></div>`;
     };
 
     async function show() {

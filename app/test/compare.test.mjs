@@ -18,12 +18,12 @@ test("money: today the money stays in the contract, next the creator collects it
 test("silent: today supporters can't act, next the project passes to the largest holder and is paused", async () => {
   const { a, b } = await run("silent");
   assert.equal(a.rows[2].missing, true);
-  assert.deepEqual(a.rows[2].after, { held: "32.64", owner: "Maya", status: "Active" });
+  assert.deepEqual(a.rows[2].after, { held: "32.64", owner: "Maya", status: "Active", extra: {} });
   assert.equal(b.rows[2].ok, true, b.rows[2].error);
-  assert.deepEqual(b.rows[2].after, { held: "32.64", owner: "Sam", status: "Paused" });
+  assert.deepEqual(b.rows[2].after, { held: "32.64", owner: "Sam", status: "Paused", extra: {} });
   // the creator returns: today her own action hands over control and still goes through; next, she is refused
   assert.equal(a.rows[3].ok, true, a.rows[3].error);
-  assert.deepEqual(a.rows[3].after, { held: "32.64", owner: "Sam", status: "Paused" });
+  assert.deepEqual(a.rows[3].after, { held: "32.64", owner: "Sam", status: "Paused", extra: {} });
   assert.equal(b.rows[3].ok, false);
   assert.match(b.rows[3].error, /^OwnableUnauthorizedAccount/);
 });
@@ -44,4 +44,24 @@ test("end: today a project can't be completed, next the creator completes it", a
   assert.equal(a.rows[2].missing, true);
   assert.equal(a.rows[2].after.status, "Active");
   assert.equal(b.rows[2].after.status, "Completed");
+});
+
+test("paused: today the returning creator's action runs and purchases are taken while paused; next, neither", async () => {
+  const { a, b } = await run("paused");
+  assert.equal(a.rows[1].after.extra.Milestones, "2");
+  assert.equal(b.rows[1].ok, true); // the call is accepted, but only the handover runs (F24 fix)
+  assert.equal(b.rows[1].after.extra.Milestones, "1");
+  assert.deepEqual([a.rows[1].after.owner, a.rows[1].after.status, b.rows[1].after.owner, b.rows[1].after.status], ["Sam", "Paused", "Sam", "Paused"]);
+  assert.equal(a.rows[2].ok, true);
+  assert.equal(a.rows[2].after.held, "32.64");
+  assert.equal(b.rows[2].error, "Project is not active");
+});
+
+test("sold: today control goes to the supporter who sold out; next, to the largest holder", async () => {
+  const { a, b } = await run("sold");
+  assert.deepEqual(a.rows[2].after.extra, { "Sam's tokens": "0", "Avi's tokens": "10" });
+  assert.equal(a.rows[3].missing, true);
+  assert.equal(a.rows[4].after.owner, "Sam");
+  assert.equal(b.rows[3].after.owner, "Avi");
+  assert.match(b.rows[4].error, /^OwnableUnauthorizedAccount/);
 });
