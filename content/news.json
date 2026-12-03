@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-43",
+      "time": "2026-12-03T10:39:26Z",
+      "title": "Cycle 43: the sandbox now tells you what to do next",
+      "description": "The creator console and the supporter app now open with one plain \"Next\" step that fits where your project stands: let supporters buy, close the milestone when the work is delivered, collect the money, plan the next step, or choose how much to put in. In the console, its button does that step for you, with the same confirmation as before. On a phone the sandbox takes less room: the clock and tools fit in one sliding row, the people you can switch between fit in another, the notice at the top is shorter, and your project starts about 140 pixels higher. A few leftover technical words were replaced with plain ones. One limit is now said out loud: after supporters hand control to the largest holder, the sandbox can't yet act as that new owner, so the story stops there. That's next on the list.",
+      "link": "https://yarriva.github.io/FlowSol/app/"
+    },
+    {
       "guid": "flowsol-cycle-42",
       "time": "2026-12-03T09:38:08Z",
       "title": "Cycle 42: iteration 2 reviewed, and what comes next",

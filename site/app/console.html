@@ -39,7 +39,7 @@
 </head>
 <body class="app">
   <a class="skip" href="#main">Skip to content</a>
-  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins. Nothing here touches a real network.</aside>
+  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. It runs the next version of the contract, not the one live today.</aside>
   <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html" aria-current="page">Creator</a><a href="support.html">Supporter</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main"><section><div class="wrap">
     <div id="app"><p>Opening your project…</p></div>
@@ -81,12 +81,23 @@
       const ownerNow = String(await sb.read("owner")).toLowerCase(), youOwn = ownerNow === sb.owner.toLowerCase();
       const closedProject = /^(Completed|Archived)/.test(status);
       const soldAtClose = {}; for (const e of S.timeline) for (const l of e.logs || []) if (l.name === "MilestoneClosed") soldAtClose[l.args[0]] = BigInt(l.args[1]);
+      const openM = ms.find((m) => m.status === 0), pausedM = ms.find((m) => m.status === 1);
+      let next; /* I3-1: one plain next step, acting through the same buttons below */
+      if (!youOwn) next = { t: "Control has passed to the largest holder. You can still watch here, but owner actions now belong to them. To see it from their side, open the supporter app.", link: ["support.html", "Open the supporter app"] };
+      else if (closedProject) next = { t: `The project is ${status.toLowerCase()}. Its story is in the activity list below.`, link: ["play.html", "Watch another story"] };
+      else if (released > 0n) next = { t: `${f(released)} coins were released to you. Collect them into your account.`, btn: ["collect", `Collect ${f(released)} coins`] };
+      else if (openM && openM.sold === 0n) next = { t: `“${openM.title}” is open, but nobody has backed it yet. Let three test supporters buy, or buy as one of them yourself in the supporter app.`, btn: ["crowd", "Let supporters buy"] };
+      else if (openM) next = { t: `Supporters have put ${f(openM.funds)} coins into “${openM.title}”. When the work is delivered, close it to release that money to you.`, btn: [`close-${openM.i}`, "Close the milestone"] };
+      else if (pausedM) next = { t: `“${pausedM.title}” is ready but paused. Open it so supporters can back it.`, btn: [`open-${pausedM.i}`, "Open it for supporters"] };
+      else if (unalloc > 0n) next = { t: `No milestone is open. Plan the next step: ${f(unalloc)} tokens are still free to offer.`, btn: ["nt", "Plan the next milestone"] };
+      else next = { t: "Every token has been offered and every milestone is closed. You can mark the project completed.", btn: ["complete", "Mark completed"] };
       $("app").innerHTML = `
         <p class="kicker">Creator console · you are ${esc(sb.accounts[0].name)}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(S.data.config.project)}</h1>
         <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project status: <strong>${esc(status)}</strong> · sandbox date ${day(sb.time())}${youOwn ? "" : " · <strong style='color:var(--bad)'>you are no longer the owner</strong>"}</p>
+        <div class="next-step" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p>${next.btn ? `<button class="btn small" id="next-go">${esc(next.btn[1])}</button>` : `<a class="btn small ghost" href="${next.link[0]}">${esc(next.link[1])}</a>`}</div>
         <p class="orient"><b>In plain words:</b> supporters pay pretend <em>coins</em> into your open milestone and get your project's <em>tokens</em> back. The coins stay locked until you close the milestone. Then they're released and you collect them.</p>
-        <div class="stats"><div><span>In the contract</span><strong>${f(held)} coins</strong></div><div><span>Ready to collect</span><strong>${f(released)} coins</strong></div><div><span>Your account</span><strong>${f(mine)} coins</strong></div><div><span>Unassigned tokens</span><strong>${f(unalloc)}</strong></div></div>
+        <div class="stats"><div><span>In the contract</span><strong>${f(held)} coins</strong></div><div><span>Ready to collect</span><strong>${f(released)} coins</strong></div><div><span>Your account</span><strong>${f(mine)} coins</strong></div><div><span>Tokens not yet offered</span><strong>${f(unalloc)}</strong></div></div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="con">
           <div>
@@ -112,8 +123,8 @@
               <button ${released > 0n ? 'class="primary" ' : ""}id="collect">Collect ${f(released)} coins</button><button id="active">I'm still active</button>
               <button id="complete">Mark project completed</button><button id="archive">Archive project</button></div>
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
-              <button id="crowd">Supporters buy into the open milestone</button><button id="d30">+30 days</button><button id="d181">+181 days</button></div>
-              <p class="fine">Helpers stand in for supporters and the passing of time. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
+              <button id="crowd">Supporters buy into the open milestone</button></div>
+              <p class="fine">The helper stands in for three supporters. To move time, use the sandbox clock at the top. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
             <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
           </div>
         </div>`;
@@ -127,8 +138,7 @@
       $("complete").onclick = () => doAct({ fn: "setProjectStatus", args: [2], label: "Marked the project completed" }, "Mark the project completed?", "After this no milestone can be opened again. You can still collect money that was released.");
       $("archive").onclick = () => doAct({ fn: "setProjectStatus", args: [3], label: "Archived the project" }, "Archive the project?", "Archiving is final.");
       $("crowd").onclick = async () => { const open = ms.find((m) => m.status === 0); if (!open) { lastNote = { t: "No milestone is open.", c: "var(--bad)" }; showNote(); return; } const cap = BigInt(S.data.config.maxCoinsPerPurchase); for (const who of [1, 2, 3]) { const val = cap < 10n ** 19n ? cap : 10n ** 19n; await S.act({ fn: "buyCurrentOpenMilestoneTokens", from: who, value: String(val), label: `${sb.accounts[who].name} bought for ${f(val)} coins` }); } await render(); };
-      $("d30").onclick = async () => { await S.advance(30 * 86400); await render(); };
-      $("d181").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); await render(); };
+      if ($("next-go")) $("next-go").onclick = () => { const k = next.btn[0], m = k.match(/^(close|open)-(\d+)$/); const el = m ? document.querySelector(`[data-${m[1]}="${m[2]}"]`) : $(k); if (!el) return; if (k === "nt") { el.scrollIntoView({ block: "center" }); el.focus(); el.select(); } else el.click(); };
     }
     await render();
     try { const n = sessionStorage.getItem("flowsol.scenarioNote"); if (n) { sessionStorage.removeItem("flowsol.scenarioNote"); $("note").textContent = n; $("note").style.color = "var(--accent)"; } } catch {}

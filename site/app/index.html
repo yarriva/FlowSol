@@ -121,7 +121,7 @@
       e.preventDefault();
       const err = STEPS[step].check(); if (err) { $("msg").textContent = err; return; }
       if (step < STEPS.length - 1) { step++; render(); $("form").querySelector("input,textarea,button")?.focus(); return; }
-      $("next").disabled = true; $("msg").style.color = "var(--muted)"; $("msg").textContent = "Creating your project on the template 0.2 contract code…";
+      $("next").disabled = true; $("msg").style.color = "var(--muted)"; $("msg").textContent = "Creating your project on the next version of the contract…";
       try {
         const { saveNew, configFromWizard, openSession } = await import("./session.js");
         saveNew(configFromWizard(st));

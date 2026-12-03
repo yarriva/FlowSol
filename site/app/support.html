@@ -32,7 +32,7 @@
 </head>
 <body class="app">
   <a class="skip" href="#main">Skip to content</a>
-  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins. No wallet and no real network.</aside>
+  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. It runs the next version of the contract, not the one live today.</aside>
   <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html">Creator</a><a href="support.html" aria-current="page">Supporter</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main"><section><div class="wrap"><div id="app"><p>Opening the project…</p></div></div></section></main>
   <dialog id="dlg"><h3 id="dlg-t"></h3><p id="dlg-b"></p><div class="tools" style="justify-content:flex-end"><button id="dlg-no">Cancel</button><button class="primary" id="dlg-yes">Confirm</button></div></dialog>
@@ -78,11 +78,20 @@
           for (const l of L) { if (l.name === "OwnershipTransferred") own = l.args[1].toLowerCase(); if (l.name === "MilestoneStatusChanged" && l.args[1] === "0") cur = Number(l.args[0]);
             if (!closing && l.name === "Transfer" && l.args[0].toLowerCase() === C && l.args[1].toLowerCase() === own && cur === open.i) ownerBought += BigInt(l.args[2]); } } }
       const floor = BigInt(cfg.minPrice);
+      const ownerIsCreator = ownerAddr === sb.accounts[0].address.toLowerCase(), paused = /^Paused/.test(status);
+      let next; /* I3-1: one plain next step */
+      if (/^(Completed|Archived)/.test(status)) next = { t: `The project is ${status.toLowerCase()}. Nothing is for sale any more; your tokens stay yours.`, href: ["play.html", "Watch another story"] };
+      else if (ownerIsCreator && idleDays >= 180) next = { t: `The creator has been silent for ${idleDays} days. Any supporter can now hand control to the largest holder.`, href: ["#takeover", "Go to the safeguard"] };
+      else if (paused) next = ownerIsCreator ? { t: "Buying is paused by the creator. They decide when to open it again.", href: ["console.html", "Switch to the creator"] } : { t: `Buying is paused. ${ownerName} runs the project now and decides when to restart it. The sandbox can't act as a new owner yet, so this story stops here.`, href: ["play.html", "Watch another story"] };
+      else if (open && tokens === 0n) next = { t: `“${open.title}” is open. Choose how many coins to put in and press Buy. You'll see what you get before anything happens.`, href: ["#amt", "Choose an amount"] };
+      else if (open) next = { t: `You back this project. Your coins stay locked until the creator closes “${open.title}”. Move the sandbox clock forward, or close it yourself as the creator.`, href: ["console.html", "Switch to the creator"] };
+      else next = { t: "Nothing is open for buying right now. The creator opens the next milestone from the console.", href: ["console.html", "Switch to the creator"] };
       $("app").innerHTML = `
         <p class="kicker">Supporter app · you are ${esc(acc.name)}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(cfg.project)}</h1>
         <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)} · last owner activity ${idleDays} day${idleDays === 1 ? "" : "s"} ago</p>
-        <p class="orient"><b>In plain words:</b> you have pretend <em>coins</em> to spend. Backing the open milestone turns them into this project's <em>tokens</em>. Your coins wait, locked, until the creator says the step is done. Switch people below to see the project through someone else's eyes.</p>
+        <div class="next-step" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p><a class="btn small ghost" href="${next.href[0]}">${esc(next.href[1])}</a></div>
+        <p class="orient"><b>In plain words:</b> <em>coins</em> are your pretend money. Buying turns them into the project's <em>tokens</em>, and the coins stay locked until the creator closes the step. Tap a name to be someone else.</p>
         <div class="who" role="group" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button data-me="${k + 1}" aria-pressed="${k + 1 === me}">${esc(a.name)}</button>`).join("")}</div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="sup"><div>
@@ -100,13 +109,13 @@
             <div class="f"><label for="to">To</label><select id="to" style="font:600 16px system-ui;padding:10px;border-radius:10px;border:1.5px solid var(--line)">${sb.accounts.slice(1).filter((_, k) => k + 1 !== me).map((a) => `<option value="${sb.accounts.indexOf(a)}">${esc(a.name)}</option>`).join("")}</select></div>
             <div class="f"><label for="tamt">Tokens</label><input id="tamt" inputmode="decimal" value="1"></div>
             <div class="tools"><button id="give">Send tokens</button></div>
-            <p class="fine">In this sandbox (template 0.2) the holder list behind the safeguard follows transfers. In the contract live on Polygon it doesn't.</p></div>
+            <p class="fine">In this sandbox (the next version) the holder list behind the safeguard follows transfers. In the contract live today it doesn't.</p></div>
           <div class="box"><h2>If the creator goes silent</h2>
             <p>After 180 days without owner activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity.</p>
             <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
             <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control to the largest holder</button><button id="wait">Sandbox: +181 days</button></div></div>
         </div><div>
-          <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl></div>
+          <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl><p class="fine">Tokens split into small parts, like cents, so amounts like 33.3333 are normal.</p></div>
           <div class="box"><h2>Where the money is</h2><div class="money">
             <div><span>🔒 Locked for the open milestone</span><strong>${open ? f(open.funds) : 0}</strong></div>
             <div><span>🔓 Released, not yet collected by the creator</span><strong>${f(released)}</strong></div>
@@ -115,6 +124,7 @@
           <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
         </div></div>`;
       $("note").textContent = note.t; $("note").style.color = note.c;
+      document.querySelectorAll('.next-step a[href^="#"]').forEach((a) => a.onclick = (ev) => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; ev.preventDefault(); t.scrollIntoView({ block: "center" }); t.focus(); });
       document.querySelectorAll("[data-me]").forEach((b) => b.onclick = async () => { me = +b.dataset.me; try { sessionStorage.setItem("flowsol.me", me); } catch {} note = { t: "", c: "" }; await render(); });
       if (open) {
         const quote = () => { try { const v = BigInt(A.toUnits($("amt").value)); if (v === 0n) throw new Error("Enter an amount above zero."); if (v > cap) { $("quote").textContent = `That's more than one purchase may send (${f(cap)} coins). Split it into several purchases.`; return null; } const t = (v * 10n ** 18n) / open.price; const left = open.tokensAllocated - open.tokensPurchased; if (t < 10n ** 17n) { $("quote").textContent = "That's too little: the minimum is 0.1 tokens."; return null; } if (t > left) { $("quote").textContent = `Only ${f(left)} tokens are left in this milestone.`; return null; } $("quote").textContent = `You'd get about ${f(t)} tokens. The whole amount buys tokens, and only rounding dust comes back. The money stays locked for this milestone until the creator closes it.`; return v; } catch (e) { $("quote").textContent = e.message; return null; } };
