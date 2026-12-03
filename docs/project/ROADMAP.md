@@ -1,6 +1,19 @@
 # Roadmap
 
-> **Iteration 3 is active (agent plan under MANDATE §15 authority, D32).** Iterations 1 and 2 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 4 is active (agent plan under MANDATE §15 authority, D33).** Iterations 1–3 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 4: ready for people
+Goal: evidence from people, and a phone experience without crowding. Source: `docs/product/REVIEW_I3.md`.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I4-1 | Five-minute test kit | A page the owner can use with anyone: three tasks, what to watch for, notes that become a copyable summary, nothing uploaded | The kit page passes the axe gate and e2e, and its summary contains every note typed | not started | 0 |
+| I4-2 | Phone polish | Shorter sandbox navigation on phones; the buy field within the first screen after the "Next" card | `measure.cjs`: buy field above 844 px on 390×844; navigation without off-screen items; axe 0 | not started | 0 |
+| I4-3 | Whole review, iteration 4 | Review against MANDATE §1, §15, §16 and any reported test results | Gaps accepted or assigned | not started | 0 |
+
+---
+
+> Iteration 3 (complete, cycles 43–48).
 
 ## Iteration 3: from usable to comfortable
 Goal: a first-time visitor on a phone gets through a whole lifecycle without help. Same rules as before (at most 5 substantial consecutive cycles per stage, whole review at the end). Source: `docs/product/REVIEW_I2.md`.
@@ -11,7 +24,7 @@ Goal: a first-time visitor on a phone gets through a whole lifecycle without hel
 | I3-2 | Browser checks in CI (B6) | Run e2e and axe in GitHub Actions with the runner's browser | Both run in CI on app and site changes, or B6 stays with the reason recorded | **done** (cycle 44: job `browser`; the gate found 3 live issues, fixed) | 1 |
 | I3-3 | Projects, history and the new owner | Several sandbox projects per browser; refused attempts kept in history; **act as the new owner after a handover** (found in cycle 43: the console only acts as the creator, so after a handover buying stays paused and the story stops) | A second project doesn't replace the first; a refusal survives a reload; after a handover the new owner can restart the project and close the milestone in the sandbox | **done** (cycles 45–46) | 2 |
 | I3-4 | R2 research | Plain-sentence actions prototype | One tested prototype | **done** (cycle 47: `/app/say.html`, A11Y_RESEARCH R2) | 1 |
-| I3-5 | Whole review, iteration 3 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I3-5 | Whole review, iteration 3 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 48, `docs/product/REVIEW_I3.md`) | 1 |
 
 ---
 

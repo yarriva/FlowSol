@@ -3,7 +3,7 @@
 const { serve, launch } = require('./browser-common.cjs'); const fs=require('fs'); const out=process.argv[2]; const srv=serve(8131);
 (async()=>{ const b=await launch(); const log={};
  for (const [W,H,tag] of [[390,844,'m'],[1280,900,'d']]) {
-  const ctx=await b.newContext({viewport:{width:W,height:H}}); const p=await ctx.newPage(); const err=[]; p.on('pageerror',x=>err.push(x.message)); p.on('console',m=>{if(m.type()==='error')err.push(m.text())});
+  const ctx=await b.newContext({viewport:{width:W,height:H}}); const p=await ctx.newPage(); const err=[]; p.on('pageerror',x=>err.push(x.message)); p.on('console',m=>{if(m.type()==='error')err.push(m.text()+' @ '+(m.location().url||p.url()))});
   let n=0; const shot=async(name,full=false)=>{ await p.waitForTimeout(400); await p.screenshot({path:`${out}/${tag}-${String(++n).padStart(2,'0')}-${name}.png`,fullPage:full}); };
   const t0=Date.now(); await p.goto('http://localhost:8131/'); await shot('home'); await shot('home-full',true);
   // creator path

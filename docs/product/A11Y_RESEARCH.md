@@ -15,7 +15,7 @@ Directions beyond experience concepts A–D and the sandbox, each prototyped and
 
 **Limits.** The order of checks is maintained by hand, and the drift test checks presence, not order. Refusals caught by the interface before reaching the contract (for example, an over-limit purchase blocked by the quote) have no contract trace to explain. Actions replayed from a saved session keep only the successful ones, so refusals are explained only in the session where they happened.
 
-**Next candidate (not built):** R2 plain-sentence actions (type what you want and see the exact call before it runs).
+**R2 plain-sentence actions:** built in cycle 47, see the R2 section below.
 
 ## R3 · A project in a link (cycle 39): built
 **Problem.** To show someone a situation ("look what happens when the creator goes silent after two milestones"), they had to recreate it step by step, or copy a block of JSON text through Export and Import. Neither works for a non-technical reader, or for linking from a guide.

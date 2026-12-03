@@ -36,6 +36,9 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D33 · 2026-12-03 · Iteration 3 closed; iteration 4 "ready for people" (agent, reversible)
+I3-5 review (`docs/product/REVIEW_I3.md`): the scripted newcomer completes every path, and every automated gate passes, but no person has used the product. Iteration 4 builds a five-minute test kit the owner can run with anyone (nothing uploaded), polishes the phone layout (navigation, buy field) and reviews again. Also adopted: screenshots of new UI at 390 px while building it, since the remaining errors are visual ones that automated checks pass.
+
 ## D32 · 2026-12-03 · Iteration 2 closed; iteration 3 "from usable to comfortable"; every new public link or claim gets a check (agent, reversible)
 I2-10 review (`docs/product/REVIEW_I2.md`): every MANDATE §15 item is met in the sandbox, with gaps assigned. Iteration 3 (I3-1 to I3-5) targets a first-time visitor on a phone, based on a measured walkthrough. The review found that each of the agent's errors in iteration 2 was a public claim or link with no check tied to it (one reached the live site, cycles 40–41). From now on a link or claim added to a public page gets an e2e, test or curl check in the same cycle, and the owner report names it. Owner feedback on the design (§16) takes priority over iteration 3.
 

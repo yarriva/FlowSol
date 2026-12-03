@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 14:37:29 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 15:39:04 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 48: the third round reviewed; next, testing with people</title>
+      <link>https://yarriva.github.io/FlowSol/</link>
+      <guid isPermaLink="false">flowsol-cycle-48</guid>
+      <pubDate>Thu, 03 Dec 2026 15:39:04 +0000</pubDate>
+      <description>The third round of work aimed to let a newcomer on a phone get through a whole project without help. This cycle reviewed it. A scripted newcomer now completes every path on a phone and a desktop, every ready-made story ends with a clear next step, and every change is checked in a real browser. What we don't know yet is how real people get on, because nobody has tried it. So the next round starts with a five-minute test kit anyone can run with a friend. The review also corrected two of our own statements: the fix for the known gap in the safeguard is built and tested and waits for a decision, rather than "being fixed". And every page now has its own small icon, which removes a missing-file error the browser reported on every visit.</description>
+    </item>
     <item>
       <title>Cycle 47: tell the sandbox what to do, in plain words</title>
       <link>https://yarriva.github.io/FlowSol/app/say.html</link>
