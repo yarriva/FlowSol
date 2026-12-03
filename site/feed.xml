@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 19:38:07 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 20:34:40 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 53: from the warning to the proof</title>
+      <link>https://yarriva.github.io/FlowSol/#risks</link>
+      <guid isPermaLink="false">flowsol-cycle-53</guid>
+      <pubDate>Thu, 03 Dec 2026 20:34:40 +0000</pubDate>
+      <description>Where the product page and the guides warn about today's contract (the money raised stays locked, and supporters can't act if the creator goes silent), there is now a link that runs exactly that story on both contracts: the one live today and the next version. Five links in all, on the home page, the supporter guide and the creator guide. An automatic check opens each one and confirms it lands on the story it promises.</description>
+    </item>
     <item>
       <title>Cycle 52: today's contract and the next one, side by side</title>
       <link>https://yarriva.github.io/FlowSol/app/compare.html</link>

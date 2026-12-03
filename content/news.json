@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-53",
+      "time": "2026-12-03T20:34:40Z",
+      "title": "Cycle 53: from the warning to the proof",
+      "description": "Where the product page and the guides warn about today's contract (the money raised stays locked, and supporters can't act if the creator goes silent), there is now a link that runs exactly that story on both contracts: the one live today and the next version. Five links in all, on the home page, the supporter guide and the creator guide. An automatic check opens each one and confirms it lands on the story it promises.",
+      "link": "https://yarriva.github.io/FlowSol/#risks"
+    },
+    {
       "guid": "flowsol-cycle-52",
       "time": "2026-12-03T19:38:07Z",
       "title": "Cycle 52: today's contract and the next one, side by side",
