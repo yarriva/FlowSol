@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-52",
+      "time": "2026-12-03T19:38:07Z",
+      "title": "Cycle 52: today's contract and the next one, side by side",
+      "description": "A new sandbox page plays the same story on two contracts at once: the one live on Polygon today (version 0.1.68) and the next version, both from their real code, running only in your browser. Pick one of three stories. When a milestone is done, today the money stays locked in the contract, and in the next version the creator collects it. When the creator goes silent, today supporters can do nothing, and in the next version the project passes to the largest holder and is paused. When the work is finished, today the project can't be marked complete. Each step shows what both contracts did and names the differences. The page is linked from every sandbox banner.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html"
+    },
+    {
       "guid": "flowsol-cycle-51",
       "time": "2026-12-03T18:36:22Z",
       "title": "Cycle 51: the fourth round reviewed, and a smoother path for keyboard users",

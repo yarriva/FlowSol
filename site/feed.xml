@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 18:36:22 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 19:38:07 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 52: today's contract and the next one, side by side</title>
+      <link>https://yarriva.github.io/FlowSol/app/compare.html</link>
+      <guid isPermaLink="false">flowsol-cycle-52</guid>
+      <pubDate>Thu, 03 Dec 2026 19:38:07 +0000</pubDate>
+      <description>A new sandbox page plays the same story on two contracts at once: the one live on Polygon today (version 0.1.68) and the next version, both from their real code, running only in your browser. Pick one of three stories. When a milestone is done, today the money stays locked in the contract, and in the next version the creator collects it. When the creator goes silent, today supporters can do nothing, and in the next version the project passes to the largest holder and is paused. When the work is finished, today the project can't be marked complete. Each step shows what both contracts did and names the differences. The page is linked from every sandbox banner.</description>
+    </item>
     <item>
       <title>Cycle 51: the fourth round reviewed, and a smoother path for keyboard users</title>
       <link>https://yarriva.github.io/FlowSol/app/support.html</link>

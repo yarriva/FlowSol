@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today vs next · Flow.Sol Sandbox</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    .pick { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 18px; }
+    .pick button { font: 600 14px var(--font); min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+    .pick button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .story-q { color: var(--muted); margin: 0 0 14px; }
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: st; }
+    .steps > li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; counter-increment: st; }
+    .steps > li > h3 { font: 650 1rem var(--font); margin: 0 0 10px; }
+    .steps > li > h3::before { content: counter(st) ". "; color: var(--muted); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .side { border-radius: 12px; padding: 10px 12px; background: var(--band); }
+    .side h4 { font: 600 .76rem var(--font); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
+    .side .what { font-weight: 650; margin: 0 0 6px; }
+    .side.ok .what { color: var(--ok); } .side.bad .what, .side.none .what { color: var(--bad); }
+    .side dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .9rem; }
+    .side dt { color: var(--muted); } .side dd { margin: 0; }
+    .side dd.diff, .side dt.diff { color: var(--gold); font-weight: 650; }
+    .differs { margin: 10px 0 0; font-size: .9rem; color: var(--gold); }
+    .same { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+    .sum { margin-top: 18px; padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--line-2); }
+    @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="app">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Both contracts run only in your browser, with pretend coins. Nothing touches the live contract.</aside>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New<span class="nav-long"> project</span></a><a href="console.html">Creator</a><a href="support.html">Supporter</a><a href="say.html">Say it</a><a href="play.html">Stories</a></nav></div></header>
+  <main id="main">
+    <section class="hero guide-hero"><div class="wrap">
+      <p class="kicker">Sandbox · today vs next</p>
+      <h1>Same story, <span class="accent">two contracts.</span></h1>
+      <p class="lead">Pick a story. Your browser runs the same actions on the real code of the contract live on Polygon today (0.1.68) and on the next version (0.2.0), and shows what each one did.</p>
+    </div></section>
+    <section><div class="wrap">
+      <div class="pick" role="radiogroup" aria-label="Choose a story" id="pick"></div>
+      <div id="out" aria-live="polite"><p>Starting both contracts…</p></div>
+      <p class="fine">Under the hood: the compiled bytecode of each contract runs in a private blockchain inside this tab. The live contract's code is compiled from the same source that matches the deployed contract byte for byte, apart from a metadata tag (<a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/FINDINGS.md">provenance check</a>). The next version has a known gap of its own, described under "Security and quality checks" in the <a href="../#details">product details</a>.</p>
+    </div></section>
+  </main>
+
+  <script type="module">
+    import { STORIES, VERSIONS, play, differences } from "./compare.js";
+    import { explain } from "./session.js";
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const SUM = {
+      money: "Today, the money stays locked in the contract: version 0.1.68 has no way to pay it out, not even to the creator. In the next version the creator collects it once the milestone is done.",
+      silent: "Today, nothing can be done: version 0.1.68 has no way for supporters to act when the creator disappears. In the next version a supporter can trigger the handover after 180 days, and the project passes to the largest holder and is paused.",
+      end: "Today, a project can't be marked complete. The next version lets the creator close it.",
+    };
+    const LABEL = { held: "Money in the contract", owner: "Owner", status: "Project" };
+    const KEYS = { held: "money held by the contract", owner: "who owns the project", status: "project status" };
+    let engine = null, cur = Math.max(0, STORIES.findIndex((s) => s.id === location.hash.slice(1)));
+
+    const side = (v, r, diffs) => {
+      const cls = r.missing ? "none" : r.ok ? "ok" : "bad";
+      const what = r.missing ? "Not possible: this contract has no such action." : r.ok ? "Done." : "Refused: " + explain(r.error);
+      const dl = Object.keys(LABEL).map((k) => { const d = diffs.includes(KEYS[k]) ? ' class="diff"' : ""; return `<dt${d}>${LABEL[k]}</dt><dd${d}>${esc(k === "held" ? r.after[k] + " coins" : r.after[k])}</dd>`; }).join("");
+      return `<div class="side ${cls}"><h4>${esc(v.label)}</h4><p class="what">${esc(what)}</p><dl>${dl}</dl></div>`;
+    };
+
+    async function show() {
+      const st = STORIES[cur];
+      document.querySelectorAll("#pick button").forEach((b, i) => { b.setAttribute("aria-checked", String(i === cur)); b.tabIndex = i === cur ? 0 : -1; });
+      $("out").innerHTML = `<p>Running “${esc(st.title)}” on both contracts…</p>`;
+      const [a, b] = await Promise.all(VERSIONS.map((v) => play(engine, v.id, st)));
+      const diffs = differences(a, b);
+      $("out").innerHTML = `<h2>${esc(st.title)}</h2><p class="story-q">${esc(st.question)}</p><ol class="steps">${a.rows.map((r, i) => `<li><h3>${esc(r.say)}</h3><div class="pair">${side(VERSIONS[0], r, diffs[i])}${side(VERSIONS[1], b.rows[i], diffs[i])}</div>${diffs[i].length ? `<p class="differs">Differs: ${esc(diffs[i].join(", "))}.</p>` : `<p class="same">Same in both.</p>`}</li>`).join("")}</ol><div class="sum"><h3>What this shows</h3><p>${esc(SUM[st.id])}</p></div>`;
+    }
+
+    $("pick").innerHTML = STORIES.map((s, i) => `<button type="button" role="radio" data-i="${i}">${esc(s.title)}</button>`).join("");
+    const pick = async (i, focus) => { cur = (i + STORIES.length) % STORIES.length; history.replaceState(null, "", "#" + STORIES[cur].id); if (focus) document.querySelector(`#pick [data-i="${cur}"]`).focus(); await show(); };
+    $("pick").onclick = (ev) => { const b = ev.target.closest("button"); if (b) pick(Number(b.dataset.i)); };
+    $("pick").onkeydown = (ev) => {
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+      if (k) { ev.preventDefault(); pick(cur + k, true); } else if (ev.key === "Home") { ev.preventDefault(); pick(0, true); } else if (ev.key === "End") { ev.preventDefault(); pick(STORIES.length - 1, true); }
+    };
+    try { engine = (await import("./engine.js")).createSandbox; await show(); }
+    catch (e) { $("out").innerHTML = `<p>The contracts couldn't start in this browser: ${esc(e.message)}</p>`; }
+  </script>
+</body>
+</html>

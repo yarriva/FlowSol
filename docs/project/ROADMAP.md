@@ -7,7 +7,7 @@ Goal: people see for themselves what the live contract does differently from the
 
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
-| I5-1 | Same story, two contracts | Play the same actions on the live 0.1.68 bytecode and the next version, step by step, differences in plain words | Node tests against both bytecodes; e2e; axe gate | not started | 0 |
+| I5-1 | Same story, two contracts | Play the same actions on the live 0.1.68 bytecode and the next version, step by step, differences in plain words | Node tests against both bytecodes; e2e; axe gate | **done** (cycle 52, `/app/compare.html`, `app/test/compare.test.mjs`) | 1 |
 | I5-2 | Link it | Link the comparison from the places that describe today's limits | Each link checked (D32) | not started | 0 |
 | I5-3 | Whole review, iteration 5 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
