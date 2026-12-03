@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 15:39:04 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 16:36:31 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 49: a five-minute kit for trying Flow.Sol with someone</title>
+      <link>https://yarriva.github.io/FlowSol/kit.html</link>
+      <guid isPermaLink="false">flowsol-cycle-49</guid>
+      <pubDate>Thu, 03 Dec 2026 16:36:31 +0000</pubDate>
+      <description>The best test of whether Flow.Sol is understandable is to watch someone use it for the first time. There's now a small kit for exactly that. Sit next to a friend who has never seen it, read out three short tasks (back a bakery, get paid for finished work as the baker, and work out what to do when the baker goes quiet), and stay silent while they try. Each task opens a ready-made project in a new tab. The kit tells you what to watch for, times each task, and has space for notes and a few questions to ask afterwards. At the end your notes become a plain summary you can copy or save. Nothing you type leaves your browser.</description>
+    </item>
     <item>
       <title>Cycle 48: the third round reviewed; next, testing with people</title>
       <link>https://yarriva.github.io/FlowSol/</link>

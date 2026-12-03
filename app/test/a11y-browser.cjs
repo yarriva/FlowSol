@@ -4,7 +4,7 @@
 // Runs in CI (job "browser") and locally: python3 infra/build_site.py && node app/test/a11y-browser.cjs
 const { serve, launch, AXE } = require("./browser-common.cjs");
 const PORT = 8134, B = `http://localhost:${PORT}/`;
-const SITE = ["index.html", "guide-creators.html", "guide-supporters.html", "guide-deploy.html", "tool-amounts.html"];
+const SITE = ["index.html", "guide-creators.html", "guide-supporters.html", "guide-deploy.html", "tool-amounts.html", "kit.html"];
 const APP = ["app/index.html", "app/play.html", "app/console.html", "app/support.html", "app/say.html", "app/check.html"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"];
 

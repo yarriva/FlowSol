@@ -20,7 +20,7 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I4-1 Five-minute test kit**, then I4-2 phone polish, then I4-3 review (ROADMAP Iteration 4, D33). Iteration 3 closed in cycle 48 (`REVIEW_I3.md`). Measure the phone layout with `node app/test/measure.cjs` (now console 238, buy 1275).
+3. **I4-2 phone polish** (I4-1 done in cycle 49: `/kit.html`, linked from the home page footer), then I4-3 review (ROADMAP Iteration 4, D33). Iteration 3 closed in cycle 48 (`REVIEW_I3.md`). Measure the phone layout with `node app/test/measure.cjs` (now console 238, buy 1275).
 4. **Rule (D32):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -75,3 +75,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 46 | 2026-12-03 | Hourly. I3-3 done: a project shelf (Projects in the sandbox tools, up to 12 kept in this browser; a new project, opened link, story, import or reset moves the current one there) and refused attempts recorded (`refused: true`) and replayed, so they stay in the history. Plain text for two ERC20 errors. Dialog buttons styled (unstyled since cycle 40). e2e checks the shelf and a refusal after reload; axe gate 0 plus the dialog; app 9/9 |
 | 47 | 2026-12-03 | Hourly. I3-4 done: R2 prototype "Say it" (`/app/say.html`, `web/app/say.js`): a typed sentence becomes one action, shown in plain words and as the exact call with its sender before running; likely refusals are warned. 6 parser tests (app 15/15), e2e (buy, refused close kept after reload, unknown sentence, time), axe gate now 11 pages, 0 |
 | 48 | 2026-12-03 | Hourly. I3-5 done: iteration 3 whole review (`docs/product/REVIEW_I3.md`), iteration 4 planned (D33). Fixed: overstated "being fixed" claims about the safeguard gap on `/` and the supporter guide (the fix is built and awaits the owner), a favicon 404 on every page (new `assets/favicon.svg`), and the axe gate now also fails on console errors (negative test passed). e2e, axe 0 on 11 pages |
+| 49 | 2026-12-03 | Hourly. I4-1 done: five-minute test kit `/kit.html` (three tasks that open the prepared projects already used by the guides, what to watch for, a timer per task, result and notes, follow-up questions, a plain-text summary to copy or save; kept only in this browser). Linked from the home page footer. e2e (notes kept after reload, every note in the summary, its links), axe gate now 12 pages, 0 |

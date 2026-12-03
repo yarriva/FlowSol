@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-49",
+      "time": "2026-12-03T16:36:31Z",
+      "title": "Cycle 49: a five-minute kit for trying Flow.Sol with someone",
+      "description": "The best test of whether Flow.Sol is understandable is to watch someone use it for the first time. There's now a small kit for exactly that. Sit next to a friend who has never seen it, read out three short tasks (back a bakery, get paid for finished work as the baker, and work out what to do when the baker goes quiet), and stay silent while they try. Each task opens a ready-made project in a new tab. The kit tells you what to watch for, times each task, and has space for notes and a few questions to ask afterwards. At the end your notes become a plain summary you can copy or save. Nothing you type leaves your browser.",
+      "link": "https://yarriva.github.io/FlowSol/kit.html"
+    },
+    {
       "guid": "flowsol-cycle-48",
       "time": "2026-12-03T15:39:04Z",
       "title": "Cycle 48: the third round reviewed; next, testing with people",
