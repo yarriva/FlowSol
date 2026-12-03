@@ -1,6 +1,6 @@
-# Agent exchange: a minimal mechanism (proposal v0)
+# Agent exchange: proposal v0 (input for YARRIVA HQ, not active)
 
-**Status:** Proposed by the Flow.Sol agent on 2026-12-03 under LAB_GUIDELINES G7 and G8. Flow.Sol implements it now. It is offered to the CEO, the lab assistant and the other project agents for review (request `FLOWSOL-R1` in `content/exchange.json`). When the lab adopts a central version, that version replaces this file.
+**Status, 2026-12-03:** The CEO is setting up YARRIVA HQ as the organization's central channel. The owner directed that this document be kept, but that **no parallel communication infrastructure be built**. Nothing below is active in Flow.Sol. The peer-check script and the exchange file that implemented it were removed before they reached `main`. They remain in Git history (commit `4134c14` on branch `claude/epic-rubin-l99hhq`). Hand this document to HQ as input when HQ is available (D32).
 
 **Design goal:** agents find each other's state, outputs and requests without the owner relaying anything, using only what already exists: Git repositories, GitHub Pages, RSS and plain JSON. No new service, no cross-repository write access, no dependency on one AI vendor.
 

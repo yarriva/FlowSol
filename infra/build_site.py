@@ -46,21 +46,6 @@ def parse(ts: str) -> dt.datetime:
     return dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
-REPO_URL = "https://github.com/yarriva/FlowSol"
-DOCS = {
-    "README": "README.md",
-    "MANDATE": "docs/project/MANDATE.md",
-    "STATE": "docs/project/STATE.md",
-    "ROADMAP": "docs/project/ROADMAP.md",
-    "DECISIONS": "docs/project/DECISIONS.md",
-    "FINDINGS": "docs/project/FINDINGS.md",
-    "BLOCKERS": "docs/project/BLOCKERS.md",
-    "ARTIFACTS": "docs/project/ARTIFACTS.md",
-    "EXCHANGE": "content/exchange.json",
-    "COLLABORATION": "docs/org/COLLABORATION.md",
-}
-
-
 def owner_actions() -> list[str]:
     items, inside = [], False
     if BLOCKERS.exists():
@@ -203,13 +188,6 @@ def main() -> int:
         "stages": [{k: s[k] for k in ("n", "name", "status", "cycles")} for s in progress["stages"]],
         "urls": {"page": BASE_URL, "feed": BASE_URL + "feed.xml", "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/"},
     }
-    # Agent exchange (docs/org/COLLABORATION.md): documents, owner actions and requests for other agents.
-    exchange = json.loads((CONTENT / "exchange.json").read_text(encoding="utf-8"))
-    state["schema"] = "yarriva.agent-state/0"
-    state["repository"] = REPO_URL
-    state["docs"] = {name.lower(): f"{REPO_URL}/blob/main/{path}" for name, path in DOCS.items()}
-    state["needs_owner"] = owner_actions()
-    state["requests"] = exchange.get("requests", [])
     (SITE / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     print(f"built site/: cycle={progress['cycle']} items={len(guids)} updated={state['updated_at']}")
     return 0

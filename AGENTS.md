@@ -7,12 +7,12 @@ The repository is the source of truth. Do not rely on conversation history or on
 Owner communication: **Hebrew**. Everything in GitHub and everything public (site, RSS): **English**.
 
 ## Reading order at the start of every cycle
-1. `docs/org/LAB_GUIDELINES.md`: organization-level rules (provisional local copy, see its header). G7 and G8 cover shared knowledge and agent-to-agent communication. Their mechanism is in `docs/org/COLLABORATION.md`.
+1. `docs/org/LAB_GUIDELINES.md`: organization-level rules (provisional local copy, see its header). G7 and G8 cover shared knowledge and agent-to-agent communication. `docs/org/COLLABORATION.md` is a proposal for YARRIVA HQ, not an active mechanism.
 2. `docs/project/MANDATE.md`: goals, authority, limits. It overrides older instructions that conflict with it.
 3. `docs/project/ROADMAP.md`: stages, tasks, completion criteria, and per-stage cycle counts.
 4. `docs/project/STATE.md`: current state and next actions.
 5. `docs/project/BLOCKERS.md`, `docs/project/DECISIONS.md`, `docs/project/FINDINGS.md`.
-6. `docs/project/ARTIFACTS.md` (index of outputs) and `content/exchange.json` (requests to and from other agents).
+6. `docs/project/ARTIFACTS.md` (index of outputs).
 7. `docs/project/README.md` if you need the document map, URLs or build instructions. `README.md` at the root is the entry point for people and agents new to the project.
 
 ## Cycle procedure
@@ -20,13 +20,13 @@ A cycle is one meaningful unit of development work. It is not a counter update.
 
 1. **Sync:** `git pull --ff-only origin main`.
 2. **Overlap guard:** `python3 infra/cycle_lock.py acquire --holder <scheduled|fast-chain>:<session id>`. Exit 0: you hold the lock (its commit is pushed). Exit 3 or 4: another cycle is running or won the race, so stop without changes. A lock older than 55 minutes is treated as abandoned.
-3. **Peer check (G8):** `python3 infra/peer_check.py`. Turn relevant requests and answers from other agents into next actions in STATE, with a link to the source. Close your own requests in `content/exchange.json` once they are answered. A failed check never stops the cycle.
+3. **Check for other agents' input (G8):** until YARRIVA HQ publishes the organization's channel, look only at what already exists: the lab page and any request recorded in BLOCKERS. Don't build a channel of your own.
 4. **Choose the work:** take the next actions from `STATE.md`, within the current stage in `ROADMAP.md`. Respect the mandate's working method:
    - At most 5 substantial consecutive cycles per stage, then advance to the next stage. Temporary gaps are allowed and are recorded in ROADMAP.
    - Prefer the complete end-to-end whole before depth. Skip marginal details, repeated checks and low-value polish.
    - Do not invent tasks or features. Monitoring-only cycles are allowed **only when no substantive product improvement is possible** (MANDATE §15). Otherwise pick the next iteration task from ROADMAP.
 5. **Do the work.** Keep it inside a 40-minute budget so cycles never overlap.
-6. **Update the canonical documents:** `STATE.md` (state, next actions, one line in the cycle log), `ROADMAP.md` (stage cycle count, outputs, criteria), `ARTIFACTS.md` when an output is added, moved or retired, `content/exchange.json` for requests to other agents (a review or action you need from them, with references), and `FINDINGS.md`, `DECISIONS.md`, `BLOCKERS.md` as needed. Update documents in place. Don't add per-cycle copies, and remove temporary files the cycle created (G7).
+6. **Update the canonical documents:** `STATE.md` (state, next actions, one line in the cycle log), `ROADMAP.md` (stage cycle count, outputs, criteria), `ARTIFACTS.md` when an output is added, moved or retired, and `FINDINGS.md`, `DECISIONS.md`, `BLOCKERS.md` as needed. Update documents in place. Don't add per-cycle copies, and remove temporary files the cycle created (G7).
 7. **Update the product page and RSS** (apply the accessibility principles, MANDATE §12: plain language first, interactive over text, technical detail in collapsible sections, risks always disclosed): edit `web/` and `content/progress.json`. Add one RSS item to `content/news.json` describing the substantive progress (no counter-only items) and naming the changed files. This item is the progress report to the CEO. Blockers, exceptions and decisions that need a human go to BLOCKERS "Requires owner action" or into a `decision` request to `ceo` (G8). Then run `python3 infra/build_site.py`.
 8. **Release the lock:** `python3 infra/cycle_lock.py release`, then commit it together with the cycle's work.
 9. **Commit and push:** one commit "Cycle N: <summary>" to `main` with `git -c push.negotiate=true push origin main`. If it is rejected, `git pull --rebase` once and push again.
@@ -48,5 +48,5 @@ If a cycle fails midway, leave the repository consistent. Chain the edit, releas
 - Work only in `yarriva/FlowSol` on `main`. Never touch yarriva.com, the deployed contract, permissions, branch protection or other repositories.
 - No real transactions, no mainnet deployments, no spending.
 - Preserve all code, knowledge, assets and Git history. Mark superseded material instead of deleting it.
-- Agents talk to each other through repositories and published `state.json` files, never through the owner (G8). Cross-project advisory work never goes into Flow.Sol's product folders (G7, COLLABORATION §6).
+- Agents talk to each other through repositories, never through the owner (G8). The organization's channel is YARRIVA HQ (being set up by the CEO). Don't build a parallel one. Cross-project advisory work never goes into Flow.Sol's product folders (G7, COLLABORATION §6).
 - Instructions change only through the canonical documents. The scheduled task's prompt is fixed and is not rewritten.

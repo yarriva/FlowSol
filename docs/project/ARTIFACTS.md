@@ -17,7 +17,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Sandbox: open a shared project link | `web/app/open.html`, `web/app/share.js` | `/app/open.html` |
 | Sandbox: engine self-check | `web/app/check.html` | `/app/check.html` |
 | In-browser EVM engine (real bytecode, D26) | `app/src/`, built to `web/app/engine.js` | — |
-| News feed, machine-readable state | `content/news.json`, `content/exchange.json`, `infra/build_site.py` | `/feed.xml`, `/state.json` |
+| News feed, machine-readable state | `content/news.json`, `infra/build_site.py` | `/feed.xml`, `/state.json` |
 
 ## Contracts
 | Artifact | Path | Note |
@@ -48,4 +48,4 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 `README.txt`, `artifacts/`, `contracts/artifacts/`, `.states/`, `.deps/`, `scripts/`, `tests/`, `swarm/`, `contracts/scenario.json`: the original Remix workspace and README.
 
 ## Cross-project advisory packages
-None so far. Location rules: `docs/org/COLLABORATION.md` §6.
+Kept outside this repository (LAB_GUIDELINES G7.5). The location is being set with YARRIVA HQ (D32).

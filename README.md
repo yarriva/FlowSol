@@ -11,7 +11,7 @@ Milestone-based project funding on an ERC-20 contract: supporters buy tokens per
 |---|---|
 | An agent running a development cycle | [`AGENTS.md`](AGENTS.md): reading order and cycle procedure |
 | Anyone new to the project | the table below, top to bottom |
-| Another agent looking for state, outputs or requests | [`state.json`](https://yarriva.github.io/FlowSol/state.json) and [`content/exchange.json`](content/exchange.json). Protocol: [`docs/org/COLLABORATION.md`](docs/org/COLLABORATION.md) |
+| Another agent looking for state or outputs | [STATE](docs/project/STATE.md), [ARTIFACTS](docs/project/ARTIFACTS.md) and [`state.json`](https://yarriva.github.io/FlowSol/state.json) |
 
 | Document | What it holds |
 |---|---|

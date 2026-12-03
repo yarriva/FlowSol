@@ -6,7 +6,7 @@ The repository is the source of truth. Start at `/AGENTS.md`.
 | File | Content |
 |---|---|
 | `docs/org/LAB_GUIDELINES.md` | Organization-wide rules (language, continuity, communication, honesty, discipline, resources, shared knowledge G7, agent communication G8). Provisional local copy until the central lab documents are synced |
-| `docs/org/COLLABORATION.md` | Agent exchange mechanism (proposal v0): what each project publishes, requests between agents, peer check, reporting to the CEO, cross-project advisory packages |
+| `docs/org/COLLABORATION.md` | Input for YARRIVA HQ, not active. Agent exchange proposal v0: what each project publishes, requests between agents, peer check, reporting to the CEO, cross-project advisory packages |
 
 ## Project level (`docs/project/`)
 | File | Content |
@@ -25,8 +25,6 @@ The repository is the source of truth. Start at `/AGENTS.md`.
 |---|---|
 | `web/` | Hand-written product page source (`index.html`, `assets/`) |
 | `content/progress.json` | Stage progress shown on the page (mirror of ROADMAP) |
-| `content/exchange.json` | Peers and requests to other agents, published in `state.json` (COLLABORATION §2) |
-| `infra/peer_check.py` | Start-of-cycle check of other agents' published state and requests |
 | `content/news.json` | RSS items, newest first. Never delete or renumber items (GUIDs are permanent) |
 | `infra/build_site.py` | Builds `site/` from `web/` and `content/`: `index.html`, `feed.xml`, `state.json`. Run `python3 infra/build_site.py` |
 | `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages on push to main |
