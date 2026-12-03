@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 2, stage I2-8 (original accessibility research). MANDATE §15.
-**Last cycle:** 38 (2026-12-03). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 2, stage I2-9 (integration into the product site). MANDATE §15.
+**Last cycle:** 39 (2026-12-03). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -19,8 +19,8 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **I2-8 (cycle 2 of max 3):** build R3 (a shareable link that opens a ready project: the session encoded in the URL fragment, so nothing leaves the browser, with size limits and validation) or R2 (plain-sentence actions with a preview of the exact call). Prefer R3: it also serves I2-9 (links from `/` and the guides straight into a prepared project). Test with e2e and axe, and record in `A11Y_RESEARCH.md`.
-3. **Then I2-9 (integration into `/`) and I2-10 (iteration 2 whole review)** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
+2. **I2-9 (cycle 1):** make the sandbox reachable from `/` in one click without restyling the frozen pages. Add entry links only (allowed by MANDATE §14 and STATE's design-freeze note): a "Try it yourself" link on `/`, and links in the creator, supporter and deploy guides. Where a guide describes a situation, link a prepared project with an R3 share link (for example the silent creator, or a late return). Check every new link resolves (curl) and opens the right state (e2e), and update the guides' "Try it in the simulator" text if it now points at two things.
+3. **Then I2-10 (iteration 2 whole review)** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -64,3 +64,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 36 | 2026-12-03 | Hourly. I2-7 cycle 1: a11y audit (axe and keyboard) with `/app/` at 0 violations. Fixed near-invisible money figures, focus loss, live announcements (`web/app/a11y.js`), contrast and landmarks. Claims: sandbox "real contract" wording, F22 disclosed on `/` and in the supporter guide. Frozen-page issues recorded (A11Y-F) |
 | 37 | 2026-12-03 | Hourly. I2-7 done (gaps): claim-by-claim audit of `/` and the guides. False claim found and fixed: CI skipped template-only changes (`templates/**` added). Gas claims guarded by `gas-compare.test.js` (76/76). Own S7 gas note corrected. FAQ links to the sandbox |
 | 38 | 2026-12-03 | Hourly. I2-8 cycle 1: R1 "Why?" explainer on every past action (checks in order, plus changes from events). It exposed F24 (a late owner action continued after the takeover, splitting tokens and money), fixed in every v0.2 variant (D30), 84/84, Slither 0, engine rebuilt. Scenario "The creator comes back too late". e2e and axe passing |
+| 39 | 2026-12-03 | Hourly. I2-8 done (gaps): R3 "a project in a link" (Share link, `/app/open.html`, nothing uploaded, full validation shared with Import, wizard length limits). CI 9/9 (app), e2e cross-context and corrupted-link refusal, axe 0 |

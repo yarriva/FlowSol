@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open a shared project · Flow.Sol Sandbox</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-top: 18px; max-width: 640px; }
+    .card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 14px; } .card dt { color: var(--muted); } .card dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+    #msg { min-height: 1.4em; font-weight: 650; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins.</aside>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html">Creator console</a><a href="support.html">Supporter app</a><a href="play.html">Scenarios</a></nav></div></header>
+  <main id="main"><section class="hero guide-hero"><div class="wrap">
+    <p class="kicker">🔗 Shared project</p>
+    <h1>Someone shared a <span class="accent">sandbox project</span> with you.</h1>
+    <p class="lead">The whole project is inside the link itself. Opening it here sends nothing to anyone: it's replayed in this browser, with pretend coins.</p>
+    <div id="out"><p>Reading the link…</p></div>
+    <p id="msg" role="status"></p>
+  </div></section></main>
+  <script type="module">
+    import { decodeProject } from "./share.js";
+    import { loadSaved } from "./session.js";
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    try {
+      const { page, project } = await decodeProject(location.hash);
+      const c = project.config, steps = project.actions.filter((a) => !("advance" in a)).length, days = project.actions.reduce((n, a) => n + (a.advance || 0), 0) / 86400;
+      const has = !!loadSaved();
+      $("out").innerHTML = `<div class="card"><dl><dt>Project</dt><dd>${esc(c.project)}</dd><dt>Token</dt><dd>${esc(c.name)} (${esc(c.symbol)})</dd><dt>First milestone</dt><dd>${esc(c.firstTitle)}</dd><dt>History</dt><dd>${steps} action${steps === 1 ? "" : "s"} over ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}</dd><dt>Opens in</dt><dd>${page === "support" ? "the supporter app" : "the creator console"}</dd></dl>
+        ${has ? `<p class="warn-box">⚠️ This replaces the sandbox project already in this browser. To keep it, open it and use <strong>Export</strong> or <strong>Share link</strong> first.</p>` : ""}
+        <p style="margin-top:14px"><button class="btn" id="go">Open this project</button> <a href="./">Cancel</a></p></div>`;
+      $("go").onclick = () => { localStorage.setItem("flowsol.session.v1", JSON.stringify(project)); location.href = page === "support" ? "support.html" : "console.html"; };
+      $("go").focus();
+    } catch (e) {
+      $("out").innerHTML = `<div class="card"><p>${esc(e.message)}</p><p><a class="btn" href="./">Create a project instead</a> <a href="play.html">or play a scenario</a></p></div>`;
+    }
+  </script>
+</body>
+</html>

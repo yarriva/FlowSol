@@ -15,4 +15,19 @@ Directions beyond experience concepts A–D and the sandbox, each prototyped and
 
 **Limits.** The order of checks is maintained by hand, and the drift test checks presence, not order. Refusals caught by the interface before reaching the contract (for example, an over-limit purchase blocked by the quote) have no contract trace to explain. Actions replayed from a saved session keep only the successful ones, so refusals are explained only in the session where they happened.
 
-**Next candidates (not built):** R2 plain-sentence actions (type what you want and see the exact call before it runs). R3 a shareable link that opens a ready project.
+**Next candidate (not built):** R2 plain-sentence actions (type what you want and see the exact call before it runs).
+
+## R3 · A project in a link (cycle 39): built
+**Problem.** To show someone a situation ("look what happens when the creator goes silent after two milestones"), they had to recreate it step by step, or copy a block of JSON text through Export and Import. Neither works for a non-technical reader, or for linking from a guide.
+
+**Idea.** **Share link** in the playground bar turns the current project, its settings plus every action, into one URL: `/app/open.html#v1.<page>.<data>`. Opening it shows what the project is (name, token, first milestone, how many actions over how many days, and where it opens), warns if it will replace a project already in that browser, and replays it only after an explicit "Open this project".
+
+**Design choices.**
+- **Nothing is uploaded.** The data sits after `#`, which browsers never send to a server. The trade-off: the link itself carries the project's texts, so the share dialog says not to put private information in them.
+- **Short.** Compressed (deflate) and URL-safe: a 3-action project is about 625 characters. Every playground scenario is under 4,000 (tested).
+- **Untrusted input.** A link can come from anyone, so `web/app/share.js` validates everything before it is saved or replayed: known contract functions only, account numbers 0–9, whole-number amounts, length limits on texts and actions (300), and only the known settings fields are kept. Import uses the same validator. The wizard gained matching length limits, so every project it creates can be shared.
+- Opening replays the actions on the same contract code, so the recipient gets the same state (e2e: the same status line, the same sandbox date), and the "Why?" explainer works on every step.
+
+**Tests.** `app/test/share.test.mjs` (in CI): a round trip for every scenario, rejection of malformed, other-version and corrupted links, an unknown function, a bad receiver, a bad amount, a bad account, too many actions, and extra fields dropped. e2e: share from one browser context and open in a fresh one, with the same state, and a corrupted link refused with a plain message. axe: 0 violations on the open page, for valid and invalid links, at both widths.
+
+**Limits.** Links over 12,000 characters are refused (use Export). The link is a copy, not a shared live project: changes after opening aren't synced. Old links stay valid only while the `v1` format and the contract code keep the same behavior. A contract change can replay the same actions differently. That's acceptable for a sandbox, and the version prefix allows migration.

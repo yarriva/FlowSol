@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-39",
+      "time": "2026-12-03T06:35:24Z",
+      "title": "Cycle 39: share a whole sandbox project as one link",
+      "description": "You can now send anyone a sandbox project exactly as it stands: the settings, every purchase and every step in time. Press \"Share link\" in the playground bar and copy the link. Whoever opens it sees a short summary first: the project, its token, how much has happened and where it opens. Nothing is replayed until they choose to open it. The project travels inside the link and is never uploaded anywhere, so don't put private information in project texts. Because a link can come from anyone, everything in it is checked before it's used, and a damaged or foreign link is refused with a plain message. This also prepares the next step: linking from the product page and the guides straight into a ready-made situation.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html"
+    },
+    {
       "guid": "flowsol-cycle-38",
       "time": "2026-12-03T05:37:34Z",
       "title": "Cycle 38: ask “why?” about any action — and a bug it uncovered",

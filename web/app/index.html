@@ -73,7 +73,8 @@
     const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
     const num = (v) => Number(String(v).replace(/,/g, ""));
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const field = (id, label, hint, type = "text") => `<div class="f"><label for="${id}">${label}</label>${type === "area" ? `<textarea id="${id}">${esc(st[id])}</textarea>` : `<input id="${id}" value="${esc(st[id])}" ${type === "num" ? 'inputmode="decimal"' : ""}>`}${hint ? `<small>${hint}</small>` : ""}</div>`;
+    const MAXLEN = { project: 120, token: 60, symbol: 11, commitment: 500, m0title: 120, m0desc: 500 }; /* same limits as shareable links (share.js) */
+    const field = (id, label, hint, type = "text") => `<div class="f"><label for="${id}">${label}</label>${type === "area" ? `<textarea id="${id}" maxlength="${MAXLEN[id] || 500}">${esc(st[id])}</textarea>` : `<input id="${id}" value="${esc(st[id])}" ${type === "num" ? 'inputmode="decimal"' : `maxlength="${MAXLEN[id] || 120}"`}>`}${hint ? `<small>${hint}</small>` : ""}</div>`;
 
     const STEPS = [
       { t: "Your project", body: () => `<h2>What are you making?</h2>${field("project", "Project name", "Shown to supporters.")}<div class="row2">${field("token", "Token name", "The project's own token.")}${field("symbol", "Short symbol", "2–5 letters, like BRD.")}</div>`,
