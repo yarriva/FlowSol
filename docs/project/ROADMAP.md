@@ -10,7 +10,7 @@ Goal: a first-time visitor on a phone gets through a whole lifecycle without hel
 | I3-1 | Guided first run | Next-step hint in the console and supporter app, slimmer sandbox chrome on phones, no duplicate controls, remaining words explained (W1–W5) | Walkthrough script: the console starts higher than 379 px and the buy field higher than 1,333 px on a 390×844 screen. axe 0. e2e passing | **done (gaps)** (cycle 43: console 238 px, buy field 1,275 px; gap: the buy field is still far down, reached by the next-step link) | 1 |
 | I3-2 | Browser checks in CI (B6) | Run e2e and axe in GitHub Actions with the runner's browser | Both run in CI on app and site changes, or B6 stays with the reason recorded | **done** (cycle 44: job `browser`; the gate found 3 live issues, fixed) | 1 |
 | I3-3 | Projects, history and the new owner | Several sandbox projects per browser; refused attempts kept in history; **act as the new owner after a handover** (found in cycle 43: the console only acts as the creator, so after a handover buying stays paused and the story stops) | A second project doesn't replace the first; a refusal survives a reload; after a handover the new owner can restart the project and close the milestone in the sandbox | **done** (cycles 45–46) | 2 |
-| I3-4 | R2 research | Plain-sentence actions prototype | One tested prototype | not started | 0 |
+| I3-4 | R2 research | Plain-sentence actions prototype | One tested prototype | **done** (cycle 47: `/app/say.html`, A11Y_RESEARCH R2) | 1 |
 | I3-5 | Whole review, iteration 3 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ---

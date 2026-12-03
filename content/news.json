@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-47",
+      "time": "2026-12-03T14:37:29Z",
+      "title": "Cycle 47: tell the sandbox what to do, in plain words",
+      "description": "A new research prototype in the sandbox, \"Say it\". Instead of finding the right button, you type what should happen: \"Noa buys for 50 coins\", \"wait 6 months\", \"Sam closes the milestone\". Before anything runs, the page tells you in plain words what will happen, and shows the exact request the contract will receive and who sends it. If the contract is likely to say no, for example because Sam isn't the owner, it warns you first. Nothing runs until you press \"Run it\", and the result is explained either way. The sentences are read in your browser by a small set of fixed patterns, with no AI and nothing sent anywhere, so it understands only a few kinds of sentence for now, in English.",
+      "link": "https://yarriva.github.io/FlowSol/app/say.html"
+    },
+    {
       "guid": "flowsol-cycle-46",
       "time": "2026-12-03T13:36:53Z",
       "title": "Cycle 46: keep several sandbox projects, and keep your mistakes too",

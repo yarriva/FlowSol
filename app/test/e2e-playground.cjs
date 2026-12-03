@@ -30,6 +30,16 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
    const go=async()=>{ await p.click('#next-go'); await p.waitForTimeout(300); if(await p.$('dialog[open]')) await p.click('#dlg-yes'); await p.waitForTimeout(1200); return (await p.textContent('.next-step')).replace(/\s+/g,' ').slice(0,140); };
    N.afterRestart=await go(); N.status1=(await p.textContent('.sub')).slice(0,90); N.afterClose=await go(); N.afterCollect=await go(); N.note=await p.textContent('#note');
    N.tl=(await p.textContent('.tl')).replace(/\s+/g,' ').slice(0,260); R.newOwner=N; }
+ // I3-4 (R2): plain sentences show the exact call first, then run; a refused one is explained and kept
+ { await p.goto('http://localhost:8128/app/play.html'); await p.click('[data-id="slowsale"]'); await p.waitForURL(/support/,{timeout:60000}); await p.waitForSelector('.playbar');
+   await p.goto('http://localhost:8128/app/say.html'); await p.waitForSelector('#say'); const Y={};
+   const say=async(t)=>{ await p.fill('#say',t); await p.click('#f button[type=submit]'); await p.waitForTimeout(200); return (await p.textContent('#pv')).replace(/\s+/g,' ').trim(); };
+   const run=async()=>{ await p.click('#run'); await p.waitForTimeout(1200); return await p.textContent('#note'); };
+   Y.buyPv=await say('Noa buys for 5 coins'); Y.buyNote=await run();
+   Y.closePv=await say('Sam closes the milestone'); Y.closeNote=await run();
+   Y.unknown=await say('make me rich'); Y.hasRun=!!(await p.$('#run'));
+   Y.timePv=await say('wait 2 weeks'); Y.timeNote=await run();
+   await p.reload(); await p.waitForSelector('#say'); Y.tl=(await p.textContent('.tl')).replace(/\s+/g,' ').slice(0,300); R.say=Y; }
  // I2-9: every prepared-project link on the home page and the guides opens a valid project on the right page
  R.pageLinks={}; { const c3=await b.newContext({viewport:{width:1280,height:900}}); const w=await c3.newPage(); w.on('pageerror',x=>e.push('pagelink: '+x.message));
    for (const pg of ['index.html','guide-creators.html','guide-supporters.html']) { await w.goto('http://localhost:8128/'+pg); const hs=await w.$$eval('a[href*="open.html#"]',as=>[...new Set(as.map(a=>a.href))]);
@@ -44,5 +54,6 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
  const NX={healthy:/project is completed/,silent:/Buying is paused/,oversized:/nobody has backed it yet|No milestone is open/,slowsale:/You back this project/,sockpuppet:/Buying is paused/,selfdeal:/You back this project/,latereturn:/You are Sam, the largest holder/}; R.nextBad=Object.keys(NX).filter(k=>!NX[k].test(R[k].next));
  const NO=R.newOwner; const noFail = !/you are Sam, the new owner/.test(NO.kicker) || !/status: Active/.test(NO.status1) || !/close it to release/.test(NO.afterRestart) || !/were released to you/.test(NO.afterClose) || !/Done: Collected/.test(NO.note) || !/Sam/.test(NO.tl);
  const shelfFail = !R.shelf || R.shelf.count<3 || !R.shelf.backSame || !(R.refusedAfterReload||[]).length;
- const fail = shelfFail || noFail || R.nextBad.length || plFail || R.e.length || R.ov || !/refused/.test(R.oversized.note) || !/Completed/.test(R.healthy.sub) || !/run by Sam/.test(R.silent.sub) || !/run by Tal/.test(R.sockpuppet.sub) || !/\(95\.2%\) were bought by the project owner/.test(R.selfdeal.fine) || !/None of the sold tokens/.test(R.slowsale.fine) || !/✓ The receiver is a valid address.*✗ You hold enough tokens/.test(R.refusedWhy) || !/not performed/.test(R.latereturn.tl) || !/That happened here/.test(R.latereturn.why) || !R.linkSame || !/valid sandbox project/.test(R.badLink);
+ const Y=R.say; const sayFail = !/buyCurrentOpenMilestoneTokens\(\) from Noa, paying 5 coins/.test(Y.buyPv) || !/Done: Noa bought for 5 coins/.test(Y.buyNote) || !/Sam isn't the owner/.test(Y.closePv) || !/Not done: Only the project owner/.test(Y.closeNote) || Y.hasRun || !/Done: Time moves forward 14 days/.test(Y.timeNote) || !/Sam closed .* Only the project owner/.test(Y.tl);
+ const fail = sayFail || shelfFail || noFail || R.nextBad.length || plFail || R.e.length || R.ov || !/refused/.test(R.oversized.note) || !/Completed/.test(R.healthy.sub) || !/run by Sam/.test(R.silent.sub) || !/run by Tal/.test(R.sockpuppet.sub) || !/\(95\.2%\) were bought by the project owner/.test(R.selfdeal.fine) || !/None of the sold tokens/.test(R.slowsale.fine) || !/✓ The receiver is a valid address.*✗ You hold enough tokens/.test(R.refusedWhy) || !/not performed/.test(R.latereturn.tl) || !/That happened here/.test(R.latereturn.why) || !R.linkSame || !/valid sandbox project/.test(R.badLink);
  console.log(JSON.stringify(R,null,1)); await b.close(); srv.close(); process.exit(fail ? 1 : 0); })();

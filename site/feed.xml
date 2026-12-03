@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 13:36:53 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 14:37:29 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 47: tell the sandbox what to do, in plain words</title>
+      <link>https://yarriva.github.io/FlowSol/app/say.html</link>
+      <guid isPermaLink="false">flowsol-cycle-47</guid>
+      <pubDate>Thu, 03 Dec 2026 14:37:29 +0000</pubDate>
+      <description>A new research prototype in the sandbox, "Say it". Instead of finding the right button, you type what should happen: "Noa buys for 50 coins", "wait 6 months", "Sam closes the milestone". Before anything runs, the page tells you in plain words what will happen, and shows the exact request the contract will receive and who sends it. If the contract is likely to say no, for example because Sam isn't the owner, it warns you first. Nothing runs until you press "Run it", and the result is explained either way. The sentences are read in your browser by a small set of fixed patterns, with no AI and nothing sent anywhere, so it understands only a few kinds of sentence for now, in English.</description>
+    </item>
     <item>
       <title>Cycle 46: keep several sandbox projects, and keep your mistakes too</title>
       <link>https://yarriva.github.io/FlowSol/app/</link>
