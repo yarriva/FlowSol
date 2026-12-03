@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** Iteration 2, stage I2-6 (scenarios: use cases, failures, security, economics). MANDATE §15.
-**Last cycle:** 33 (2026-12-03). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain pauses from 09:05 to about 09:50 UTC, so the hourly task's 09:21 run can do a full cycle and test continuity (B3). Fast chain active in session `session_014A87J9Q4pbAjxDKRFqbXn4` (D18).
+**Last cycle:** 34 (2026-12-03). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -11,7 +11,7 @@
 - Lab mirror: https://yarriva.github.io/yarriva_labs/projects/flow-sol/ (not mirroring yet, L1)
 
 ## Recurring operation
-- Permanent development task: hourly, fresh session per run, environment `flowsol`. The prompt is fixed (MANDATE §9). ID `trig_01VdRCKmJ1yizTBSTjnJebr6`, minute 21 of every hour UTC (D16).
+- Permanent development task: hourly, fires into the persistent session `session_014A87J9Q4pbAjxDKRFqbXn4` (D24). The prompt is fixed (MANDATE §9). ID `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 of every hour UTC. The old fresh-session task `trig_01VdRCKmJ1yizTBSTjnJebr6` is disabled (B3).
 - Experiment tasks are disabled (D15).
 
 ## Design freeze (D21, D22, MANDATE §14)
@@ -19,7 +19,7 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **I2-6 (cycle 1 of max 5), scenario library:** `docs/product/SCENARIOS.md` plus tests in `testing/test/scenarios.test.js` (configurable template) for: (1) **griefing the takeover**: a whale buys at the last moment, or splits holdings to dodge the 10-slot list; (2) **cap economics**: how many purchases and how much gas to sell out at various cap and price settings; (3) **rounding**: total dust over many small purchases; (4) **owner keeps tokens**: unsold tokens go to the owner on close, so the owner can become the largest holder and is excluded from the takeover by design (check); (5) **price-floor dilution**: later cheaper milestones within the floor; (6) **closing an empty milestone**; (7) **self-dealing**: the owner buys their own milestone to inflate the appearance of demand. Each gets a test, a plain-language write-up (what happens, why it matters, mitigation or disclosure), and the reproducible ones are added as playground scenarios.
+2. **I2-6 (cycle 2 of max 5):** (a) prototype P-S1 (takeover ranked by committed tokens: `min(bought from the contract, balance)`) as `templates/v0.2-committed/` with tests: S1, S2 and the randomized ranking test must pass or show the intended change; (b) P-S3: the supporter app shows the share of each milestone bought by the owner's wallet; (c) disclose S4 (later milestones can be cheaper) in the wizard and supporter app. See `docs/product/SCENARIOS.md`.
 3. **Then I2-7 (self-critique and a11y audit), I2-9 (integration into `/`)** in order (ROADMAP Iteration 2), each published at `/app/` with an RSS item. Keep `/`, `/concepts/` and the guides unchanged, except for adding entry links in I2-9.
 
 ## Cycle log
@@ -59,3 +59,4 @@ All experience alternatives are kept: v2 at `/` and concepts A, B, C at `/concep
 | 31 | 2026-12-02 | Hourly. I2-3 done (gaps): creator console, every owner function in plain language, replay persistence (D28), self-critique fixes (real sales on closed milestones, hidden actions when completed). Checked in Chromium |
 | 32 | 2026-12-02 | Hourly. I2-4 done (gaps): supporter app (personas, quote before buying, buy, wallet, where the money is, history, transfer, safeguard with consequences), checked in Chromium |
 | 33 | 2026-12-03 | Hourly. I2-5 done (gaps): 4 playground scenarios, shared playground bar (roles, time, export, import, reset), local e2e script passing. B6 recorded (no browser in CI) |
+| 34 | 2026-12-03 | Hourly. I2-6 cycle 1: scenario library `docs/product/SCENARIOS.md` (S1–S7, 7 tests, 64/64). F22 (the safeguard can be captured by last-moment buying or a creator's second wallet), F23 (self-dealing, cheaper later rounds). Playground scenarios sock puppet and self-dealing, e2e passing |

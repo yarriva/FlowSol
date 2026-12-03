@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const http=require('http'),fs=requir
 const root='/home/user/flowsol/site'; const types={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(8128);
 (async () => { const o=process.argv[2]||'/tmp'; const b = await chromium.launch(); const ctx=await b.newContext({viewport:{width:1280,height:1000}}); const p = await ctx.newPage(); const e=[]; p.on('pageerror',x=>e.push(x.message)); p.on('dialog',d=>d.accept()); const R={};
- for (const id of ['healthy','silent','oversized','slowsale']) {
+ for (const id of ['healthy','silent','oversized','slowsale','sockpuppet','selfdeal']) {
    await p.goto('http://localhost:8128/app/play.html'); await p.click(`[data-id="${id}"]`); await p.waitForURL(/console|support/,{timeout:60000}); await p.waitForSelector('.playbar'); await p.waitForTimeout(400);
    R[id]={url:p.url().split('/').pop(), note:await p.textContent('#note'), sub:(await p.textContent('.sub')).slice(0,110)};
    if(id==='healthy') await p.screenshot({path:o+'/play-healthy.png'});

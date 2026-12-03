@@ -8,6 +8,7 @@ const close = (i, t) => ({ fn: "approveFinishMilestone", args: [i], label: `Clos
 const collect = { fn: "withdrawReleasedFunds", label: "Collected released money" };
 const add = (tok, price, t, d) => ({ fn: "addMilestone", args: [T(tok), T(price), t, d], label: `Added “${t}”` });
 const openM = (i, t) => ({ fn: "setMilestoneStatus", args: [i, 0], label: `Opened “${t}” for supporters` });
+const addr = (i) => "0x" + (i + 1).toString(16).padStart(40, "0").replace(/^0{2}/, "a1"); // same as the engine's test accounts
 const days = (n, label) => ({ advance: n * 86400, label: label || `Time moves forward ${n} days` });
 
 export const SCENARIOS = [
@@ -24,4 +25,9 @@ export const SCENARIOS = [
     actions: [buy(1, 100, "Sam"), close(0, "Ovens and permits"), collect, add(9000, 1.5, "Too big a step", "More tokens than remain")] },
   { id: "slowsale", title: "A small cap, a slow sale", blurb: "With a 10-coin limit per purchase, even an eager crowd sells only a sliver of a big milestone.", open: "support.html", config: { ...base, maxCoinsPerPurchase: V(10), firstTokens: V(5000) },
     actions: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((w) => buy(w, 10, ["", "Sam", "Noa", "Avi", "Lea", "Omer", "Dana", "Yoni", "Tal", "Rina"][w])) },
+  { id: "sockpuppet", title: "A creator keeps control through a second wallet", blurb: "A known weakness (S2): the creator moves unsold tokens to a second wallet, goes silent, and that wallet wins the handover.", open: "support.html", config: base,
+    actions: [buy(1, 150, "Sam"), close(0, "Ovens and permits"), collect, { fn: "transfer", args: [addr(8), T(1900)], label: "Maya moved 1,900 tokens to Tal (her second wallet)" },
+      days(181, "Six months pass with no word from the creator"), { fn: "triggerInactivityTakeover", from: 1, label: "Sam handed control to the largest holder" }] },
+  { id: "selfdeal", title: "A creator buys their own milestone", blurb: "A known risk (S3): the creator buys their own tokens to look popular, closes, and gets the money straight back.", open: "console.html", config: base,
+    actions: [buy(0, 300, "Maya (creator)"), buy(0, 300, "Maya (creator)"), buy(1, 30, "Sam"), close(0, "Ovens and permits"), collect] },
 ];

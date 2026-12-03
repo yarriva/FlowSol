@@ -156,6 +156,11 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 - Self-critique: the iteration 1 simulator on `/` (`web/assets/sim.js`) is a hand-written JS model of the rules. It isn't wrong where tested, but it can drift from the contract. The iteration 2 apps use the engine instead (D26).
 - Simplification to disclose in the apps: gas fees aren't simulated.
 
+## Iteration 2 · I2-6, cycle 34
+- **F22 (gap, template v0.2 and the configurable variant):** the inactivity safeguard ranks by current balance, so it can be captured. (a) Anyone can buy the most tokens after the threshold and take control at once (S1). (b) The creator receives unsold tokens on close, can transfer them to a second wallet, and that wallet wins the takeover (S2), which bypasses the owner exclusion. Proposal P-S1 in `docs/product/SCENARIOS.md`.
+- **F23 (risk, disclosed):** the owner can buy their own milestone and get the money back on close, at the cost of gas only (S3). Later milestones can be priced down to the floor (S4).
+- Confirmed as expected: closing an empty milestone (S5), rounding dust of at most 1 wei per purchase (S6). Cap economics measured (S7): the live configuration needs 4,896 purchases to sell its first milestone, at about 167k gas each.
+
 ## Infrastructure (checked 2026-12-02)
 | Topic | Status | Evidence |
 |---|---|---|

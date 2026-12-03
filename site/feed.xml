@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:34:50 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 01:36:06 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 34: what can go wrong — seven tested scenarios, two new stories to play</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-34</guid>
+      <pubDate>Thu, 03 Dec 2026 01:36:06 +0000</pubDate>
+      <description>We tested seven situations on the real contract logic and wrote each one up in plain words. Two show a real weakness in the safety net: someone who buys the most tokens at the last moment can take control, and a creator can move unsold tokens to a second wallet and keep control through it. Two are risks to disclose: a creator can buy their own milestone to look popular and get the money straight back, and later milestones can be priced lower than earlier ones. The other three behave as intended, including how many purchases a milestone needs under a purchase limit: almost 5,000 for the live project's first milestone. You can now play the second-wallet and self-buying stories yourself on the scenarios page. Fixes are proposed for the next cycles.</description>
+    </item>
     <item>
       <title>Cycle 33: play ready-made stories, then take over</title>
       <link>https://yarriva.github.io/FlowSol/app/play.html</link>
