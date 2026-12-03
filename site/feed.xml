@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 23:35:47 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:34:50 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 33: play ready-made stories, then take over</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-33</guid>
+      <pubDate>Thu, 03 Dec 2026 00:34:50 +0000</pubDate>
+      <description>The sandbox has a scenarios page. With one click you can play a healthy project through three milestones to completion, a creator who goes silent until a supporter hands control to the largest holder, a milestone that's too big and gets refused, or a sale throttled by a small purchase limit. Each story runs as real contract actions in your browser, then drops you into the creator console or the supporter app to carry on. A new playground bar on those pages lets you switch roles, move time forward, export your project as text to keep or share, import it again, or start over.</description>
+    </item>
     <item>
       <title>Cycle 32: a supporter app — back a project, follow your money, use the safety net</title>
       <link>https://yarriva.github.io/FlowSol/app/support.html</link>

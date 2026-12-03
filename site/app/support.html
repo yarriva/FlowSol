@@ -38,6 +38,7 @@
   <dialog id="dlg"><h3 id="dlg-t"></h3><p id="dlg-b"></p><div class="tools" style="justify-content:flex-end"><button id="dlg-no">Cancel</button><button class="primary" id="dlg-yes">Confirm</button></div></dialog>
   <script src="../assets/amounts.js"></script>
   <script type="module">
+    import { mountBar } from "./bar.js";
     import { openSession, explain } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -68,7 +69,7 @@
       $("app").innerHTML = `
         <p class="kicker">🙋 Supporter app · you are ${esc(acc.name)}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(cfg.project)}</h1>
-        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)} · last creator activity ${idleDays} day${idleDays === 1 ? "" : "s"} ago</p>
+        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)} · last owner activity ${idleDays} day${idleDays === 1 ? "" : "s"} ago</p>
         <div class="who" role="group" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button data-me="${k + 1}" aria-pressed="${k + 1 === me}">${esc(a.name)}</button>`).join("")}</div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="sup"><div>
@@ -86,7 +87,7 @@
             <div class="tools"><button id="give">Send tokens</button></div>
             <p class="fine">In the next version the holder list behind the safeguard follows transfers.</p></div>
           <div class="box"><h2>If the creator goes silent</h2>
-            <p>After 180 days without creator activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"}.</p>
+            <p>After 180 days without owner activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity.</p>
             <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
             <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control to the largest holder</button><button id="wait">Sandbox: +181 days</button></div></div>
         </div><div>
@@ -110,6 +111,8 @@
       $("wait").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); note = { t: "181 days passed in the sandbox.", c: "var(--muted)" }; await render(); };
     }
     await render();
+    try { const n = sessionStorage.getItem("flowsol.scenarioNote"); if (n) { sessionStorage.removeItem("flowsol.scenarioNote"); $("note").textContent = n; $("note").style.color = "var(--accent)"; } } catch {}
+    mountBar(S, render);
   </script>
 </body>
 </html>

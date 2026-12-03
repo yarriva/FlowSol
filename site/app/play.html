@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenarios · Flow.Sol Sandbox</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .sc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .sc article { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+    .sc h2 { font-size: 1.25rem; margin: 0; }
+    .sc p { margin: 0; color: var(--muted); }
+    .sc small { color: var(--muted); }
+    #st { min-height: 1.4em; font-weight: 650; }
+    @media (max-width: 760px) { .sc { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="lab-banner" role="note"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the real contract code in this browser, with pretend coins.</div>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html">Creator console</a><a href="support.html">Supporter app</a><a href="play.html" aria-current="page">Scenarios</a></nav></div></header>
+  <main id="main"><section class="hero guide-hero"><div class="wrap">
+    <p class="kicker">🎬 Scenarios</p>
+    <h1>Start from a story, <span class="accent">then take over.</span></h1>
+    <p class="lead">Each scenario plays a sequence of real contract actions in your sandbox. Then you continue from that point, as the creator or as a supporter.</p>
+    <p id="st" aria-live="polite"></p>
+    <div class="sc" id="list"></div>
+    <p class="fine">Starting a scenario replaces your current sandbox project in this browser. Export it first from the playground bar if you want to keep it.</p>
+  </div></section></main>
+  <script src="../assets/amounts.js"></script>
+  <script type="module">
+    import { SCENARIOS } from "./scenarios.js";
+    import { saveNew, openSession, explain } from "./session.js";
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    $("list").innerHTML = SCENARIOS.map((s) => `<article><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><small>${s.actions.length} steps · opens in the ${s.open.startsWith("support") ? "supporter app" : "creator console"}</small><div><button class="btn" data-id="${s.id}">Play this scenario</button></div></article>`).join("");
+    document.querySelectorAll("[data-id]").forEach((b) => b.onclick = async () => {
+      const sc = SCENARIOS.find((x) => x.id === b.dataset.id);
+      document.querySelectorAll("[data-id]").forEach((x) => (x.disabled = true));
+      $("st").textContent = `Playing “${sc.title}” on the real contract…`;
+      try {
+        saveNew(sc.config);
+        const S = await openSession();
+        const refusals = [];
+        for (const a of sc.actions) { const r = a.advance ? await S.advance(a.advance, a.label) : await S.act(a); if (!r.ok) refusals.push(`${a.label}: refused. ${explain(r.error)}`); }
+        try { sessionStorage.setItem("flowsol.scenarioNote", (`Scenario “${sc.title}” played. ` + refusals.join(" ")).trim()); } catch {}
+        location.href = sc.open;
+      } catch (e) { $("st").textContent = "Couldn't play the scenario: " + e.message; document.querySelectorAll("[data-id]").forEach((x) => (x.disabled = false)); }
+    });
+  </script>
+</body>
+</html>

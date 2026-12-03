@@ -1,0 +1,27 @@
+// Ready-made sandbox scenarios. Each is a wizard config plus an action list replayed on the real contract.
+// Amounts use { $big } (18-decimal units as strings). Accounts: 0 Maya (creator), 1 Sam, 2 Noa, 3 Avi, ...
+const T = (n) => ({ $big: (BigInt(Math.round(n * 1e6)) * 10n ** 12n).toString() });
+const V = (n) => (BigInt(Math.round(n * 1e6)) * 10n ** 12n).toString();
+const base = { project: "A community bakery", name: "Bakery Token", symbol: "BRD", totalSupply: V(8000), minPrice: V(1), commitment: "We publish photos and receipts for every step before closing it.", firstTokens: V(2000), firstPrice: V(1.5), firstTitle: "Ovens and permits", firstDescription: "Buy two ovens and get the health permit.", maxCoinsPerPurchase: V(300) };
+const buy = (who, coins, name) => ({ fn: "buyCurrentOpenMilestoneTokens", from: who, value: V(coins), label: `${name} bought for ${coins} coins` });
+const close = (i, t) => ({ fn: "approveFinishMilestone", args: [i], label: `Closed “${t}”` });
+const collect = { fn: "withdrawReleasedFunds", label: "Collected released money" };
+const add = (tok, price, t, d) => ({ fn: "addMilestone", args: [T(tok), T(price), t, d], label: `Added “${t}”` });
+const openM = (i, t) => ({ fn: "setMilestoneStatus", args: [i, 0], label: `Opened “${t}” for supporters` });
+const days = (n, label) => ({ advance: n * 86400, label: label || `Time moves forward ${n} days` });
+
+export const SCENARIOS = [
+  { id: "healthy", title: "A healthy project, three milestones", blurb: "Supporters back each step, the creator delivers, collects, and completes the project.", open: "console.html", config: base,
+    actions: [buy(1, 300, "Sam"), buy(2, 150, "Noa"), buy(3, 90, "Avi"), days(20), close(0, "Ovens and permits"), collect,
+      add(3000, 1.75, "First month of bread", "Bake and sell for a month, with daily photos."), openM(1, "First month of bread"), buy(1, 200, "Sam"), buy(4, 120, "Lea"), days(30), close(1, "First month of bread"), collect,
+      add(3000, 2, "Opening day", "A public opening with the community."), openM(2, "Opening day"), buy(2, 100, "Noa"), buy(5, 60, "Omer"), days(25), close(2, "Opening day"), collect,
+      { fn: "setProjectStatus", args: [2], label: "Marked the project completed" }] },
+  { id: "silent", title: "The creator goes silent", blurb: "One milestone is delivered, then six months without a word. A supporter hands control to the largest holder.", open: "support.html", config: base,
+    actions: [buy(1, 300, "Sam"), buy(2, 120, "Noa"), days(15), close(0, "Ovens and permits"), collect,
+      add(3000, 1.75, "First month of bread", "Bake and sell for a month."), openM(1, "First month of bread"), buy(1, 150, "Sam"), buy(3, 60, "Avi"),
+      days(181, "Six months pass with no word from the creator"), { fn: "triggerInactivityTakeover", from: 2, label: "Noa handed control to the largest holder" }] },
+  { id: "oversized", title: "A milestone that's too big", blurb: "The creator tries to offer more tokens than are left. The contract refuses, and the console explains why.", open: "console.html", config: base,
+    actions: [buy(1, 100, "Sam"), close(0, "Ovens and permits"), collect, add(9000, 1.5, "Too big a step", "More tokens than remain")] },
+  { id: "slowsale", title: "A small cap, a slow sale", blurb: "With a 10-coin limit per purchase, even an eager crowd sells only a sliver of a big milestone.", open: "support.html", config: { ...base, maxCoinsPerPurchase: V(10), firstTokens: V(5000) },
+    actions: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((w) => buy(w, 10, ["", "Sam", "Noa", "Avi", "Lea", "Omer", "Dana", "Yoni", "Tal", "Rina"][w])) },
+];

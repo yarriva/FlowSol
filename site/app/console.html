@@ -48,6 +48,7 @@
 
   <script src="../assets/amounts.js"></script>
   <script type="module">
+    import { mountBar } from "./bar.js";
     import { openSession, explain, B } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -124,6 +125,8 @@
       $("d181").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); await render(); };
     }
     await render();
+    try { const n = sessionStorage.getItem("flowsol.scenarioNote"); if (n) { sessionStorage.removeItem("flowsol.scenarioNote"); $("note").textContent = n; $("note").style.color = "var(--accent)"; } } catch {}
+    mountBar(S, render);
   </script>
 </body>
 </html>
