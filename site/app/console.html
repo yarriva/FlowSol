@@ -109,7 +109,7 @@
           </div>
           <div>
             <div class="box"><h2>Money and project</h2><div class="tools">
-              <button class="primary" id="collect">Collect ${f(released)} coins</button><button id="active">I'm still active</button>
+              <button ${released > 0n ? 'class="primary" ' : ""}id="collect">Collect ${f(released)} coins</button><button id="active">I'm still active</button>
               <button id="complete">Mark project completed</button><button id="archive">Archive project</button></div>
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
               <button id="crowd">Supporters buy into the open milestone</button><button id="d30">+30 days</button><button id="d181">+181 days</button></div>

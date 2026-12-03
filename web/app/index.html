@@ -66,7 +66,7 @@
   <script type="module">
     const A = window.FlowAmounts, $ = (id) => document.getElementById(id);
     const KEY = "flowsol.wizard.v1";
-    const D = { project: "A community bakery", token: "Bakery Token", symbol: "BRD", supply: "8000", commitment: "We publish photos and receipts for every step before closing it.", m0title: "Ovens and permits", m0desc: "Buy two ovens and get the health permit.", m0tokens: "4000", m0price: "1.5", minPrice: "1", cap: "300" };
+    const D = { project: "A community bakery", token: "Bakery Token", symbol: "BRD", supply: "8000", commitment: "We publish photos and receipts for every step before closing it.", m0title: "Ovens and permits", m0desc: "Buy two ovens and get the health permit.", m0tokens: "2000", m0price: "1.5", minPrice: "1", cap: "300" };
     let st = D; try { st = { ...D, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
     let step = 0;
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };

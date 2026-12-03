@@ -20,8 +20,8 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I2-10 (iteration 2 whole review)** (ROADMAP Iteration 2): review against MANDATE §1, §15 and §16 with fresh eyes, including the cycle 40 design on real use paths, and plan the next iteration. Published with an RSS item. Keep `/concepts/` unchanged.
-4. **Then** the next iteration's plan from I2-10.
+3. **I3-1 Guided first run** (ROADMAP Iteration 3, D32): next-step hints, slimmer sandbox chrome on phones, no duplicate time controls, remaining words explained (REVIEW_I2 W1–W5). Measure with the walkthrough script (`node app/test/measure.cjs`, baseline console 379, buy 1333; screenshots with `node app/test/walkthrough.cjs <dir>`).
+4. **Then I3-2 to I3-5** in order. Rule (D32): every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -68,3 +68,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 39 | 2026-12-03 | Hourly. I2-8 done (gaps): R3 "a project in a link" (Share link, `/app/open.html`, nothing uploaded, full validation shared with Import, wizard length limits). CI 9/9 (app), e2e cross-context and corrupted-link refusal, axe 0 |
 | 40 | 2026-12-03 | Owner design cycle (MANDATE §16, D31): "Dusk" design language for `/`, guides and `/app/` (dark depth, self-hosted Fraunces and Inter, animated money-flow hero, three sandbox doors, unified sandbox nav, plain-words orientation lines). No contract or feature change. e2e all scenarios, axe 0 on `/`, guides and `/app/` at 1280 and 390, app 9/9, contracts 84/84 |
 | 41 | 2026-12-03 | Hourly. I2-9 done: the guides link into prepared sandbox situations through share links (close a milestone, come back too late, hand over after silence, back a project), guide CTAs point to the sandbox with the simulator kept as a second option. Fixed a cycle 40 defect: the home page "back a project" links opened `open.html` without a project (the link data was never written in). e2e now opens every prepared link on `/` and the guides and performs the handover through the guide link. axe 0, app 9/9 |
+| 42 | 2026-12-03 | Hourly. I2-10 done: iteration 2 whole review (`docs/product/REVIEW_I2.md`) with a measured phone and desktop walkthrough, the agent's own errors and their pattern, gaps assigned. Iteration 3 planned (D32). Fixed W2 (collect styled as the main action only when money waits) and W6 (wizard default first milestone 25%). e2e, axe 0 on `/app/`, app 9/9, contracts 84/84 |

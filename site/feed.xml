@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 08:36:34 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 09:38:08 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 42: iteration 2 reviewed, and what comes next</title>
+      <link>https://yarriva.github.io/FlowSol/app/</link>
+      <guid isPermaLink="false">flowsol-cycle-42</guid>
+      <pubDate>Thu, 03 Dec 2026 09:38:08 +0000</pubDate>
+      <description>The second round of work set out to make Flow.Sol something you can actually use, not just read about. This cycle reviewed it end to end by walking through it as a newcomer, on a phone and on a desktop: starting a project, letting supporters buy, closing a step and collecting the money, then backing a ready-made project. Everything worked. The review also lists what still gets in the way. On a phone the sandbox's own controls take up a lot of the screen before your project appears, the supporter's buy box is far down the page, there's no hint about what to do next, and a few words are still unexplained. It also lists our own mistakes from this round, including a broken link that was live for an hour, and a new rule so that every new link and claim is checked when it's added. Two small fixes are already in: the setup wizard now suggests a first step of a quarter of your tokens, and "Collect" is highlighted only when there's money to collect. The next round, "from usable to comfortable", starts with a guided first run.</description>
+    </item>
     <item>
       <title>Cycle 41: the guides now open the sandbox right where they are</title>
       <link>https://yarriva.github.io/FlowSol/guide-supporters.html</link>

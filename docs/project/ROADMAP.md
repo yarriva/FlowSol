@@ -1,6 +1,21 @@
 # Roadmap
 
-> **Iteration 2 is active (MANDATE §15).** Iteration 1 (Stages 1–10 below) is complete and kept as history. Iteration 2 stages are listed first.
+> **Iteration 3 is active (agent plan under MANDATE §15 authority, D32).** Iterations 1 and 2 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 3: from usable to comfortable
+Goal: a first-time visitor on a phone gets through a whole lifecycle without help. Same rules as before (at most 5 substantial consecutive cycles per stage, whole review at the end). Source: `docs/product/REVIEW_I2.md`.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I3-1 | Guided first run | Next-step hint in the console and supporter app, slimmer sandbox chrome on phones, no duplicate controls, remaining words explained (W1–W5) | Walkthrough script: the console starts higher than 379 px and the buy field higher than 1,333 px on a 390×844 screen. axe 0. e2e passing | not started | 0 |
+| I3-2 | Browser checks in CI (B6) | Run e2e and axe in GitHub Actions with the runner's browser | Both run in CI on app and site changes, or B6 stays with the reason recorded | not started | 0 |
+| I3-3 | Projects and history | Several sandbox projects per browser; refused attempts kept in history | A second project doesn't replace the first; a refusal survives a reload | not started | 0 |
+| I3-4 | R2 research | Plain-sentence actions prototype | One tested prototype | not started | 0 |
+| I3-5 | Whole review, iteration 3 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+
+---
+
+> Iteration 2 (complete, cycles 29–42).
 
 ## Iteration 2: from explained to usable
 Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps allowed, whole review at the end. The agent may add or reorder stages within the original vision.
@@ -16,7 +31,7 @@ Same rules: at most 5 substantial consecutive cycles per stage, temporary gaps a
 | I2-7 | Self-critique of iteration 1 | Review the agent's own outputs for errors, weak claims and accessibility | An a11y audit (automated plus a manual checklist), a claims audit of the pages and docs, and fixes to factual errors | Every page passes the automated a11y checks. Every public claim has a source or a test | **done (gaps)** | 2 |
 | I2-8 | Original accessibility research | New ways to make the product accessible, beyond concepts A–D | Prototypes and notes | At least one tested new direction | **done (gaps)** | 2 |
 | I2-9 | Integration | Make the app reachable from the product site while keeping all alternatives | Entry points, guides updated to the app, RSS | A visitor reaches the app from `/` in one click | done (cycles 40–41) | 2 |
-| I2-10 | Whole review, iteration 2 | Review against MANDATE §1 and §15 | Review document and the next iteration's plan | Gaps accepted or assigned | not started | 0 |
+| I2-10 | Whole review, iteration 2 | Review against MANDATE §1 and §15 | Review document and the next iteration's plan | Gaps accepted or assigned | **done** (cycle 42, `docs/product/REVIEW_I2.md`) | 1 |
 
 ---
 
