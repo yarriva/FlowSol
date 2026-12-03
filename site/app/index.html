@@ -9,14 +9,14 @@
   <style>
     .wiz { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: start; }
     .steps-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; list-style: none; padding: 0; }
-    .steps-nav li { font-size: .85rem; font-weight: 650; padding: 6px 12px; border-radius: 99px; background: #eef1f7; color: var(--muted); }
-    .steps-nav li.on { background: var(--accent); color: #fff; }
-    .steps-nav li.done { background: #e3f4e8; color: var(--ok); }
-    .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .steps-nav li { font-size: .85rem; font-weight: 650; padding: 6px 12px; border-radius: 99px; background: var(--track); color: var(--muted); }
+    .steps-nav li.on { background: var(--accent); color: var(--on-accent); }
+    .steps-nav li.done { background: var(--ok-bg); color: var(--ok); }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
     .panel h2 { font-size: 1.6rem; }
     .f { display: grid; gap: 6px; margin: 14px 0; }
     .f label { font-weight: 650; }
-    .f input, .f textarea { font: 600 17px/1.3 system-ui, sans-serif; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; min-height: 48px; width: 100%; }
+    .f input, .f textarea { font: 600 17px/1.3 var(--font); padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 12px; min-height: 48px; width: 100%; }
     .f textarea { min-height: 84px; font-weight: 500; }
     .f input:focus-visible, .f textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
     .f small { color: var(--muted); }
@@ -24,28 +24,28 @@
     .navb { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
     .msg { min-height: 1.5em; font-weight: 650; color: var(--bad); }
     .preview { position: sticky; top: 80px; }
-    .card { border: 2px solid var(--accent); border-radius: 16px; padding: 18px; background: #fff; }
+    .card { border: 2px solid var(--accent); border-radius: 16px; padding: 18px; background: var(--surface); }
     .card .kick { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
     .card h3 { font-size: 1.4rem; margin: 4px 0 10px; }
     .kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; font-size: .95rem; }
     .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 650; text-align: right; }
     .checks { margin-top: 14px; display: grid; gap: 6px; font-size: .92rem; }
     .checks div { padding: 8px 10px; border-radius: 10px; }
-    .checks .ok { background: #eef8f1; } .checks .warn { background: #fff6e8; } .checks .bad { background: #fff0f0; }
+    .checks .ok { background: var(--ok-bg); } .checks .warn { background: var(--warn-bg); } .checks .bad { background: var(--bad-bg); }
     .done-box { display: grid; gap: 12px; }
     .log { list-style: none; padding: 0; display: grid; gap: 6px; font-size: .95rem; }
     .log li { padding: 8px 12px; border-radius: 10px; background: var(--band); }
     @media (max-width: 900px) { .wiz { grid-template-columns: 1fr; } .preview { position: static; } .row2 { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body class="app">
   <a class="skip" href="#main">Skip to content</a>
   <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: your project lives only in this browser tab, with pretend coins. No wallet, no public network, no real money.</aside>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="../">Product</a><a href="console.html">Creator console</a><a href="support.html">Supporter app</a><a href="play.html">Scenarios</a><a href="check.html">Engine check</a><a href="../concepts/">Concepts</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./" aria-current="page">New project</a><a href="console.html">Creator</a><a href="support.html">Supporter</a><a href="play.html">Stories</a></nav></div></header>
 
   <main id="main">
     <section class="hero guide-hero"><div class="wrap">
-      <p class="kicker">🧭 New project · step by step</p>
+      <p class="kicker">New project · step by step</p>
       <h1>Set up your project <span class="accent">in five steps.</span></h1>
       <p class="lead">Answer in plain words and numbers. At the end, your project is created on the real Flow.Sol contract, running in a private sandbox in this tab.</p>
     </div></section>

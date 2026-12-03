@@ -6,17 +6,17 @@
   <title>Open a shared project · Flow.Sol Sandbox</title>
   <link rel="stylesheet" href="../assets/style.css">
   <style>
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-top: 18px; max-width: 640px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-top: 18px; max-width: 640px; }
     .card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 14px; } .card dt { color: var(--muted); } .card dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
     #msg { min-height: 1.4em; font-weight: 650; }
   </style>
 </head>
-<body>
+<body class="app">
   <a class="skip" href="#main">Skip to content</a>
   <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins.</aside>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html">Creator console</a><a href="support.html">Supporter app</a><a href="play.html">Scenarios</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html">Creator</a><a href="support.html">Supporter</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main"><section class="hero guide-hero"><div class="wrap">
-    <p class="kicker">🔗 Shared project</p>
+    <p class="kicker">Shared project</p>
     <h1>Someone shared a <span class="accent">sandbox project</span> with you.</h1>
     <p class="lead">The whole project is inside the link itself. Opening it here sends nothing to anyone: it's replayed in this browser, with pretend coins.</p>
     <div id="out"><p>Reading the link…</p></div>

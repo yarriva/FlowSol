@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 06:35:24 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 07:37:05 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 40: a new look, and an easier way into the sandbox</title>
+      <link>https://yarriva.github.io/FlowSol/</link>
+      <guid isPermaLink="false">flowsol-cycle-40</guid>
+      <pubDate>Thu, 03 Dec 2026 07:37:05 +0000</pubDate>
+      <description>Flow.Sol has a new design: calm, dark surfaces instead of glaring white, clearer type, and one shared look across the product page, the guides and the sandbox. The home page now opens with a small moving picture of the idea: money from supporters waits in a pot and reaches the creator one step at a time. Below it are three doors into the sandbox: start your own project, back a ready-made one, or watch a story play out. No wallet and no real money are needed; everything runs in your browser with pretend coins. Nothing about the contracts or the sandbox's abilities changed, and every existing feature was tested again after the redesign. The four design concepts remain available as alternatives.</description>
+    </item>
     <item>
       <title>Cycle 39: share a whole sandbox project as one link</title>
       <link>https://yarriva.github.io/FlowSol/app/play.html</link>

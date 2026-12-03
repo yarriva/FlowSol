@@ -7,17 +7,17 @@
   <link rel="stylesheet" href="../assets/style.css">
   <style>
     .check { list-style: none; padding: 0; display: grid; gap: 8px; max-width: 760px; }
-    .check li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 28px 1fr; gap: 10px; background: #fff; }
+    .check li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 28px 1fr; gap: 10px; background: var(--surface); }
     .check li.ok b { color: var(--ok); } .check li.bad b { color: var(--bad); }
     .check small { display: block; color: var(--muted); }
   </style>
 </head>
-<body>
+<body class="app">
   <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox preview. Everything runs inside your browser, with pretend coins. No wallet and no real network.</aside>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="../">Product</a><a href="./">Create a project</a><a href="../concepts/">Concepts</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html">Creator</a><a href="support.html">Supporter</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main">
     <section class="hero guide-hero"><div class="wrap">
-      <p class="kicker">🧪 Sandbox · engine preview</p>
+      <p class="kicker">Sandbox · engine preview</p>
       <h1>The real contract, <span class="accent">running in your browser.</span></h1>
       <p class="lead">This page loads the actual compiled Flow.Sol contract (the next template version) into a private blockchain that lives only in this tab, then runs a full mini-lifecycle against it. The creator and supporter apps will be built on this engine.</p>
     </div></section>

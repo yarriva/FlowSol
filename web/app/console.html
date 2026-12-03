@@ -7,40 +7,40 @@
   <link rel="stylesheet" href="../assets/style.css">
   <style>
     .con { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-    .box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
     .box h2 { font-size: 1.3rem; margin-bottom: 10px; }
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 20px; }
-    .stats div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
     .stats span { display: block; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
     .stats strong { font-size: 1.15rem; }
     .ms { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
-    .ms.open { border-color: var(--accent); box-shadow: 0 0 0 3px #e7ecff; } .ms.done { background: #f3fbf5; }
+    .ms.open { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); } .ms.done { background: var(--ok-bg); }
     .ms-h { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .chip { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: #eef1f7; color: var(--muted); }
-    .open .chip { background: var(--accent); color: #fff; } .done .chip { background: #237032; color: #fff; }
-    .bar { height: 10px; background: #edf0f6; border-radius: 99px; overflow: hidden; margin: 8px 0 4px; }
+    .chip { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--track); color: var(--muted); }
+    .open .chip { background: var(--accent); color: var(--on-accent); } .done .chip { background: rgba(116, 220, 158, .18); color: var(--ok); }
+    .bar { height: 10px; background: var(--track); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; }
     .bar i { display: block; height: 100%; background: var(--accent); }
     .ms small { color: var(--muted); }
     .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .acts button, .tools button { font: 600 14px system-ui, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
-    .acts button.primary, .tools button.primary { background: var(--accent); color: #fff; }
+    .acts button, .tools button { font: 600 14px var(--font); min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; }
+    .acts button.primary, .tools button.primary { background: var(--accent); color: var(--on-accent); }
     .tools { display: flex; gap: 8px; flex-wrap: wrap; }
-    .f { display: grid; gap: 4px; margin: 8px 0; } .f input, .f textarea { font: 600 16px system-ui, sans-serif; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; width: 100%; }
+    .f { display: grid; gap: 4px; margin: 8px 0; } .f input, .f textarea { font: 600 16px var(--font); padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; width: 100%; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .tl { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; max-height: 420px; overflow: auto; }
     .tl li { font-size: .92rem; padding: 8px 10px; border-radius: 10px; background: var(--band); }
-    .tl li.bad { background: #fff0f0; } .tl time { color: var(--muted); font-size: .8rem; display: block; }
+    .tl li.bad { background: var(--bad-bg); } .tl time { color: var(--muted); font-size: .8rem; display: block; }
     .note { min-height: 1.4em; font-weight: 650; }
-    dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 460px; box-shadow: 0 20px 60px #0004; }
-    dialog::backdrop { background: #0006; }
+    dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 460px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    
     .empty { text-align: center; padding: 40px 10px; }
     @media (max-width: 900px) { .con { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } .row2 { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body class="app">
   <a class="skip" href="#main">Skip to content</a>
   <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins. Nothing here touches a real network.</aside>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html" aria-current="page">Creator console</a><a href="support.html">Supporter app</a><a href="check.html">Engine check</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html" aria-current="page">Creator</a><a href="support.html">Supporter</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main"><section><div class="wrap">
     <div id="app"><p>Opening your project…</p></div>
   </div></section></main>
@@ -82,9 +82,10 @@
       const closedProject = /^(Completed|Archived)/.test(status);
       const soldAtClose = {}; for (const e of S.timeline) for (const l of e.logs || []) if (l.name === "MilestoneClosed") soldAtClose[l.args[0]] = BigInt(l.args[1]);
       $("app").innerHTML = `
-        <p class="kicker">🛠️ Creator console · you are ${esc(sb.accounts[0].name)}</p>
+        <p class="kicker">Creator console · you are ${esc(sb.accounts[0].name)}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(S.data.config.project)}</h1>
         <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project status: <strong>${esc(status)}</strong> · sandbox date ${day(sb.time())}${youOwn ? "" : " · <strong style='color:var(--bad)'>you are no longer the owner</strong>"}</p>
+        <p class="orient"><b>In plain words:</b> supporters pay pretend <em>coins</em> into your open milestone and get your project's <em>tokens</em> back. The coins stay locked until you close the milestone. Then they're released and you collect them.</p>
         <div class="stats"><div><span>In the contract</span><strong>${f(held)} coins</strong></div><div><span>Ready to collect</span><strong>${f(released)} coins</strong></div><div><span>Your account</span><strong>${f(mine)} coins</strong></div><div><span>Unassigned tokens</span><strong>${f(unalloc)}</strong></div></div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="con">

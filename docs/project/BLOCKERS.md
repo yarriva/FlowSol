@@ -7,7 +7,7 @@ Agents maintain this file. The product page automatically shows the "Requires ow
 
 ## Pending on other parties (non-blocking)
 - D25: The owner may choose the funds release rule for future template versions (options A, B, C in FUNDS_RULE_OPTIONS.md).
-- A11Y-F: Accessibility fixes on the frozen pages (`/`, guides, `/concepts/`; list in `docs/product/AUDIT_I2.md`) wait for the direction choice (D22) or permission for non-visual fixes. The sandbox app is not affected.
+- A11Y-F: Accessibility issues remaining on `/concepts/` (list in `docs/product/AUDIT_I2.md`) wait for the direction choice (D22); the concepts are kept unchanged as alternatives. `/`, the guides and the sandbox were fixed in cycle 40 (axe 0).
 - D22: The owner may choose an experience direction (v2 at /, concepts at /concepts/). Development doesn't wait for it.
 - L1: The lab page https://yarriva.github.io/yarriva_labs/projects/flow-sol/ does not yet mirror `site/`. Syncing is the lab assistant's responsibility. Links in `site/` are absolute to https://yarriva.github.io/FlowSol/.
 - B2: The lab management documents will be provided as a copy (MANDATE §2). Until then, `docs/org/LAB_GUIDELINES.md` is the provisional source.

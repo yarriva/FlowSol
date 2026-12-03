@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../assets/style.css">
   <style>
     .sc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-    .sc article { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+    .sc article { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
     .sc h2 { font-size: 1.25rem; margin: 0; }
     .sc p { margin: 0; color: var(--muted); }
     .sc small { color: var(--muted); }
@@ -15,12 +15,12 @@
     @media (max-width: 760px) { .sc { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body>
+<body class="app">
   <a class="skip" href="#main">Skip to content</a>
   <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox: the compiled code of the next template version (0.2, not the contract live on Polygon), running in this browser with pretend coins.</aside>
-  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><nav aria-label="Main"><a href="./">New project</a><a href="console.html">Creator console</a><a href="support.html">Supporter app</a><a href="play.html" aria-current="page">Scenarios</a></nav></div></header>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New project</a><a href="console.html">Creator</a><a href="support.html">Supporter</a><a href="play.html" aria-current="page">Stories</a></nav></div></header>
   <main id="main"><section class="hero guide-hero"><div class="wrap">
-    <p class="kicker">🎬 Scenarios</p>
+    <p class="kicker">Stories</p>
     <h1>Start from a story, <span class="accent">then take over.</span></h1>
     <p class="lead">Each scenario plays a sequence of actions on the template 0.2 contract code in your sandbox. Then you continue from that point, as the creator or as a supporter.</p>
     <p id="st" aria-live="polite"></p>
@@ -33,7 +33,7 @@
     import { saveNew, openSession, explain } from "./session.js";
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    $("list").innerHTML = SCENARIOS.map((s) => `<article><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><small>${s.actions.length} steps · opens in the ${s.open.startsWith("support") ? "supporter app" : "creator console"}</small><div><button class="btn" data-id="${s.id}">Play this scenario</button></div></article>`).join("");
+    $("list").innerHTML = SCENARIOS.map((s) => `<article><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><small>${s.actions.length} steps · opens in the ${s.open.startsWith("support") ? "supporter app" : "creator console"}</small><div><button class="btn small ghost" data-id="${s.id}">Play this story <span class="arr" aria-hidden="true">→</span></button></div></article>`).join("");
     document.querySelectorAll("[data-id]").forEach((b) => b.onclick = async () => {
       const sc = SCENARIOS.find((x) => x.id === b.dataset.id);
       document.querySelectorAll("[data-id]").forEach((x) => (x.disabled = true));

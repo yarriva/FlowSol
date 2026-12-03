@@ -148,6 +148,15 @@ Completing the ten stages completed **iteration 1**, not the project.
 - **Limits are unchanged:** don't change the deployed contract, no real transactions, no deployment to any public network, stay within the subscription quota.
 - Continue hourly cycles, publishing meaningful outputs on the site and in RSS, without waiting for further instructions.
 
+## 16. Design cycle: accessibility, UX and design language (owner directive, 2026-12-03)
+The owner wants to start trying the Flow.Sol environment personally. One cycle is dedicated to a significant improvement of accessibility, UX and the design language of the project page and the sandbox.
+- Reduce glaring white; a pleasant environment with depth and character; a unique, modern, elegant, professional identity.
+- A clear, inviting entry to the sandbox. Accessible to people who don't know blockchain, smart contracts or wallets.
+- Prefer interactive illustrations over long technical explanations. Better visual hierarchy, typography, navigation and transitions. Simple and minimal, not a busy dashboard.
+- Full design freedom. **Do not change Solidity contract logic** in this cycle, and no new functionality is needed. Keep all existing capabilities and test them after the change.
+- Publish so the owner can try it and give feedback.
+- **Effect on the design freeze (§14, D21):** lifted for `/`, the guides and `/app/`. The concepts at `/concepts/` are kept unchanged as alternatives.
+
 ---
 
 ## History: superseded instructions (kept for the record)
