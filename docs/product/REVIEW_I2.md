@@ -57,7 +57,7 @@ Cycle 42, 2026-12-03. Checks iteration 2 against MANDATE §1 (maturity, quality,
 | G-1P | One sandbox project per browser | I3-3 |
 | G-R2 | R2 plain-sentence actions not built | I3-4 |
 | G-HIST | Refused attempts are lost from history after a reload | I3-3 |
-| G-NEWOWNER | (Found in cycle 43.) After a handover the sandbox has no interface for the new owner: the console acts only as the creator, so buying stays paused. The supporter app now says so | I3-3 |
+| G-NEWOWNER | (Found in cycle 43.) After a handover the sandbox has no interface for the new owner: the console acts only as the creator, so buying stays paused. **Resolved in cycle 45:** the console acts as the current owner, so the new owner can restart, close and collect | I3-3 |
 | G-PS1 | P-S1 (committed weight for the safeguard) prototyped, not adopted | Owner decision. Stays disclosed (F22) |
 | G-D22 | Experience direction (v2 and concepts) | Owner. Concepts kept unchanged |
 | G-LIVE | The live 0.1.68 contract can't be used without Remix; its funds can't be released | By design (the deployed contract isn't changed). Disclosed |

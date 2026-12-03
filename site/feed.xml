@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 11:39:27 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 12:35:11 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 45: after a handover, the story goes on</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-45</guid>
+      <pubDate>Thu, 03 Dec 2026 12:35:11 +0000</pubDate>
+      <description>When a creator goes silent for six months, any supporter can hand control to the largest holder. Until now the sandbox stopped right there: buying was paused and nobody could continue. Now the console becomes the new owner's console. Play the "creator goes silent" story, then press "Continue as Sam": as Sam you restart the project, decide that the open milestone is done, and collect the money supporters put into it. This makes one of the disclosed risks easy to see for yourself: after a handover, the new owner decides about, and receives, the money of the milestone that was open.</description>
+    </item>
     <item>
       <title>Cycle 44: every change is now checked in a real browser</title>
       <link>https://yarriva.github.io/FlowSol/guide-creators.html</link>

@@ -64,9 +64,10 @@
     const WHYCTX = { fmt: f, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
     const STATUS = ["Open", "Paused", "Closed"];
     function confirmDlg(title, body) { return new Promise((res) => { $("dlg-t").textContent = title; $("dlg-b").textContent = body; $("dlg").showModal(); const done = (v) => { $("dlg").close(); $("dlg-yes").onclick = $("dlg-no").onclick = null; res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); }); }
+    let actor = 0; /* I3-3: the console acts as whoever owns the project now (the creator, or the new owner after a handover) */
     async function doAct(a, title, body) {
       if (title && !(await confirmDlg(title, body))) return;
-      const r = await S.act(a);
+      const r = await S.act({ ...a, from: a.from ?? actor });
       lastNote = r.ok && r.handedTo ? { t: `Not done: you had been inactive for more than 180 days, so this action handed control to ${r.handedTo} instead.`, c: "var(--bad)" } : r.ok ? { t: `Done: ${a.label || a.fn}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
       await render();
     }
@@ -77,13 +78,15 @@
       const ms = []; for (let i = 0; i < count; i++) { const m = await sb.read("getMilestone", [i]); ms.push({ i, title: m.title, desc: m.description, alloc: m.tokensAllocated, sold: m.tokensPurchased, price: m.price, status: Number(m.status), funds: await sb.read("getMilestoneFunds", [i]) }); }
       const status = String(await sb.read("getProjectStatus")).split(".")[0].replace(/^Pause$/, "Paused");
       const released = await sb.read("getReleasedFunds"), unalloc = await sb.read("getUnallocatedTokens");
-      const mine = await sb.balanceOf(sb.owner), held = await sb.balanceOf(sb.contract);
-      const ownerNow = String(await sb.read("owner")).toLowerCase(), youOwn = ownerNow === sb.owner.toLowerCase();
+      const ownerNow = String(await sb.read("owner")).toLowerCase(), ownerIdx = sb.accounts.findIndex((x) => x.address.toLowerCase() === ownerNow);
+      actor = ownerIdx >= 0 ? ownerIdx : 0; const youOwn = ownerIdx >= 0, me = sb.accounts[actor], handedOver = actor !== 0;
+      const mine = await sb.balanceOf(me.address), held = await sb.balanceOf(sb.contract);
       const closedProject = /^(Completed|Archived)/.test(status);
       const soldAtClose = {}; for (const e of S.timeline) for (const l of e.logs || []) if (l.name === "MilestoneClosed") soldAtClose[l.args[0]] = BigInt(l.args[1]);
       const openM = ms.find((m) => m.status === 0), pausedM = ms.find((m) => m.status === 1);
       let next; /* I3-1: one plain next step, acting through the same buttons below */
-      if (!youOwn) next = { t: "Control has passed to the largest holder. You can still watch here, but owner actions now belong to them. To see it from their side, open the supporter app.", link: ["support.html", "Open the supporter app"] };
+      if (!youOwn) next = { t: "The project is owned by an account outside this sandbox, so owner actions aren't available here.", link: ["support.html", "Open the supporter app"] };
+      else if (/^Paused/.test(status)) next = { t: handedOver ? `You are ${me.name}, the largest holder, and you run the project now. Buying is paused. Confirm you're active to restart it; then you decide when “${openM ? openM.title : "the open milestone"}” is done.` : "Buying is paused because the owner was inactive. Confirm you're active to restart it.", btn: ["active", "Restart the project"] };
       else if (closedProject) next = { t: `The project is ${status.toLowerCase()}. Its story is in the activity list below.`, link: ["play.html", "Watch another story"] };
       else if (released > 0n) next = { t: `${f(released)} coins were released to you. Collect them into your account.`, btn: ["collect", `Collect ${f(released)} coins`] };
       else if (openM && openM.sold === 0n) next = { t: `“${openM.title}” is open, but nobody has backed it yet. Let three test supporters buy, or buy as one of them yourself in the supporter app.`, btn: ["crowd", "Let supporters buy"] };
@@ -92,9 +95,9 @@
       else if (unalloc > 0n) next = { t: `No milestone is open. Plan the next step: ${f(unalloc)} tokens are still free to offer.`, btn: ["nt", "Plan the next milestone"] };
       else next = { t: "Every token has been offered and every milestone is closed. You can mark the project completed.", btn: ["complete", "Mark completed"] };
       $("app").innerHTML = `
-        <p class="kicker">Creator console · you are ${esc(sb.accounts[0].name)}</p>
+        <p class="kicker">${handedOver ? `Owner console · you are ${esc(me.name)}, the new owner` : `Creator console · you are ${esc(me.name)}`}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(S.data.config.project)}</h1>
-        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project status: <strong>${esc(status)}</strong> · sandbox date ${day(sb.time())}${youOwn ? "" : " · <strong style='color:var(--bad)'>you are no longer the owner</strong>"}</p>
+        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project status: <strong>${esc(status)}</strong> · sandbox date ${day(sb.time())}${!youOwn ? " · <strong style='color:var(--bad)'>run by an account outside the sandbox</strong>" : handedOver ? ` · <strong style='color:var(--warn)'>${esc(sb.accounts[0].name)} lost control in a handover</strong>` : ""}</p>
         <div class="next-step" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p>${next.btn ? `<button class="btn small" id="next-go">${esc(next.btn[1])}</button>` : `<a class="btn small ghost" href="${next.link[0]}">${esc(next.link[1])}</a>`}</div>
         <p class="orient"><b>In plain words:</b> supporters pay pretend <em>coins</em> into your open milestone and get your project's <em>tokens</em> back. The coins stay locked until you close the milestone. Then they're released and you collect them.</p>
         <div class="stats"><div><span>In the contract</span><strong>${f(held)} coins</strong></div><div><span>Ready to collect</span><strong>${f(released)} coins</strong></div><div><span>Your account</span><strong>${f(mine)} coins</strong></div><div><span>Tokens not yet offered</span><strong>${f(unalloc)}</strong></div></div>
