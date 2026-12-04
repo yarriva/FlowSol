@@ -25,3 +25,16 @@ test("the newest whole review is listed in ARTIFACTS.md (found stale in cycle 66
   const a = fs.readFileSync(new URL("../../docs/project/ARTIFACTS.md", import.meta.url), "utf8");
   assert.ok(a.includes(`REVIEW_I${n}.md`), `REVIEW_I${n}.md is not in ARTIFACTS.md`);
 });
+
+test("the STATE.md header matches the cycle log and the roadmap (G-STATE, found stale in cycle 64)", () => {
+  const st = fs.readFileSync(new URL("../../docs/project/STATE.md", import.meta.url), "utf8");
+  const rm = fs.readFileSync(new URL("../../docs/project/ROADMAP.md", import.meta.url), "utf8");
+  const last = Number((st.match(/\*\*Last cycle:\*\* (\d+)/) || [])[1]);
+  const logged = Math.max(...[...st.matchAll(/^\| (\d+) \| \d{4}-\d\d-\d\d \|/gm)].map((m) => Number(m[1])));
+  assert.equal(last, logged, "header's last cycle vs the newest row in the cycle log");
+  const stage = (st.match(/\*\*Current stage:\*\*[^\n]*?\b(I\d+-\d+)\b/) || [])[1];
+  assert.ok(stage, "the header names a stage");
+  const row = rm.split("\n").find((l) => l.startsWith(`| ${stage} |`));
+  assert.ok(row, `${stage} is in ROADMAP.md`);
+  assert.doesNotMatch(row, /\| \**done\b/, `${stage} is the current stage but ROADMAP marks it done`);
+});

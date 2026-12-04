@@ -45,7 +45,7 @@
   <script type="module">
     import { mountBar } from "./bar.js";
     import { keepFocusAndAnnounce } from "./a11y.js";
-    import { whyHtml, WHY_CSS } from "./why.js";
+    import { whyHtml, WHY_CSS, RULES_TODAY } from "./why.js";
     document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
     import { openSession, explain } from "./session.js";
@@ -56,7 +56,7 @@
     if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project to support yet</h1><p class="lead">Create one first. It takes five plain steps.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
     if (S && S.today) { const lb = document.querySelector(".lab-banner"); if (lb) lb.innerHTML = `<strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. This project runs today's live contract (0.1.68): its real code, a private copy, nothing touches Polygon. <a href="compare.html">See the difference</a>`; } /* I10-1 */
     const { sb } = S, f = (v) => fmt(Number(sb.units.format(v))), cfg = S.data.config, today = S.today; /* I10-1: today's live contract (0.1.68) */
-    const WHYCTX = { fmt: f, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
+    const WHYCTX = { fmt: f, contract: sb.contract, rules: S.today ? RULES_TODAY : undefined, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
     let me = 1, note = { t: "", c: "" }, bar = null;
     try { me = Number(sessionStorage.getItem("flowsol.me") || 1) || 1; } catch {}
     const dlg = (t, b) => new Promise((res) => { $("dlg-t").textContent = t; $("dlg-b").textContent = b; $("dlg").showModal(); const done = (v) => { $("dlg").close(); res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); });
@@ -157,7 +157,7 @@
           <div class="box" id="promise"><h2>What the creator promised</h2><blockquote class="promise">${esc(await sb.read("getProjectCommitment"))}</blockquote>
             <p class="fine">Written into the contract when the project was created. It can't be changed later, and nothing enforces it.</p>
             <h3 class="mini">The contract's own status line</h3><p class="fine">${ownerStatus === null ? "(no answer: the contract's read failed)" : `“${esc(ownerStatus)}”`}</p><p class="fine">In plain words: ${esc(ownerPlain)}</p></div>
-          <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn && !today ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
+          <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
         </div></div>`;
       $("note").textContent = note.t; $("note").style.color = note.c;
       if ($("orient") && matchMedia("(min-width: 641px)").matches) $("orient").open = true;

@@ -54,3 +54,31 @@ test("unknown people and sentences get a plain answer, never an action", () => {
   assert.match(parseSentence("Sam gives 1 token to Sam", ctx).error, /yourself/);
   assert.match(parseSentence("wait 0 days", ctx).error, /whole number/);
 });
+
+// I10-2: "Say it" on today's live contract (0.1.68)
+test("today's contract: every example is understood or explained, and each action runs on the 0.1.68 bytecode", async () => {
+  const { EXAMPLES_TODAY } = await import("../../web/app/say.js");
+  const { createSandbox } = await import("../src/engine.js");
+  const ARTIFACTS = (await import("../src/artifacts.json", { with: { type: "json" } })).default;
+  const fns = new Set(ARTIFACTS["0.1.68"].abi.filter((x) => x.type === "function").map((x) => x.name));
+  const c = { ...ctx, today: true, pausedIdx: 2, pausedTitle: "Opening day" };
+  for (const e of EXAMPLES_TODAY) {
+    const r = parseSentence(e, c);
+    if (r.error) { assert.match(r.error, /^(Today's contract|In today's contract) \(0\.1\.68\)/, e); continue; }
+    if (r.action) assert.ok(fns.has(r.action.fn), `${e}: ${r.action.fn} isn't in 0.1.68`);
+  }
+  for (const t of ["Collect the money", "Noa hands over control", "Complete the project"]) assert.match(parseSentence(t, c).error, /0\.1\.68/, t);
+  // the plain wording matches what the contract does: a purchase, then a close, leaves the coins in the contract
+  assert.match(parseSentence("Close the milestone", c).plain, /The coins stay in the contract/);
+  assert.match(parseSentence("Noa buys for 10 coins", c).plain, /The coins stay in the contract/);
+  const s = await createSandbox({ version: "0.1.68" }); const [, sam] = s.accounts;
+  await s.call("buyCurrentOpenMilestoneTokens", [], { from: sam.address, value: s.units.parse("10") });
+  const held = await s.balanceOf(s.contract); assert.ok(held > 0n);
+  assert.ok((await s.call("approveFinishMilestone", [0])).ok); assert.equal(await s.balanceOf(s.contract), held);
+});
+
+test("giving up ownership: today's contract would do it, the next version refuses", () => {
+  const t = parseSentence("Give up ownership", { ...ctx, today: true }), n = parseSentence("Give up ownership", ctx);
+  assert.equal(t.action.fn, "renounceOwnership"); assert.match(t.plain, /Nobody owns it afterwards/); assert.equal(t.warn, "This can't be undone.");
+  assert.match(n.plain, /The next version refuses this/);
+});

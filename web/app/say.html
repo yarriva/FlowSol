@@ -42,9 +42,9 @@
   <script type="module">
     import { mountBar } from "./bar.js";
     import { keepFocusAndAnnounce } from "./a11y.js";
-    import { whyHtml, WHY_CSS } from "./why.js";
+    import { whyHtml, WHY_CSS, RULES_TODAY } from "./why.js";
     import { openSession, explain } from "./session.js";
-    import { parseSentence, EXAMPLES } from "./say.js";
+    import { parseSentence, EXAMPLES, EXAMPLES_TODAY } from "./say.js";
     document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
     const $ = (id) => document.getElementById(id);
@@ -53,9 +53,8 @@
     const S = await openSession();
     if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project yet</h1><p class="lead">Create one in five plain steps, or play a story, then come back and tell it what to do.</p><p><a class="btn" href="./">Create a project</a> <a class="btn ghost" href="play.html">Play a story</a></p></div>`; throw new Error("no session"); }
     if (S && S.today) { const lb = document.querySelector(".lab-banner"); if (lb) lb.innerHTML = `<strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. This project runs today's live contract (0.1.68): its real code, a private copy, nothing touches Polygon. <a href="compare.html">See the difference</a>`; } /* I10-1 */
-    if (S.today) { $("app").innerHTML = `<div class="empty" id="today-say"><h1>“Say it” speaks the next version</h1><p class="lead">This project runs on today's live contract (0.1.68), which has fewer actions and behaves differently. Run it from the creator console and the supporter app instead.</p><p><a class="btn" href="console.html">Open the creator console</a> <a class="btn ghost" href="support.html">Open the supporter app</a></p></div>`; await new Promise(() => {}); } /* stop here, without a page error */
     const { sb } = S, fmt = (v) => Number(sb.units.format(v)).toLocaleString("en-US", { maximumFractionDigits: 4 });
-    const WHYCTX = { fmt, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
+    const WHYCTX = { fmt, contract: sb.contract, rules: S.today ? RULES_TODAY : undefined, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
     let pending = null, lastNote = { t: "", c: "" }, typed = "";
 
     async function context() {
@@ -63,7 +62,7 @@
       for (let i = 0; i < count; i++) { const m = await sb.read("getMilestone", [i]); const st = Number(m.status); if (st === 0 && openIdx < 0) { openIdx = i; openTitle = m.title; } if (st === 1 && pausedIdx < 0) { pausedIdx = i; pausedTitle = m.title; } }
       const ownerNow = String(await sb.read("owner")).toLowerCase(), ownerIdx = Math.max(0, sb.accounts.findIndex((x) => x.address.toLowerCase() === ownerNow));
       return { names: sb.accounts.map((a) => a.name), addr: (i) => sb.accounts[i].address, ownerIdx, openIdx, openTitle, pausedIdx, pausedTitle, symbol: await sb.read("symbol"),
-        status: String(await sb.read("getProjectStatus")).split(".")[0].replace(/^Pause$/, "Paused"), released: await sb.read("getReleasedFunds") };
+        status: String(await sb.read("getProjectStatus")).split(".")[0].replace(/^Pause$/, "Paused"), released: await sb.read("getReleasedFunds"), today: S.today, nobody: /^0x0{40}$/.test(ownerNow) };
     }
 
     async function render() {
@@ -72,13 +71,13 @@
         <p class="kicker">Say it · a research prototype</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(S.data.config.project)}</h1>
         <p class="sub">Type what should happen, in plain words. You'll see exactly what the contract will be asked to do before anything runs.</p>
-        <div class="state"><div><span>Sandbox date</span>${day(sb.time())}</div><div><span>Runs the project</span>${esc(c.names[c.ownerIdx])}</div><div><span>Open milestone</span>${c.openIdx >= 0 ? esc(c.openTitle) : "none"}</div><div><span>Project</span>${esc(c.status)}</div></div>
+        <div class="state"><div><span>Sandbox date</span>${day(sb.time())}</div><div><span>Runs the project</span>${c.nobody ? "Nobody: ownership was given up" : esc(c.names[c.ownerIdx])}</div><div><span>Open milestone</span>${c.openIdx >= 0 ? esc(c.openTitle) : "none"}</div><div><span>Project</span>${esc(c.status)}</div></div>
         <div class="box"><h2><label for="say">What should happen?</label></h2>
           <form class="say-in" id="f"><input id="say" autocomplete="off" spellcheck="false" placeholder="Noa buys for 50 coins" value="${esc(typed)}" aria-describedby="say-help"><button type="submit" class="primary">Check it</button></form>
           <p class="fine" id="say-help">People: ${c.names.map((n) => esc(n.split(" ")[0])).join(", ")}. “I” means whoever runs the project. Nothing is sent anywhere: the sentence is read in this page by a few fixed patterns.</p>
           <div class="preview" id="pv" aria-live="polite">${pending ? previewHtml(pending) : ""}</div>
           <p class="fine" style="margin:14px 0 0">Or start from an example:</p>
-          <div class="chips" role="group" aria-label="Example sentences">${EXAMPLES.map((e) => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div>
+          <div class="chips" role="group" aria-label="Example sentences">${(S.today ? EXAMPLES_TODAY : EXAMPLES).map((e) => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div>
         </div>
         <p class="note" id="note" aria-live="polite" style="color:${lastNote.c}">${esc(lastNote.t)}</p>
         <div class="box"><h2>What happened</h2><ol class="tl" reversed>${S.timeline.slice(-8).reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>`;

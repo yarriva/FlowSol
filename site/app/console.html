@@ -51,7 +51,7 @@
   <script type="module">
     import { mountBar } from "./bar.js";
     import { keepFocusAndAnnounce } from "./a11y.js";
-    import { whyHtml, WHY_CSS } from "./why.js";
+    import { whyHtml, WHY_CSS, RULES_TODAY } from "./why.js";
     document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
     import { openSession, explain, B } from "./session.js";
@@ -63,7 +63,7 @@
     if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project yet</h1><p class="lead">Create one in five plain steps, then manage it here.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
     if (S && S.today) { const lb = document.querySelector(".lab-banner"); if (lb) lb.innerHTML = `<strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. This project runs today's live contract (0.1.68): its real code, a private copy, nothing touches Polygon. <a href="compare.html">See the difference</a>`; } /* I10-1 */
     const { sb } = S, f = (v) => fmt(Number(sb.units.format(v))), today = S.today; /* I10-1: a project on today's live contract (0.1.68) */
-    const WHYCTX = { fmt: f, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
+    const WHYCTX = { fmt: f, contract: sb.contract, rules: S.today ? RULES_TODAY : undefined, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
     const STATUS = ["Open", "Paused", "Closed"];
     function confirmDlg(title, body) { return new Promise((res) => { $("dlg-t").textContent = title; $("dlg-b").textContent = body; $("dlg").showModal(); const done = (v) => { $("dlg").close(); $("dlg-yes").onclick = $("dlg-no").onclick = null; res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); }); }
     let actor = 0; /* I3-3: the console acts as whoever owns the project now (the creator, or the new owner after a handover) */
@@ -142,7 +142,7 @@
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
               <button id="crowd">Supporters buy into the open milestone</button></div>
               <p class="fine">The helper stands in for three supporters. To move time, use the sandbox clock at the top. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
-            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn && !today ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
+            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
           </div>
         </div>`;
       /* I9-2: setMilestoneStatus refuses while the project is paused; updateMilestoneStatus is the contract's own way to do it then */

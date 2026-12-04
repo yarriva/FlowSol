@@ -52,20 +52,50 @@ export const RULES = {
     { t: "The receiver is a valid address", r: (e) => e.startsWith("ERC20InvalidReceiver") },
     { t: "They hold enough tokens", r: (e) => e.startsWith("ERC20InsufficientBalance") }],
 };
+// I10-2: the same, for today's live contract (0.1.68), from testing/sources/deployed/FlowToken_0_1_68.sol.
+// Its handover runs inside the owner's own action, pauses the project, and the action then carries on (cont).
+const HANDOVER_TODAY = { note: "If the owner has been inactive for more than 180 days, this action first hands control to the top supporter on the contract's list and pauses the project, and then carries on", cont: true };
+export const RULES_TODAY = {
+  buyCurrentOpenMilestoneTokens: [
+    { t: "You sent some coins", r: "Error: You must send ETH to buy tokens." },
+    { t: "The payment is within the per-purchase limit", r: "Transaction exceeds maximum ETH limit" },
+    { t: "A milestone is open for supporters (the project's own status isn't checked)", r: "Error: No active milestone for purchase." },
+    { t: "The payment buys at least 0.1 tokens", r: (e) => e.startsWith("Error: Payment too low") },
+    { t: "Enough tokens are left in the open milestone", r: "Error: Not enough tokens available." },
+    { t: "The tokens fit the per-purchase token limit", r: "Cannot purchase more than allowed." },
+    { t: "The payment covers the cost (the cost is rounded up, never down)", r: "Error: Insufficient ETH sent." },
+    { t: "The contract holds the tokens it sells", r: (e) => e.startsWith("ERC20InsufficientBalance") }],
+  addMilestone: [OWNER, ACTIVE, HANDOVER_TODAY,
+    { t: "The price is at or above the project's price floor (the tokens left aren't checked)", r: "Price per token must be at least the minimum defined" }],
+  approveFinishMilestone: [OWNER, ACTIVE, HANDOVER_TODAY,
+    { t: "It's the milestone that is open now", r: "Can only close the currently active milestone" },
+    { t: "That milestone is still open", r: "Milestone is not active" }],
+  setMilestoneStatus: [OWNER, ACTIVE,
+    { t: "The milestone exists", r: "Invalid milestone index" },
+    { t: "The new status is open or paused", r: "Invalid status" },
+    { t: "The milestone isn't closed (other open milestones aren't checked)", r: "Cannot change status of a completed milestone" }],
+  updateMilestoneStatus: [OWNER,
+    { t: "The milestone exists", r: "Invalid milestone index" },
+    { t: "The milestone isn't closed", r: "Cannot change status of a completed milestone" },
+    { t: "The new status is open or paused", r: "Cannot manually set milestone to Completed" }],
+  updateOwnerLastActivity: [OWNER],
+  renounceOwnership: [OWNER],
+  transferOwnership: RULES.transferOwnership, approve: RULES.approve, transfer: RULES.transfer, transferFrom: RULES.transferFrom,
+};
 const MS = ["open", "paused", "closed"];
 const STATUS = ["Active", "Paused", "Completed", "Archived"];
 
 // entry: { fn, ok, error, logs, value, from } from the session timeline. fmt: units → text. nameOf: address → name.
-export function whyHtml(entry, { fmt, nameOf, contract }) {
+export function whyHtml(entry, { fmt, nameOf, contract, rules: book = RULES }) {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   if (!entry.fn) return entry.who === "time" ? "<p>Only the sandbox clock moved. The contract wasn't called.</p>" : "";
-  const rules = RULES[entry.fn] || [];
+  const rules = book[entry.fn] || [];
   const handed = (entry.logs || []).find((l) => l.name === "OwnershipTransferredToInvestor");
   const failAt = entry.ok ? -1 : rules.findIndex((x) => x.r && (typeof x.r === "function" ? x.r(entry.error || "") : x.r === entry.error));
   let out = `<p class="why-h">What the contract checked, in order${entry.ok ? "" : failAt < 0 ? ` (refused with “${esc(entry.error)}”)` : ""}:</p><ol class="why">`;
   let stopped = false;
   rules.forEach((x, i) => {
-    if (x.note) { if (handed && !stopped) { out += `<li class="h">↪ ${esc(x.note)}. <strong>That happened here:</strong> control went to ${esc(nameOf(handed.args[0]))}.</li>`; stopped = true; } else if (!stopped) out += `<li class="n">· ${esc(x.note)}. Not the case here.</li>`; return; }
+    if (x.note) { if (handed && !stopped) { out += `<li class="h">↪ ${esc(x.note)}. <strong>That happened here:</strong> control went to ${esc(nameOf(handed.args[0]))}.</li>`; stopped = !x.cont; } else if (!stopped) out += `<li class="n">· ${esc(x.note)}. Not the case here.</li>`; return; }
     if (stopped || (failAt >= 0 && i > failAt)) out += `<li class="n">○ ${esc(x.t)}: <em>not reached</em></li>`;
     else if (i === failAt) out += `<li class="x">✗ ${esc(x.t)}: <strong>no</strong>, so the contract refused and nothing changed</li>`;
     else out += `<li class="v">✓ ${esc(x.t)}</li>`;

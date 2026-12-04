@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I9.md` §3.4, §5.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I10-1 | A project on today's contract | A prepared project on the 0.1.68 bytecode in the console and supporter app; missing actions shown with the reason; `renounceOwnership` behind a warning; saved projects record their contract | e2e; axe; 390 px screenshots | done | 1 |
-| I10-2 | Checks | ABI coverage for 0.1.68; claims pinned on its bytecode; `STATE.md` header test; "Why?" and "Say it" for 0.1.68; the accessibility gate on a 0.1.68 project | Tests fail on an uncovered function or a stale header | not started | 0 |
+| I10-2 | Checks | ABI coverage for 0.1.68; claims pinned on its bytecode; `STATE.md` header test; "Why?" and "Say it" for 0.1.68; the accessibility gate on a 0.1.68 project | Tests fail on an uncovered function or a stale header | done | 1 |
 | I10-3 | Whole review, iteration 10 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 9: every contract function reachable without code, or a stated reason why not

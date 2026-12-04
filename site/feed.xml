@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 11:10:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 12:15:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 68: "Why?" and "Say it" for today's contract</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-68</guid>
+      <pubDate>Fri, 04 Dec 2026 12:15:00 +0000</pubDate>
+      <description>On a project that runs today's live contract, every past action again has a "Why?" that lists what the contract checked, in its own order. It also says which checks this version doesn't make: it takes payments while the project is paused, and it doesn't check a new milestone against the tokens left. When the creator returns after six months, "Why?" shows that control passed to the top supporter and that the creator's action still went through. "Say it" now works on today's contract too. Ask it to collect the money, and it explains that this contract has no way to pay money out. Automatic checks now cover every action of both contracts, and the accessibility check also runs with a project on today's contract loaded.</description>
+    </item>
     <item>
       <title>Cycle 67: run a project on today's contract</title>
       <link>https://yarriva.github.io/FlowSol/app/play.html</link>
