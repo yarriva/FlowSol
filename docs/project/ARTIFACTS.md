@@ -20,6 +20,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Sandbox: engine self-check | `web/app/check.html` | `/app/check.html` |
 | Sandbox: "Say it" (plain sentence → one action, R2 prototype) | `web/app/say.html`, `web/app/say.js` | `/app/say.html` |
 | Sandbox: today vs next, same story on 0.1.68 and 0.2.0 (I5-1, I6-1); the proposed fix P-S1 next to 0.2.0 (I8-1, D29); the released-money question in two timelines (I8-2, T1) | `web/app/compare.html`, `web/app/compare.js` | `/app/compare.html` |
+| Sandbox: who can end up in control, every known case on 0.1.68, 0.2.0 and P-S1 (I14-1) | `web/app/safeguard.html`, `web/app/safeguard.js` | `/app/safeguard.html` |
 | In-browser EVM engine (real bytecode, D26) | `app/src/`, built to `web/app/engine.js` | — |
 | News feed, machine-readable state | `content/news.json`, `infra/build_site.py` | `/feed.xml`, `/state.json` |
 
@@ -39,6 +40,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Every state-changing contract function reachable without code (UI, share links, "Why?"); exceptions need a listed reason | `app/test/abi-coverage.test.mjs` |
 | What the sandbox pages say about a project on today's live contract (0.1.68), pinned on its bytecode | `app/test/today-claims.test.mjs` |
 | Who can hold the supply, and whom the next version's handover picks (F25), on the bytecode of each contract | `app/test/supply-claims.test.mjs`, `app/test/handover-list.test.mjs` |
+| The safeguard table: who controls the project at the end of each known case, on each of the three contracts (I14-1) | `app/test/safeguard-table.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews

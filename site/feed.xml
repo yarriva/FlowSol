@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 23:05:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 23:50:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 80: who can end up in control, case by case</title>
+      <link>https://yarriva.github.io/FlowSol/app/safeguard.html</link>
+      <guid isPermaLink="false">flowsol-cycle-80</guid>
+      <pubDate>Fri, 04 Dec 2026 23:50:00 +0000</pubDate>
+      <description>A new sandbox page puts every case we know where a silent creator's project can go to someone other than the supporter it is meant for into one table. Your browser runs each case on the real code of today's contract, the next version and the proposed fix, and shows who controls the project at the end and how many tokens they hold. Of seven cases, today's contract ends with a concern in five, the next version in six and the proposed fix in three: a creator's second wallet that buys, a purchase just before the deadline, and a former owner who gave their tokens away. Today's contract checks for a handover only when the owner acts again, and leaves the project paused after one, which the page states next to the results. The project's tests run the same cases, so the page and the tests can't disagree.</description>
+    </item>
     <item>
       <title>Cycle 79: the proposed fix doesn't stop a second wallet that buys</title>
       <link>https://yarriva.github.io/FlowSol/app/compare.html#puppetbuys</link>
