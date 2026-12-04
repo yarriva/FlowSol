@@ -11,7 +11,7 @@ const CONSOLE = fs.readFileSync(new URL("../../web/app/console.html", import.met
 const secs = async (s) => { const m = String(await s.read("getOwnerStatus")).match(/(\d+) seconds/); return m ? Number(m[1]) : null; };
 
 test("status line: no countdown while active; the countdown reaches 0 exactly when a supporter can hand over", async () => {
-  assert.ok(SUPPORT.includes("any supporter can hand control to the largest holder"));
+  assert.ok(SUPPORT.includes("any supporter can hand control over"));
   const s = await createSandbox(); const [, sam, noa] = s.accounts;
   await s.call("buyCurrentOpenMilestoneTokens", [], { from: sam.address, value: s.units.parse("27.2") });
   assert.equal(await secs(s), null);

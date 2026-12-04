@@ -45,3 +45,19 @@ test("the product says what the list does (F25)", () => {
   assert.ok(read("web/index.html").includes("The ranking follows transfers, except those made by whoever runs the project, so a former owner can be ranked by an old balance (FINDINGS F25)."));
   assert.ok(read("web/guide-supporters.html").includes("so after a handover a former owner can be ranked by an old balance, even after sending every token away (FINDINGS F25). The same fix avoids it in the tests."));
 });
+
+// I13-2: the "stale" story, replayed on the configurable bytecode the sandbox's projects run
+test("story stale: the next handover would give control to Sam, who holds no tokens (F25)", async () => {
+  const { SCENARIOS } = await import("../../web/app/scenarios.js"); const sc = SCENARIOS.find((x) => x.id === "stale");
+  const s = await createSandbox({ version: "configurable", config: big(sc.config) }); const [, sam, noa, avi] = s.accounts;
+  for (const a of sc.actions) {
+    if (a.advance) { s.advance(a.advance); continue; }
+    const args = (a.args || []).map((x) => (x && typeof x === "object" && "$big" in x ? BigInt(x.$big) : x));
+    assert.ok((await s.call(a.fn, args, { from: s.accounts[a.from || 0].address, value: a.value ? BigInt(a.value) : 0n })).ok, a.label);
+  }
+  assert.equal((await s.read("owner")).toLowerCase(), avi.address.toLowerCase());
+  assert.equal(await s.read("balanceOf", [sam.address]), 0n);
+  assert.ok((await s.call("triggerInactivityTakeover", [], { from: noa.address })).ok);
+  assert.equal((await s.read("owner")).toLowerCase(), sam.address.toLowerCase(), "Sam, with no tokens, not Noa with 40");
+  assert.ok((await s.read("balanceOf", [noa.address])) > 0n);
+});

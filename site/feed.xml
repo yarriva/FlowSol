@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 20:05:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 21:05:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 77: a story where control goes back to someone with no tokens</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html#stale</link>
+      <guid isPermaLink="false">flowsol-cycle-77</guid>
+      <pubDate>Fri, 04 Dec 2026 21:05:00 +0000</pubDate>
+      <description>A new sandbox story shows a gap in the next version of the contract. A supporter, Sam, receives control after the creator goes silent. While running the project he sends all his tokens to someone else, then goes silent too, and control moves on. Six months later the next owner is silent as well. Because the contract's list doesn't record what an owner does with their tokens, it still holds Sam's old balance. The story opens in the supporter app, where the safeguard says control would go back to Sam, who holds nothing, and pressing the button does exactly that. The texts around the button no longer promise "the largest holder".</description>
+    </item>
     <item>
       <title>Cycle 76: the supporter app says who would take control, before it happens</title>
       <link>https://yarriva.github.io/FlowSol/app/play.html</link>

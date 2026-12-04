@@ -90,8 +90,8 @@ export function parseSentence(input, ctx) {
     if ((m = s.match(/^(?:([a-z]+) )?(?:hands? (?:over )?control(?: to the largest holder)?|hands? over|takes? over|triggers? the (?:safeguard|takeover|handover))$/))) {
       if (ctx.today) return { error: NOT_TODAY.handover };
       const i = person(m[1], ctx.names.length > 1 ? 1 : 0);
-      return { action: { fn: "triggerInactivityTakeover", from: i, label: `${nameOf(i)} handed control to the largest holder` },
-        plain: `${nameOf(i)} asks the contract to hand control to the largest holder. It works only after 180 days without owner activity, and buying then pauses until the new owner restarts.`, call: `triggerInactivityTakeover() from ${nameOf(i)}` };
+      return { action: { fn: "triggerInactivityTakeover", from: i, label: `${nameOf(i)} handed control over` },
+        plain: `${nameOf(i)} asks the contract to hand control to the holder it picks from its list (usually the largest; FINDINGS F25). It works only after 180 days without owner activity, and buying then pauses until the new owner restarts.`, call: `triggerInactivityTakeover() from ${nameOf(i)}` };
     }
     // still active / restart
     if ((m = s.match(/^(?:i'?m|i am|([a-z]+) is) still active$|^(?:([a-z]+) )?(?:restarts?(?: the project)?|confirms? (?:they're |i'm )?active)$/))) {

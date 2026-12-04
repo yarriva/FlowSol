@@ -120,6 +120,15 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
      const t=(await w.textContent('#pick')).replace(/\s+/g,' ').trim(); const after=await w.evaluate(()=>localStorage.getItem('flowsol.session.v1'));
      R.i131[id]={ok: want[id].test(t) && !!saved && saved===after, t}; await c.close(); }
    R.i131Fail = Object.values(R.i131).some((x)=>!x.ok); }
+ // I13-2: story "stale" (F25): opens as Noa; the safeguard names Sam with 0 tokens; pressing it hands control to Sam
+ { const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i132: '+x.message)); const T=(s)=>(s||'').replace(/\s+/g,' ').trim();
+   await w.goto('http://localhost:8128/app/play.html#stale'); await w.keyboard.press('Enter'); await w.waitForURL(/support/,{timeout:60000}); await w.waitForSelector('.playbar');
+   await w.waitForFunction(()=>document.getElementById('pick') && !/Working out/.test(document.getElementById('pick').textContent),null,{timeout:30000});
+   R.i132={ kicker:T(await w.textContent('.kicker')), next:T(await w.textContent('.next-step')), pick:T(await w.textContent('#pick')) };
+   await w.click('#takeover'); R.i132.dlg=T(await w.textContent('#dlg-b')); await w.click('#dlg-yes'); await w.waitForFunction(()=>/run by Sam/.test(document.querySelector('.sub')?.textContent||''),null,{timeout:30000}).catch(()=>{});
+   R.i132.after=T(await w.textContent('.sub')); await c.close();
+   R.i132Fail = !/you are Noa/.test(R.i132.kicker) || !/Avi, who runs the project now, has been silent/.test(R.i132.next) || !/would give control to Sam, who holds 0 tokens\. That isn't the largest holder: Noa holds 40/.test(R.i132.pick)
+     || !/named in the safeguard box/.test(R.i132.dlg) || !/run by Sam/.test(R.i132.after); }
  // I12-1: "Where the tokens are" in the supporter app; every figure compared with a direct read from the contract
  { R.i121={}; for (const id of ['healthy','today','silent']) { const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i121 '+id+': '+x.message));
      await w.goto('http://localhost:8128/app/play.html'); await w.click(`[data-id="${id}"]`); await w.waitForURL(/console|support/,{timeout:60000}); await w.waitForSelector('.playbar');
@@ -158,7 +167,7 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
        R.i112[pg+' '+h]={ok: g.picked.length===1 && g.picked[0]===id && g.focus===id && g.bw==='2px' && /is marked below/.test(g.st), g}; } }
    await w.goto('http://localhost:8128/app/play.html#today'); await w.waitForSelector('.sc article.picked'); await w.keyboard.press('Enter'); await w.waitForURL(/console/,{timeout:60000}); await w.waitForSelector('.playbar');
    R.i112.played=/Today's contract/.test(await w.textContent('#note')); await c.close();
-   const n=Object.keys(R.i112).length-1; R.i112Fail = n!==8 || !R.i112.played || Object.entries(R.i112).some(([k,x])=>k!=='played' && !x.ok); R.i112n=n; }
+   const n=Object.keys(R.i112).length-1; R.i112Fail = n!==9 || !R.i112.played || Object.entries(R.i112).some(([k,x])=>k!=='played' && !x.ok); R.i112n=n; }
  // I11-1: the live contract's known risks as stories (F3, F16, F19)
  { R.i111={}; for (const [id, want] of [["today-sold", /You hold no tokens.*FINDINGS F3/], ["today-paused", /you are Noa.*still accepts purchases/], ["today-oversized", /can't be closed.*FINDINGS F19/]]) {
      const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push(id+': '+x.message));
@@ -182,5 +191,5 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
  const Y=R.say; const sayFail = !/buyCurrentOpenMilestoneTokens\(\) from Noa, paying 5 coins/.test(Y.buyPv) || !/Done: Noa bought for 5 coins/.test(Y.buyNote) || !/Sam isn't the owner/.test(Y.closePv) || !/Not done: Only the project owner/.test(Y.closeNote) || Y.hasRun || !/Done: Time moves forward 14 days/.test(Y.timeNote) || !/Sam closed .* Only the project owner/.test(Y.tl);
  const K=R.kit; const kitFail = K.kept!=='looked for a Pay button' || K.ov || !['30s, never used a wallet','Result: done after a hint','looked for a Pay button','closed but did not collect','Result: done without help','after the baker says it is done'].every(x=>K.sum.includes(x)) || !/Result: \(not marked\) · 0:0[2-3]/.test(K.sum);
  const KB=R.kb; const kbFail = !/you are Sam/.test(KB.start) || !/you are Noa/.test(KB.after) || KB.focus!=='true:Noa' || KB.tabStops!==1 || !/you are Rina/.test(KB.end) || KB.sayFocus!=='run' || !/Done: Time moves forward 2 days/.test(KB.sayNote);
- const fail = R.i131Fail || R.i121Fail || R.i113Fail || R.i112Fail || R.i111Fail || R.i101Fail || R.i92Fail || R.i91Fail || R.cmpLinkFail || R.compareFail || kbFail || kitFail || sayFail || shelfFail || noFail || R.nextBad.length || plFail || R.e.length || R.ov || !/refused/.test(R.oversized.note) || !/Completed/.test(R.healthy.sub) || !/run by Sam/.test(R.silent.sub) || !/run by Tal/.test(R.sockpuppet.sub) || !/\(95\.2%\) were bought by the project owner/.test(R.selfdeal.fine) || !/None of the sold tokens/.test(R.slowsale.fine) || !/✓ The receiver is a valid address.*✗ You hold enough tokens/.test(R.refusedWhy) || !/not performed/.test(R.latereturn.tl) || !/That happened here/.test(R.latereturn.why) || !R.linkSame || !/valid sandbox project/.test(R.badLink);
+ const fail = R.i132Fail || R.i131Fail || R.i121Fail || R.i113Fail || R.i112Fail || R.i111Fail || R.i101Fail || R.i92Fail || R.i91Fail || R.cmpLinkFail || R.compareFail || kbFail || kitFail || sayFail || shelfFail || noFail || R.nextBad.length || plFail || R.e.length || R.ov || !/refused/.test(R.oversized.note) || !/Completed/.test(R.healthy.sub) || !/run by Sam/.test(R.silent.sub) || !/run by Tal/.test(R.sockpuppet.sub) || !/\(95\.2%\) were bought by the project owner/.test(R.selfdeal.fine) || !/None of the sold tokens/.test(R.slowsale.fine) || !/✓ The receiver is a valid address.*✗ You hold enough tokens/.test(R.refusedWhy) || !/not performed/.test(R.latereturn.tl) || !/That happened here/.test(R.latereturn.why) || !R.linkSame || !/valid sandbox project/.test(R.badLink);
  console.log(JSON.stringify(R,null,1)); await b.close(); srv.close(); process.exit(fail ? 1 : 0); })();
