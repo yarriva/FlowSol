@@ -9,7 +9,7 @@ Source: `docs/product/REVIEW_I12.md` §3.2, §5.
 |---|---|---|---|---|---|
 | I13-1 | Whom a handover would pick | The supporter app names the account the contract would hand control to, found by running the handover on a copy of the sandbox; with the F25 gap when the pick isn't the largest holder in fact | e2e on the silent story and an F25 case; 390 px screenshots | done | 1 |
 | I13-2 | A story for F25 | A former owner sends every token away and two handovers later gets control back holding none. Opens in the supporter app | Replayed on the bytecode; e2e; linked where the gap is described (D37) | done (story `stale`, linked from the supporter guide) | 1 |
-| I13-3 | Material for D29 | The comparison of the next version and P-S1 adds F25 with the tests' results; no recommendation | Each statement pinned in a test | not started | 0 |
+| I13-3 | Material for D29 | The comparison of the next version and P-S1 adds F25 with the tests' results; no recommendation | Each statement pinned in a test | done (comparison stories `formerowner`, `staleowner`) | 1 |
 | I13-4 | Whole review, iteration 13 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 12: who holds the tokens

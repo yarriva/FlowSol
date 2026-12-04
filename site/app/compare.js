@@ -144,7 +144,37 @@ export const STORIES = [
       { wait: 2, who: 3, say: "2 days later, Avi asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
     ],
   },
-
+  // I13-3: FINDINGS F25 in the D29 material. The list behind the handover skips movements by whoever runs the project.
+  {
+    id: "formerowner",
+    pair: "fix",
+    title: "F25: the creator gets back on the handover list",
+    question: "Sam and Noa back the project. Maya closes the milestone and receives its unsold tokens while she runs the project. She goes silent and Sam receives control. Then Maya sends a single token to Noa, Sam goes silent too, and Noa asks for the next handover.",
+    watch: [{ label: "Maya's tokens", tokensOf: 0 }],
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins (10 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { who: 2, say: "Noa backs the project with 13.6 coins (5 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "13.6" },
+      { who: 0, say: "Maya marks the first milestone as done and receives its 89,985 unsold tokens", fn: "approveFinishMilestone", args: [0] },
+      { wait: 181, who: 2, say: "181 days later, Noa asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+      { who: 0, say: "Maya sends a single token to Noa", fn: "transfer", args: [{ address: 2 }, { tokens: "1" }] },
+      { wait: 181, who: 2, say: "181 days later, Noa asks for the next handover", fn: "triggerInactivityTakeover" },
+    ],
+  },
+  {
+    id: "staleowner",
+    pair: "fix",
+    title: "F25: an owner who gave every token away",
+    question: "Sam and Noa back the project. Maya goes silent and Sam receives control. While he runs it, Sam sends all his tokens to Avi, then goes silent. Control moves on, its next owner goes silent too, and Noa asks for another handover.",
+    watch: [{ label: "Sam's tokens", tokensOf: 1 }],
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins (10 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { who: 2, say: "Noa backs the project with 13.6 coins (5 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "13.6" },
+      { wait: 181, who: 2, say: "181 days later, Noa asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+      { who: 1, say: "Sam, running the project, sends all 10 of his tokens to Avi", fn: "transfer", args: [{ address: 3 }, { tokens: "10" }] },
+      { wait: 181, who: 2, say: "181 days later, Noa asks for the next handover", fn: "triggerInactivityTakeover" },
+      { wait: 181, who: 2, say: "181 days later, Noa asks for another handover", fn: "triggerInactivityTakeover" },
+    ],
+  },
 ];
 
 async function snapshot(s, watch = []) {

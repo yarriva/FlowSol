@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-78",
+      "time": "2026-12-04T22:05:00Z",
+      "title": "Cycle 78: a correction about the proposed fix, and two new comparisons",
+      "description": "A correction first. Cycle 75 said the proposed fix that ranks holders by the tokens they bought avoids the handover gap found that day, in the tests. That was wrong for one of the two cases. The fix does stop a creator from regaining control by sending a single token. It doesn't stop an owner who gave all their tokens away from getting control back later: the fix's list also ignores what an owner does with their tokens, and that person had bought theirs. The test behind the claim stopped one handover too early. The comparison page now plays both cases on the next version and on the proposed fix, side by side, so the difference and the shared gap can be seen. The supporter guide and the project's records are corrected.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html#staleowner"
+    },
+    {
       "guid": "flowsol-cycle-77",
       "time": "2026-12-04T21:05:00Z",
       "title": "Cycle 77: a story where control goes back to someone with no tokens",

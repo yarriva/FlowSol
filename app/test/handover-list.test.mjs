@@ -30,12 +30,16 @@ for (const version of ["v0.2.0", "configurable", "v0.2-committed"]) {
     else assert.equal(next, maya.address.toLowerCase(), "after one movement, Maya wins the next handover");
   });
 }
-for (const version of ["v0.2.0", "v0.2-committed"]) test(`${version}: an owner who sends all their tokens away keeps their old place on the list${version === "v0.2.0" ? ", and can win a later handover holding none" : "; P-S1 weighs only tokens bought and still held"}`, async () => {
+for (const version of ["v0.2.0", "v0.2-committed"]) test(`${version}: an owner who sends all their tokens away keeps their old place on the list${version === "v0.2.0" ? ", and can win a later handover holding none" : "; P-S1 skips Avi, who only received tokens, but a handover later still picks Sam holding none"}`, async () => {
   const { s, maya, sam, noa, avi, buy, handover } = await run(version);
   assert.ok((await buy(sam, 10)).ok && (await buy(noa, 5)).ok);
   assert.equal(await handover(), sam.address.toLowerCase());
   assert.ok((await s.call("transfer", [avi.address, await s.read("balanceOf", [sam.address])], { from: sam.address })).ok);
-  if (version === "v0.2-committed") { assert.equal(await handover(), noa.address.toLowerCase(), "P-S1: Noa bought hers; Avi only received tokens"); return; }
+  if (version === "v0.2-committed") {
+    assert.equal(await handover(), noa.address.toLowerCase(), "P-S1: Noa bought hers; Avi only received tokens");
+    assert.equal(await handover(), sam.address.toLowerCase(), "P-S1 keeps Sam's old weight too: the list skips the owner's movements in this variant as well");
+    assert.equal(await s.read("balanceOf", [sam.address]), 0n); return;
+  }
   assert.equal(await handover(), avi.address.toLowerCase());
   assert.equal(await handover(), sam.address.toLowerCase(), "Sam wins again"); assert.equal(await s.read("balanceOf", [sam.address]), 0n);
 });
@@ -43,7 +47,7 @@ for (const version of ["v0.2.0", "v0.2-committed"]) test(`${version}: an owner w
 test("the product says what the list does (F25)", () => {
   assert.ok(read("web/app/support.html").includes("A former owner is ranked by the balance recorded before they took over, or not at all, until their tokens move again (FINDINGS F25)."));
   assert.ok(read("web/index.html").includes("The ranking follows transfers, except those made by whoever runs the project, so a former owner can be ranked by an old balance (FINDINGS F25)."));
-  assert.ok(read("web/guide-supporters.html").includes("so after a handover a former owner can be ranked by an old balance, even after sending every token away (FINDINGS F25). The same fix avoids it in the tests."));
+  assert.ok(read("web/guide-supporters.html").includes("so after a handover a former owner can be ranked by an old balance, even after sending every token away (FINDINGS F25). The proposed fix stops a creator from coming back this way, but not a former owner who gave their tokens away."));
 });
 
 // I13-2: the "stale" story, replayed on the configurable bytecode the sandbox's projects run

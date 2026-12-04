@@ -84,6 +84,22 @@ test("P-S1 trade-off: a buyer from another holder wins in 0.2.0, gets no weight 
 test("P-S1 residual: a purchase on day 179 counts in both", async () => {
   const { a, b } = await fix("justbefore"); assert.equal(last(a).after.owner, "Avi"); assert.equal(last(b).after.owner, "Avi");
 });
+// I13-3: FINDINGS F25 in the D29 material
+test("F25 (b): the creator gets back on the list with one token and wins in 0.2.0; with the fix, Noa", async () => {
+  const { a, b } = await fix("formerowner");
+  assert.equal(a.rows[3].after.owner, "Sam"); assert.equal(b.rows[3].after.owner, "Sam");
+  assert.equal(last(a).after.owner, "Maya"); assert.equal(last(b).after.owner, "Noa");
+});
+test("F25 summaries on the comparison page match the runs", async () => {
+  const page = (await import("node:fs")).readFileSync(new URL("../../web/app/compare.html", import.meta.url), "utf8");
+  for (const t of ["One token sent puts her on the list with her whole balance: in 0.2.0 she wins the next handover. With the proposed fix she carries no weight, because she bought none of her tokens, and control goes to Noa.",
+    "At the next handover both versions give control back to Sam, who holds no tokens: the fix's list skips the owner's movements too, and Sam had bought his 10 tokens."]) assert.ok(page.includes(t), t);
+});
+test("F25 (c): an owner who gave every token away wins a later handover in both, holding none", async () => {
+  const { a, b } = await fix("staleowner");
+  assert.equal(a.rows[4].after.owner, "Avi"); assert.equal(b.rows[4].after.owner, "Noa");
+  for (const r of [a, b]) { assert.equal(last(r).after.owner, "Sam"); assert.deepEqual(last(r).after.extra, { "Sam's tokens": "0" }); }
+});
 test("P-S1 cost: a first purchase costs about 15% more in fees than in 0.2.0", async () => {
   const gas = async (v) => { const s = await createSandbox({ version: v, config: v === "v0.2.0" ? undefined : LIVE_SETTINGS }); const r = await s.call("buyCurrentOpenMilestoneTokens", [], { from: s.accounts[1].address, value: s.units.parse("27.2") }); return Number(r.gas) + 21000 + 64; };
   const ratio = (await gas("v0.2-committed")) / (await gas("v0.2.0"));

@@ -30,7 +30,7 @@ Looking at the creator's 21.5% raised a question: could the creator win control 
 - **(b)** After the creator sends a single token, she is on the list with her full balance, and wins the next handover.
 - **(c)** The mirror case: Sam, while running the project, sends all his tokens away. The list keeps his old balance. Two handovers later he wins control again **holding no tokens**.
 
-All four v0.2 variants have the same line. The ranking-by-purchases variant (P-S1, `v0.2-committed`, awaiting the owner's decision D29) behaves differently in the tests: the creator, who bought nothing, doesn't win after moving a token, and a holder who only received tokens has no weight. Pinned in `app/test/handover-list.test.mjs`. The contract is not changed (standing constraint).
+All four v0.2 variants have the same line. The ranking-by-purchases variant (P-S1, `v0.2-committed`, awaiting the owner's decision D29) behaves differently in the tests: the creator, who bought nothing, doesn't win after moving a token, and a holder who only received tokens has no weight. **Corrected in cycle 78:** P-S1 does not avoid (c). Its list skips the owner's movements too, so Sam keeps the weight of the 10 tokens he bought and wins a later handover holding none. The cycle 75 test stopped one handover too early. Pinned in `app/test/handover-list.test.mjs`. The contract is not changed (standing constraint).
 
 The product said "The ranking follows transfers" (home page) and "the largest holder" (supporter app, console). Corrected: the home page states the exception, the supporter app's handover box says "largest holder" means the largest on the contract's own list and explains the gap, the console says "the largest holder on the contract's list", and the supporter guide's warning adds it. Each sentence is pinned in a test.
 
@@ -41,7 +41,7 @@ The product said "The ranking follows transfers" (home page) and "the largest ho
 | # | Gap | Decision |
 |---|---|---|
 | G-F25 | The next version's handover can pick a former owner by an old balance, or skip a large former owner (§3.2). Visible only as text; no story shows it, and the supporter app doesn't say whom a handover would pick | **Iteration 13** |
-| G-PS1 (D29) | P-S1 also avoids F25 in the tests. This is new material for the owner's decision; the decision stays with the owner | Owner |
+| G-PS1 (D29) | P-S1 avoids F25 (b) in the tests, not (c) (corrected in cycle 78; see §3.2). Material for the owner's decision; the decision stays with the owner | Owner |
 | G-PERSON, G-SR, G-SAY, G-D22, G-LIVE, A11Y-F, G-T1 | As in REVIEW_I4 §4 | Unchanged |
 
 ## 5. Iteration 13 plan (agent proposal, within MANDATE §15 authority)
