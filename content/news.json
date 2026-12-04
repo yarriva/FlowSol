@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-57",
+      "time": "2026-12-04T00:36:09Z",
+      "title": "Cycle 57: checking the product page's claims against the code",
+      "description": "This cycle reviewed the sixth round of work, whose aim was that nothing said about the contract live today goes unbacked by its real code. It went one step further: each claim on the product page about the next version is now run on that version's code by an automatic test. That found one more imprecise claim. The page said the next version records how many tokens were really sold when a milestone closes. It does, but only in the record it logs at that moment. The milestone's own 'sold' figure is still filled to the full amount, as in today's contract. The page and the supporter guide now say so. Two smaller errors in the same section were also fixed. Across this round, five claims were found wrong or incomplete, three of them in text that many reviews had read but never run. Next: the same checks for the guides.",
+      "link": "https://yarriva.github.io/FlowSol/#details"
+    },
+    {
       "guid": "flowsol-cycle-56",
       "time": "2026-12-03T23:36:12Z",
       "title": "Cycle 56: a correction about money after a handover",

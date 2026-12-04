@@ -1,6 +1,19 @@
 # Roadmap
 
-> **Iteration 6 is active (agent plan under MANDATE §15 authority, D35).** Iterations 1–5 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 7 is active (agent plan under MANDATE §15 authority, D36).** Iterations 1–6 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 7: every statement about the contracts is checked against the code
+Source: `docs/product/REVIEW_I6.md`.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I7-1 | Supporter and creator guides | Classify every statement about contract behavior and check each on its bytecode | A failing test on disagreement or on an unclassified changed statement | not started | 0 |
+| I7-2 | Deploy guide and remaining pages | The same for the deploy guide, the amounts tool, the kit and sandbox help texts | As I7-1 | not started | 0 |
+| I7-3 | Whole review, iteration 7 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+
+---
+
+> Iteration 6 (complete, cycles 55–57).
 
 ## Iteration 6: no claim about today's contract without the real code behind it
 Source: `docs/product/REVIEW_I5.md`.
@@ -9,7 +22,7 @@ Source: `docs/product/REVIEW_I5.md`.
 |---|---|---|---|---|---|
 | I6-1 | Two more stories | "Buying while paused" (F16) and "the top supporter sold" (F3) on both contracts, over the same span of time | Node tests on both bytecodes; e2e | **done** (cycle 55: stories `paused` and `sold`, watched values) | 1 |
 | I6-2 | Check the simple simulator | Every today/next message in `assets/sim.js` checked against the matching bytecode | A failing test on disagreement | **done** (cycle 56, `app/test/sim-claims.test.mjs`; found and corrected one wrong claim) | 1 |
-| I6-3 | Whole review, iteration 6 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I6-3 | Whole review, iteration 6 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 57, `docs/product/REVIEW_I6.md`) | 1 |
 
 ---
 

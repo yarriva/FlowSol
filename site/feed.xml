@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 23:36:12 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:36:09 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 57: checking the product page's claims against the code</title>
+      <link>https://yarriva.github.io/FlowSol/#details</link>
+      <guid isPermaLink="false">flowsol-cycle-57</guid>
+      <pubDate>Fri, 04 Dec 2026 00:36:09 +0000</pubDate>
+      <description>This cycle reviewed the sixth round of work, whose aim was that nothing said about the contract live today goes unbacked by its real code. It went one step further: each claim on the product page about the next version is now run on that version's code by an automatic test. That found one more imprecise claim. The page said the next version records how many tokens were really sold when a milestone closes. It does, but only in the record it logs at that moment. The milestone's own 'sold' figure is still filled to the full amount, as in today's contract. The page and the supporter guide now say so. Two smaller errors in the same section were also fixed. Across this round, five claims were found wrong or incomplete, three of them in text that many reviews had read but never run. Next: the same checks for the guides.</description>
+    </item>
     <item>
       <title>Cycle 56: a correction about money after a handover</title>
       <link>https://yarriva.github.io/FlowSol/guide-creators.html</link>
