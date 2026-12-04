@@ -146,7 +146,7 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
        R.i112[pg+' '+h]={ok: g.picked.length===1 && g.picked[0]===id && g.focus===id && g.bw==='2px' && /is marked below/.test(g.st), g}; } }
    await w.goto('http://localhost:8128/app/play.html#today'); await w.waitForSelector('.sc article.picked'); await w.keyboard.press('Enter'); await w.waitForURL(/console/,{timeout:60000}); await w.waitForSelector('.playbar');
    R.i112.played=/Today's contract/.test(await w.textContent('#note')); await c.close();
-   const n=Object.keys(R.i112).length-1; R.i112Fail = n!==7 || !R.i112.played || Object.entries(R.i112).some(([k,x])=>k!=='played' && !x.ok); R.i112n=n; }
+   const n=Object.keys(R.i112).length-1; R.i112Fail = n!==8 || !R.i112.played || Object.entries(R.i112).some(([k,x])=>k!=='played' && !x.ok); R.i112n=n; }
  // I11-1: the live contract's known risks as stories (F3, F16, F19)
  { R.i111={}; for (const [id, want] of [["today-sold", /You hold no tokens.*FINDINGS F3/], ["today-paused", /you are Noa.*still accepts purchases/], ["today-oversized", /can't be closed.*FINDINGS F19/]]) {
      const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push(id+': '+x.message));

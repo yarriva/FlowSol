@@ -163,7 +163,7 @@
             <div><span>🔓 Released, not yet collected by the owner</span><strong>${f(released)}</strong></div>
             <div><span>In the contract in total</span><strong>${f(held)}</strong></div></div>
             <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery. Released money is paid to whoever owns the project when it's collected.</p></div>`}
-          <div class="box" id="holdings"><h2>Where the tokens are</h2><p class="fine">All ${f(supply)} tokens of the project.</p><div class="money">
+          <div class="box" id="holdings"><h2>Where the tokens are</h2><p class="fine">All ${f(supply)} tokens of the project. Shares are rounded.</p><div class="money">
             <div><span>${nobody ? "Owner: nobody (ownership was given up)" : `${esc(ownerName)}, who runs the project`}</span><strong>${f(ownerHeld)} · ${pct(ownerHeld)}</strong></div>
             ${today ? `<div><span>In the contract</span><strong>${f(inContract)} · ${pct(inContract)}</strong></div>` : `<div><span>In the contract, in milestones</span><strong>${f(inContract - unallocated)} · ${pct(inContract - unallocated)}</strong></div>
             <div><span>In the contract, not in any milestone yet</span><strong>${f(unallocated)} · ${pct(unallocated)}</strong></div>`}

@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I11.md` §3.2, §5.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I12-1 | Show the holdings | The supporter app shows, for both contracts, how many of all tokens the owner holds, how many sit in the contract, and how many supporters hold | Each figure read from the contract and pinned in a test; e2e; 390 px screenshots | done | 1 |
-| I12-2 | A story | The creator takes the whole supply without a sale on the next version; what it does and doesn't change for supporters (control: no, by itself; the share of tokens: yes). Opens in the supporter app | Replayed on the bytecode; e2e; linked where the risks are listed (D37) | not started | 0 |
+| I12-2 | A story | The creator takes the whole supply without a sale on the next version; what it does and doesn't change for supporters (control: no, by itself; the share of tokens: yes). Opens in the supporter app | Replayed on the bytecode; e2e; linked where the risks are listed (D37) | done (story `grab`, linked from the supporter guide) | 1 |
 | I12-3 | Whole review, iteration 12 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 11: the live contract's risks, tried by hand

@@ -37,3 +37,21 @@ test("the holdings note: closing hands unsold tokens to the owner, so the owner'
     assert.equal((await s.read("balanceOf", [maya.address])) - before, s.units.parse("90000"), version);
   }
 });
+
+// I12-2: the "grab" story, replayed on the next version's bytecode (the configurable contract the sandbox's projects run)
+import { SCENARIOS } from "../../web/app/scenarios.js";
+test("story grab: the creator ends with 7,860 of 8,000 tokens without a sale, and the handover still leaves the owner out", async () => {
+  const sc = SCENARIOS.find((x) => x.id === "grab");
+  const big = (c) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, typeof v === "string" && /^\d+$/.test(v) ? BigInt(v) : v]));
+  const s = await createSandbox({ version: "configurable", config: big(sc.config) }); const [maya, sam] = s.accounts, p = s.units.parse;
+  for (const a of sc.actions) {
+    if (a.advance) { s.advance(a.advance); continue; }
+    const args = (a.args || []).map((x) => (x && typeof x === "object" && "$big" in x ? BigInt(x.$big) : x));
+    assert.ok((await s.call(a.fn, args, { from: s.accounts[a.from || 0].address, value: a.value ? BigInt(a.value) : 0n })).ok, a.label);
+  }
+  assert.match(sc.blurb, /7,860 of the 8,000 tokens/);
+  assert.equal(await s.read("balanceOf", [maya.address]), p("7860"));
+  assert.equal(await s.read("getUnallocatedTokens"), 0n); assert.equal(await s.read("balanceOf", [s.contract]), 0n);
+  assert.ok((await s.call("triggerInactivityTakeover", [], { from: sam.address })).ok);
+  assert.equal((await s.read("owner")).toLowerCase(), sam.address.toLowerCase(), "Sam, the largest holder after the owner");
+});

@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-74",
+      "time": "2026-12-04T18:05:00Z",
+      "title": "Cycle 74: a story where the creator ends up with almost every token",
+      "description": "A new sandbox story runs on the next version of the contract. Two supporters buy a little of the first milestone. The creator closes it, adds a milestone for every token left, and closes that one too without a single sale. The creator now holds 7,860 of the 8,000 tokens, and the contract allowed every step. Holding them doesn't keep control: six months later, the handover to the largest holder leaves the owner out, and a supporter takes over. The supporter app's \"Where the tokens are\" shows the creator's 98% share, and the supporter guide links to the story.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html#grab"
+    },
+    {
       "guid": "flowsol-cycle-73",
       "time": "2026-12-04T17:05:00Z",
       "title": "Cycle 73: the supporter app shows who holds the tokens",

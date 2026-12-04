@@ -41,6 +41,10 @@ export const SCENARIOS = [
   { id: "sockpuppet", title: "A creator keeps control through a second wallet", blurb: "A known weakness (S2): the creator moves unsold tokens to a second wallet, goes silent, and that wallet wins the handover.", open: "support.html", config: base,
     actions: [buy(1, 150, "Sam"), close(0, "Ovens and permits"), collect, { fn: "transfer", args: [addr(8), T(1900)], label: "Maya moved 1,900 tokens to Tal (her second wallet)" },
       days(181, "Six months pass with no word from the creator"), { fn: "triggerInactivityTakeover", from: 1, label: "Sam handed control to the largest holder" }] },
+  // I12-2: the creator collects almost the whole supply without a sale (REVIEW_I11 §3.2)
+  { id: "grab", title: "The creator takes almost every token", blurb: "Sam and Noa buy a little of the first milestone. The creator closes it, adds a milestone for every token left, and closes that too without a single sale. The creator now holds 7,860 of the 8,000 tokens, and the contract allowed every step. Holding them doesn't keep control: six months later, the handover to the largest holder leaves the owner out.", open: "support.html", config: base,
+    actions: [buy(1, 150, "Sam"), buy(2, 60, "Noa"), close(0, "Ovens and permits"), collect, add(6000, 1, "Everything else", "Every token not yet in a milestone."), openM(1, "Everything else"), close(1, "Everything else"),
+      days(181, "Six months pass with no word from the creator")] },
   { id: "selfdeal", title: "A creator buys their own milestone", blurb: "A known risk (S3): the creator buys their own tokens to look popular. If they close the milestone, the money comes straight back to them. The supporter app shows how much the owner's wallet bought.", open: "support.html", config: base,
     actions: [buy(0, 300, "Maya (creator)"), buy(0, 300, "Maya (creator)"), buy(1, 30, "Sam")] },
   { id: "latereturn", title: "The creator comes back too late", blurb: "The creator is silent for six months, then returns and tries to close the milestone. The close isn't performed: control passes to the largest holder, who decides from now on.", open: "console.html", config: base,
