@@ -49,7 +49,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Scenario library (use cases, failures, security, economics) | `docs/product/SCENARIOS.md` |
 | Whole-product review, iteration 1 | `docs/product/WHOLE_REVIEW.md` |
 | Iteration 2 accessibility and claims audit | `docs/product/AUDIT_I2.md` |
-| Whole reviews, iterations 2–9 | `docs/product/REVIEW_I2.md` … `REVIEW_I9.md` |
+| Whole reviews, iterations 2–10 | `docs/product/REVIEW_I2.md` … `REVIEW_I10.md` |
 | Original accessibility research | `docs/product/A11Y_RESEARCH.md` |
 
 ## Original material (preserved, not modified)

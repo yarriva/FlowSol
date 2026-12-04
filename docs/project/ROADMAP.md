@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 10 is active (agent plan under MANDATE §15 authority, D42).** Iterations 1–9 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 11 is active (agent plan under MANDATE §15 authority, D43).** Iterations 1–10 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 11: the live contract's risks, tried by hand
+Source: `docs/product/REVIEW_I10.md` §3.3, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I11-1 | Three stories on 0.1.68 | F3 (a supporter who sold everything receives control), F16 (purchases while paused), F19 (an oversized milestone, then the contract runs out of tokens) | Each statement pinned on the 0.1.68 bytecode; e2e; 390 px screenshots | not started | 0 |
+| I11-2 | Link them | From the home page's and the supporter guide's sections on today's limits | A check per link (D37) | not started | 0 |
+| I11-3 | Whole review, iteration 11 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 10: today's contract, hands-on
 Source: `docs/product/REVIEW_I9.md` §3.4, §5.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I9.md` §3.4, §5.
 |---|---|---|---|---|---|
 | I10-1 | A project on today's contract | A prepared project on the 0.1.68 bytecode in the console and supporter app; missing actions shown with the reason; `renounceOwnership` behind a warning; saved projects record their contract | e2e; axe; 390 px screenshots | done | 1 |
 | I10-2 | Checks | ABI coverage for 0.1.68; claims pinned on its bytecode; `STATE.md` header test; "Why?" and "Say it" for 0.1.68; the accessibility gate on a 0.1.68 project | Tests fail on an uncovered function or a stale header | done | 1 |
-| I10-3 | Whole review, iteration 10 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I10-3 | Whole review, iteration 10 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 69, `docs/product/REVIEW_I10.md`) | 1 |
 
 ## Iteration 9: every contract function reachable without code, or a stated reason why not
 Source: `docs/product/REVIEW_I8.md` §3.

@@ -14,7 +14,7 @@
 </head>
 <body class="app">
   <a class="skip" href="#main">Skip to content</a>
-  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. It runs the next version of the contract, not the one live today. <a href="compare.html">See the difference</a></aside>
+  <aside class="lab-banner" aria-label="Lab notice"><strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. Projects run the next version of the contract, unless they say they run today's live one (0.1.68). <a href="compare.html">See the difference</a></aside>
   <header class="top"><div class="wrap top-inner"><a class="brand" href="../">Flow<span>.Sol</span></a><span class="ctx">Sandbox</span><nav aria-label="Sandbox"><a href="../">Product</a><a href="./">New<span class="nav-long"> project</span></a><a href="console.html">Creator</a><a href="support.html">Supporter</a><a href="say.html">Say it</a><a href="play.html">Stories</a></nav></div></header>
   <main id="main"><section class="hero guide-hero"><div class="wrap">
     <p class="kicker">Shared project</p>
@@ -32,7 +32,7 @@
       const { page, project } = await decodeProject(location.hash);
       const c = project.config, steps = project.actions.filter((a) => !("advance" in a)).length, days = project.actions.reduce((n, a) => n + (a.advance || 0), 0) / 86400;
       const has = !!loadSaved();
-      $("out").innerHTML = `<div class="card"><dl><dt>Project</dt><dd>${esc(c.project)}</dd><dt>Token</dt><dd>${esc(c.name)} (${esc(c.symbol)})</dd><dt>First milestone</dt><dd>${esc(c.firstTitle)}</dd><dt>History</dt><dd>${steps} action${steps === 1 ? "" : "s"} over ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}</dd><dt>Opens in</dt><dd>${page === "support" ? "the supporter app" : "the creator console"}</dd></dl>
+      $("out").innerHTML = `<div class="card"><dl><dt>Project</dt><dd>${esc(c.project)}</dd><dt>Contract</dt><dd id="contract">${project.contract === "0.1.68" ? "Today's live contract (0.1.68): no payout, fixed settings" : "The next version (0.2.0)"}</dd><dt>Token</dt><dd>${esc(c.name)} (${esc(c.symbol)})</dd><dt>First milestone</dt><dd>${esc(c.firstTitle)}</dd><dt>History</dt><dd>${steps} action${steps === 1 ? "" : "s"} over ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}</dd><dt>Opens in</dt><dd>${page === "support" ? "the supporter app" : "the creator console"}</dd></dl>
         ${has ? `<p class="fine">The project you have open now moves to <strong>Projects</strong> in the sandbox tools, so you can go back to it.</p>` : ""}
         <p style="margin-top:14px"><button class="btn" id="go">Open this project</button> <a href="./">Cancel</a></p></div>`;
       $("go").onclick = () => { replaceCurrent(project); location.href = page === "support" ? "support.html" : "console.html"; };

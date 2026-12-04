@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-69",
+      "time": "2026-12-04T13:00:00Z",
+      "title": "Cycle 69: the tenth round reviewed, and the live contract's risks next",
+      "description": "The tenth round put the contract that's live today into the sandbox, so you can use it, not only read about it. This review found two places that were still written for a sandbox with one contract. A notice on five sandbox pages said the sandbox runs only the next version, which hasn't been true since the round began. A shared project's preview didn't say which contract it runs on. Both are fixed, and sharing a project on today's contract is now checked automatically from start to finish. Next round: the live contract's known risks, as stories you can play yourself. One case is a supporter who sold everything and still gets control. Another is purchases that go through while the project is paused. The third is a milestone larger than the tokens left.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I10.md"
+    },
+    {
       "guid": "flowsol-cycle-68",
       "time": "2026-12-04T12:15:00Z",
       "title": "Cycle 68: \"Why?\" and \"Say it\" for today's contract",
