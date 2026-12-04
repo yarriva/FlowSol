@@ -75,7 +75,7 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
  { const c6=await b.newContext({viewport:{width:1280,height:900}}); const w=await c6.newPage(); w.on('pageerror',x=>e.push('cmplink: '+x.message)); R.cmpLinks={};
    for (const pg of ['index.html','guide-supporters.html','guide-creators.html']) { await w.goto('http://localhost:8128/'+pg); const hs=await w.$$eval('a[href^="app/compare.html#"]',l=>l.map(x=>x.href));
      for (const h of hs) { await w.goto('about:blank'); await w.goto(h); await w.waitForSelector('.steps'); R.cmpLinks[pg+' '+h.split('#')[1]]=await w.textContent('#out h2'); } }
-   const want={money:/money go/,silent:/goes silent/,wallet:/second wallet/,released:/released money/}; const CL=Object.entries(R.cmpLinks); R.cmpLinkFail = CL.length!==8 || CL.some(([k,v])=>!want[k.split(' ')[1]]?.test(v)); await c6.close(); }
+   const want={money:/money go/,silent:/goes silent/,wallet:/second wallet/,released:/released money/,puppetbuys:/second wallet buys/}; const CL=Object.entries(R.cmpLinks); R.cmpLinkFail = CL.length!==9 || CL.some(([k,v])=>!want[k.split(' ')[1]]?.test(v)); await c6.close(); }
  // I9-1: the creator's promise for supporters, and a deliberate handover in the console
  { const c7=await b.newContext({viewport:{width:390,height:844}}); const w=await c7.newPage(); w.on('pageerror',x=>e.push('i91: '+x.message)); w.on('dialog',d=>d.accept()); const H={};
    await w.goto('http://localhost:8128/app/play.html'); await w.click('[data-id="healthy"]'); await w.waitForURL(/console|support/,{timeout:60000}); await w.waitForSelector('.playbar');
@@ -133,7 +133,10 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
  { const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i133: '+x.message));
    await w.goto('http://localhost:8128/app/compare.html#staleowner'); await w.waitForFunction(()=>/What this shows/.test(document.getElementById('out').textContent),null,{timeout:60000});
    const t=(await w.textContent('#out')).replace(/\s+/g,' '); R.i133={title:/F25: an owner who gave every token away/.test(t), end:/181 days later, Noa asks for another handover.*OwnerSam.*Sam's tokens0.*OwnerSam.*Sam's tokens0.*Same in both/.test(t)}; await c.close();
-   R.i133Fail = !R.i133.title || !R.i133.end; }
+   { const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i133b: '+x.message));
+     await w.goto('http://localhost:8128/guide-supporters.html'); await w.click('a[href="app/compare.html#puppetbuys"]'); await w.waitForFunction(()=>/What this shows/.test(document.getElementById('out')?.textContent||''),null,{timeout:60000});
+     const t=(await w.textContent('#out')).replace(/\s+/g,' '); R.i133.puppet=/F26: the creator's second wallet buys its tokens/.test(t) && /OwnerOmer.*OwnerOmer.*Same in both/.test(t) && /\+27\.2/.test(t); await c.close(); }
+   R.i133Fail = !R.i133.title || !R.i133.end || !R.i133.puppet; }
  // I12-1: "Where the tokens are" in the supporter app; every figure compared with a direct read from the contract
  { R.i121={}; for (const id of ['healthy','today','silent']) { const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i121 '+id+': '+x.message));
      await w.goto('http://localhost:8128/app/play.html'); await w.click(`[data-id="${id}"]`); await w.waitForURL(/console|support/,{timeout:60000}); await w.waitForSelector('.playbar');

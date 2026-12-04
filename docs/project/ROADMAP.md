@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 13 is active (agent plan under MANDATE §15 authority, D45).** Iterations 1–12 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 14 is active (agent plan under MANDATE §15 authority, D46).** Iterations 1–13 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 14: the safeguard, case by case, in one place
+Source: `docs/product/REVIEW_I13.md` §4, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I14-1 | One table | For supporters: every known case where control can go to someone other than the intended supporter, with today's contract, the next version and P-S1 per case, each cell backed by a run on the bytecode and a link to play or compare it | The table is generated from the tests' own runs; e2e; 390 px screenshots | not started | 0 |
+| I14-2 | Link it | From the supporter app's safeguard box, the supporter guide and the comparison page | A check per link (D37) | not started | 0 |
+| I14-3 | Whole review, iteration 14 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 13: who gets control, shown before it happens
 Source: `docs/product/REVIEW_I12.md` §3.2, §5.
@@ -10,7 +19,7 @@ Source: `docs/product/REVIEW_I12.md` §3.2, §5.
 | I13-1 | Whom a handover would pick | The supporter app names the account the contract would hand control to, found by running the handover on a copy of the sandbox; with the F25 gap when the pick isn't the largest holder in fact | e2e on the silent story and an F25 case; 390 px screenshots | done | 1 |
 | I13-2 | A story for F25 | A former owner sends every token away and two handovers later gets control back holding none. Opens in the supporter app | Replayed on the bytecode; e2e; linked where the gap is described (D37) | done (story `stale`, linked from the supporter guide) | 1 |
 | I13-3 | Material for D29 | The comparison of the next version and P-S1 adds F25 with the tests' results; no recommendation | Each statement pinned in a test | done (comparison stories `formerowner`, `staleowner`) | 1 |
-| I13-4 | Whole review, iteration 13 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I13-4 | Whole review, iteration 13 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 79, `docs/product/REVIEW_I13.md`) | 1 |
 
 ## Iteration 12: who holds the tokens
 Source: `docs/product/REVIEW_I11.md` §3.2, §5.

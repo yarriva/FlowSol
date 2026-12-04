@@ -144,6 +144,21 @@ export const STORIES = [
       { wait: 2, who: 3, say: "2 days later, Avi asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
     ],
   },
+  // I13-4 review: FINDINGS F26. A second wallet that buys, rather than receives, carries full weight in both.
+  {
+    id: "puppetbuys",
+    pair: "fix",
+    title: "F26: the creator's second wallet buys its tokens",
+    question: "Sam backs the project. Omer, a second wallet Maya controls, buys more than Sam. Maya closes the milestone and collects all the money raised, Omer's coins included. Then she goes silent, and after 180 days Sam asks for the handover.",
+    watch: [{ label: "Maya's and Omer's coins, change", pairCoins: [0, 5] }],
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins (10 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { who: 5, say: "Omer, Maya's second wallet, buys for 50 coins (about 18 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "50" },
+      { who: 0, say: "Maya marks the first milestone as done", fn: "approveFinishMilestone", args: [0] },
+      { who: 0, say: "Maya collects the money raised, 77.2 coins", fn: "withdrawReleasedFunds" },
+      { wait: 181, who: 1, say: "181 days later, Sam asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+    ],
+  },
   // I13-3: FINDINGS F25 in the D29 material. The list behind the handover skips movements by whoever runs the project.
   {
     id: "formerowner",
@@ -180,7 +195,8 @@ export const STORIES = [
 async function snapshot(s, watch = []) {
   const f = s.units.format, owner = (await s.read("owner")).toLowerCase();
   const extra = {};
-  for (const w of watch) extra[w.label] = w.read ? String(await s.read(w.read)) : w.coinsOf !== undefined ? f(await s.balanceOf(s.accounts[w.coinsOf].address)) : f(await s.read("balanceOf", [s.accounts[w.tokensOf].address]));
+  for (const w of watch) if (w.pairCoins) { const sum = async () => (await s.balanceOf(s.accounts[w.pairCoins[0]].address)) + (await s.balanceOf(s.accounts[w.pairCoins[1]].address)); s.__base ??= await sum(); const d = (await sum()) - s.__base; extra[w.label] = (d > 0n ? "+" : d < 0n ? "-" : "") + f(d < 0n ? -d : d); }
+  for (const w of watch) if (w.pairCoins) continue; else extra[w.label] = w.read ? String(await s.read(w.read)) : w.coinsOf !== undefined ? f(await s.balanceOf(s.accounts[w.coinsOf].address)) : f(await s.read("balanceOf", [s.accounts[w.tokensOf].address]));
   const ownerIdx = s.accounts.findIndex((a) => a.address.toLowerCase() === owner);
   return {
     held: f(await s.balanceOf(s.contract)),

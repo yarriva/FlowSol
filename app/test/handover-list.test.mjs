@@ -47,6 +47,7 @@ for (const version of ["v0.2.0", "v0.2-committed"]) test(`${version}: an owner w
 test("the product says what the list does (F25)", () => {
   assert.ok(read("web/app/support.html").includes("A former owner is ranked by the balance recorded before they took over, or not at all, until their tokens move again (FINDINGS F25)."));
   assert.ok(read("web/index.html").includes("The ranking follows transfers, except those made by whoever runs the project, so a former owner can be ranked by an old balance (FINDINGS F25)."));
+  assert.ok(read("web/guide-supporters.html").includes("It stops a second wallet that only receives tokens, not one that buys them: the creator gets that money back when closing the milestone (FINDINGS F26)."));
   assert.ok(read("web/guide-supporters.html").includes("so after a handover a former owner can be ranked by an old balance, even after sending every token away (FINDINGS F25). The proposed fix stops a creator from coming back this way, but not a former owner who gave their tokens away."));
 });
 

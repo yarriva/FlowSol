@@ -90,6 +90,12 @@ test("F25 (b): the creator gets back on the list with one token and wins in 0.2.
   assert.equal(a.rows[3].after.owner, "Sam"); assert.equal(b.rows[3].after.owner, "Sam");
   assert.equal(last(a).after.owner, "Maya"); assert.equal(last(b).after.owner, "Noa");
 });
+test("F26: the creator's second wallet that buys wins in both, and the creator's side ends 27.2 coins up", async () => {
+  const { a, b } = await fix("puppetbuys");
+  for (const r of [a, b]) { assert.ok(r.rows.every((x) => x.ok)); assert.equal(last(r).after.owner, "Omer"); assert.deepEqual(last(r).after.extra, { "Maya's and Omer's coins, change": "+27.2" }); }
+  const page = (await import("node:fs")).readFileSync(new URL("../../web/app/compare.html", import.meta.url), "utf8");
+  assert.ok(page.includes("so together they end 27.2 coins up, Sam's money, apart from network fees, which the sandbox doesn't charge. The proposed fix stops a second wallet that only receives tokens, not one that buys them."));
+});
 test("F25 summaries on the comparison page match the runs", async () => {
   const page = (await import("node:fs")).readFileSync(new URL("../../web/app/compare.html", import.meta.url), "utf8");
   for (const t of ["One token sent puts her on the list with her whole balance: in 0.2.0 she wins the next handover. With the proposed fix she carries no weight, because she bought none of her tokens, and control goes to Noa.",
