@@ -6,7 +6,9 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 ## Product (public)
 | Artifact | Source | Public URL |
 |---|---|---|
-| Product page (experience v2, design frozen, D21) | `web/index.html`, `content/progress.json` | `/` |
+| Product page (Dusk design, D31; experience v2 structure, D21) | `web/index.html`, `web/assets/`, `content/progress.json` | `/` |
+| Home-page simulator (simplified model, claims pinned by `app/test/sim-claims.test.mjs`) | `web/assets/sim.js` | `/#sim` |
+| Five-minute test kit (I4-1) | `web/kit.html` | `/kit.html` |
 | Experience concepts A–D (await the owner's choice, D22) | `web/concepts/` | `/concepts/` |
 | Creator, supporter and test-deployment guides | `web/guide-creators.html`, `web/guide-supporters.html`, `web/guide-deploy.html` | `/guide-*.html` |
 | Amount helper (unit conversion) | `web/tool-amounts.html` | `/tool-amounts.html` |
@@ -16,6 +18,8 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Sandbox: scenarios playground | `web/app/play.html`, `web/app/scenarios.js` | `/app/play.html` |
 | Sandbox: open a shared project link | `web/app/open.html`, `web/app/share.js` | `/app/open.html` |
 | Sandbox: engine self-check | `web/app/check.html` | `/app/check.html` |
+| Sandbox: "Say it" (plain sentence → one action, R2 prototype) | `web/app/say.html`, `web/app/say.js` | `/app/say.html` |
+| Sandbox: today vs next, same story on 0.1.68 and 0.2.0 (I5-1, I6-1) | `web/app/compare.html`, `web/app/compare.js` | `/app/compare.html` |
 | In-browser EVM engine (real bytecode, D26) | `app/src/`, built to `web/app/engine.js` | — |
 | News feed, machine-readable state | `content/news.json`, `infra/build_site.py` | `/feed.xml`, `/state.json` |
 
@@ -30,7 +34,8 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 |---|---|
 | Contract test suite (Hardhat), CI | `testing/test/`, `.github/workflows/tests.yml`, `testing/README.md` |
 | Lifecycle simulation and walkthrough generators | `testing/scripts/`, outputs `content/simulation-v0.2.json`, `content/walkthrough-v0.2.json` |
-| Engine and app tests, local browser e2e | `app/test/` |
+| Engine and app tests, browser e2e, accessibility and phone layout gates (CI job `browser`) | `app/test/` |
+| Public claims pinned to the bytecode (product page, guides, simulator, comparison) | `app/test/page-claims.test.mjs`, `guide-claims.test.mjs`, `sim-claims.test.mjs`, `compare.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews
@@ -42,6 +47,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Scenario library (use cases, failures, security, economics) | `docs/product/SCENARIOS.md` |
 | Whole-product review, iteration 1 | `docs/product/WHOLE_REVIEW.md` |
 | Iteration 2 accessibility and claims audit | `docs/product/AUDIT_I2.md` |
+| Whole reviews, iterations 2–7 | `docs/product/REVIEW_I2.md` … `REVIEW_I7.md` |
 | Original accessibility research | `docs/product/A11Y_RESEARCH.md` |
 
 ## Original material (preserved, not modified)

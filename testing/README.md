@@ -14,4 +14,4 @@ npm test
 - `sources/helpers/`: test-only helper contracts.
 - `fixtures/`: the live runtime bytecode captured by the lab (see `fixtures/README.md`).
 - Future template versions get their own source folder and test file. The deployed version is never edited (D14).
-- CI: `.github/workflows/tests.yml` runs the suite on pushes that touch `testing/` or `contracts/`.
+- CI: `.github/workflows/tests.yml` runs this suite, the sandbox tests in `app/test/` (including the checks that pin public claims to the bytecode) and the browser checks, on pushes that touch `testing/`, `app/`, `contracts/`, `templates/` or `site/`.

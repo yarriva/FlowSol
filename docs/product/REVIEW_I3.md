@@ -1,6 +1,6 @@
 # Whole review, iteration 3 (I3-5)
 
-Cycle 48, 2026-12-03. Iteration 3 ("from usable to comfortable", cycles 43–47, D32) aimed at one outcome: **a first-time visitor on a phone gets through a whole lifecycle without help.** This review checks that outcome, MANDATE §1, §15 and §16, the agent's own errors, and plans iteration 4. Proposals are not owner decisions.
+Cycle 48, 2026-12-03. Iteration 3 ("from usable to comfortable", cycles 43–47, D37) aimed at one outcome: **a first-time visitor on a phone gets through a whole lifecycle without help.** This review checks that outcome, MANDATE §1, §15 and §16, the agent's own errors, and plans iteration 4. Proposals are not owner decisions.
 
 ## 1. Method (run this cycle)
 - `app/test/walkthrough.cjs` at 390×844 and 1280×900 (creator path and supporter path) and `app/test/measure.cjs`.
@@ -33,7 +33,7 @@ Cycle 48, 2026-12-03. Iteration 3 ("from usable to comfortable", cycles 43–47,
 | 43 | A Python edit silently failed (quoting), so a text change didn't happen | Reading the e2e output |
 | 48 | Overstated "being fixed" claims (above) | Claims re-read |
 
-**Pattern:** since D32 and the CI gate, errors are caught by machines more often than by chance. The remaining kind is visual: an unstyled control or a crowded phone screen passes every automated check. Screenshots of new UI at 390 px are now part of building it, not only of reviewing it.
+**Pattern:** since D37 and the CI gate, errors are caught by machines more often than by chance. The remaining kind is visual: an unstyled control or a crowded phone screen passes every automated check. Screenshots of new UI at 390 px are now part of building it, not only of reviewing it.
 
 ## 5. Open gaps and decisions
 | # | Gap | Decision |

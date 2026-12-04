@@ -1,6 +1,19 @@
 # Roadmap
 
-> **Iteration 7 is active (agent plan under MANDATE §15 authority, D36).** Iterations 1–6 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 8 is active (agent plan under MANDATE §15 authority, D40).** Iterations 1–7 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 8: material for the open owner decisions, on the real code
+Source: `docs/product/REVIEW_I7.md`.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I8-1 | The proposed fix, side by side | P-S1 (`v0.2-committed`) in the sandbox engine; the two capture stories on 0.2.0 and P-S1 | Node tests on both bytecodes; e2e | not started | 0 |
+| I8-2 | The released-money question | Show T1 on the real code as a question for the owner | Node test; no recommendation | not started | 0 |
+| I8-3 | Whole review, iteration 8 | Review against MANDATE §1, §15, §16; an ARTIFACTS completeness check | Gaps accepted or assigned; test | not started | 0 |
+
+---
+
+> Iteration 7 (complete, cycles 58–60).
 
 ## Iteration 7: every statement about the contracts is checked against the code
 Source: `docs/product/REVIEW_I6.md`.
@@ -9,7 +22,7 @@ Source: `docs/product/REVIEW_I6.md`.
 |---|---|---|---|---|---|
 | I7-1 | Supporter and creator guides | Classify every statement about contract behavior and check each on its bytecode | A failing test on disagreement or on an unclassified changed statement | **done** (cycle 58, `app/test/guide-claims.test.mjs`: 14 statements, none wrong) | 1 |
 | I7-2 | Deploy guide and remaining pages | The same for the deploy guide, the amounts tool, the kit and sandbox help texts | As I7-1 | **done** (cycle 59: deploy guide, amount tool, a console help text; one imprecise statement corrected) | 1 |
-| I7-3 | Whole review, iteration 7 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I7-3 | Whole review, iteration 7 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 60, `docs/product/REVIEW_I7.md`) | 1 |
 
 ---
 
@@ -34,7 +47,7 @@ Goal: people see for themselves what the live contract does differently from the
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I5-1 | Same story, two contracts | Play the same actions on the live 0.1.68 bytecode and the next version, step by step, differences in plain words | Node tests against both bytecodes; e2e; axe gate | **done** (cycle 52, `/app/compare.html`, `app/test/compare.test.mjs`) | 1 |
-| I5-2 | Link it | Link the comparison from the places that describe today's limits | Each link checked (D32) | **done** (cycle 53: 5 links, each opened by e2e) | 1 |
+| I5-2 | Link it | Link the comparison from the places that describe today's limits | Each link checked (D37) | **done** (cycle 53: 5 links, each opened by e2e) | 1 |
 | I5-3 | Whole review, iteration 5 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 54, `docs/product/REVIEW_I5.md`) | 1 |
 
 ---

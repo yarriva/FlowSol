@@ -1,6 +1,6 @@
 # Flow.Sol
 
-Milestone-based project funding on an ERC-20 contract: supporters buy tokens per milestone, and a safeguard hands control to the largest holder if the creator goes silent. The project is in development in the YARRIVA lab. The deployed contract (0.1.68) is unchanged. Newer template versions run only in a sandbox and on local networks.
+Milestone-based project funding on an ERC-20 contract: supporters buy tokens per milestone. In the next template version, the money for a milestone is released to the creator when it closes, and supporters can hand control to the largest holder if the creator goes silent for 180 days. The deployed 0.1.68 can do neither: its money stays locked, and its safeguard can't be triggered by supporters. The project is in development in the YARRIVA lab. The deployed contract (0.1.68) is unchanged. Newer template versions run only in a sandbox and on local networks.
 
 - **Try it:** https://yarriva.github.io/FlowSol/ (product page) · https://yarriva.github.io/FlowSol/app/ (sandbox, nothing real is spent)
 - **Follow it:** https://yarriva.github.io/FlowSol/feed.xml (RSS) · https://yarriva.github.io/FlowSol/state.json (machine-readable state)

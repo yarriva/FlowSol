@@ -1,6 +1,6 @@
 # Whole review, iteration 5 (I5-3)
 
-Cycle 54, 2026-12-03. Iteration 5 ("today and tomorrow, side by side, on the real code", cycles 52–53, D34) set out to let people see what the contract live on Polygon does differently from the next version. Proposals are not owner decisions.
+Cycle 54, 2026-12-03. Iteration 5 ("today and tomorrow, side by side, on the real code", cycles 52–53, D39) set out to let people see what the contract live on Polygon does differently from the next version. Proposals are not owner decisions.
 
 ## 1. Stage results
 | Stage | Result | Evidence |

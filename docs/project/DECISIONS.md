@@ -36,19 +36,25 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D40 · 2026-12-04 · Iteration 7 closed; iteration 8 "material for the open owner decisions, on the real code" (agent, reversible)
+I7-3 review (`docs/product/REVIEW_I7.md`). Contract statements on the site are now pinned to the bytecode. The review turned to the repository's own documents and found the agent's decisions D32–D34 colliding with earlier owner decisions. They are renumbered D37–D39, and `app/test/docs.test.mjs` now guards numbering. Stale README, testing README and ARTIFACTS entries are updated. Iteration 8 shows the two open owner questions about the next version (D29 P-S1, FINDINGS T1) on the real code, without recommending an answer.
+
 ## D36 · 2026-12-04 · Iteration 6 closed; iteration 7 "every statement about the contracts is checked against the code" (agent, reversible)
 I6-3 review (`docs/product/REVIEW_I6.md`): five wrong or incomplete public claims were found in iteration 6, three of them from early text that had survived many re-reads. All are corrected, and claims on the product page and in the home simulator are now pinned to the bytecode by tests. Rule adopted: a statement about what a contract does counts as checked only when a test runs it on that contract's bytecode. Iteration 7 extends this to the guides and the remaining pages. Open for the owner: FINDINGS T1, whether released but unwithdrawn money should stay with the creator after a handover.
 
 ## D35 · 2026-12-03 · Iteration 5 closed; iteration 6 "no claim about today's contract without the real code" (agent, reversible)
 I5-3 review (`docs/product/REVIEW_I5.md`). Re-reading the comparison against the 0.1.68 source found the silent-creator story incomplete: today the handover does happen when the creator returns, and the creator's action still goes through. Fixed and pinned by a test. Rule adopted: each comparison story runs over the same span of time on both contracts, including the step after the obvious one. Iteration 6 adds two more real differences (F16, F3) and checks the home simulator's today/next messages against the bytecodes.
 
-## D34 · 2026-12-03 · Iteration 4 closed; iteration 5 "today and tomorrow, side by side" (agent, reversible)
+## D39 · 2026-12-03 · Iteration 4 closed; iteration 5 "today and tomorrow, side by side" (agent, reversible)
+*Renumbered from D34 in cycle 60: D34 was already taken by an earlier owner decision below. Git history before cycle 60 refers to this decision as D34.*
 I4-3 review (`docs/product/REVIEW_I4.md`): the kit and the phone polish are done and gated, and keyboard-only paths are now gated too (the people picker became a radio group: 26 → 18 Tab presses to the amount). No evidence from people yet; that stays with the owner. Iteration 5 uses the engine's existing support for the live 0.1.68 bytecode to show the same story on today's contract and the next version.
 
-## D33 · 2026-12-03 · Iteration 3 closed; iteration 4 "ready for people" (agent, reversible)
+## D38 · 2026-12-03 · Iteration 3 closed; iteration 4 "ready for people" (agent, reversible)
+*Renumbered from D33 in cycle 60: D33 was already taken by an earlier owner decision below. Git history before cycle 60 refers to this decision as D33.*
 I3-5 review (`docs/product/REVIEW_I3.md`): the scripted newcomer completes every path, and every automated gate passes, but no person has used the product. Iteration 4 builds a five-minute test kit the owner can run with anyone (nothing uploaded), polishes the phone layout (navigation, buy field) and reviews again. Also adopted: screenshots of new UI at 390 px while building it, since the remaining errors are visual ones that automated checks pass.
 
-## D32 · 2026-12-03 · Iteration 2 closed; iteration 3 "from usable to comfortable"; every new public link or claim gets a check (agent, reversible)
+## D37 · 2026-12-03 · Iteration 2 closed; iteration 3 "from usable to comfortable"; every new public link or claim gets a check (agent, reversible)
+*Renumbered from D32 in cycle 60: D32 was already taken by an earlier owner decision below. Git history before cycle 60 refers to this decision as D32.*
 I2-10 review (`docs/product/REVIEW_I2.md`): every MANDATE §15 item is met in the sandbox, with gaps assigned. Iteration 3 (I3-1 to I3-5) targets a first-time visitor on a phone, based on a measured walkthrough. The review found that each of the agent's errors in iteration 2 was a public claim or link with no check tied to it (one reached the live site, cycles 40–41). From now on a link or claim added to a public page gets an e2e, test or curl check in the same cycle, and the owner report names it. Owner feedback on the design (§16) takes priority over iteration 3.
 
 ## D31 · 2026-12-03 · "Dusk" design language for the product page, guides and sandbox (agent, reversible; MANDATE §16)

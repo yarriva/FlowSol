@@ -1,6 +1,6 @@
 # Whole review, iteration 4 (I4-3)
 
-Cycle 51, 2026-12-03. Iteration 4 ("ready for people", cycles 49–50, D33) set out to get evidence from people and to make the phone experience uncrowded. Proposals are not owner decisions.
+Cycle 51, 2026-12-03. Iteration 4 ("ready for people", cycles 49–50, D38) set out to get evidence from people and to make the phone experience uncrowded. Proposals are not owner decisions.
 
 ## 1. Stage results
 | Stage | Result | Evidence |
@@ -17,7 +17,7 @@ No gate covered keyboard use. A keyboard-only run at 390×844 this cycle:
 
 ## 3. The agent's own errors in iteration 4
 - Cycle 49: an e2e expectation didn't match the kit's own wording ("not marked" vs "(not marked)"). Caught by the failing run. The product was right.
-- No public claim needed correcting. The new claims (the kit, the phone layout) are each backed by a check in the same cycle (D32).
+- No public claim needed correcting. The new claims (the kit, the phone layout) are each backed by a check in the same cycle (D37).
 
 ## 4. Open gaps and decisions
 | # | Gap | Decision |
@@ -30,5 +30,5 @@ No gate covered keyboard use. A keyboard-only run at 390×844 this cycle:
 ## 5. Iteration 5 plan (agent proposal, within MANDATE §15 authority)
 Goal: **today and tomorrow, side by side, on the real code.** People should be able to see for themselves what the contract live on Polygon does differently from the next version, not only read it.
 1. **I5-1 Same story, two contracts:** a sandbox page that plays the same actions on the live 0.1.68 bytecode and on the next version, step by step, with the differences highlighted in plain words (for example: the money stays locked forever in 0.1.68; a supporter can't trigger the safeguard). Tested in Node against both bytecodes and in e2e.
-2. **I5-2 Link it** from the places that describe today's limits (the home page's "today vs next" content and the supporter guide), with checks for each link (D32).
+2. **I5-2 Link it** from the places that describe today's limits (the home page's "today vs next" content and the supporter guide), with checks for each link (D37).
 3. **I5-3 Whole review, iteration 5.**

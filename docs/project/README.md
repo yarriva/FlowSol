@@ -23,7 +23,8 @@ The repository is the source of truth. Start at `/AGENTS.md`.
 ## Product and site
 | Path | Content |
 |---|---|
-| `web/` | Hand-written product page source (`index.html`, `assets/`) |
+| `web/` | Hand-written site source: product page, guides, tool, kit (`*.html`, `assets/`) and the sandbox (`app/`) |
+| `app/` | Sandbox engine source (`src/`, built to `web/app/engine.js`) and every sandbox, claims and browser test (`test/`) |
 | `content/progress.json` | Stage progress shown on the page (mirror of ROADMAP) |
 | `content/news.json` | RSS items, newest first. Never delete or renumber items (GUIDs are permanent) |
 | `infra/build_site.py` | Builds `site/` from `web/` and `content/`: `index.html`, `feed.xml`, `state.json`. Run `python3 infra/build_site.py` |

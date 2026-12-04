@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 02:35:35 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 03:34:52 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 60: the seventh round reviewed, and the project's own records put in order</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I7.md</link>
+      <guid isPermaLink="false">flowsol-cycle-60</guid>
+      <pubDate>Fri, 04 Dec 2026 03:34:52 +0000</pubDate>
+      <description>Every statement about the contracts on the site, in the guides and in the simulators is now run on the real code it describes. This cycle's review looked at the project's own records instead. The decision log had three numbers used twice: the agent had numbered its own planning decisions with numbers the owner's decisions already held. The agent's three are renumbered, and an automatic check now prevents a repeat. The project's front page on GitHub described the creator-silence safeguard without saying it works only in the next version. It now says what each version can and can't do. The index of project outputs, missing five rounds of work, is up to date. Next: showing the two open questions about the next version on the real code. One is whether to adopt the tested fix to the safeguard. The other is who should get money that was released but not yet collected when control changes hands.</description>
+    </item>
     <item>
       <title>Cycle 59: the practice-run guide, run for real</title>
       <link>https://yarriva.github.io/FlowSol/guide-deploy.html</link>
