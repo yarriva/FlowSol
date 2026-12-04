@@ -131,3 +131,21 @@ test("story F19: a 300,000-token milestone is accepted while the contract holds 
   assert.ok((await s.call("setMilestoneStatus", [1, 1])).ok, "pausing it works");
   assert.ok((await s.call("addMilestone", [p("1000"), p("1"), "N", "d"])).ok && (await s.call("setMilestoneStatus", [2, 0])).ok, "another milestone can be opened");
 });
+
+// I11-3: once closings have moved the tokens to the creator, a purchase beyond what the contract holds is refused,
+// and the buyer keeps the coins. The supporter app says so before the purchase.
+test("a purchase beyond the tokens the contract holds is refused, and the buyer keeps the coins (F19)", async () => {
+  has(SUPPORT, "Today's contract didn't check this when the milestone was added, and refuses any purchase of more than it holds (FINDINGS F19).");
+  has(SUPPORT, "so it would refuse this purchase. Put in at most");
+  has(SUPPORT, "is open, but the contract holds no tokens, so no purchase can go through (FINDINGS F19).");
+  has(SUPPORT, "The coins stay in the contract: today's contract never pays them out.");
+  const { s, maya, sam, p, buy } = await setup();
+  for (const [fn, a] of [["approveFinishMilestone", [0]], ["addMilestone", [p("269990"), p("1"), "a", "d"]], ["setMilestoneStatus", [1, 0]], ["approveFinishMilestone", [1]], ["addMilestone", [p("1000"), p("1"), "b", "d"]], ["setMilestoneStatus", [2, 0]]])
+    assert.ok((await s.call(fn, a)).ok, fn);
+  assert.equal(await s.read("balanceOf", [s.contract]), p("10")); assert.equal(await s.read("balanceOf", [maya.address]), p("359990"));
+  const coins = await s.balanceOf(sam.address), r = await buy(sam, "20");
+  assert.match(r.error, /^ERC20InsufficientBalance/); assert.ok(r.error.toLowerCase().includes(s.contract.toLowerCase()));
+  assert.equal(await s.balanceOf(sam.address), coins, "the refused purchase cost nothing");
+  assert.ok((await buy(sam, "10")).ok); assert.equal(await s.read("balanceOf", [s.contract]), 0n);
+  assert.match((await buy(sam, "1")).error, /^ERC20InsufficientBalance/);
+});

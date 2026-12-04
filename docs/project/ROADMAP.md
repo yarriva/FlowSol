@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 11 is active (agent plan under MANDATE §15 authority, D43).** Iterations 1–10 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 12 is active (agent plan under MANDATE §15 authority, D44).** Iterations 1–11 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 12: who holds the tokens
+Source: `docs/product/REVIEW_I11.md` §3.2, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I12-1 | Show the holdings | The supporter app shows, for both contracts, how many of all tokens the owner holds, how many sit in the contract, and how many supporters hold | Each figure read from the contract and pinned in a test; e2e; 390 px screenshots | not started | 0 |
+| I12-2 | A story | The creator takes the whole supply without a sale on the next version; what it does and doesn't change for supporters (control: no, by itself; the share of tokens: yes). Opens in the supporter app | Replayed on the bytecode; e2e; linked where the risks are listed (D37) | not started | 0 |
+| I12-3 | Whole review, iteration 12 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 11: the live contract's risks, tried by hand
 Source: `docs/product/REVIEW_I10.md` §3.3, §5.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I10.md` §3.3, §5.
 |---|---|---|---|---|---|
 | I11-1 | Three stories on 0.1.68 | F3 (a supporter who sold everything receives control), F16 (purchases while paused), F19 (an oversized milestone that can never close; changed from "runs out of tokens" in cycle 70, which takes thousands of capped purchases to reach) | Each statement pinned on the 0.1.68 bytecode; e2e; 390 px screenshots | done | 1 |
 | I11-2 | Link them | From the home page's and the supporter guide's sections on today's limits; `play.html#<story>` marks the story and focuses its button, without playing it | A check per link (D37) | done | 1 |
-| I11-3 | Whole review, iteration 11 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I11-3 | Whole review, iteration 11 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 72, `docs/product/REVIEW_I11.md`) | 1 |
 
 ## Iteration 10: today's contract, hands-on
 Source: `docs/product/REVIEW_I9.md` §3.4, §5.

@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 15:10:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 16:05:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 72: when the live contract runs out of tokens, and who can hold them all</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-72</guid>
+      <pubDate>Fri, 04 Dec 2026 16:05:00 +0000</pubDate>
+      <description>A review of the last two cycles tested what happens when the contract live today runs out of tokens. Buying alone would take about 4,600 purchases, but the creator can get there in a few steps by closing milestones that sold nothing, because closing hands the unsold tokens to the creator. After that, a purchase larger than what's left is refused and the buyer keeps the coins. The supporter app used to show such a milestone as fully available and explain the refusal only after you pressed Buy; it now warns first. The review also fixed a purchase message that described the next version's payout on today's contract, and a story that left the next story opening as the wrong supporter. It found that on both contracts the creator can collect the entire supply without a single sale. On the next version that alone doesn't keep them in control, but supporters can't see it today. The next iteration shows who holds the tokens.</description>
+    </item>
     <item>
       <title>Cycle 71: the live contract's limits now link to stories you can play</title>
       <link>https://yarriva.github.io/FlowSol/#risks</link>

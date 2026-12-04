@@ -80,6 +80,8 @@
       const last = Number(await sb.read("getLastOwnerActivityTimestamp")), idleDays = Math.floor((Number(sb.time()) - last) / 86400);
       const released = today ? 0n : await sb.read("getReleasedFunds"), held = await sb.balanceOf(sb.contract);
       const cap = BigInt(cfg.maxCoinsPerPurchase);
+      /* I11-3: today's contract can open a milestone larger than the tokens it holds (F19); a purchase beyond them is refused */
+      const stock = today && open ? await sb.read("balanceOf", [sb.contract]) : null, short = stock !== null && stock < open.tokensAllocated - open.tokensPurchased;
       const mine = S.timeline.filter((e) => e.who === acc.name);
       /* P-S3: tokens of the open milestone bought by whoever owned the project at the time (from recorded events) */
       let ownerBought = 0n;
@@ -96,6 +98,7 @@
       let next; /* I3-1: one plain next step */
       if (/^(Completed|Archived)/.test(status)) next = { t: `The project is ${status.toLowerCase()}. Nothing is for sale any more; your tokens stay yours.`, href: ["play.html", "Watch another story"] };
       else if (today && ownerIsCreator && idleDays >= 180) next = { t: `The creator has been silent for ${idleDays} days. In today's contract supporters can't do anything about it: the handover happens only if the creator comes back and uses the contract.`, href: ["#takeover", "Read how it works"] };
+      else if (stock === 0n) next = { t: `“${open.title}” is open, but the contract holds no tokens, so no purchase can go through (FINDINGS F19).`, href: ["#short", "Read why"] };
       else if (today && paused && open) next = { t: `The project is paused, yet today's contract still accepts purchases into “${open.title}”. ${ownerName} runs the project now.`, href: ["#amt", "Choose an amount"] };
       else if (ownerIsCreator && idleDays >= 180) next = { t: `The creator has been silent for ${idleDays} days. Any supporter can now hand control to the largest holder.`, href: ["#takeover", "Go to the safeguard"] };
       else if (paused) next = ownerIsCreator ? { t: "Buying is paused by the creator. They decide when to open it again.", href: ["console.html", "Switch to the creator"] } : { t: `Buying is paused. ${ownerName} runs the project now and decides when to restart it. You can play ${ownerName} in the owner console.`, href: ["console.html", `Continue as ${ownerName}`] };
@@ -115,9 +118,10 @@
           <div class="box"><h2>Back the open milestone</h2>${open ? `
             <div class="open-ms"><strong>${open.i + 1}. ${esc(open.title)}</strong><p style="margin:.3em 0">${esc(open.description)}</p>
             <div class="bar"><i style="width:${open.tokensAllocated > 0n ? Number((open.tokensPurchased * 1000n) / open.tokensAllocated) / 10 : 0}%"></i></div>
-            <small>${f(open.tokensPurchased)} of ${f(open.tokensAllocated)} tokens sold · ${f(open.price)} coins each${today ? "" : ` · ${f(open.funds)} coins locked for this milestone`}</small></div>
+            <small>${f(open.tokensPurchased)} of ${f(open.tokensAllocated)} tokens sold · ${f(open.price)} coin${open.price === 10n ** 18n ? "" : "s"} each${today ? "" : ` · ${f(open.funds)} coins locked for this milestone`}</small></div>
             <div class="f"><label for="amt">How many coins do you want to put in?</label><input id="amt" inputmode="decimal" value="${esc(sb.units.format(cap < 10n ** 19n ? cap : 10n ** 19n))}"></div>
             <div class="quote" id="quote" aria-live="polite"></div>
+            ${short ? `<p class="fine" id="short">⚠️ ${stock === 0n ? "The contract holds no tokens, so no purchase into this milestone can go through, although" : `The contract holds only ${f(stock)} tokens, fewer than`} the ${f(open.tokensAllocated - open.tokensPurchased)} ${stock === 0n ? "tokens it lists as left" : "left in this milestone"}. Today's contract didn't check this when the milestone was added, and refuses any purchase of more than it holds (FINDINGS F19).</p>` : ""}
             <p class="fine">${ownerBought > 0n ? `⚠️ ${f(ownerBought)} of the ${f(open.tokensPurchased)} sold tokens (${Number((ownerBought * 1000n) / (open.tokensPurchased || 1n)) / 10}%) were bought by the project owner's own wallet. The owner gets that money back when closing the milestone, so it isn't outside demand.` : `None of the sold tokens were bought by the project owner's own wallet.`} A second wallet the owner controls can't be detected.</p>
             ${floor < open.price ? `<p class="fine">Later milestones may be priced as low as ${f(floor)} coin${floor === 10n ** 18n ? "" : "s"} per token, so a later supporter could get more tokens for the same coins.</p>` : ""}
             <div class="tools" style="margin-top:10px"><button class="primary" id="buy">Buy tokens</button></div>`
@@ -168,7 +172,7 @@
       document.querySelector(".who").onkeydown = (ev) => { const n = sb.accounts.length - 1, step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
         const k = step ? ((me - 1 + step + n) % n) + 1 : ev.key === "Home" ? 1 : ev.key === "End" ? n : 0; if (!k) return; ev.preventDefault(); pick(k, true); };
       if (open) {
-        const quote = () => { try { const v = BigInt(A.toUnits($("amt").value)); if (v === 0n) throw new Error("Enter an amount above zero."); if (v > cap) { $("quote").textContent = `That's more than one purchase may send (${f(cap)} coins). Split it into several purchases.`; return null; } const t = (v * 10n ** 18n) / open.price; const left = open.tokensAllocated - open.tokensPurchased; if (t < 10n ** 17n) { $("quote").textContent = "That's too little: the minimum is 0.1 tokens."; return null; } if (t > left) { $("quote").textContent = `Only ${f(left)} tokens are left in this milestone.`; return null; } $("quote").textContent = `You'd get about ${f(t)} tokens. The whole amount buys tokens, and only rounding dust comes back. The money stays locked for this milestone until the creator closes it.`; return v; } catch (e) { $("quote").textContent = e.message; return null; } };
+        const quote = () => { try { const v = BigInt(A.toUnits($("amt").value)); if (v === 0n) throw new Error("Enter an amount above zero."); if (v > cap) { $("quote").textContent = `That's more than one purchase may send (${f(cap)} coins). Split it into several purchases.`; return null; } const t = (v * 10n ** 18n) / open.price; const left = open.tokensAllocated - open.tokensPurchased; if (t < 10n ** 17n) { $("quote").textContent = "That's too little: the minimum is 0.1 tokens."; return null; } if (t > left) { $("quote").textContent = `Only ${f(left)} tokens are left in this milestone.`; return null; } if (short && t > stock) { $("quote").textContent = stock === 0n ? "The contract holds no tokens, so it would refuse any purchase." : `The contract holds only ${f(stock)} tokens, so it would refuse this purchase. Put in at most ${f((stock * open.price) / 10n ** 18n)} coins.`; return null; } $("quote").textContent = `You'd get about ${f(t)} tokens. The whole amount buys tokens, and only rounding dust comes back. ${today ? "The coins stay in the contract: today's contract never pays them out." : "The money stays locked for this milestone until the creator closes it."}`; return v; } catch (e) { $("quote").textContent = e.message; return null; } };
         $("amt").oninput = quote; quote();
         $("buy").onclick = () => { const v = quote(); if (v === null) return; act({ fn: "buyCurrentOpenMilestoneTokens", value: String(v), label: `${sb.accounts[me].name} bought for ${f(v)} coins` }); };
       }

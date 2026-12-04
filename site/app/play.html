@@ -54,7 +54,7 @@
         const S = await openSession();
         const refusals = [];
         for (const a of sc.actions) { const r = a.advance ? await S.advance(a.advance, a.label) : await S.act(a); if (!r.ok) refusals.push(`${a.label}: refused. ${explain(r.error)}`); }
-        try { if (sc.as) sessionStorage.setItem("flowsol.me", String(sc.as)); } catch {} /* who the supporter app opens as */
+        try { sessionStorage.setItem("flowsol.me", String(sc.as || 1)); } catch {} /* who the supporter app opens as; Sam unless the story says otherwise, so one story's choice doesn't carry into the next */
         try { sessionStorage.setItem("flowsol.scenarioNote", (`Scenario “${sc.title}” played. ` + refusals.join(" ")).trim()); } catch {}
         location.href = sc.open;
       } catch (e) { $("st").textContent = "Couldn't play the scenario: " + e.message; document.querySelectorAll("[data-id]").forEach((x) => (x.disabled = false)); }
