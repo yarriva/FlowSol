@@ -69,3 +69,14 @@ test("paused project: nobody can buy and no milestone can be closed, but milesto
   assert.ok((await s.call("updateMilestoneStatus", [1, 0], { from: sam.address })).ok);
   assert.equal(Number((await s.read("getMilestone", [1]))[5]), 0);
 });
+
+test("allowance: a new amount doesn't count what was already used, so a change can be overtaken", async () => {
+  assert.ok(SUPPORT.includes("the account may use the old allowance just before the new amount takes effect, and then use the new one too."));
+  const s = await createSandbox(); const [, sam, noa, avi] = s.accounts, p = s.units.parse;
+  await s.call("buyCurrentOpenMilestoneTokens", [], { from: sam.address, value: p("27.2") });
+  await s.call("approve", [noa.address, p("3")], { from: sam.address });
+  assert.ok((await s.call("transferFrom", [sam.address, avi.address, p("3")], { from: noa.address })).ok); // the old amount, used first
+  await s.call("approve", [noa.address, p("5")], { from: sam.address }); // Sam meant "5 instead of 3"
+  assert.ok((await s.call("transferFrom", [sam.address, avi.address, p("5")], { from: noa.address })).ok);
+  assert.equal(await s.read("balanceOf", [avi.address]), p("8")); // 8 moved in total
+});

@@ -19,3 +19,9 @@ test("every page in the browser gates is listed in ARTIFACTS.md (G-INDEX)", () =
   const missing = pages.filter((p) => !idx.includes("web/" + p) && !(p === "index.html" && idx.includes("`web/index.html`")));
   assert.deepEqual(missing, [], "pages missing from ARTIFACTS.md");
 });
+
+test("the newest whole review is listed in ARTIFACTS.md (found stale in cycle 66)", () => {
+  const n = Math.max(...fs.readdirSync(new URL("../../docs/product/", import.meta.url)).map((f) => (f.match(/^REVIEW_I(\d+)\.md$/) || [])[1]).filter(Boolean).map(Number));
+  const a = fs.readFileSync(new URL("../../docs/project/ARTIFACTS.md", import.meta.url), "utf8");
+  assert.ok(a.includes(`REVIEW_I${n}.md`), `REVIEW_I${n}.md is not in ARTIFACTS.md`);
+});

@@ -123,6 +123,7 @@
             <p class="fine">In this sandbox (the next version) the holder list behind the safeguard follows transfers. In the contract live today it doesn't.</p></div>
           <div class="box" id="allow"><h2>Let someone move your tokens</h2>
             <p class="fine">An allowance lets another account send up to a set number of your tokens for you, for example an app that acts on your behalf. It doesn't move anything by itself. Setting it again replaces the old amount, and 0 cancels it.</p>
+            <p class="fine">On a real network a change can be overtaken: the account may use the old allowance just before the new amount takes effect, and then use the new one too. To change one safely, set it to 0 first, check nothing was moved, then set the new amount.</p>
             <div class="row2"><div class="f"><label for="spender">Who</label><select id="spender" class="pickone">${opt(others)}</select></div><div class="f"><label for="aamt">Up to (tokens)</label><input id="aamt" inputmode="decimal" value="1"></div></div>
             <div class="tools"><button id="setallow">Set allowance</button></div>
             <p class="fine" id="gave">${gave.length ? "You allow: " + gave.map(([k, g]) => `${esc(sb.accounts[k].name)} up to ${f(g)} tokens`).join(", ") + "." : "You haven't allowed anyone."}</p>

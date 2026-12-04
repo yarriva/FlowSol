@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-66",
+      "time": "2026-12-04T10:05:00Z",
+      "title": "Cycle 66: the ninth round reviewed, and today's contract next",
+      "description": "The ninth round made every action of the next contract version usable in the sandbox without code, and an automatic check now keeps it that way. This review found one incomplete explanation. The sandbox said that setting a new allowance replaces the old one. That's true, but on a real network the allowed account can use the old amount just before the change lands, and then the new one as well. The supporter app now says so, and explains the safe way to change an allowance. The review also noted a larger gap. The contract live on Polygon today can only be watched in the sandbox's fixed side-by-side stories, not used. The next round puts a project on today's contract into the same creator console and supporter app.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I9.md"
+    },
+    {
       "guid": "flowsol-cycle-65",
       "time": "2026-12-04T08:55:00Z",
       "title": "Cycle 65: every action in the contract, without code",

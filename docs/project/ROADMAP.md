@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 9 is active (agent plan under MANDATE §15 authority, D41).** Iterations 1–8 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 10 is active (agent plan under MANDATE §15 authority, D42).** Iterations 1–9 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 10: today's contract, hands-on
+Source: `docs/product/REVIEW_I9.md` §3.4, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I10-1 | A project on today's contract | A prepared project on the 0.1.68 bytecode in the console and supporter app; missing actions shown with the reason; `renounceOwnership` behind a warning; saved projects record their contract | e2e; axe; 390 px screenshots | not started | 0 |
+| I10-2 | Checks | ABI coverage for 0.1.68; claims pinned on its bytecode; `STATE.md` header test | Tests fail on an uncovered function or a stale header | not started | 0 |
+| I10-3 | Whole review, iteration 10 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 9: every contract function reachable without code, or a stated reason why not
 Source: `docs/product/REVIEW_I8.md` §3.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I8.md` §3.
 |---|---|---|---|---|---|
 | I9-1 | What supporters should see; a deliberate handover | Commitment and owner-status text in the supporter app; `transferOwnership` in the console | e2e; axe; 390 px screenshots | done | 1 |
 | I9-2 | The rest | Allowances as a plain tool; `updateMilestoneStatus` where it differs; ABI coverage test | Test fails on an uncovered function | done | 1 |
-| I9-3 | Whole review, iteration 9 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I9-3 | Whole review, iteration 9 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 66, `docs/product/REVIEW_I9.md`) | 1 |
 
 ---
 
