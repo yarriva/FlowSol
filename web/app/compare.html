@@ -19,7 +19,7 @@
     .side { border-radius: 12px; padding: 10px 12px; background: var(--band); }
     .side h4 { font: 600 .76rem var(--font); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
     .side .what { font-weight: 650; margin: 0 0 6px; }
-    .side.ok .what { color: var(--ok); } .side.bad .what, .side.none .what { color: var(--bad); }
+    .side.ok .what { color: var(--ok); } .side.not-taken .what { color: var(--muted); } .side.bad .what, .side.none .what { color: var(--bad); }
     .side dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .9rem; }
     .side dt { color: var(--muted); } .side dd { margin: 0; }
     .side dd.diff, .side dt.diff { color: var(--gold); font-weight: 650; }
@@ -37,7 +37,7 @@
     <section class="hero guide-hero"><div class="wrap">
       <p class="kicker">Sandbox · today vs next</p>
       <h1>Same story, <span class="accent">two contracts.</span></h1>
-      <p class="lead">Pick a story. Your browser runs the same actions on the real code of the contract live on Polygon today (0.1.68) and on the next version (0.2.0), and shows what each one did. The last four stories show an open decision instead: the next version next to a proposed fix to its safeguard, which isn't adopted.</p>
+      <p class="lead">Pick a story. Your browser runs the same actions on the real code of the contract live on Polygon today (0.1.68) and on the next version (0.2.0), and shows what each one did. The last five stories show open decisions instead: who gets released money when control changes hands, and a proposed fix to the next version's safeguard, which isn't adopted.</p>
     </div></section>
     <section><div class="wrap">
       <div class="pick" role="radiogroup" aria-label="Choose a story" id="pick"></div>
@@ -52,6 +52,7 @@
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const SUM = {
+      released: "In 0.2.0 released money belongs to whoever owns the project when it's collected. If Maya collects at once, she keeps the 27.2 coins. If she waits and control passes to Sam, Sam collects them, although Maya closed the milestone before the handover. The question for the owner: should money released before a handover stay with the creator, or follow the project to the new owner? Keeping it with the creator pays for work she declared done. Letting it follow the project leaves the new owner money to continue the work. Nothing is decided, and this page doesn't recommend an answer.",
       wallet: "In 0.2.0 Omer, the creator's own second wallet, wins the handover, so the creator keeps control through the safeguard itself. With the proposed fix, tokens received by transfer carry no weight, so control goes to Sam, who bought from the project.",
       lastminute: "In 0.2.0 Avi takes control by buying the most after the 180 days are up. With the proposed fix, purchases made after the creator passed the deadline carry no weight, so control goes to Sam.",
       market: "The cost of the fix. Avi bought Sam's tokens from Sam, not from the project. In 0.2.0 that makes Avi the largest holder, and he receives control. With the fix, tokens bought from another holder carry no weight and Sam sold his, so control goes to Noa, who holds only 2 tokens. The tested measurements also show the fix makes a first purchase about 15% more expensive in fees.",
@@ -67,8 +68,8 @@
     let engine = null, cur = Math.max(0, STORIES.findIndex((s) => s.id === location.hash.slice(1)));
 
     const side = (v, r, diffs) => {
-      const cls = r.missing ? "none" : r.ok ? "ok" : "bad";
-      const what = r.missing ? "Not possible: this contract has no such action." : r.ok ? "Accepted by the contract." : "Refused: " + explain(r.error);
+      const cls = r.skipped ? "not-taken" : r.missing ? "none" : r.ok ? "ok" : "bad";
+      const what = r.skipped ? "Not done in this timeline." : r.missing ? "Not possible: this contract has no such action." : r.ok ? "Accepted by the contract." : "Refused: " + explain(r.error);
       const dl = Object.keys(LABEL).map((k) => { const d = diffs.includes(KEYS[k]) ? ' class="diff"' : ""; return `<dt${d}>${LABEL[k]}</dt><dd${d}>${esc(k === "held" ? r.after[k] + " coins" : r.after[k])}</dd>`; }).join("");
       const ex = Object.entries(r.after.extra || {}).map(([k, v]) => { const d = diffs.includes(k) ? ' class="diff"' : ""; return `<dt${d}>${esc(k)}</dt><dd${d}>${esc(v)}</dd>`; }).join("");
       return `<div class="side ${cls}"><h4>${esc(v.label)}</h4><p class="what">${esc(what)}</p><dl>${dl}${ex}</dl></div>`;
@@ -79,9 +80,9 @@
       document.querySelectorAll("#pick button").forEach((b, i) => { b.setAttribute("aria-checked", String(i === cur)); b.tabIndex = i === cur ? 0 : -1; });
       $("out").innerHTML = `<p>Running “${esc(st.title)}” on both contracts…</p>`;
       const V = PAIRS[st.pair || "today"];
-      const [a, b] = await Promise.all(V.map((v) => play(engine, v.id, st)));
+      const [a, b] = await Promise.all(V.map((v) => play(engine, v.id, st, v.side)));
       const diffs = differences(a, b);
-      $("out").innerHTML = `<h2>${esc(st.title)}</h2><p class="story-q">${esc(st.question)}</p>${st.pair === "fix" ? `<p class="fine">An open decision (D29), not a plan: both sides run the next version with the live project's settings. The right side adds the proposed fix (P-S1), which ranks holders by the tokens they bought from the project while the creator was active, and never more than they still hold. It is built and tested, and isn't adopted.</p>` : ""}<ol class="steps">${a.rows.map((r, i) => `<li><h3>${esc(r.say)}</h3><div class="pair">${side(V[0], r, diffs[i])}${side(V[1], b.rows[i], diffs[i])}</div>${diffs[i].length ? `<p class="differs">Differs: ${esc(diffs[i].join(", "))}.</p>` : `<p class="same">Same in both.</p>`}</li>`).join("")}</ol><div class="sum"><h3>What this shows</h3><p>${esc(SUM[st.id])}</p></div>`;
+      $("out").innerHTML = `<h2>${esc(st.title)}</h2><p class="story-q">${esc(st.question)}</p>${st.pair === "timing" ? `<p class="fine">An open question for the owner (FINDINGS T1), not a plan. Both sides run the same contract, the next version; only Maya's timing differs. The contract pays released money to whoever owns the project when it is collected.</p>` : ""}${st.pair === "fix" ? `<p class="fine">An open decision (D29), not a plan: both sides run the next version with the live project's settings. The right side adds the proposed fix (P-S1), which ranks holders by the tokens they bought from the project while the creator was active, and never more than they still hold. It is built and tested, and isn't adopted.</p>` : ""}<ol class="steps">${a.rows.map((r, i) => `<li><h3>${esc(r.say)}</h3><div class="pair">${side(V[0], r, diffs[i])}${side(V[1], b.rows[i], diffs[i])}</div>${diffs[i].length ? `<p class="differs">Differs: ${esc(diffs[i].join(", "))}.</p>` : `<p class="same">Same in both.</p>`}</li>`).join("")}</ol><div class="sum"><h3>What this shows</h3><p>${esc(SUM[st.id])}</p></div>`;
     }
 
     $("pick").innerHTML = STORIES.map((s, i) => `<button type="button" role="radio" data-i="${i}">${esc(s.title)}</button>`).join("");

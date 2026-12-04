@@ -89,3 +89,15 @@ test("P-S1 cost: a first purchase costs about 15% more in fees than in 0.2.0", a
   const ratio = (await gas("v0.2-committed")) / (await gas("v0.2.0"));
   assert.ok(ratio > 1.1 && ratio < 1.2, "ratio " + ratio);
 });
+
+// I8-2: the open question FINDINGS T1, one contract and two timelines
+test("T1: released money goes to whoever owns the project when it's collected", async () => {
+  const st = STORIES.find((s) => s.id === "released");
+  const [a, b] = await Promise.all(PAIRS.timing.map((v) => play(createSandbox, v.id, st, v.side)));
+  assert.equal(a.rows[2].ok, true); assert.equal(b.rows[2].skipped, true);
+  assert.deepEqual([a.rows[3].after.owner, b.rows[3].after.owner], ["Sam", "Sam"]);
+  assert.equal(a.rows[4].error, "No released funds");
+  assert.deepEqual(a.rows[4].after.extra, { "Maya's coins": "10027.2", "Sam's coins": "9972.8" });
+  assert.equal(b.rows[4].ok, true);
+  assert.deepEqual(b.rows[4].after.extra, { "Maya's coins": "10000", "Sam's coins": "10000" });
+});

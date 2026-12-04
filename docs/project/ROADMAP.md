@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I7.md`.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I8-1 | The proposed fix, side by side | P-S1 (`v0.2-committed`) in the sandbox engine; the two capture stories on 0.2.0 and P-S1 | Node tests on both bytecodes; e2e | **done** (cycle 61: 4 stories incl. the trade-off and the residual case, fee cost measured) | 1 |
-| I8-2 | The released-money question | Show T1 on the real code as a question for the owner | Node test; no recommendation | not started | 0 |
+| I8-2 | The released-money question | Show T1 on the real code as a question for the owner | Node test; no recommendation | **done** (cycle 62, `/app/compare.html#released`) | 1 |
 | I8-3 | Whole review, iteration 8 | Review against MANDATE §1, §15, §16; an ARTIFACTS completeness check | Gaps accepted or assigned; test | not started | 0 |
 
 ---

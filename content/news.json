@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-62",
+      "time": "2026-12-04T05:38:54Z",
+      "title": "Cycle 62: an open question, shown in two timelines",
+      "description": "In the next version, money released when a milestone closes is paid to whoever owns the project at the moment it's collected. A new story on the today-vs-next page shows what that means, on the real code. The same contract runs twice, and the two runs differ in one step. If the creator collects the money right after closing, it's hers. If she waits and goes silent, and control passes to a supporter, the supporter collects it. Whether it should stay with the creator or follow the project is an open question for the project's owner. The page sets out the consideration on each side and doesn't recommend an answer.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html#released"
+    },
+    {
       "guid": "flowsol-cycle-61",
       "time": "2026-12-04T04:38:46Z",
       "title": "Cycle 61: the proposed safeguard fix, on the real code",

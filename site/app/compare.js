@@ -16,6 +16,11 @@ export const PAIRS = {
     { id: "configurable", label: "Next: 0.2.0", note: "The next template version, as tested" },
     { id: "v0.2-committed", label: "Proposed fix (P-S1)", note: "Not adopted. Waits for the owner's decision (D29)" },
   ],
+  // I8-2: the open question FINDINGS T1. One contract (0.2.0), two timelines that differ in one step.
+  timing: [
+    { id: "v0.2.0", label: "0.2.0 · Maya collects at once", side: 0 },
+    { id: "v0.2.0", label: "0.2.0 · Maya waits", side: 1 },
+  ],
 };
 const W = (n) => BigInt(Math.round(n * 1e6)) * 10n ** 12n;
 export const LIVE_SETTINGS = {
@@ -79,6 +84,20 @@ export const STORIES = [
       { who: 0, say: "Maya declares the project complete", fn: "setProjectStatus", args: [2] },
     ],
   },  {
+    id: "released",
+    pair: "timing",
+    title: "Open question: who gets released money when control changes hands?",
+    question: "Sam backs the project and Maya closes the milestone, which releases its money to her. On the left she collects it at once. On the right she waits. Then she goes silent, Noa asks for the handover after 180 days, and Sam, the new owner, tries to collect.",
+    watch: [{ label: "Maya's coins", coinsOf: 0 }, { label: "Sam's coins", coinsOf: 1 }],
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { who: 0, say: "Maya marks the first milestone as done, which releases its 27.2 coins", fn: "approveFinishMilestone", args: [0] },
+      { who: 0, only: 0, say: "Maya collects the released money", fn: "withdrawReleasedFunds" },
+      { wait: 181, who: 2, say: "181 days later, Noa asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+      { who: 1, say: "Sam, now the owner, collects the released money", fn: "withdrawReleasedFunds" },
+    ],
+  },
+  {
     id: "wallet",
     pair: "fix",
     title: "Proposed fix: the creator hides tokens in a second wallet",
@@ -131,7 +150,7 @@ export const STORIES = [
 async function snapshot(s, watch = []) {
   const f = s.units.format, owner = (await s.read("owner")).toLowerCase();
   const extra = {};
-  for (const w of watch) extra[w.label] = w.read ? String(await s.read(w.read)) : f(await s.read("balanceOf", [s.accounts[w.tokensOf].address]));
+  for (const w of watch) extra[w.label] = w.read ? String(await s.read(w.read)) : w.coinsOf !== undefined ? f(await s.balanceOf(s.accounts[w.coinsOf].address)) : f(await s.read("balanceOf", [s.accounts[w.tokensOf].address]));
   const ownerIdx = s.accounts.findIndex((a) => a.address.toLowerCase() === owner);
   return {
     held: f(await s.balanceOf(s.contract)),
@@ -142,13 +161,15 @@ async function snapshot(s, watch = []) {
 }
 
 // Plays one story on one version. Returns { version, start, rows: [{ say, missing, ok, error, after }] }.
-export async function play(createSandbox, version, story) {
+// side: in a "timing" pair, a step with only: 0 or 1 runs in that timeline only.
+export async function play(createSandbox, version, story, side) {
   const s = await createSandbox({ version, config: version === "configurable" || version === "v0.2-committed" ? LIVE_SETTINGS : undefined });
   const start = await snapshot(s, story.watch), rows = [];
   for (const st of story.steps) {
     if (st.wait) s.advance(st.wait * DAY);
     const row = { say: st.say, fn: st.fn };
-    if (!s.has(st.fn)) row.missing = true;
+    if (st.only !== undefined && st.only !== side) row.skipped = true;
+    else if (!s.has(st.fn)) row.missing = true;
     else {
       const arg = (x) => (x && typeof x === "object" ? (x.address !== undefined ? s.accounts[x.address].address : s.units.parse(x.tokens ?? x.coins)) : x);
       const r = await s.call(st.fn, (st.args || []).map(arg), { from: s.accounts[st.who].address, value: st.value ? s.units.parse(st.value) : 0n });
@@ -163,7 +184,7 @@ export async function play(createSandbox, version, story) {
 // The differences between the two runs, step by step, in plain words.
 export function differences(a, b) {
   return a.rows.map((x, i) => {
-    const y = b.rows[i], o = (r) => (r.missing ? "missing" : r.ok ? "done" : "refused");
+    const y = b.rows[i], o = (r) => (r.skipped ? "skipped" : r.missing ? "missing" : r.ok ? "done" : "refused");
     const out = [];
     if (o(x) !== o(y)) out.push("what happened");
     if (x.after.held !== y.after.held) out.push("money held by the contract");
