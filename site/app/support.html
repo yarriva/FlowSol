@@ -29,7 +29,9 @@
     dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 480px; box-shadow: 0 30px 80px rgba(0,0,0,.6); } 
     .empty { text-align: center; padding: 40px 10px; }
     @media (max-width: 900px) { .sup { grid-template-columns: 1fr; } }
-  </style>
+      .promise { margin: 0; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--band); border-radius: 0 10px 10px 0; font-style: italic; overflow-wrap: anywhere; }
+    .mini { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 4px; }
+</style>
 </head>
 <body class="app">
   <a class="skip" href="#main">Skip to content</a>
@@ -78,6 +80,8 @@
         for (const e of S.timeline) { const L = e.logs || []; const closing = L.some((l) => l.name === "MilestoneClosed");
           for (const l of L) { if (l.name === "OwnershipTransferred") own = l.args[1].toLowerCase(); if (l.name === "MilestoneStatusChanged" && l.args[1] === "0") cur = Number(l.args[0]);
             if (!closing && l.name === "Transfer" && l.args[0].toLowerCase() === C && l.args[1].toLowerCase() === own && cur === open.i) ownerBought += BigInt(l.args[2]); } } }
+      const ownerStatus = String(await sb.read("getOwnerStatus")), secs = ownerStatus.match(/(\d+) seconds/);
+      const ownerPlain = !secs ? "the owner has been active within the last 3 months." : Number(secs[1]) === 0 ? "the owner has been silent for 180 days or more, so any supporter can hand control to the largest holder now. The contract calls this “token distribution”." : `the owner has been silent for more than 3 months. In about ${Math.ceil(Number(secs[1]) / 86400)} days any supporter can hand control to the largest holder. The contract calls this “token distribution”.`;
       const floor = BigInt(cfg.minPrice);
       const ownerIsCreator = ownerAddr === sb.accounts[0].address.toLowerCase(), paused = /^Paused/.test(status);
       let next; /* I3-1: one plain next step */
@@ -119,9 +123,12 @@
           <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl><p class="fine">Tokens split into small parts, like cents, so amounts like 33.3333 are normal.</p></div>
           <div class="box"><h2>Where the money is</h2><div class="money">
             <div><span>🔒 Locked for the open milestone</span><strong>${open ? f(open.funds) : 0}</strong></div>
-            <div><span>🔓 Released, not yet collected by the creator</span><strong>${f(released)}</strong></div>
+            <div><span>🔓 Released, not yet collected by the owner</span><strong>${f(released)}</strong></div>
             <div><span>In the contract in total</span><strong>${f(held)}</strong></div></div>
-            <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery.</p></div>
+            <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery. Released money is paid to whoever owns the project when it's collected.</p></div>
+          <div class="box" id="promise"><h2>What the creator promised</h2><blockquote class="promise">${esc(await sb.read("getProjectCommitment"))}</blockquote>
+            <p class="fine">Written into the contract when the project was created. It can't be changed later, and nothing enforces it.</p>
+            <h3 class="mini">The contract's own status line</h3><p class="fine">“${esc(ownerStatus)}”</p><p class="fine">In plain words: ${esc(ownerPlain)}</p></div>
           <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
         </div></div>`;
       $("note").textContent = note.t; $("note").style.color = note.c;

@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-64",
+      "time": "2026-12-04T07:40:00Z",
+      "title": "Cycle 64: what supporters see, and handing a project over on purpose",
+      "description": "The supporter app now shows the promise the creator wrote into the contract when the project was created. The contract can't change it later, and nothing enforces it. Below it is the contract's own status line, with a plain-words reading: the contract counts in seconds, and by \"token distribution\" it means the handover to the largest holder. The creator console can now hand the project to someone on purpose, after a warning that it can't be undone. Automatic checks run both on the real code. The countdown reaches zero exactly when a supporter can trigger the handover. After a handover the new owner collects money released earlier and not yet collected, and the old owner can't. One of the console's own sentences understated that, and has been corrected. To see both, open any prepared story in the sandbox.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html"
+    },
+    {
       "guid": "flowsol-cycle-63",
       "time": "2026-12-04T06:33:50Z",
       "title": "Cycle 63: the eighth round reviewed, and what the sandbox still can't do",

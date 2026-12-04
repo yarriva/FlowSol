@@ -126,6 +126,9 @@
             <div class="box"><h2>Money and project</h2><div class="tools">
               <button ${released > 0n ? 'class="primary" ' : ""}id="collect">Collect ${f(released)} coins</button><button id="active">I'm still active</button>
               <button id="complete">Mark project completed</button><button id="archive">Archive project</button></div>
+              <h2 style="margin-top:18px">Hand the project to someone</h2>
+              <p class="fine">Gives ownership away on purpose: the new owner closes milestones and collects released money, including any not yet collected. You can't take it back.</p>
+              <div class="tools"><label for="heir">New owner</label><select id="heir">${sb.accounts.map((a, k) => k === actor ? "" : `<option value="${k}">${esc(a.name)}</option>`).join("")}</select><button class="warn" id="handover">Hand over</button></div>
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
               <button id="crowd">Supporters buy into the open milestone</button></div>
               <p class="fine">The helper stands in for three supporters. To move time, use the sandbox clock at the top. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
@@ -140,6 +143,7 @@
       $("collect").onclick = () => doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` });
       $("active").onclick = () => doAct({ fn: "updateOwnerLastActivity", label: "Confirmed the creator is still active" });
       $("complete").onclick = () => doAct({ fn: "setProjectStatus", args: [2], label: "Marked the project completed" }, "Mark the project completed?", "After this no milestone can be opened again. You can still collect money that was released.");
+      $("handover").onclick = () => { const k = +$("heir").value, who = sb.accounts[k].name; doAct({ fn: "transferOwnership", args: [sb.accounts[k].address], label: `Handed the project to ${who}` }, `Hand the project to ${who}?`, `${who} becomes the owner: they close milestones and collect released money, including any not yet collected. You can't undo this.`); };
       $("archive").onclick = () => doAct({ fn: "setProjectStatus", args: [3], label: "Archived the project" }, "Archive the project?", "Archiving is final.");
       $("crowd").onclick = async () => { const open = ms.find((m) => m.status === 0); if (!open) { lastNote = { t: "No milestone is open.", c: "var(--bad)" }; showNote(); return; } const cap = BigInt(S.data.config.maxCoinsPerPurchase); for (const who of [1, 2, 3]) { const val = cap < 10n ** 19n ? cap : 10n ** 19n; await S.act({ fn: "buyCurrentOpenMilestoneTokens", from: who, value: String(val), label: `${sb.accounts[who].name} bought for ${f(val)} coins` }); } await render(); };
       if ($("next-go")) $("next-go").onclick = () => { const k = next.btn[0], m = k.match(/^(close|open)-(\d+)$/); const el = m ? document.querySelector(`[data-${m[1]}="${m[2]}"]`) : $(k); if (!el) return; if (k === "nt") { el.scrollIntoView({ block: "center" }); el.focus(); el.select(); } else el.click(); };

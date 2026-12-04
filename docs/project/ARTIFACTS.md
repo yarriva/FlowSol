@@ -35,7 +35,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Contract test suite (Hardhat), CI | `testing/test/`, `.github/workflows/tests.yml`, `testing/README.md` |
 | Lifecycle simulation and walkthrough generators | `testing/scripts/`, outputs `content/simulation-v0.2.json`, `content/walkthrough-v0.2.json` |
 | Engine and app tests, browser e2e, accessibility and phone layout gates (CI job `browser`) | `app/test/` |
-| Public claims pinned to the bytecode (product page, guides, simulator, comparison) | `app/test/page-claims.test.mjs`, `guide-claims.test.mjs`, `sim-claims.test.mjs`, `compare.test.mjs` |
+| Public claims pinned to the bytecode (product page, guides, simulator, comparison, supporter app and console) | `app/test/page-claims.test.mjs`, `guide-claims.test.mjs`, `sim-claims.test.mjs`, `support-claims.test.mjs`, `compare.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews
