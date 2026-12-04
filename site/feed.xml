@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 19:05:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 20:05:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 76: the supporter app says who would take control, before it happens</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-76</guid>
+      <pubDate>Fri, 04 Dec 2026 20:05:00 +0000</pubDate>
+      <description>The supporter app's "If the creator goes silent" box now names the person the contract would hand control to, and when. The sandbox works it out by running the handover on a copy of the project, so the answer comes from the contract itself and the project you're playing isn't changed. When that person isn't the largest holder, the box says so and explains why. In the silent-creator story, for example, control would go to a supporter with 80 tokens, not to the creator holding 1,720. On the contract live today, a paused project can't be handed over at all: both actions that would trigger it are refused, and restarting the project resets the clock. The button now just says "Hand control over", since "to the largest holder" isn't always true.</description>
+    </item>
     <item>
       <title>Cycle 75: the next version's safety net doesn't always pick the largest holder</title>
       <link>https://yarriva.github.io/FlowSol/guide-supporters.html</link>

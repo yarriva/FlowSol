@@ -91,3 +91,28 @@ const PLAIN = {
 };
 export const B = (v) => ({ $big: String(v) });
 export const explain = (reason) => PLAIN[reason] || (reason?.startsWith("OwnableUnauthorizedAccount") ? "Only the project owner can do this." : reason?.startsWith("ERC20InsufficientBalance") ? (CONTRACT && reason.toLowerCase().includes(CONTRACT) ? "The contract doesn't hold enough of its own tokens for this." : "You don't hold that many tokens.") : reason?.startsWith("ERC20InvalidReceiver") ? "That isn't a valid receiver." : reason?.startsWith("ERC20InsufficientAllowance") ? "You aren't allowed to move that many of their tokens." : reason?.startsWith("ERC20InvalidSpender") ? "That isn't a valid account to allow." : reason?.startsWith("OwnableInvalidOwner") ? "That isn't a valid new owner." : reason?.startsWith("Error: Payment too low") ? "That payment is too small to buy the minimum of 0.1 tokens." : reason || "The contract refused this action.");
+
+/* I13-1: whom a handover would pick. The project is replayed into a separate copy, time is moved past the 180 days
+   there if needed, and the handover is run on the copy's contract, so the answer is the contract's own, not a re-derived
+   rule. On the next version anyone triggers it; on today's contract (0.1.68) it happens when the creator comes back and
+   uses the contract, here by adding a small milestone. The saved project is not touched. */
+export async function previewHandover() {
+  const keep = CONTRACT, copy = await openSession(); CONTRACT = keep;
+  if (!copy) return null;
+  const { sb, today } = copy, name = (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || ad;
+  const before = String(await sb.read("owner")).toLowerCase();
+  if (/^0x0+$/.test(before)) return { none: "Nobody owns the project, so there is no one to take control from." };
+  const due = Number(await sb.read("getLastOwnerActivityTimestamp")) + 180 * 86400 + 1 - Number(sb.time()), waitDays = due > 0 ? Math.ceil(due / 86400) : 0;
+  if (due > 0) sb.advance(due);
+  const caller = sb.accounts.find((x) => x.address.toLowerCase() !== before) || sb.accounts[1];
+  const r = today ? await sb.call("addMilestone", [10n ** 18n, (17n * 10n ** 17n) / 2n, "x", "x"], { from: before }) : await sb.call("triggerInactivityTakeover", [], { from: caller.address });
+  const after = String(await sb.read("owner")).toLowerCase();
+  if (!r.ok || after === before) return { waitDays, none: r.error === "Project is closed" ? "The project is completed or archived, so control can no longer be handed over."
+    : today && r.error === "Project is not active" ? "While the project is paused, today's contract can't hand control over: the actions that would trigger it are refused, and restarting the project resets the 180 days."
+    : "No handover would happen now. " + (r.ok ? "" : explain(r.error)) };
+  /* the largest holder in fact, not counting the owner it is taken from */
+  let top = null, topBal = -1n;
+  for (const a of sb.accounts) { if (a.address.toLowerCase() === before) continue; const b = await sb.read("balanceOf", [a.address]); if (b > topBal) { topBal = b; top = a; } }
+  const pickBal = await sb.read("balanceOf", [after]);
+  return { pick: name(after), pickBal, waitDays, top: top && top.address.toLowerCase() !== after && topBal > pickBal ? { name: top.name, bal: topBal } : null };
+}

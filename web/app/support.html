@@ -49,7 +49,7 @@
     import { whyHtml, WHY_CSS, RULES_TODAY } from "./why.js";
     document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
-    import { openSession, explain } from "./session.js";
+    import { openSession, explain, previewHandover } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
@@ -67,6 +67,7 @@
       note = r.ok ? { t: `Done: ${a.label}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
       await render();
     }
+    let pickSeq = 0;
     async function render() {
       const acc = sb.accounts[me];
       const count = Number(await sb.read("getMilestoneCount"));
@@ -150,11 +151,13 @@
           ${today ? `<div class="box" id="takeover"><h2>If the creator goes silent</h2>
             <p>It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity. In today's contract supporters can't hand control over. After 180 days of silence, the handover happens only when the creator comes back and uses the contract: that same action gives control to the top supporter on the contract's list and pauses the project, and the creator's action is still carried out.</p>
             <div class="risk">The list is updated only by purchases, so it can name someone who has since sent all their tokens away. <a href="compare.html#silent">See it next to the next version</a>.</div>
+            <p class="pick" id="pick" aria-live="polite"></p>
             <div class="tools" style="margin-top:10px"><button id="wait">Sandbox: +181 days</button></div></div>` : `<div class="box"><h2>If the creator goes silent</h2>
             <p>After 180 days without owner activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity.</p>
             <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
             <p class="fine" id="f25">"Largest holder" is the largest on the contract's own list, not always the largest in fact. The contract's list of holders doesn't record token movements by whoever runs the project. A former owner is ranked by the balance recorded before they took over, or not at all, until their tokens move again (FINDINGS F25).</p>
-            <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control to the largest holder</button><button id="wait">Sandbox: +181 days</button></div></div>`}
+            <p class="pick" id="pick" aria-live="polite"></p>
+            <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control over</button><button id="wait">Sandbox: +181 days</button></div></div>`}
         </div><div>
           <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl><p class="fine">Tokens split into small parts, like cents, so amounts like 33.3333 are normal.</p></div>
           ${today ? `<div class="box"><h2>Where the money is</h2><div class="money">
@@ -193,6 +196,13 @@
       $("setallow").onclick = () => { const t = amt("aamt"); if (t === null) return; const k = +$("spender").value; act({ fn: "approve", args: [sb.accounts[k].address, { $big: t }], label: BigInt(t) === 0n ? `${sb.accounts[me].name} cancelled ${sb.accounts[k].name}'s allowance` : `${sb.accounts[me].name} allowed ${sb.accounts[k].name} to move up to ${f(BigInt(t))} tokens` }); };
       if ($("movefor")) $("movefor").onclick = () => { const t = amt("famt"); if (t === null) return; const fr = +$("ffrom").value, to = +$("fto").value; act({ fn: "transferFrom", args: [sb.accounts[fr].address, sb.accounts[to].address, { $big: t }], label: `${sb.accounts[me].name} moved ${f(BigInt(t))} of ${sb.accounts[fr].name}'s tokens to ${sb.accounts[to].name}` }); };
       $("give").onclick = () => { let t; try { t = A.toUnits($("tamt").value); } catch (e) { note = { t: e.message, c: "var(--bad)" }; return render(); } const to = +$("to").value; act({ fn: "transfer", args: [sb.accounts[to].address, { $big: t }], label: `${sb.accounts[me].name} sent ${f(BigInt(t))} tokens to ${sb.accounts[to].name}` }); };
+      /* I13-1: whom the handover would pick, worked out on a copy of the project */
+      const seq = ++pickSeq; $("pick").textContent = "Working out who would receive control…";
+      previewHandover().then((h) => { if (seq !== pickSeq || !$("pick")) return; const F = (v) => f(v);
+        $("pick").textContent = !h ? "" : h.none ? h.none :
+          `${h.waitDays ? `In ${h.waitDays} day${h.waitDays === 1 ? "" : "s"}, if the owner stays silent, ${today ? "and then comes back and uses the contract, " : ""}` : today ? "If the owner comes back and uses the contract now, " : "If someone hands control over now, "}the contract would give control to ${h.pick}, who holds ${F(h.pickBal)} tokens.` +
+          (h.top ? ` That isn't the largest holder: ${h.top.name} holds ${F(h.top.bal)}. ${today ? "Today's contract ranks by purchases only (FINDINGS F3)." : "The contract's list skips movements by whoever ran the project (FINDINGS F25)."}` : ""); })
+        .catch(() => { if (seq === pickSeq && $("pick")) $("pick").textContent = ""; });
       if (!today) $("takeover").onclick = () => act({ fn: "triggerInactivityTakeover", label: `${sb.accounts[me].name} handed control to the largest holder` }, "Hand over control?", "This works only after 180 days without creator activity. Control goes to the largest current holder, and buying pauses until they restart the project.");
       $("wait").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); note = { t: "181 days passed in the sandbox.", c: "var(--muted)" }; bar?.redraw(); await render(); }; /* the clock in the bar moves too (found in cycle 67) */
     }

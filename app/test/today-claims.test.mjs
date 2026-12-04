@@ -149,3 +149,15 @@ test("a purchase beyond the tokens the contract holds is refused, and the buyer 
   assert.ok((await buy(sam, "10")).ok); assert.equal(await s.read("balanceOf", [s.contract]), 0n);
   assert.match((await buy(sam, "1")).error, /^ERC20InsufficientBalance/);
 });
+
+// I13-1: what the supporter app says about a handover while a 0.1.68 project is paused
+test("while paused, the creator's return can't hand control over: the triggering actions are refused, and restarting resets the clock", async () => {
+  const sess = fs.readFileSync(new URL("../../web/app/session.js", import.meta.url), "utf8");
+  assert.ok(sess.includes("While the project is paused, today's contract can't hand control over: the actions that would trigger it are refused, and restarting the project resets the 180 days."));
+  const { s, maya, sam, p, buy } = await setup(); await buy(sam, "27.2");
+  s.advance(181 * DAY); await s.call("addMilestone", [p("10"), p("1"), "x", "y"]); // hands over to Sam and pauses
+  assert.ok(await isOwner(s, sam)); s.advance(181 * DAY); // Sam silent too
+  for (const [fn, a] of [["addMilestone", [p("10"), p("1"), "x", "y"]], ["approveFinishMilestone", [0]]]) assert.equal((await s.call(fn, a, { from: sam.address })).error, "Project is not active", fn);
+  assert.ok((await s.call("updateOwnerLastActivity", [], { from: sam.address })).ok); assert.match(await s.read("getProjectStatus"), /^Activ/);
+  assert.ok((await s.call("addMilestone", [p("10"), p("1"), "x", "y"], { from: sam.address })).ok); assert.ok(await isOwner(s, sam), "no handover: the clock was reset");
+});
