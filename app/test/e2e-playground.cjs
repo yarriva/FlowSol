@@ -118,9 +118,11 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
      const want=await w.evaluate(async()=>{ const { openSession }=await import('./session.js'); const { sb }=await openSession(); const F=(v)=>Number(sb.units.format(v)).toLocaleString('en-US',{maximumFractionDigits:4});
        const sup=await sb.read('totalSupply'), own=await sb.read('owner'), o=await sb.read('balanceOf',[own]), k=await sb.read('balanceOf',[sb.contract]);
        let u=null; try { u=await sb.read('getUnallocatedTokens'); } catch {}
-       return (u===null ? [o,k,sup-o-k] : [o,k-u,u,sup-o-k]).map(F); });
+       const cr=sb.accounts[0].address, apart=own.toLowerCase()!==cr.toLowerCase(), c=apart ? await sb.read('balanceOf',[cr]) : 0n;
+       return [...(u===null ? [o,k] : [o,k-u,u]), ...(apart ? [c] : []), sup-o-k-c].map(F); });
+     if (id==='silent') R.i121.f25=/A former owner is ranked by the balance recorded before they took over/.test(await w.textContent('#f25'));
      R.i121[id]={ok: JSON.stringify(shown)===JSON.stringify(want), shown, want}; await c.close(); }
-   R.i121Fail = Object.values(R.i121).some((x)=>!x.ok); }
+   R.i121Fail = !R.i121.f25 || ['healthy','today','silent'].some((k)=>!R.i121[k].ok) || R.i121.silent.shown.length!==5; }
  // I11-3: a drained contract (closings moved the tokens to the creator): the supporter app warns before a purchase; and a story's choice of supporter doesn't carry into the next story
  { R.i113={}; const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i113: '+x.message));
    const T=(s)=>s.replace(/\s+/g,' ').trim(); await w.goto('http://localhost:8128/app/play.html');

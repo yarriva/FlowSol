@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 18:05:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 19:05:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 75: the next version's safety net doesn't always pick the largest holder</title>
+      <link>https://yarriva.github.io/FlowSol/guide-supporters.html</link>
+      <guid isPermaLink="false">flowsol-cycle-75</guid>
+      <pubDate>Fri, 04 Dec 2026 19:05:00 +0000</pubDate>
+      <description>A review of the last cycles found that once a creator has lost control, the supporter app counted the creator's tokens under "everyone else". It now shows them apart. Following that up showed a gap in the next version of the contract. Its list of the largest holders, which decides who takes over from a silent owner, ignores token movements made by whoever runs the project at the time. So a creator who collected unsold tokens while in charge is skipped later, even as the largest holder. Moving a single token puts them back on the list. And an owner who gives away every token keeps their old place, and can win a later handover holding none. The contract isn't being changed. The product's wording now says what the list really does, and each case is tested on the contract's code. The alternative ranking by tokens bought, which awaits the owner's decision, avoids these cases in the tests.</description>
+    </item>
     <item>
       <title>Cycle 74: a story where the creator ends up with almost every token</title>
       <link>https://yarriva.github.io/FlowSol/app/play.html#grab</link>

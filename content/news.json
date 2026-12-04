@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-75",
+      "time": "2026-12-04T19:05:00Z",
+      "title": "Cycle 75: the next version's safety net doesn't always pick the largest holder",
+      "description": "A review of the last cycles found that once a creator has lost control, the supporter app counted the creator's tokens under \"everyone else\". It now shows them apart. Following that up showed a gap in the next version of the contract. Its list of the largest holders, which decides who takes over from a silent owner, ignores token movements made by whoever runs the project at the time. So a creator who collected unsold tokens while in charge is skipped later, even as the largest holder. Moving a single token puts them back on the list. And an owner who gives away every token keeps their old place, and can win a later handover holding none. The contract isn't being changed. The product's wording now says what the list really does, and each case is tested on the contract's code. The alternative ranking by tokens bought, which awaits the owner's decision, avoids these cases in the tests.",
+      "link": "https://yarriva.github.io/FlowSol/guide-supporters.html"
+    },
+    {
       "guid": "flowsol-cycle-74",
       "time": "2026-12-04T18:05:00Z",
       "title": "Cycle 74: a story where the creator ends up with almost every token",

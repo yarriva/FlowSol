@@ -1,6 +1,16 @@
 # Roadmap
 
-> **Iteration 12 is active (agent plan under MANDATE §15 authority, D44).** Iterations 1–11 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 13 is active (agent plan under MANDATE §15 authority, D45).** Iterations 1–12 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 13: who gets control, shown before it happens
+Source: `docs/product/REVIEW_I12.md` §3.2, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I13-1 | Whom a handover would pick | The supporter app names the account the contract would hand control to, found by running the handover on a copy of the sandbox; with the F25 gap when the pick isn't the largest holder in fact | e2e on the silent story and an F25 case; 390 px screenshots | not started | 0 |
+| I13-2 | A story for F25 | A former owner sends every token away and two handovers later gets control back holding none. Opens in the supporter app | Replayed on the bytecode; e2e; linked where the gap is described (D37) | not started | 0 |
+| I13-3 | Material for D29 | The comparison of the next version and P-S1 adds F25 with the tests' results; no recommendation | Each statement pinned in a test | not started | 0 |
+| I13-4 | Whole review, iteration 13 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 12: who holds the tokens
 Source: `docs/product/REVIEW_I11.md` §3.2, §5.
@@ -9,7 +19,7 @@ Source: `docs/product/REVIEW_I11.md` §3.2, §5.
 |---|---|---|---|---|---|
 | I12-1 | Show the holdings | The supporter app shows, for both contracts, how many of all tokens the owner holds, how many sit in the contract, and how many supporters hold | Each figure read from the contract and pinned in a test; e2e; 390 px screenshots | done | 1 |
 | I12-2 | A story | The creator takes the whole supply without a sale on the next version; what it does and doesn't change for supporters (control: no, by itself; the share of tokens: yes). Opens in the supporter app | Replayed on the bytecode; e2e; linked where the risks are listed (D37) | done (story `grab`, linked from the supporter guide) | 1 |
-| I12-3 | Whole review, iteration 12 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I12-3 | Whole review, iteration 12 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | **done** (cycle 75, `docs/product/REVIEW_I12.md`) | 1 |
 
 ## Iteration 11: the live contract's risks, tried by hand
 Source: `docs/product/REVIEW_I10.md` §3.3, §5.

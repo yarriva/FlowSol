@@ -83,7 +83,7 @@
       const cap = BigInt(cfg.maxCoinsPerPurchase);
       /* I12-1: where all the tokens are, read from the contract */
       const supply = await sb.read("totalSupply"), inContract = await sb.read("balanceOf", [sb.contract]), nobody = /^0x0+$/.test(ownerAddr);
-      const ownerHeld = nobody ? 0n : await sb.read("balanceOf", [ownerAddr]), unallocated = today ? null : await sb.read("getUnallocatedTokens"), elsewhere = supply - inContract - ownerHeld;
+      const ownerHeld = nobody ? 0n : await sb.read("balanceOf", [ownerAddr]), unallocated = today ? null : await sb.read("getUnallocatedTokens"), creator = sb.accounts[0], creatorApart = ownerAddr !== creator.address.toLowerCase(), creatorHeld = creatorApart ? await sb.read("balanceOf", [creator.address]) : 0n, elsewhere = supply - inContract - ownerHeld - creatorHeld; /* the creator is the account that created the contract; shown apart once someone else runs it */
       const pct = (v) => supply === 0n ? "" : v > 0n && v * 1000n < supply ? "under 0.1%" : `${Number((v * 1000n + supply / 2n) / supply) / 10}%`;
       /* I11-3: today's contract can open a milestone larger than the tokens it holds (F19); a purchase beyond them is refused */
       const stock = today && open ? await sb.read("balanceOf", [sb.contract]) : null, short = stock !== null && stock < open.tokensAllocated - open.tokensPurchased;
@@ -153,6 +153,7 @@
             <div class="tools" style="margin-top:10px"><button id="wait">Sandbox: +181 days</button></div></div>` : `<div class="box"><h2>If the creator goes silent</h2>
             <p>After 180 days without owner activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity.</p>
             <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
+            <p class="fine" id="f25">"Largest holder" is the largest on the contract's own list, not always the largest in fact. The contract's list of holders doesn't record token movements by whoever runs the project. A former owner is ranked by the balance recorded before they took over, or not at all, until their tokens move again (FINDINGS F25).</p>
             <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control to the largest holder</button><button id="wait">Sandbox: +181 days</button></div></div>`}
         </div><div>
           <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl><p class="fine">Tokens split into small parts, like cents, so amounts like 33.3333 are normal.</p></div>
@@ -167,6 +168,7 @@
             <div><span>${nobody ? "Owner: nobody (ownership was given up)" : `${esc(ownerName)}, who runs the project`}</span><strong>${f(ownerHeld)} · ${pct(ownerHeld)}</strong></div>
             ${today ? `<div><span>In the contract</span><strong>${f(inContract)} · ${pct(inContract)}</strong></div>` : `<div><span>In the contract, in milestones</span><strong>${f(inContract - unallocated)} · ${pct(inContract - unallocated)}</strong></div>
             <div><span>In the contract, not in any milestone yet</span><strong>${f(unallocated)} · ${pct(unallocated)}</strong></div>`}
+            ${creatorApart ? `<div><span>${esc(creator.name)}, who created it and no longer runs it</span><strong>${f(creatorHeld)} · ${pct(creatorHeld)}</strong></div>` : ""}
             <div><span>Everyone else</span><strong>${f(elsewhere)} · ${pct(elsewhere)}</strong></div></div>
             <p class="fine" id="holdings-note">Closing a milestone hands its unsold tokens to the owner, so the owner's share can grow without a single sale. Tokens the owner keeps in a second wallet count under everyone else: the contract can't tell them apart.</p></div>
           <div class="box" id="promise"><h2>What the creator promised</h2><blockquote class="promise">${esc(await sb.read("getProjectCommitment"))}</blockquote>

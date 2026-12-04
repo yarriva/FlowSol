@@ -38,6 +38,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Public claims pinned to the bytecode (product page, guides, simulator, comparison, supporter app and console) | `app/test/page-claims.test.mjs`, `guide-claims.test.mjs`, `sim-claims.test.mjs`, `support-claims.test.mjs`, `compare.test.mjs` |
 | Every state-changing contract function reachable without code (UI, share links, "Why?"); exceptions need a listed reason | `app/test/abi-coverage.test.mjs` |
 | What the sandbox pages say about a project on today's live contract (0.1.68), pinned on its bytecode | `app/test/today-claims.test.mjs` |
+| Who can hold the supply, and whom the next version's handover picks (F25), on the bytecode of each contract | `app/test/supply-claims.test.mjs`, `app/test/handover-list.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews
@@ -49,7 +50,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Scenario library (use cases, failures, security, economics) | `docs/product/SCENARIOS.md` |
 | Whole-product review, iteration 1 | `docs/product/WHOLE_REVIEW.md` |
 | Iteration 2 accessibility and claims audit | `docs/product/AUDIT_I2.md` |
-| Whole reviews, iterations 2–11 | `docs/product/REVIEW_I2.md` … `REVIEW_I11.md` |
+| Whole reviews, iterations 2–12 | `docs/product/REVIEW_I2.md` … `REVIEW_I12.md` |
 | Original accessibility research | `docs/product/A11Y_RESEARCH.md` |
 
 ## Original material (preserved, not modified)
