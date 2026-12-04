@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-71",
+      "time": "2026-12-04T15:10:00Z",
+      "title": "Cycle 71: the live contract's limits now link to stories you can play",
+      "description": "The home page's list of the live contract's known limits now links three of them to sandbox stories that run on its real code: control going to someone who sent all their tokens away, purchases accepted while a project is paused, and a milestone that can never be closed. The supporter guide's risk section links the same three. A link opens the story list with that story marked and its button focused; nothing plays until you press it. Checking the links showed the marking was invisible, because a shared style overrode the border. That's fixed, and the check now looks at the border too.",
+      "link": "https://yarriva.github.io/FlowSol/#risks"
+    },
+    {
       "guid": "flowsol-cycle-70",
       "time": "2026-12-04T14:10:00Z",
       "title": "Cycle 70: three of the live contract's risks, as stories you can play",

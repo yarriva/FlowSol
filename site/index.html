@@ -259,15 +259,16 @@
         <details class="more wide"><summary>All known limitations of the live contract (tested)</summary>
           <ul class="limits">
             <li><strong>Raised funds stay in the contract.</strong> No function pays purchase money out to the creator. Only sub-unit rounding is ever returned.</li>
-            <li><strong>Supporters can't trigger the inactivity safeguard</strong>, and its holder list ignores transfers, so it can pick a former holder.</li>
+            <li><strong>Supporters can't trigger the inactivity safeguard</strong>, and its holder list ignores transfers, so it can pick a former holder. <a href="app/play.html#today-sold">Play it on the live code</a></li>
             <li><strong>A project can't be marked completed.</strong> The original guide's <code>setProjectStatus</code> doesn't exist.</li>
-            <li><strong>Buying continues while a project is paused.</strong></li>
+            <li><strong>Buying continues while a project is paused.</strong> <a href="app/play.html#today-paused">Play it on the live code</a></li>
             <li><strong>Small purchases per transaction:</strong> about 18 tokens at the first milestone's price.</li>
             <li><strong>Several milestones can be open at once.</strong> Purchases go to the earliest.</li>
-            <li><strong>Milestones aren't checked against the remaining supply.</strong></li>
+            <li><strong>Milestones aren't checked against the remaining supply.</strong> One larger than the tokens left can be bought into but never closed. <a href="app/play.html#today-oversized">Play it on the live code</a></li>
             <li><strong>"Completed" doesn't mean "sold out".</strong> Closing marks the whole allocation as sold, including unsold tokens moved to the creator.</li>
             <li><strong>The whole payment becomes tokens.</strong> There's no refund of "overpayment", only rounding dust.</li>
           </ul>
+          <p>Or <a href="app/play.html#today">run a project on the live contract's code</a> in the sandbox and try these yourself. Nothing is sent to a real network.</p>
           <p class="fine">Each item is confirmed by an <a href="https://github.com/yarriva/FlowSol/tree/main/testing">automated test</a> against the exact code running on Polygon. The deployed contract will not be changed.</p>
         </details>
       </div>
@@ -385,7 +386,7 @@
           <p class="kicker">Built in the open</p>
           <h2 id="dev-h">Development at the lab.</h2>
         </div>
-        <p class="sub center">Cycle 70 · updated <time datetime="2026-12-04T14:10:00Z">04 Dec 2026, 14:10 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">follow via RSS</a></p>
+        <p class="sub center">Cycle 71 · updated <time datetime="2026-12-04T15:10:00Z">04 Dec 2026, 15:10 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">follow via RSS</a></p>
         <div class="approval" role="status">
           <h3>Awaiting owner decision</h3>
           <ul><li>D3: Branch protection and the App&#x27;s admin permission on FlowSol are owner-only decisions (agents may not change permissions).</li></ul>

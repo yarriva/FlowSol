@@ -13,6 +13,7 @@
     .sc p { margin: 0; color: var(--muted); }
     .sc small { color: var(--muted); }
     #st { min-height: 1.4em; font-weight: 650; }
+    .app .sc article.picked { border: 2px solid var(--accent) !important; } /* the shared style sets this border with !important */
     @media (max-width: 760px) { .sc { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -34,7 +35,16 @@
     import { saveNew, openSession, explain } from "./session.js";
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    $("list").innerHTML = SCENARIOS.map((s) => `<article><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><small>${s.actions.length} steps · opens in the ${s.open.startsWith("support") ? "supporter app" : "creator console"}</small><div><button class="btn small ghost" data-id="${s.id}">Play this story <span class="arr" aria-hidden="true">→</span></button></div></article>`).join("");
+    $("list").innerHTML = SCENARIOS.map((s) => `<article data-story="${s.id}"><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><small>${s.actions.length} steps · opens in the ${s.open.startsWith("support") ? "supporter app" : "creator console"}</small><div><button class="btn small ghost" data-id="${s.id}">Play this story <span class="arr" aria-hidden="true">→</span></button></div></article>`).join("");
+    /* I11-2: a link such as play.html#today-sold marks that story and moves focus to its button; it doesn't play it */
+    function pick() {
+      const id = decodeURIComponent(location.hash.slice(1)), sc = SCENARIOS.find((x) => x.id === id);
+      document.querySelectorAll(".sc article").forEach((x) => x.classList.toggle("picked", x.dataset.story === id && !!sc));
+      if (!sc) return;
+      const card = document.querySelector(`[data-story="${sc.id}"]`); card.scrollIntoView({ block: "center" }); card.querySelector("[data-id]").focus({ preventScroll: true });
+      $("st").textContent = `The story “${sc.title}” is marked below. Press its button to play it.`;
+    }
+    pick(); addEventListener("hashchange", pick);
     document.querySelectorAll("[data-id]").forEach((b) => b.onclick = async () => {
       const sc = SCENARIOS.find((x) => x.id === b.dataset.id);
       document.querySelectorAll("[data-id]").forEach((x) => (x.disabled = true));
