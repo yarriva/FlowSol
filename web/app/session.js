@@ -37,12 +37,14 @@ const NEXT_ONLY_READS = new Set(["getMilestoneFunds", "getReleasedFunds", "getUn
 const big = (c) => ({ ...c, totalSupply: BigInt(c.totalSupply), minPrice: BigInt(c.minPrice), firstTokens: BigInt(c.firstTokens), firstPrice: BigInt(c.firstPrice), maxCoinsPerPurchase: BigInt(c.maxCoinsPerPurchase) });
 
 // Opens the saved project, replaying every recorded action. Returns { sb, data, act, advance, timeline }.
+let CONTRACT = ""; // set when a session opens; explain() uses it to tell the contract's own shortfall from a holder's
 export async function openSession() {
   const data = loadSaved();
   if (!data) return null;
   const { createSandbox } = await import("./engine.js");
   const today = data.contract === TODAY;
   const sb = today ? await createSandbox({ version: TODAY }) : await createSandbox({ version: "configurable", config: big(data.config) });
+  CONTRACT = sb.contract.toLowerCase();
   if (today) { const read = sb.read.bind(sb); sb.read = async (fn, args) => (NEXT_ONLY_READS.has(fn) ? null : read(fn, args)); }
   const timeline = [];
   async function apply(a, record) {
@@ -88,4 +90,4 @@ const PLAIN = {
   "Renouncing ownership is disabled": "Giving up ownership is disabled, to protect supporters.",
 };
 export const B = (v) => ({ $big: String(v) });
-export const explain = (reason) => PLAIN[reason] || (reason?.startsWith("OwnableUnauthorizedAccount") ? "Only the project owner can do this." : reason?.startsWith("ERC20InsufficientBalance") ? "You don't hold that many tokens." : reason?.startsWith("ERC20InvalidReceiver") ? "That isn't a valid receiver." : reason?.startsWith("ERC20InsufficientAllowance") ? "You aren't allowed to move that many of their tokens." : reason?.startsWith("ERC20InvalidSpender") ? "That isn't a valid account to allow." : reason?.startsWith("OwnableInvalidOwner") ? "That isn't a valid new owner." : reason?.startsWith("Error: Payment too low") ? "That payment is too small to buy the minimum of 0.1 tokens." : reason || "The contract refused this action.");
+export const explain = (reason) => PLAIN[reason] || (reason?.startsWith("OwnableUnauthorizedAccount") ? "Only the project owner can do this." : reason?.startsWith("ERC20InsufficientBalance") ? (CONTRACT && reason.toLowerCase().includes(CONTRACT) ? "The contract doesn't hold enough of its own tokens for this." : "You don't hold that many tokens.") : reason?.startsWith("ERC20InvalidReceiver") ? "That isn't a valid receiver." : reason?.startsWith("ERC20InsufficientAllowance") ? "You aren't allowed to move that many of their tokens." : reason?.startsWith("ERC20InvalidSpender") ? "That isn't a valid account to allow." : reason?.startsWith("OwnableInvalidOwner") ? "That isn't a valid new owner." : reason?.startsWith("Error: Payment too low") ? "That payment is too small to buy the minimum of 0.1 tokens." : reason || "The contract refused this action.");

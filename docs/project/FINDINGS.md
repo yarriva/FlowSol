@@ -108,7 +108,7 @@ Test suite: `testing/test/deployed-0.1.68.test.js`, run on a local Hardhat netwo
 **Cycle 5:** every public function is now covered. **22 of 22 passing.**
 | Item | Result |
 |---|---|
-| **F19 (new)** | ✅ `addMilestone` doesn't check the remaining supply: a 1,000,000 FLW milestone was accepted with only 270,000 FLW unallocated. Later purchases or the close of such a milestone fail when the contract runs out of tokens 🔬 (the failure itself is not tested) |
+| **F19 (new)** | ✅ `addMilestone` doesn't check the remaining supply: a 1,000,000 FLW milestone was accepted with only 270,000 FLW unallocated. Later purchases or the close of such a milestone fail when the contract runs out of tokens 🔬 (the failure itself is not tested). **Cycle 70:** the failed close is now tested on the 0.1.68 bytecode (`app/test/today-claims.test.mjs`, story `today-oversized`): a 300,000 FLW milestone accepted with 270,000 in the contract can't be closed (`ERC20InsufficientBalance` on the contract's own balance, because closing hands the unsold tokens to the owner). The owner can pause it and open another. A failed purchase from running out is still not tested |
 | **F20 (new)** | ✅ `transferOwnership` doesn't refresh the activity timestamp, so a new owner can inherit an almost-expired inactivity clock |
 | `updateMilestoneStatus` | ✅ Toggles Active and Inactive, refuses Completed, and works while the project is Inactive, unlike `setMilestoneStatus` |
 | `updateOwnerLastActivity` | ✅ Refreshes the timestamp and reactivates an Inactive project |

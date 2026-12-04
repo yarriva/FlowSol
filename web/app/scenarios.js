@@ -17,6 +17,14 @@ const live = { project: "Flow.Sol today (live contract 0.1.68)", name: "FlowSol"
 export const SCENARIOS = [
   { id: "today", title: "Today's contract, hands-on", blurb: "The code live on Polygon, with its fixed settings. Two supporters buy and the creator closes the first milestone. Then it's yours to run: the coins stay in the contract, because this version has no way to pay them out.", open: "console.html", config: live, contract: "0.1.68",
     actions: [buy(1, 27.2, "Sam"), buy(2, 13.6, "Noa"), days(15), close(0, "Contract Launch")] },
+  // I11-1: the live contract's known risks, hands-on (FINDINGS F3, F16, F19)
+  { id: "today-sold", title: "Today's contract: control goes to someone who sold everything", blurb: "On the live contract, Sam backs the project and later sends all his tokens to Avi. The creator goes silent for six months, then comes back and closes the milestone. Control goes to Sam, who holds nothing (F3).", open: "console.html", config: live, contract: "0.1.68",
+    actions: [buy(1, 27.2, "Sam"), buy(2, 13.6, "Noa"), { fn: "transfer", from: 1, args: [addr(3), T(10)], label: "Sam sent all 10 of his tokens to Avi" },
+      days(181, "Six months pass with no word from the creator"), close(0, "Contract Launch")] },
+  { id: "today-paused", title: "Today's contract: buying while the project is paused", blurb: "On the live contract, the creator comes back after six months and adds a milestone. That hands control to Sam and pauses the project, yet Noa can still pay into the open milestone (F16).", open: "support.html", as: 2, config: live, contract: "0.1.68",
+    actions: [buy(1, 27.2, "Sam"), days(181, "Six months pass with no word from the creator"), add(3000, 3, "Second batch", "The creator's plan for the next step."), buy(2, 20, "Noa")] },
+  { id: "today-oversized", title: "Today's contract: a milestone that can never close", blurb: "On the live contract, the creator adds a milestone of 300,000 tokens when the contract holds only 270,000. It's accepted and supporters buy into it, but closing it is refused, because the contract can't hand over tokens it doesn't have (F19).", open: "console.html", config: live, contract: "0.1.68",
+    actions: [buy(1, 27.2, "Sam"), close(0, "Contract Launch"), add(300000, 1, "Big launch", "More tokens than the contract holds."), openM(1, "Big launch"), buy(2, 50, "Noa"), buy(1, 50, "Sam"), close(1, "Big launch")] },
   { id: "healthy", title: "A healthy project, three milestones", blurb: "Supporters back each step, the creator delivers, collects, and completes the project.", open: "console.html", config: base,
     actions: [buy(1, 300, "Sam"), buy(2, 150, "Noa"), buy(3, 90, "Avi"), days(20), close(0, "Ovens and permits"), collect,
       add(3000, 1.75, "First month of bread", "Bake and sell for a month, with daily photos."), openM(1, "First month of bread"), buy(1, 200, "Sam"), buy(4, 120, "Lea"), days(30), close(1, "First month of bread"), collect,

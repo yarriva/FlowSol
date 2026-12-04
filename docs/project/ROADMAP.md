@@ -7,7 +7,7 @@ Source: `docs/product/REVIEW_I10.md` §3.3, §5.
 
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
-| I11-1 | Three stories on 0.1.68 | F3 (a supporter who sold everything receives control), F16 (purchases while paused), F19 (an oversized milestone, then the contract runs out of tokens) | Each statement pinned on the 0.1.68 bytecode; e2e; 390 px screenshots | not started | 0 |
+| I11-1 | Three stories on 0.1.68 | F3 (a supporter who sold everything receives control), F16 (purchases while paused), F19 (an oversized milestone that can never close; changed from "runs out of tokens" in cycle 70, which takes thousands of capped purchases to reach) | Each statement pinned on the 0.1.68 bytecode; e2e; 390 px screenshots | done | 1 |
 | I11-2 | Link them | From the home page's and the supporter guide's sections on today's limits | A check per link (D37) | not started | 0 |
 | I11-3 | Whole review, iteration 11 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 

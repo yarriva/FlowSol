@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 13:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:10:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 70: three of the live contract's risks, as stories you can play</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-70</guid>
+      <pubDate>Fri, 04 Dec 2026 14:10:00 +0000</pubDate>
+      <description>Three new sandbox stories run on the real code of the contract live today. In the first, a supporter sends all his tokens away. When the silent creator comes back six months later, control still goes to him, because the contract's list remembers purchases, not what people hold. In the second, the creator's return pauses the project, yet another supporter can still pay into it. In the third, the creator adds a milestone larger than the tokens the contract holds. The contract accepts it and supporters buy into it, but it can never be closed. Checking that one showed the sandbox blaming the wrong side: it said "you don't hold that many tokens" when the contract was the one short. That's fixed.</description>
+    </item>
     <item>
       <title>Cycle 69: the tenth round reviewed, and the live contract's risks next</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I10.md</link>

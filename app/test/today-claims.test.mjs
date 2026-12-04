@@ -95,3 +95,39 @@ test("the status line's countdown runs to 270 days, and the read fails after 270
   s.advance(196 * DAY); assert.match(await s.read("getOwnerStatus"), new RegExp(`: ${74 * DAY} seconds`));
   s.advance(75 * DAY); await assert.rejects(s.read("getOwnerStatus"));
 });
+
+// I11-1: the three risk stories on today's contract, replayed on the 0.1.68 bytecode
+import { SCENARIOS } from "../../web/app/scenarios.js";
+async function replay(id) {
+  const sc = SCENARIOS.find((x) => x.id === id); assert.equal(sc.contract, "0.1.68", id);
+  const s = await createSandbox({ version: "0.1.68" }), out = [];
+  for (const a of sc.actions) {
+    if (a.advance) { s.advance(a.advance); continue; }
+    const args = (a.args || []).map((x) => (x && typeof x === "object" && "$big" in x ? BigInt(x.$big) : x));
+    out.push(await s.call(a.fn, args, { from: s.accounts[a.from || 0].address, value: a.value ? BigInt(a.value) : 0n }));
+  }
+  return { s, sc, out, last: out[out.length - 1] };
+}
+test("story F3: control goes to Sam, who sent all his tokens away", async () => {
+  has(CONSOLE, "You hold no tokens: the list counts what was bought, and isn't updated when tokens are sent away (FINDINGS F3).");
+  const { s, out } = await replay("today-sold"); const [, sam, , avi] = s.accounts;
+  assert.ok(out.every((r) => r.ok));
+  assert.ok(await isOwner(s, sam)); assert.equal(await s.read("balanceOf", [sam.address]), 0n);
+  assert.equal(await s.read("balanceOf", [avi.address]), s.units.parse("10")); assert.match(await s.read("getProjectStatus"), /^Pause/);
+});
+test("story F16: Noa pays into the open milestone while the project is paused", async () => {
+  const { s, out, last } = await replay("today-paused"); const [, sam] = s.accounts;
+  assert.ok(out.every((r) => r.ok)); assert.ok(await isOwner(s, sam)); assert.match(await s.read("getProjectStatus"), /^Pause/);
+  assert.equal(last.logs.filter((l) => l.name === "Transfer").length, 1); // Noa received tokens
+});
+test("story F19: a 300,000-token milestone is accepted while the contract holds 270,000, and can't be closed", async () => {
+  has(CONSOLE, "Today's contract didn't check this when the milestone was added (FINDINGS F19). You can pause it and open another milestone.");
+  const { s, sc, out, last } = await replay("today-oversized"); const p = s.units.parse;
+  assert.match(sc.blurb, /300,000 tokens when the contract holds only 270,000/);
+  assert.ok(out.slice(0, -1).every((r) => r.ok));
+  assert.match(last.error, /^ERC20InsufficientBalance/); assert.ok(last.error.toLowerCase().includes(s.contract.toLowerCase()), "the contract's own balance is short");
+  const { whyHtml, RULES_TODAY } = await import("../../web/app/why.js");
+  assert.match(whyHtml({ fn: "approveFinishMilestone", ok: false, error: last.error, logs: [] }, { fmt: String, nameOf: String, contract: s.contract, rules: RULES_TODAY }), /✗ The contract holds the milestone's unsold tokens/);
+  assert.ok((await s.call("setMilestoneStatus", [1, 1])).ok, "pausing it works");
+  assert.ok((await s.call("addMilestone", [p("1000"), p("1"), "N", "d"])).ok && (await s.call("setMilestoneStatus", [2, 0])).ok, "another milestone can be opened");
+});
