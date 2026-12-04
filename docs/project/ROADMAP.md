@@ -1,6 +1,19 @@
 # Roadmap
 
-> **Iteration 8 is active (agent plan under MANDATE §15 authority, D40).** Iterations 1–7 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 9 is active (agent plan under MANDATE §15 authority, D41).** Iterations 1–8 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 9: every contract function reachable without code, or a stated reason why not
+Source: `docs/product/REVIEW_I8.md` §3.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I9-1 | What supporters should see; a deliberate handover | Commitment and owner-status text in the supporter app; `transferOwnership` in the console | e2e; axe; 390 px screenshots | not started | 0 |
+| I9-2 | The rest | Allowances as a plain tool; `updateMilestoneStatus` where it differs; ABI coverage test | Test fails on an uncovered function | not started | 0 |
+| I9-3 | Whole review, iteration 9 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+
+---
+
+> Iteration 8 (complete, cycles 61–63).
 
 ## Iteration 8: material for the open owner decisions, on the real code
 Source: `docs/product/REVIEW_I7.md`.
@@ -9,7 +22,7 @@ Source: `docs/product/REVIEW_I7.md`.
 |---|---|---|---|---|---|
 | I8-1 | The proposed fix, side by side | P-S1 (`v0.2-committed`) in the sandbox engine; the two capture stories on 0.2.0 and P-S1 | Node tests on both bytecodes; e2e | **done** (cycle 61: 4 stories incl. the trade-off and the residual case, fee cost measured) | 1 |
 | I8-2 | The released-money question | Show T1 on the real code as a question for the owner | Node test; no recommendation | **done** (cycle 62, `/app/compare.html#released`) | 1 |
-| I8-3 | Whole review, iteration 8 | Review against MANDATE §1, §15, §16; an ARTIFACTS completeness check | Gaps accepted or assigned; test | not started | 0 |
+| I8-3 | Whole review, iteration 8 | Review against MANDATE §1, §15, §16; an ARTIFACTS completeness check | Gaps accepted or assigned; test | **done** (cycle 63, `docs/product/REVIEW_I8.md`, ARTIFACTS test) | 1 |
 
 ---
 

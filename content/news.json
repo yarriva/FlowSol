@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-63",
+      "time": "2026-12-04T06:33:50Z",
+      "title": "Cycle 63: the eighth round reviewed, and what the sandbox still can't do",
+      "description": "The eighth round put the two open questions about the next version on the real code: the proposed fix to the safeguard, and who gets released money when control changes hands. This cycle's review checked the sandbox against one of the owner's requirements: everything the contract can do should be possible without writing code. Most of it is. Four actions aren't yet: handing the project to someone on purpose, letting someone else move your tokens (two actions), and changing a milestone while the project is paused. The public promise a creator writes when setting up a project is never shown to supporters. That's the next round. Two display mistakes made during this round were caught on phone-size screenshots, and an automatic check now prevents each from coming back.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I8.md"
+    },
+    {
       "guid": "flowsol-cycle-62",
       "time": "2026-12-04T05:38:54Z",
       "title": "Cycle 62: an open question, shown in two timelines",
