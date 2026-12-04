@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-67",
+      "time": "2026-12-04T11:10:00Z",
+      "title": "Cycle 67: run a project on today's contract",
+      "description": "A new story in the sandbox runs a project on the real code of the contract live on Polygon today (0.1.68), in the same creator console and supporter app. It shows what that contract does and doesn't do. Coins paid in have no way out, not even to the creator. Supporters can't trigger the handover if the creator goes silent. A milestone can be larger than the tokens left. The owner can give the project up for good, which the next version refuses. The contract's own status line counts down to the wrong day, and after 270 days of silence it stops answering. The page now says so instead of breaking. Each of these statements is checked automatically against the contract's code.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html"
+    },
+    {
       "guid": "flowsol-cycle-66",
       "time": "2026-12-04T10:05:00Z",
       "title": "Cycle 66: the ninth round reviewed, and today's contract next",

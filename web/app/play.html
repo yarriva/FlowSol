@@ -40,7 +40,7 @@
       document.querySelectorAll("[data-id]").forEach((x) => (x.disabled = true));
       $("st").textContent = `Playing “${sc.title}” in the sandbox…`;
       try {
-        saveNew(sc.config);
+        saveNew(sc.config, sc.contract);
         const S = await openSession();
         const refusals = [];
         for (const a of sc.actions) { const r = a.advance ? await S.advance(a.advance, a.label) : await S.act(a); if (!r.ok) refusals.push(`${a.label}: refused. ${explain(r.error)}`); }

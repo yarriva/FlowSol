@@ -54,9 +54,10 @@
     const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
     const S = await openSession();
     if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project to support yet</h1><p class="lead">Create one first. It takes five plain steps.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
-    const { sb } = S, f = (v) => fmt(Number(sb.units.format(v))), cfg = S.data.config;
+    if (S && S.today) { const lb = document.querySelector(".lab-banner"); if (lb) lb.innerHTML = `<strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. This project runs today's live contract (0.1.68): its real code, a private copy, nothing touches Polygon. <a href="compare.html">See the difference</a>`; } /* I10-1 */
+    const { sb } = S, f = (v) => fmt(Number(sb.units.format(v))), cfg = S.data.config, today = S.today; /* I10-1: today's live contract (0.1.68) */
     const WHYCTX = { fmt: f, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
-    let me = 1, note = { t: "", c: "" };
+    let me = 1, note = { t: "", c: "" }, bar = null;
     try { me = Number(sessionStorage.getItem("flowsol.me") || 1) || 1; } catch {}
     const dlg = (t, b) => new Promise((res) => { $("dlg-t").textContent = t; $("dlg-b").textContent = b; $("dlg").showModal(); const done = (v) => { $("dlg").close(); res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); });
     async function act(a, confirmT, confirmB) {
@@ -77,7 +78,7 @@
       const gave = [], got = []; for (const k of others) { const g = await sb.read("allowance", [acc.address, sb.accounts[k].address]); if (g > 0n) gave.push([k, g]); const r = await sb.read("allowance", [sb.accounts[k].address, acc.address]); if (r > 0n) got.push([k, r]); }
       const opt = (ks) => ks.map((k) => `<option value="${k}">${esc(sb.accounts[k].name)}</option>`).join("");
       const last = Number(await sb.read("getLastOwnerActivityTimestamp")), idleDays = Math.floor((Number(sb.time()) - last) / 86400);
-      const released = await sb.read("getReleasedFunds"), held = await sb.balanceOf(sb.contract);
+      const released = today ? 0n : await sb.read("getReleasedFunds"), held = await sb.balanceOf(sb.contract);
       const cap = BigInt(cfg.maxCoinsPerPurchase);
       const mine = S.timeline.filter((e) => e.who === acc.name);
       /* P-S3: tokens of the open milestone bought by whoever owned the project at the time (from recorded events) */
@@ -86,15 +87,20 @@
         for (const e of S.timeline) { const L = e.logs || []; const closing = L.some((l) => l.name === "MilestoneClosed");
           for (const l of L) { if (l.name === "OwnershipTransferred") own = l.args[1].toLowerCase(); if (l.name === "MilestoneStatusChanged" && l.args[1] === "0") cur = Number(l.args[0]);
             if (!closing && l.name === "Transfer" && l.args[0].toLowerCase() === C && l.args[1].toLowerCase() === own && cur === open.i) ownerBought += BigInt(l.args[2]); } } }
-      const ownerStatus = String(await sb.read("getOwnerStatus")), secs = ownerStatus.match(/(\d+) seconds/);
-      const ownerPlain = !secs ? "the owner has been active within the last 3 months." : Number(secs[1]) === 0 ? "the owner has been silent for 180 days or more, so any supporter can hand control to the largest holder now. The contract calls this “token distribution”." : `the owner has been silent for more than 3 months. In about ${Math.ceil(Number(secs[1]) / 86400)} days any supporter can hand control to the largest holder. The contract calls this “token distribution”.`;
+      /* F13: in today's contract the countdown runs to 270 days, not 180, and the read itself fails after 270 days */
+      let ownerStatus; try { ownerStatus = String(await sb.read("getOwnerStatus")); } catch { ownerStatus = null; }
+      const secs = ownerStatus ? ownerStatus.match(/(\d+) seconds/) : null;
+      const ownerPlain = today ? (ownerStatus && !secs ? "the owner has been active within the last 3 months." : `the owner has been silent for ${idleDays} days. ${ownerStatus ? "The contract's countdown is wrong: it runs to 270 days, not 180 (FINDINGS F13). " : "After 270 days of silence the contract can't even answer this question: the read fails (FINDINGS F13). "}By “token distribution” it means the handover to its top supporter, which becomes possible after 180 days${idleDays >= 180 ? ", so now" : `, so in about ${180 - idleDays} days`}. In today's contract supporters can't trigger it: it happens only when the owner comes back and uses the contract.`) : !secs ? "the owner has been active within the last 3 months." : Number(secs[1]) === 0 ? "the owner has been silent for 180 days or more, so any supporter can hand control to the largest holder now. The contract calls this “token distribution”." : `the owner has been silent for more than 3 months. In about ${Math.ceil(Number(secs[1]) / 86400)} days any supporter can hand control to the largest holder. The contract calls this “token distribution”.`;
       const floor = BigInt(cfg.minPrice);
       const ownerIsCreator = ownerAddr === sb.accounts[0].address.toLowerCase(), paused = /^Paused/.test(status);
       let next; /* I3-1: one plain next step */
       if (/^(Completed|Archived)/.test(status)) next = { t: `The project is ${status.toLowerCase()}. Nothing is for sale any more; your tokens stay yours.`, href: ["play.html", "Watch another story"] };
+      else if (today && ownerIsCreator && idleDays >= 180) next = { t: `The creator has been silent for ${idleDays} days. In today's contract supporters can't do anything about it: the handover happens only if the creator comes back and uses the contract.`, href: ["#takeover", "Read how it works"] };
+      else if (today && paused && open) next = { t: `The project is paused, yet today's contract still accepts purchases into “${open.title}”. ${ownerName} runs the project now.`, href: ["#amt", "Choose an amount"] };
       else if (ownerIsCreator && idleDays >= 180) next = { t: `The creator has been silent for ${idleDays} days. Any supporter can now hand control to the largest holder.`, href: ["#takeover", "Go to the safeguard"] };
       else if (paused) next = ownerIsCreator ? { t: "Buying is paused by the creator. They decide when to open it again.", href: ["console.html", "Switch to the creator"] } : { t: `Buying is paused. ${ownerName} runs the project now and decides when to restart it. You can play ${ownerName} in the owner console.`, href: ["console.html", `Continue as ${ownerName}`] };
       else if (open && tokens === 0n) next = { t: `“${open.title}” is open. Choose how many coins to put in and press Buy. You'll see what you get before anything happens.`, href: ["#amt", "Choose an amount"] };
+      else if (open && today) next = { t: `You back this project. Your coins stay in the contract even after the creator closes “${open.title}”: today's contract has no way to pay them out.`, href: ["console.html", "Switch to the creator"] };
       else if (open) next = { t: `You back this project. Your coins stay locked until the creator closes “${open.title}”. Move the sandbox clock forward, or close it yourself as the creator.`, href: ["console.html", "Switch to the creator"] };
       else next = { t: "Nothing is open for buying right now. The creator opens the next milestone from the console.", href: ["console.html", "Switch to the creator"] };
       $("app").innerHTML = `
@@ -102,14 +108,14 @@
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(cfg.project)}</h1>
         <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project ${esc(status)} · run by ${esc(ownerName)}</p>
         <div class="next-step${next.href[0] === "#amt" ? " to-buy" : ""}" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p><a class="btn small ghost" href="${next.href[0]}">${esc(next.href[1])}</a></div>
-        <details class="orient" id="orient"><summary><b>In plain words:</b> coins and tokens</summary><p><em>coins</em> are your pretend money. Buying turns them into the project's <em>tokens</em>, and the coins stay locked until the creator closes the step. Tap a name to be someone else.</p></details>
+        <details class="orient" id="orient"><summary><b>In plain words:</b> coins and tokens</summary><p><em>coins</em> are your pretend money. Buying turns them into the project's <em>tokens</em>, and ${today ? "the coins stay in the contract: today's contract never pays them out." : "the coins stay locked until the creator closes the step."} Tap a name to be someone else.</p></details>
         <div class="who" role="radiogroup" aria-label="Choose who you are">${sb.accounts.slice(1).map((a, k) => `<button role="radio" data-me="${k + 1}" aria-checked="${k + 1 === me}" tabindex="${k + 1 === me ? 0 : -1}">${esc(a.name)}</button>`).join("")}</div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="sup"><div>
           <div class="box"><h2>Back the open milestone</h2>${open ? `
             <div class="open-ms"><strong>${open.i + 1}. ${esc(open.title)}</strong><p style="margin:.3em 0">${esc(open.description)}</p>
             <div class="bar"><i style="width:${open.tokensAllocated > 0n ? Number((open.tokensPurchased * 1000n) / open.tokensAllocated) / 10 : 0}%"></i></div>
-            <small>${f(open.tokensPurchased)} of ${f(open.tokensAllocated)} tokens sold · ${f(open.price)} coins each · ${f(open.funds)} coins locked for this milestone</small></div>
+            <small>${f(open.tokensPurchased)} of ${f(open.tokensAllocated)} tokens sold · ${f(open.price)} coins each${today ? "" : ` · ${f(open.funds)} coins locked for this milestone`}</small></div>
             <div class="f"><label for="amt">How many coins do you want to put in?</label><input id="amt" inputmode="decimal" value="${esc(sb.units.format(cap < 10n ** 19n ? cap : 10n ** 19n))}"></div>
             <div class="quote" id="quote" aria-live="polite"></div>
             <p class="fine">${ownerBought > 0n ? `⚠️ ${f(ownerBought)} of the ${f(open.tokensPurchased)} sold tokens (${Number((ownerBought * 1000n) / (open.tokensPurchased || 1n)) / 10}%) were bought by the project owner's own wallet. The owner gets that money back when closing the milestone, so it isn't outside demand.` : `None of the sold tokens were bought by the project owner's own wallet.`} A second wallet the owner controls can't be detected.</p>
@@ -120,7 +126,7 @@
             <div class="f"><label for="to">To</label><select id="to" style="font:600 16px system-ui;padding:10px;border-radius:10px;border:1.5px solid var(--line)">${sb.accounts.slice(1).filter((_, k) => k + 1 !== me).map((a) => `<option value="${sb.accounts.indexOf(a)}">${esc(a.name)}</option>`).join("")}</select></div>
             <div class="f"><label for="tamt">Tokens</label><input id="tamt" inputmode="decimal" value="1"></div>
             <div class="tools"><button id="give">Send tokens</button></div>
-            <p class="fine">In this sandbox (the next version) the holder list behind the safeguard follows transfers. In the contract live today it doesn't.</p></div>
+            <p class="fine">${today ? "In today's contract the list of top supporters behind the handover is updated only by purchases, so sending tokens doesn't change it." : "In this sandbox (the next version) the holder list behind the safeguard follows transfers. In the contract live today it doesn't."}</p></div>
           <div class="box" id="allow"><h2>Let someone move your tokens</h2>
             <p class="fine">An allowance lets another account send up to a set number of your tokens for you, for example an app that acts on your behalf. It doesn't move anything by itself. Setting it again replaces the old amount, and 0 cancels it.</p>
             <p class="fine">On a real network a change can be overtaken: the account may use the old allowance just before the new amount takes effect, and then use the new one too. To change one safely, set it to 0 first, check nothing was moved, then set the new amount.</p>
@@ -132,21 +138,26 @@
             <div class="f"><label for="famt">Tokens</label><input id="famt" inputmode="decimal" value="1"></div>
             <div class="tools"><button id="movefor">Move their tokens</button></div>
             <p class="fine">Moving their tokens uses up that much of the allowance.</p>` : ""}</div>
-          <div class="box"><h2>If the creator goes silent</h2>
+          ${today ? `<div class="box" id="takeover"><h2>If the creator goes silent</h2>
+            <p>It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity. In today's contract supporters can't hand control over. After 180 days of silence, the handover happens only when the creator comes back and uses the contract: that same action gives control to the top supporter on the contract's list and pauses the project, and the creator's action is still carried out.</p>
+            <div class="risk">The list is updated only by purchases, so it can name someone who has since sent all their tokens away. <a href="compare.html#silent">See it next to the next version</a>.</div>
+            <div class="tools" style="margin-top:10px"><button id="wait">Sandbox: +181 days</button></div></div>` : `<div class="box"><h2>If the creator goes silent</h2>
             <p>After 180 days without owner activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity.</p>
             <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
-            <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control to the largest holder</button><button id="wait">Sandbox: +181 days</button></div></div>
+            <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control to the largest holder</button><button id="wait">Sandbox: +181 days</button></div></div>`}
         </div><div>
           <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl><p class="fine">Tokens split into small parts, like cents, so amounts like 33.3333 are normal.</p></div>
-          <div class="box"><h2>Where the money is</h2><div class="money">
+          ${today ? `<div class="box"><h2>Where the money is</h2><div class="money">
+            <div><span>🔒 In the contract, with no way out</span><strong>${f(held)}</strong></div></div>
+            <p class="fine" id="today-money">Today's contract keeps every coin paid in. It has no function that pays money out, not even to the creator, and closing a milestone doesn't change that. The next version releases a milestone's money when the creator closes it.</p></div>` : `<div class="box"><h2>Where the money is</h2><div class="money">
             <div><span>🔒 Locked for the open milestone</span><strong>${open ? f(open.funds) : 0}</strong></div>
             <div><span>🔓 Released, not yet collected by the owner</span><strong>${f(released)}</strong></div>
             <div><span>In the contract in total</span><strong>${f(held)}</strong></div></div>
-            <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery. Released money is paid to whoever owns the project when it's collected.</p></div>
+            <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery. Released money is paid to whoever owns the project when it's collected.</p></div>`}
           <div class="box" id="promise"><h2>What the creator promised</h2><blockquote class="promise">${esc(await sb.read("getProjectCommitment"))}</blockquote>
             <p class="fine">Written into the contract when the project was created. It can't be changed later, and nothing enforces it.</p>
-            <h3 class="mini">The contract's own status line</h3><p class="fine">“${esc(ownerStatus)}”</p><p class="fine">In plain words: ${esc(ownerPlain)}</p></div>
-          <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
+            <h3 class="mini">The contract's own status line</h3><p class="fine">${ownerStatus === null ? "(no answer: the contract's read failed)" : `“${esc(ownerStatus)}”`}</p><p class="fine">In plain words: ${esc(ownerPlain)}</p></div>
+          <div class="box"><h2>Your history</h2><ol class="hist">${mine.length ? mine.slice().reverse().map((e) => `<li>${esc(e.text)}${e.ok ? "" : " — " + esc(explain(e.error))}${e.fn && !today ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") : "<li>Nothing yet.</li>"}</ol></div>
         </div></div>`;
       $("note").textContent = note.t; $("note").style.color = note.c;
       if ($("orient") && matchMedia("(min-width: 641px)").matches) $("orient").open = true;
@@ -165,12 +176,12 @@
       $("setallow").onclick = () => { const t = amt("aamt"); if (t === null) return; const k = +$("spender").value; act({ fn: "approve", args: [sb.accounts[k].address, { $big: t }], label: BigInt(t) === 0n ? `${sb.accounts[me].name} cancelled ${sb.accounts[k].name}'s allowance` : `${sb.accounts[me].name} allowed ${sb.accounts[k].name} to move up to ${f(BigInt(t))} tokens` }); };
       if ($("movefor")) $("movefor").onclick = () => { const t = amt("famt"); if (t === null) return; const fr = +$("ffrom").value, to = +$("fto").value; act({ fn: "transferFrom", args: [sb.accounts[fr].address, sb.accounts[to].address, { $big: t }], label: `${sb.accounts[me].name} moved ${f(BigInt(t))} of ${sb.accounts[fr].name}'s tokens to ${sb.accounts[to].name}` }); };
       $("give").onclick = () => { let t; try { t = A.toUnits($("tamt").value); } catch (e) { note = { t: e.message, c: "var(--bad)" }; return render(); } const to = +$("to").value; act({ fn: "transfer", args: [sb.accounts[to].address, { $big: t }], label: `${sb.accounts[me].name} sent ${f(BigInt(t))} tokens to ${sb.accounts[to].name}` }); };
-      $("takeover").onclick = () => act({ fn: "triggerInactivityTakeover", label: `${sb.accounts[me].name} handed control to the largest holder` }, "Hand over control?", "This works only after 180 days without creator activity. Control goes to the largest current holder, and buying pauses until they restart the project.");
-      $("wait").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); note = { t: "181 days passed in the sandbox.", c: "var(--muted)" }; await render(); };
+      if (!today) $("takeover").onclick = () => act({ fn: "triggerInactivityTakeover", label: `${sb.accounts[me].name} handed control to the largest holder` }, "Hand over control?", "This works only after 180 days without creator activity. Control goes to the largest current holder, and buying pauses until they restart the project.");
+      $("wait").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); note = { t: "181 days passed in the sandbox.", c: "var(--muted)" }; bar?.redraw(); await render(); }; /* the clock in the bar moves too (found in cycle 67) */
     }
     await render();
     try { const n = sessionStorage.getItem("flowsol.scenarioNote"); if (n) { sessionStorage.removeItem("flowsol.scenarioNote"); $("note").textContent = n; $("note").style.color = "var(--accent)"; } } catch {}
-    mountBar(S, render);
+    bar = mountBar(S, render);
   </script>
 </body>
 </html>

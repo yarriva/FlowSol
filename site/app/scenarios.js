@@ -11,7 +11,12 @@ const openM = (i, t) => ({ fn: "setMilestoneStatus", args: [i, 0], label: `Opene
 const addr = (i) => "0x" + (i + 1).toString(16).padStart(40, "0").replace(/^0{2}/, "a1"); // same as the engine's test accounts
 const days = (n, label) => ({ advance: n * 86400, label: label || `Time moves forward ${n} days` });
 
+// I10-1: today's live contract (0.1.68). Its settings are fixed in its code; this config only describes them.
+const live = { project: "Flow.Sol today (live contract 0.1.68)", name: "FlowSol", symbol: "FLW", totalSupply: V(360000), minPrice: V(0.85), commitment: "Fixed in the contract's code", firstTokens: V(90000), firstPrice: V(2.72), firstTitle: "Contract Launch", firstDescription: "Fixed in the contract's code", maxCoinsPerPurchase: V(50) };
+
 export const SCENARIOS = [
+  { id: "today", title: "Today's contract, hands-on", blurb: "The code live on Polygon, with its fixed settings. Two supporters buy and the creator closes the first milestone. Then it's yours to run: the coins stay in the contract, because this version has no way to pay them out.", open: "console.html", config: live, contract: "0.1.68",
+    actions: [buy(1, 27.2, "Sam"), buy(2, 13.6, "Noa"), days(15), close(0, "Contract Launch")] },
   { id: "healthy", title: "A healthy project, three milestones", blurb: "Supporters back each step, the creator delivers, collects, and completes the project.", open: "console.html", config: base,
     actions: [buy(1, 300, "Sam"), buy(2, 150, "Noa"), buy(3, 90, "Avi"), days(20), close(0, "Ovens and permits"), collect,
       add(3000, 1.75, "First month of bread", "Bake and sell for a month, with daily photos."), openM(1, "First month of bread"), buy(1, 200, "Sam"), buy(4, 120, "Lea"), days(30), close(1, "First month of bread"), collect,

@@ -61,7 +61,8 @@
     const day = (t) => new Date(Number(t) * 1000).toISOString().slice(0, 10);
     const S = await openSession();
     if (!S) { $("app").innerHTML = `<div class="empty"><h1>No project yet</h1><p class="lead">Create one in five plain steps, then manage it here.</p><p><a class="btn" href="./">Create a project</a></p></div>`; throw new Error("no session"); }
-    const { sb } = S, f = (v) => fmt(Number(sb.units.format(v)));
+    if (S && S.today) { const lb = document.querySelector(".lab-banner"); if (lb) lb.innerHTML = `<strong>In development</strong> at YARRIVA Experimental Labs · Sandbox with pretend coins, only in your browser. This project runs today's live contract (0.1.68): its real code, a private copy, nothing touches Polygon. <a href="compare.html">See the difference</a>`; } /* I10-1 */
+    const { sb } = S, f = (v) => fmt(Number(sb.units.format(v))), today = S.today; /* I10-1: a project on today's live contract (0.1.68) */
     const WHYCTX = { fmt: f, contract: sb.contract, nameOf: (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || (String(ad).toLowerCase() === sb.contract.toLowerCase() ? "the contract" : String(ad).slice(0, 10) + "…") };
     const STATUS = ["Open", "Paused", "Closed"];
     function confirmDlg(title, body) { return new Promise((res) => { $("dlg-t").textContent = title; $("dlg-b").textContent = body; $("dlg").showModal(); const done = (v) => { $("dlg").close(); $("dlg-yes").onclick = $("dlg-no").onclick = null; res(v); }; $("dlg-yes").onclick = () => done(true); $("dlg-no").onclick = () => done(false); }); }
@@ -69,7 +70,7 @@
     async function doAct(a, title, body) {
       if (title && !(await confirmDlg(title, body))) return;
       const r = await S.act({ ...a, from: a.from ?? actor });
-      lastNote = r.ok && r.handedTo ? { t: `Not done: you had been inactive for more than 180 days, so this action handed control to ${r.handedTo} instead.`, c: "var(--bad)" } : r.ok ? { t: `Done: ${a.label || a.fn}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
+      lastNote = r.ok && r.handedTo && today ? { t: `Done, and more: you had been inactive for more than 180 days, so this same action also handed control to ${r.handedTo} and paused the project.`, c: "var(--bad)" } : r.ok && r.handedTo ? { t: `Not done: you had been inactive for more than 180 days, so this action handed control to ${r.handedTo} instead.`, c: "var(--bad)" } : r.ok ? { t: `Done: ${a.label || a.fn}.`, c: "var(--ok)" } : { t: `Not done: ${explain(r.error)}`, c: "var(--bad)" };
       await render();
     }
     let lastNote = { t: "", c: "" };
@@ -78,7 +79,7 @@
       const count = Number(await sb.read("getMilestoneCount"));
       const ms = []; for (let i = 0; i < count; i++) { const m = await sb.read("getMilestone", [i]); ms.push({ i, title: m.title, desc: m.description, alloc: m.tokensAllocated, sold: m.tokensPurchased, price: m.price, status: Number(m.status), funds: await sb.read("getMilestoneFunds", [i]) }); }
       const status = String(await sb.read("getProjectStatus")).split(".")[0].replace(/^Pause$/, "Paused");
-      const released = await sb.read("getReleasedFunds"), unalloc = await sb.read("getUnallocatedTokens");
+      const released = today ? 0n : await sb.read("getReleasedFunds"), unalloc = today ? 0n : await sb.read("getUnallocatedTokens"), tokensHeld = await sb.read("balanceOf", [sb.contract]);
       const ownerNow = String(await sb.read("owner")).toLowerCase(), ownerIdx = sb.accounts.findIndex((x) => x.address.toLowerCase() === ownerNow);
       actor = ownerIdx >= 0 ? ownerIdx : 0; const youOwn = ownerIdx >= 0, me = sb.accounts[actor], handedOver = actor !== 0;
       const mine = await sb.balanceOf(me.address), held = await sb.balanceOf(sb.contract);
@@ -86,7 +87,12 @@
       const soldAtClose = {}; for (const e of S.timeline) for (const l of e.logs || []) if (l.name === "MilestoneClosed") soldAtClose[l.args[0]] = BigInt(l.args[1]);
       const openM = ms.find((m) => m.status === 0), pausedM = ms.find((m) => m.status === 1);
       let next; /* I3-1: one plain next step, acting through the same buttons below */
-      if (!youOwn) next = { t: "The project is owned by an account outside this sandbox, so owner actions aren't available here.", link: ["support.html", "Open the supporter app"] };
+      const nobody = /^0x0{40}$/.test(ownerNow);
+      if (nobody) next = { t: "Nobody owns the project any more: ownership was given up. Supporters can still buy into an open milestone, and nobody can close it.", link: ["support.html", "Open the supporter app"] };
+      else if (today && youOwn && /^Paused/.test(status)) next = { t: handedOver ? `You are ${me.name}, the top supporter on the contract's list, and you run the project now. It's paused. Confirm you're active to restart it.` : "The project is paused. Confirm you're active to restart it.", btn: ["active", "Restart the project"] };
+      else if (today && youOwn && !closedProject && openM && openM.sold > 0n) next = { t: `Supporters have bought ${f(openM.sold)} tokens of “${openM.title}”. Closing it moves its unsold tokens to you. The coins stay in the contract: today's contract has no way to pay them out, not even to you.`, btn: [`close-${openM.i}`, "Close the milestone"] };
+      else if (today && youOwn && !closedProject && !openM && !pausedM) next = { t: "No milestone is open. Plan the next one. Today's contract doesn't check it against the tokens left, so check that yourself.", btn: ["nt", "Plan the next milestone"] };
+      else if (!youOwn) next = { t: "The project is owned by an account outside this sandbox, so owner actions aren't available here.", link: ["support.html", "Open the supporter app"] };
       else if (/^Paused/.test(status)) next = { t: handedOver ? `You are ${me.name}, the largest holder, and you run the project now. Buying is paused. Confirm you're active to restart it; then you decide when “${openM ? openM.title : "the open milestone"}” is done.` : "Buying is paused because the owner was inactive. Confirm you're active to restart it.", btn: ["active", "Restart the project"] };
       else if (closedProject) next = { t: `The project is ${status.toLowerCase()}. Its story is in the activity list below.`, link: ["play.html", "Watch another story"] };
       else if (released > 0n) next = { t: `${f(released)} coins were released to you. Collect them into your account.`, btn: ["collect", `Collect ${f(released)} coins`] };
@@ -98,56 +104,61 @@
       $("app").innerHTML = `
         <p class="kicker">${handedOver ? `Owner console · you are ${esc(me.name)}, the new owner` : `Creator console · you are ${esc(me.name)}`}</p>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">${esc(S.data.config.project)}</h1>
-        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project status: <strong>${esc(status)}</strong> · sandbox date ${day(sb.time())}${!youOwn ? " · <strong style='color:var(--bad)'>run by an account outside the sandbox</strong>" : handedOver ? ` · <strong style='color:var(--warn)'>${esc(sb.accounts[0].name)} lost control in a handover</strong>` : ""}</p>
+        <p class="sub">${esc(await sb.read("name"))} (${esc(await sb.read("symbol"))}) · project status: <strong>${esc(status)}</strong> · sandbox date ${day(sb.time())}${nobody ? " · <strong style='color:var(--bad)'>owned by nobody</strong>" : !youOwn ? " · <strong style='color:var(--bad)'>run by an account outside the sandbox</strong>" : handedOver ? ` · <strong style='color:var(--warn)'>${esc(sb.accounts[0].name)} lost control in a handover</strong>` : ""}</p>
         <div class="next-step" role="note" aria-label="Next step"><p><b>Next:</b> ${esc(next.t)}</p>${next.btn ? `<button class="btn small" id="next-go">${esc(next.btn[1])}</button>` : `<a class="btn small ghost" href="${next.link[0]}">${esc(next.link[1])}</a>`}</div>
-        <p class="orient"><b>In plain words:</b> supporters pay pretend <em>coins</em> into your open milestone and get your project's <em>tokens</em> back. The coins stay locked until you close the milestone. Then they're released and you collect them.</p>
-        <div class="stats"><div><span>In the contract</span><strong>${f(held)} coins</strong></div><div><span>Ready to collect</span><strong>${f(released)} coins</strong></div><div><span>Your account</span><strong>${f(mine)} coins</strong></div><div><span>Tokens not yet offered</span><strong>${f(unalloc)}</strong></div></div>
+        ${today ? `<p class="orient" id="today-note"><b>Today's contract (0.1.68), the code live on Polygon:</b> supporters pay pretend <em>coins</em> into the contract and get its <em>tokens</em> back. The coins stay there: this version has no way to pay them out, not even to you. Its settings are fixed in its code. <a href="compare.html">See it next to the next version</a>.</p>` : `<p class="orient"><b>In plain words:</b> supporters pay pretend <em>coins</em> into your open milestone and get your project's <em>tokens</em> back. The coins stay locked until you close the milestone. Then they're released and you collect them.</p>`}
+        <div class="stats"><div><span>In the contract</span><strong>${f(held)} coins</strong></div>${today ? `<div><span>Ready to collect</span><strong>Never: no payout</strong></div>` : `<div><span>Ready to collect</span><strong>${f(released)} coins</strong></div>`}<div><span>Your account</span><strong>${f(mine)} coins</strong></div>${today ? `<div><span>Tokens still in the contract</span><strong>${f(tokensHeld)}</strong></div>` : `<div><span>Tokens not yet offered</span><strong>${f(unalloc)}</strong></div>`}</div>
         <p class="note" id="note" aria-live="polite"></p>
         <div class="con">
           <div>
-            <div class="box"><h2>Milestones</h2>${/^Paused/.test(status) ? `<p class="fine" id="paused-ms">The project is paused, so nobody can buy and no milestone can be closed. You can still open or pause milestones, so the right one is open when the project restarts.</p>` : ""}${ms.map((m) => {
+            <div class="box"><h2>Milestones</h2>${/^Paused/.test(status) && today ? `<p class="fine" id="paused-ms">The project is paused, so no milestone can be added or closed. Today's contract still accepts purchases into an open milestone while paused. You can still open or pause milestones.</p>` : /^Paused/.test(status) ? `<p class="fine" id="paused-ms">The project is paused, so nobody can buy and no milestone can be closed. You can still open or pause milestones, so the right one is open when the project restarts.</p>` : ""}${ms.map((m) => {
               const cls = m.status === 0 ? "open" : m.status === 2 ? "done" : "";
               const realSold = m.status === 2 && soldAtClose[m.i] !== undefined ? soldAtClose[m.i] : m.sold; // the contract fills the counter on close (F4), so show the real figure from MilestoneClosed
               const pct = m.alloc > 0n ? Number((realSold * 1000n) / m.alloc) / 10 : 0;
-              const money = m.status === 2 ? `${f(m.funds)} coins released` : `${f(m.funds)} coins locked`;
+              const money = today ? "coins aren't tracked per milestone in this version" : m.status === 2 ? `${f(m.funds)} coins released` : `${f(m.funds)} coins locked`;
               return `<div class="ms ${cls}"><div class="ms-h"><strong>${m.i + 1}. ${esc(m.title)}</strong><span class="chip">${STATUS[m.status]}</span></div>
-                <div class="bar"><i style="width:${pct}%"></i></div><small>${f(realSold)} of ${f(m.alloc)} tokens sold at ${f(m.price)} · ${money}</small>
+                <div class="bar"><i style="width:${pct}%"></i></div><small>${today && m.status === 2 ? `Sold at ${f(m.price)} per token. The contract fills its sold counter when a milestone closes, so it doesn't keep the real sales figure (FINDINGS F4)` : `${f(realSold)} of ${f(m.alloc)} tokens sold at ${f(m.price)}`} · ${money}</small>
                 <div class="acts">${closedProject ? "" : m.status === 0 ? `${/^Paused/.test(status) ? "" : `<button class="primary" data-close="${m.i}">Close: work delivered</button>`}<button data-pause="${m.i}">Pause</button>` : m.status === 1 ? `<button data-open="${m.i}">Open for supporters</button>` : ""}</div></div>`; }).join("")}
             </div>
             <div class="box" style="margin-top:16px"><h2>Add the next milestone</h2>
               <div class="f"><label for="nt">Title</label><input id="nt" value="Next step"></div>
               <div class="f"><label for="nd">What will you deliver?</label><input id="nd" value="Describe a result supporters can check"></div>
               <div class="row2"><div class="f"><label for="nk">Tokens</label><input id="nk" inputmode="decimal" value="1000"></div><div class="f"><label for="np">Price per token</label><input id="np" inputmode="decimal" value="${esc(sb.units.format(BigInt(S.data.config.minPrice)))}"></div></div>
-              <small class="fine">Up to ${f(unalloc)} tokens are left. The price can't go below your floor of ${f(BigInt(S.data.config.minPrice))}.</small>
+              <small class="fine">${today ? `Today's contract doesn't check this against the tokens left (FINDINGS F19): ${f(tokensHeld)} tokens are still in the contract, including the unsold ones of any open milestone.` : `Up to ${f(unalloc)} tokens are left.`} The price can't go below your floor of ${f(BigInt(S.data.config.minPrice))}.</small>
               <div class="tools" style="margin-top:10px"><button class="primary" id="add">Add milestone (starts paused)</button></div>
             </div>
           </div>
           <div>
-            <div class="box"><h2>Money and project</h2><div class="tools">
+            <div class="box"><h2>Money and project</h2>${today ? `<div class="tools"><button id="active">I'm still active</button></div>
+              <p class="fine" id="today-missing">Not in today's contract: collecting money, and marking the project completed or archived. The next version adds all three.</p>
+              <h2 style="margin-top:18px">Give up ownership</h2>
+              <p class="fine">Today's contract lets the owner give the project up. Nobody owns it afterwards: no milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. Purchases into an open milestone continue. The next version refuses this.</p>
+              <div class="tools"><button class="warn" id="renounce">Give up ownership</button></div>` : `<div class="tools">
               <button ${released > 0n ? 'class="primary" ' : ""}id="collect">Collect ${f(released)} coins</button><button id="active">I'm still active</button>
-              <button id="complete">Mark project completed</button><button id="archive">Archive project</button></div>
+              <button id="complete">Mark project completed</button><button id="archive">Archive project</button></div>`}
               <h2 style="margin-top:18px">Hand the project to someone</h2>
-              <p class="fine">Gives ownership away on purpose: the new owner closes milestones and collects released money, including any not yet collected. You can't take it back.</p>
+              <p class="fine">${today ? "Gives ownership away on purpose: the new owner runs the milestones from then on. You can't take it back." : "Gives ownership away on purpose: the new owner closes milestones and collects released money, including any not yet collected. You can't take it back."}</p>
               <div class="tools"><label for="heir">New owner</label><select id="heir">${sb.accounts.map((a, k) => k === actor ? "" : `<option value="${k}">${esc(a.name)}</option>`).join("")}</select><button class="warn" id="handover">Hand over</button></div>
               <h2 style="margin-top:18px">Sandbox helpers</h2><div class="tools">
               <button id="crowd">Supporters buy into the open milestone</button></div>
               <p class="fine">The helper stands in for three supporters. To move time, use the sandbox clock at the top. To act as a supporter yourself, open the <a href="support.html">supporter app</a>.</p></div>
-            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
+            <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn && !today ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
           </div>
         </div>`;
       /* I9-2: setMilestoneStatus refuses while the project is paused; updateMilestoneStatus is the contract's own way to do it then */
       const msFn = /^Paused/.test(status) ? "updateMilestoneStatus" : "setMilestoneStatus";
-      document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.close]; doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `Close it only if the work is delivered. Its ${f(m.funds)} coins become yours to collect, and its unsold tokens move to you. A closed milestone can't be reopened.`); });
+      document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.close]; doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `${today ? "Close it only if the work is delivered. Its unsold tokens move to you. The coins stay in the contract, because today's contract can't pay them out. A closed milestone can't be reopened." : `Close it only if the work is delivered. Its ${f(m.funds)} coins become yours to collect, and its unsold tokens move to you. A closed milestone can't be reopened.`}`); });
       document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.pause]; doAct({ fn: msFn, args: [m.i, 1], label: `Paused “${m.title}”` }); });
       document.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.open]; doAct({ fn: msFn, args: [m.i, 0], label: `Opened “${m.title}” for supporters` }); });
       showNote();
       $("add").onclick = () => { let k, p; try { k = A.toUnits($("nk").value); p = A.toUnits($("np").value); } catch (e) { lastNote = { t: e.message, c: "var(--bad)" }; showNote(); return; } doAct({ fn: "addMilestone", args: [B(k), B(p), $("nt").value, $("nd").value], label: `Added “${$("nt").value}”` }); };
-      $("collect").onclick = () => doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` });
+      if (today) $("renounce").onclick = () => doAct({ fn: "renounceOwnership", label: "Gave up ownership of the project" }, "Give up ownership?", "Nobody will own the project. No milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. You can't undo this.");
+      if (!today) $("collect").onclick = () => doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` });
       $("active").onclick = () => doAct({ fn: "updateOwnerLastActivity", label: "Confirmed the creator is still active" });
-      $("complete").onclick = () => doAct({ fn: "setProjectStatus", args: [2], label: "Marked the project completed" }, "Mark the project completed?", "After this no milestone can be opened again. You can still collect money that was released.");
+      if (!today) $("complete").onclick = () => doAct({ fn: "setProjectStatus", args: [2], label: "Marked the project completed" }, "Mark the project completed?", "After this no milestone can be opened again. You can still collect money that was released.");
       $("handover").onclick = () => { const k = +$("heir").value, who = sb.accounts[k].name; doAct({ fn: "transferOwnership", args: [sb.accounts[k].address], label: `Handed the project to ${who}` }, `Hand the project to ${who}?`, `${who} becomes the owner: they close milestones and collect released money, including any not yet collected. You can't undo this.`); };
-      $("archive").onclick = () => doAct({ fn: "setProjectStatus", args: [3], label: "Archived the project" }, "Archive the project?", "Archiving is final.");
-      $("crowd").onclick = async () => { const open = ms.find((m) => m.status === 0); if (!open) { lastNote = { t: "No milestone is open.", c: "var(--bad)" }; showNote(); return; } const cap = BigInt(S.data.config.maxCoinsPerPurchase); for (const who of [1, 2, 3]) { const val = cap < 10n ** 19n ? cap : 10n ** 19n; await S.act({ fn: "buyCurrentOpenMilestoneTokens", from: who, value: String(val), label: `${sb.accounts[who].name} bought for ${f(val)} coins` }); } await render(); };
+      if (!today) $("archive").onclick = () => doAct({ fn: "setProjectStatus", args: [3], label: "Archived the project" }, "Archive the project?", "Archiving is final.");
+      $("crowd").onclick = async () => { const open = ms.find((m) => m.status === 0); if (!open) { lastNote = { t: "No milestone is open.", c: "var(--bad)" }; showNote(); return; } const cap = BigInt(S.data.config.maxCoinsPerPurchase); /* today: the live contract's own limit, 50 coins */ for (const who of [1, 2, 3]) { const val = cap < 10n ** 19n ? cap : 10n ** 19n; await S.act({ fn: "buyCurrentOpenMilestoneTokens", from: who, value: String(val), label: `${sb.accounts[who].name} bought for ${f(val)} coins` }); } await render(); };
       if ($("next-go")) $("next-go").onclick = () => { const k = next.btn[0], m = k.match(/^(close|open)-(\d+)$/); const el = m ? document.querySelector(`[data-${m[1]}="${m[2]}"]`) : $(k); if (!el) return; if (k === "nt") { el.scrollIntoView({ block: "center" }); el.focus(); el.select(); } else el.click(); };
     }
     await render();

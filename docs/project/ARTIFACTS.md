@@ -37,6 +37,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Engine and app tests, browser e2e, accessibility and phone layout gates (CI job `browser`) | `app/test/` |
 | Public claims pinned to the bytecode (product page, guides, simulator, comparison, supporter app and console) | `app/test/page-claims.test.mjs`, `guide-claims.test.mjs`, `sim-claims.test.mjs`, `support-claims.test.mjs`, `compare.test.mjs` |
 | Every state-changing contract function reachable without code (UI, share links, "Why?"); exceptions need a listed reason | `app/test/abi-coverage.test.mjs` |
+| What the sandbox pages say about a project on today's live contract (0.1.68), pinned on its bytecode | `app/test/today-claims.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews

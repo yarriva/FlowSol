@@ -27,7 +27,12 @@ export function configFromWizard(st) {
   const U = (v) => A().toUnits(v); // decimal strings, JSON-safe
   return { project: st.project, name: st.token, symbol: st.symbol.toUpperCase(), totalSupply: U(st.supply), minPrice: U(st.minPrice), commitment: st.commitment, firstTokens: U(st.m0tokens), firstPrice: U(st.m0price), firstTitle: st.m0title, firstDescription: st.m0desc, maxCoinsPerPurchase: U(st.cap) };
 }
-export function saveNew(config) { replaceCurrent({ config, actions: [] }); }
+// I10-1: a project may run on today's live contract (0.1.68) instead of the next version. Its settings are fixed in
+// its code, so the stored config only describes them for the pages (name, price floor).
+export const TODAY = "0.1.68";
+export function saveNew(config, contract) { replaceCurrent(contract === TODAY ? { config, contract, actions: [] } : { config, actions: [] }); }
+// Reads that only the next version has. On today's contract they return null, and the pages say the contract doesn't track it.
+const NEXT_ONLY_READS = new Set(["getMilestoneFunds", "getReleasedFunds", "getUnallocatedTokens"]);
 
 const big = (c) => ({ ...c, totalSupply: BigInt(c.totalSupply), minPrice: BigInt(c.minPrice), firstTokens: BigInt(c.firstTokens), firstPrice: BigInt(c.firstPrice), maxCoinsPerPurchase: BigInt(c.maxCoinsPerPurchase) });
 
@@ -36,7 +41,9 @@ export async function openSession() {
   const data = loadSaved();
   if (!data) return null;
   const { createSandbox } = await import("./engine.js");
-  const sb = await createSandbox({ version: "configurable", config: big(data.config) });
+  const today = data.contract === TODAY;
+  const sb = today ? await createSandbox({ version: TODAY }) : await createSandbox({ version: "configurable", config: big(data.config) });
+  if (today) { const read = sb.read.bind(sb); sb.read = async (fn, args) => (NEXT_ONLY_READS.has(fn) ? null : read(fn, args)); }
   const timeline = [];
   async function apply(a, record) {
     if (a.advance) { sb.advance(a.advance); timeline.push({ t: sb.time(), who: "time", text: a.label || `Time moves forward ${Math.round(a.advance / 86400)} days`, ok: true }); }
@@ -48,7 +55,8 @@ export async function openSession() {
       /* F24: an owner action after 180+ days of inactivity hands control over and is then not performed */
       const ho = r.ok && a.fn !== "triggerInactivityTakeover" ? r.logs.find((l) => l.name === "OwnershipTransferredToInvestor") : null;
       if (ho) r.handedTo = sb.accounts.find((x) => x.address.toLowerCase() === ho.args[0].toLowerCase())?.name || ho.args[0];
-      const text = (a.label || a.fn) + (ho ? `: not performed. The owner had been inactive for more than 180 days, so control passed to ${r.handedTo} instead` : "");
+      /* today's contract (0.1.68) hands control over and still performs the action (checked on its bytecode) */
+      const text = (a.label || a.fn) + (ho ? (today ? `. The owner had been inactive for more than 180 days, so this same action also passed control to ${r.handedTo} and paused the project` : `: not performed. The owner had been inactive for more than 180 days, so control passed to ${r.handedTo} instead`) : "");
       timeline.push({ t: sb.time(), who, whoName: who, fn: a.fn, value: a.value || null, text, ok: r.ok, error: r.error, logs: r.ok ? r.logs : [] });
       /* I3-3: refused attempts are recorded too. Replay is deterministic, so they are refused again at the same point and stay in the history. */
       if (record) { data.actions.push(r.ok ? a : { ...a, refused: true }); persist(data); }
@@ -58,7 +66,7 @@ export async function openSession() {
     return { ok: true };
   }
   for (const a of data.actions) await apply(a, false);
-  return { sb, data, timeline, act: (a) => apply(a, true), advance: (seconds, label) => apply({ advance: seconds, label }, true) };
+  return { sb, data, today, timeline, act: (a) => apply(a, true), advance: (seconds, label) => apply({ advance: seconds, label }, true) };
 }
 
 // Contract reasons → plain language.
