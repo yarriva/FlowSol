@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-73",
+      "time": "2026-12-04T17:05:00Z",
+      "title": "Cycle 73: the supporter app shows who holds the tokens",
+      "description": "The supporter app has a new box, \"Where the tokens are\". It shows how many of the project's tokens the owner holds, how many are still in the contract, and how many everyone else holds, each read straight from the contract. It matters because closing a milestone hands its unsold tokens to the owner, so the owner's share can grow without a single sale. In the sandbox's healthy-project story the creator ends up holding 92% of all tokens. Tokens kept in a second wallet count under everyone else, because the contract can't tell them apart. A check compares every figure on the page with the contract itself.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html"
+    },
+    {
       "guid": "flowsol-cycle-72",
       "time": "2026-12-04T16:05:00Z",
       "title": "Cycle 72: when the live contract runs out of tokens, and who can hold them all",

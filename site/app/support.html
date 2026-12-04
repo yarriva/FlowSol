@@ -23,6 +23,7 @@
     .tools button.warn { border-color: var(--warn); color: var(--warn); }
     .kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; } .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 650; text-align: right; }
     .money { display: grid; gap: 6px; background: none; color: var(--ink); padding: 0; } .money div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--band); }
+    #holdings strong { white-space: nowrap; }
     .note { min-height: 1.4em; font-weight: 650; }
     .hist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: .92rem; } .hist li { padding: 8px 10px; border-radius: 10px; background: var(--band); }
     .risk { background: var(--warn-bg); border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 12px; font-size: .93rem; }
@@ -80,6 +81,10 @@
       const last = Number(await sb.read("getLastOwnerActivityTimestamp")), idleDays = Math.floor((Number(sb.time()) - last) / 86400);
       const released = today ? 0n : await sb.read("getReleasedFunds"), held = await sb.balanceOf(sb.contract);
       const cap = BigInt(cfg.maxCoinsPerPurchase);
+      /* I12-1: where all the tokens are, read from the contract */
+      const supply = await sb.read("totalSupply"), inContract = await sb.read("balanceOf", [sb.contract]), nobody = /^0x0+$/.test(ownerAddr);
+      const ownerHeld = nobody ? 0n : await sb.read("balanceOf", [ownerAddr]), unallocated = today ? null : await sb.read("getUnallocatedTokens"), elsewhere = supply - inContract - ownerHeld;
+      const pct = (v) => supply === 0n ? "" : v > 0n && v * 1000n < supply ? "under 0.1%" : `${Number((v * 1000n + supply / 2n) / supply) / 10}%`;
       /* I11-3: today's contract can open a milestone larger than the tokens it holds (F19); a purchase beyond them is refused */
       const stock = today && open ? await sb.read("balanceOf", [sb.contract]) : null, short = stock !== null && stock < open.tokensAllocated - open.tokensPurchased;
       const mine = S.timeline.filter((e) => e.who === acc.name);
@@ -158,6 +163,12 @@
             <div><span>🔓 Released, not yet collected by the owner</span><strong>${f(released)}</strong></div>
             <div><span>In the contract in total</span><strong>${f(held)}</strong></div></div>
             <p class="fine">Money for a milestone reaches the creator only after the creator closes it. Closing is the creator's own decision, and nothing on-chain proves delivery. Released money is paid to whoever owns the project when it's collected.</p></div>`}
+          <div class="box" id="holdings"><h2>Where the tokens are</h2><p class="fine">All ${f(supply)} tokens of the project.</p><div class="money">
+            <div><span>${nobody ? "Owner: nobody (ownership was given up)" : `${esc(ownerName)}, who runs the project`}</span><strong>${f(ownerHeld)} · ${pct(ownerHeld)}</strong></div>
+            ${today ? `<div><span>In the contract</span><strong>${f(inContract)} · ${pct(inContract)}</strong></div>` : `<div><span>In the contract, in milestones</span><strong>${f(inContract - unallocated)} · ${pct(inContract - unallocated)}</strong></div>
+            <div><span>In the contract, not in any milestone yet</span><strong>${f(unallocated)} · ${pct(unallocated)}</strong></div>`}
+            <div><span>Everyone else</span><strong>${f(elsewhere)} · ${pct(elsewhere)}</strong></div></div>
+            <p class="fine" id="holdings-note">Closing a milestone hands its unsold tokens to the owner, so the owner's share can grow without a single sale. Tokens the owner keeps in a second wallet count under everyone else: the contract can't tell them apart.</p></div>
           <div class="box" id="promise"><h2>What the creator promised</h2><blockquote class="promise">${esc(await sb.read("getProjectCommitment"))}</blockquote>
             <p class="fine">Written into the contract when the project was created. It can't be changed later, and nothing enforces it.</p>
             <h3 class="mini">The contract's own status line</h3><p class="fine">${ownerStatus === null ? "(no answer: the contract's read failed)" : `“${esc(ownerStatus)}”`}</p><p class="fine">In plain words: ${esc(ownerPlain)}</p></div>

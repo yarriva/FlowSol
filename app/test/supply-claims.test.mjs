@@ -2,6 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSandbox } from "../src/engine.js";
+import fs from "node:fs";
+const SUPPORT = fs.readFileSync(new URL("../../web/app/support.html", import.meta.url), "utf8");
 
 const DAY = 86400;
 async function takeAll(version) {
@@ -24,4 +26,14 @@ test("v0.2.0: holding the supply doesn't keep the creator in control; the owner 
   const { s, sam } = await takeAll("v0.2.0"); s.advance(181 * DAY);
   assert.ok((await s.call("triggerInactivityTakeover", [], { from: sam.address })).ok);
   assert.equal((await s.read("owner")).toLowerCase(), sam.address.toLowerCase());
+});
+
+// I12-1: the supporter app's "Where the tokens are" note
+test("the holdings note: closing hands unsold tokens to the owner, so the owner's share grows without a sale", async () => {
+  assert.ok(SUPPORT.includes("Closing a milestone hands its unsold tokens to the owner, so the owner's share can grow without a single sale."));
+  for (const version of ["0.1.68", "v0.2.0"]) {
+    const s = await createSandbox({ version }); const [maya] = s.accounts, before = await s.read("balanceOf", [maya.address]);
+    assert.ok((await s.call("approveFinishMilestone", [0])).ok); // nothing sold
+    assert.equal((await s.read("balanceOf", [maya.address])) - before, s.units.parse("90000"), version);
+  }
 });
