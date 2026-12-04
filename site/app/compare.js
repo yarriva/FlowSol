@@ -8,6 +8,21 @@ export const VERSIONS = [
 ];
 
 // who: account index (0 = Maya, the creator). value in coins. wait in days (before the action).
+// I8-1: the open owner decision D29 (P-S1). Both sides use the configurable build of 0.2.0 with the live
+// project's settings, so the only difference is the proposed fix.
+export const PAIRS = {
+  today: VERSIONS,
+  fix: [
+    { id: "configurable", label: "Next: 0.2.0", note: "The next template version, as tested" },
+    { id: "v0.2-committed", label: "Proposed fix (P-S1)", note: "Not adopted. Waits for the owner's decision (D29)" },
+  ],
+};
+const W = (n) => BigInt(Math.round(n * 1e6)) * 10n ** 12n;
+export const LIVE_SETTINGS = {
+  name: "FlowSol", symbol: "FLW", totalSupply: W(360000), minPrice: W(0.85), commitment: "Transparency until version 1.0.0.",
+  firstTokens: W(90000), firstPrice: W(2.72), firstTitle: "Contract Launch", firstDescription: "The first milestone.", maxCoinsPerPurchase: W(50),
+};
+
 export const STORIES = [
   {
     id: "money",
@@ -63,7 +78,54 @@ export const STORIES = [
       { who: 0, say: "Maya marks the first milestone as done", fn: "approveFinishMilestone", args: [0] },
       { who: 0, say: "Maya declares the project complete", fn: "setProjectStatus", args: [2] },
     ],
+  },  {
+    id: "wallet",
+    pair: "fix",
+    title: "Proposed fix: the creator hides tokens in a second wallet",
+    question: "Sam backs the project. Maya closes the milestone, receives its unsold tokens and passes them to Omer, a second wallet she controls. Then she goes silent, and after 180 days Omer asks for the handover.",
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { who: 0, say: "Maya marks the first milestone as done and receives its 89,990 unsold tokens", fn: "approveFinishMilestone", args: [0] },
+      { who: 0, say: "Maya passes the 89,990 tokens to Omer, her second wallet", fn: "transfer", args: [{ address: 5 }, { tokens: "89990" }] },
+      { wait: 181, who: 5, say: "181 days later, Omer asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+    ],
   },
+  {
+    id: "lastminute",
+    pair: "fix",
+    title: "Proposed fix: someone buys the most at the last moment",
+    question: "Sam backs the project. Maya goes silent. After 180 days Avi, who never backed it before, buys more tokens than Sam and at once asks for the handover.",
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins (10 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { wait: 181, who: 3, say: "181 days later, Avi buys for 50 coins (about 18 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "50" },
+      { who: 3, say: "Avi asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+    ],
+  },
+  {
+    id: "market",
+    pair: "fix",
+    title: "Proposed fix, the trade-off: a supporter who bought from another holder",
+    question: "Sam and Noa back the project. Sam later sells all 10 of his tokens to Avi, outside the project. Maya goes silent, and after 180 days Noa asks for the handover.",
+    watch: [{ label: "Avi's tokens", tokensOf: 3 }, { label: "Noa's tokens", tokensOf: 2 }],
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins (10 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { who: 2, say: "Noa backs the project with 5.44 coins (2 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "5.44" },
+      { who: 1, say: "Sam sells his 10 tokens to Avi", fn: "transfer", args: [{ address: 3 }, { tokens: "10" }] },
+      { wait: 181, who: 2, say: "181 days later, Noa asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+    ],
+  },
+  {
+    id: "justbefore",
+    pair: "fix",
+    title: "Proposed fix, the remaining case: a purchase just before the deadline",
+    question: "Sam backs the project. Maya goes silent. On day 179, while Maya still counts as active, Avi buys more than Sam. Two days later he asks for the handover.",
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins (10 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { wait: 179, who: 3, say: "179 days later, Avi buys for 50 coins (about 18 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "50" },
+      { wait: 2, who: 3, say: "2 days later, Avi asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+    ],
+  },
+
 ];
 
 async function snapshot(s, watch = []) {
@@ -81,7 +143,7 @@ async function snapshot(s, watch = []) {
 
 // Plays one story on one version. Returns { version, start, rows: [{ say, missing, ok, error, after }] }.
 export async function play(createSandbox, version, story) {
-  const s = await createSandbox({ version });
+  const s = await createSandbox({ version, config: version === "configurable" || version === "v0.2-committed" ? LIVE_SETTINGS : undefined });
   const start = await snapshot(s, story.watch), rows = [];
   for (const st of story.steps) {
     if (st.wait) s.advance(st.wait * DAY);

@@ -29,8 +29,9 @@ export async function createSandbox({ version = "v0.2.0", startTime = 1767225600
   }
   // Deploy with the creator as initialOwner.
   const owner = accounts[0].address;
-  if (version === "configurable" && !config) throw new Error("the configurable template needs a config");
-  const ctor = version === "configurable"
+  const configured = version === "configurable" || version === "v0.2-committed"; // P-S1 is built on the configurable variant
+  if (configured && !config) throw new Error("the " + version + " template needs a config");
+  const ctor = configured
     ? iface.encodeDeploy([owner, [config.name, config.symbol, config.totalSupply, config.minPrice, config.commitment, config.firstTokens, config.firstPrice, config.firstTitle, config.firstDescription, config.maxCoinsPerPurchase]])
     : iface.encodeDeploy([owner]);
   const dep = await run({ from: owner, data: art.bytecode + ctor.slice(2) });
@@ -51,7 +52,7 @@ export async function createSandbox({ version = "v0.2.0", startTime = 1767225600
     if (res.execResult.exceptionError) return { ok: false, error: decodeError(ret) };
     const out = iface.decodeFunctionResult(fn, ret);
     const logs = (res.execResult.logs || []).map((l) => { try { return iface.parseLog({ topics: l[1].map(bytesToHex), data: bytesToHex(l[2]) }); } catch { return null; } }).filter(Boolean).map((p) => ({ name: p.name, args: p.args.map(String) }));
-    return { ok: true, result: out.length === 1 ? out[0] : out, logs };
+    return { ok: true, result: out.length === 1 ? out[0] : out, logs, gas: res.execResult.executionGasUsed }; // execution gas, without the 21,000 base fee and calldata
   }
   const read = async (fn, args = []) => { const r = await call(fn, args); if (!r.ok) throw new Error(r.error); return r.result; };
   const balanceOf = async (addr) => (await vm.stateManager.getAccount(createAddressFromString(addr)))?.balance ?? 0n;

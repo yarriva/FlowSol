@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-61",
+      "time": "2026-12-04T04:38:46Z",
+      "title": "Cycle 61: the proposed safeguard fix, on the real code",
+      "description": "The next version's creator-silence safeguard has a known gap: it hands control to whoever holds the most tokens at that moment, so it can be captured. A fix is built and tested but not adopted, and the decision is open. The today-vs-next page now runs four stories on the next version and on the proposed fix side by side. In two, the fix closes the gap: a creator hiding tokens in a second wallet, and a newcomer buying the most after the deadline. In two, it shows its limits. Someone who bought tokens from another holder gets no say, so control can pass to a small supporter. And a purchase made just before the deadline still counts. The fix also makes a first purchase about 15% more expensive in fees, measured on the same code. The page lays this out for the decision and doesn't recommend an answer.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html#wallet"
+    },
+    {
       "guid": "flowsol-cycle-60",
       "time": "2026-12-04T03:34:52Z",
       "title": "Cycle 60: the seventh round reviewed, and the project's own records put in order",

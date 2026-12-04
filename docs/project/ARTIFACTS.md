@@ -19,7 +19,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Sandbox: open a shared project link | `web/app/open.html`, `web/app/share.js` | `/app/open.html` |
 | Sandbox: engine self-check | `web/app/check.html` | `/app/check.html` |
 | Sandbox: "Say it" (plain sentence → one action, R2 prototype) | `web/app/say.html`, `web/app/say.js` | `/app/say.html` |
-| Sandbox: today vs next, same story on 0.1.68 and 0.2.0 (I5-1, I6-1) | `web/app/compare.html`, `web/app/compare.js` | `/app/compare.html` |
+| Sandbox: today vs next, same story on 0.1.68 and 0.2.0 (I5-1, I6-1); the proposed fix P-S1 next to 0.2.0 (I8-1, D29) | `web/app/compare.html`, `web/app/compare.js` | `/app/compare.html` |
 | In-browser EVM engine (real bytecode, D26) | `app/src/`, built to `web/app/engine.js` | — |
 | News feed, machine-readable state | `content/news.json`, `infra/build_site.py` | `/feed.xml`, `/state.json` |
 

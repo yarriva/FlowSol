@@ -62,14 +62,17 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
    await w.goto('about:blank'); await w.goto('http://localhost:8128/app/compare.html#end'); await w.waitForSelector('.steps'); C.end=(await w.textContent('#out')).replace(/\s+/g,' ');
    await w.goto('about:blank'); await w.goto('http://localhost:8128/app/compare.html#paused'); await w.waitForSelector('.steps'); C.paused=(await w.textContent('#out')).replace(/\s+/g,' ');
    await w.goto('about:blank'); await w.goto('http://localhost:8128/app/compare.html#sold'); await w.waitForSelector('.steps'); C.sold=(await w.textContent('#out')).replace(/\s+/g,' ');
+   await w.goto('about:blank'); await w.goto('http://localhost:8128/app/compare.html#wallet'); await w.waitForSelector('.steps'); C.wallet=(await w.textContent('#out')).replace(/\s+/g,' ');
+   await w.goto('about:blank'); await w.goto('http://localhost:8128/app/compare.html#market'); await w.waitForSelector('.steps'); C.market=(await w.textContent('#out')).replace(/\s+/g,' ');
+   C.fixOk = /An open decision \(D29\)/.test(C.wallet) && /Next: 0\.2\.0.*OwnerOmer.*Proposed fix \(P-S1\).*OwnerSam/.test(C.wallet) && /OwnerAvi.*OwnerNoa/.test(C.market);
    C.newOk = /Milestones2.*Milestones1/.test(C.paused) && /Refused: The project isn't active/.test(C.paused) && /OwnerSam.*Sam's tokens0/.test(C.sold) && /OwnerAvi/.test(C.sold);
-   R.compare={banner:C.banner,hash:C.hash,focus:C.focus,tabStops:C.tabStops,money:C.money.slice(-420),silent:C.silent.slice(-420),end:C.end.slice(-300),newOk:C.newOk,paused:C.paused.slice(0,600)};
-   R.compareFail = C.banner!=='compare.html' || !/Not possible: this contract has no such action\..*Money in the contract27\.2 coins.*Accepted by the contract\..*Money in the contract0 coins/.test(C.money) || !/OwnerSam.*ProjectPaused/.test(C.silent) || C.hash!=='#silent' || C.focus!=='1' || C.tabStops!==1 || !/ProjectCompleted/.test(C.end) || !C.newOk; await c5.close(); }
+   R.compare={banner:C.banner,hash:C.hash,focus:C.focus,tabStops:C.tabStops,money:C.money.slice(-420),silent:C.silent.slice(-420),end:C.end.slice(-300),newOk:C.newOk,fixOk:C.fixOk,wallet:C.wallet.slice(-500),paused:C.paused.slice(0,600)};
+   R.compareFail = C.banner!=='compare.html' || !/Not possible: this contract has no such action\..*Money in the contract27\.2 coins.*Accepted by the contract\..*Money in the contract0 coins/.test(C.money) || !/OwnerSam.*ProjectPaused/.test(C.silent) || C.hash!=='#silent' || C.focus!=='1' || C.tabStops!==1 || !/ProjectCompleted/.test(C.end) || !C.newOk || !C.fixOk; await c5.close(); }
  // I5-2: every link to the comparison from the product pages opens the story it promises
  { const c6=await b.newContext({viewport:{width:1280,height:900}}); const w=await c6.newPage(); w.on('pageerror',x=>e.push('cmplink: '+x.message)); R.cmpLinks={};
    for (const pg of ['index.html','guide-supporters.html','guide-creators.html']) { await w.goto('http://localhost:8128/'+pg); const hs=await w.$$eval('a[href^="app/compare.html#"]',l=>l.map(x=>x.href));
      for (const h of hs) { await w.goto('about:blank'); await w.goto(h); await w.waitForSelector('.steps'); R.cmpLinks[pg+' '+h.split('#')[1]]=await w.textContent('#out h2'); } }
-   const want={money:/money go/,silent:/goes silent/}; const CL=Object.entries(R.cmpLinks); R.cmpLinkFail = CL.length!==5 || CL.some(([k,v])=>!want[k.split(' ')[1]]?.test(v)); await c6.close(); }
+   const want={money:/money go/,silent:/goes silent/,wallet:/second wallet/}; const CL=Object.entries(R.cmpLinks); R.cmpLinkFail = CL.length!==6 || CL.some(([k,v])=>!want[k.split(' ')[1]]?.test(v)); await c6.close(); }
  // I2-9: every prepared-project link on the home page and the guides opens a valid project on the right page
  R.pageLinks={}; { const c3=await b.newContext({viewport:{width:1280,height:900}}); const w=await c3.newPage(); w.on('pageerror',x=>e.push('pagelink: '+x.message));
    for (const pg of ['index.html','guide-creators.html','guide-supporters.html','kit.html']) { await w.goto('http://localhost:8128/'+pg); const hs=await w.$$eval('a[href*="open.html#"]',as=>[...new Set(as.map(a=>a.href))]);

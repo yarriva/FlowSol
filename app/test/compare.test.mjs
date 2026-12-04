@@ -65,3 +65,27 @@ test("sold: today control goes to the supporter who sold out; next, to the large
   assert.equal(b.rows[3].after.owner, "Avi");
   assert.match(b.rows[4].error, /^OwnableUnauthorizedAccount/);
 });
+
+// I8-1: the open decision D29, the next version (configurable build, live settings) next to P-S1
+import { PAIRS, LIVE_SETTINGS } from "../../web/app/compare.js";
+const fix = async (id) => { const st = STORIES.find((s) => s.id === id); const [a, b] = await Promise.all(PAIRS.fix.map((v) => play(createSandbox, v.id, st))); return { a, b }; };
+const last = (r) => r.rows[r.rows.length - 1];
+
+test("P-S1: the creator's second wallet wins in 0.2.0, the backer with the fix", async () => {
+  const { a, b } = await fix("wallet"); assert.equal(last(a).after.owner, "Omer"); assert.equal(last(b).after.owner, "Sam");
+});
+test("P-S1: a last-moment buyer wins in 0.2.0, the earlier backer with the fix", async () => {
+  const { a, b } = await fix("lastminute"); assert.equal(last(a).after.owner, "Avi"); assert.equal(last(b).after.owner, "Sam");
+});
+test("P-S1 trade-off: a buyer from another holder wins in 0.2.0, gets no weight with the fix", async () => {
+  const { a, b } = await fix("market"); assert.equal(last(a).after.owner, "Avi"); assert.equal(last(b).after.owner, "Noa");
+  assert.deepEqual(last(b).after.extra, { "Avi's tokens": "10", "Noa's tokens": "2" });
+});
+test("P-S1 residual: a purchase on day 179 counts in both", async () => {
+  const { a, b } = await fix("justbefore"); assert.equal(last(a).after.owner, "Avi"); assert.equal(last(b).after.owner, "Avi");
+});
+test("P-S1 cost: a first purchase costs about 15% more in fees than in 0.2.0", async () => {
+  const gas = async (v) => { const s = await createSandbox({ version: v, config: v === "v0.2.0" ? undefined : LIVE_SETTINGS }); const r = await s.call("buyCurrentOpenMilestoneTokens", [], { from: s.accounts[1].address, value: s.units.parse("27.2") }); return Number(r.gas) + 21000 + 64; };
+  const ratio = (await gas("v0.2-committed")) / (await gas("v0.2.0"));
+  assert.ok(ratio > 1.1 && ratio < 1.2, "ratio " + ratio);
+});
