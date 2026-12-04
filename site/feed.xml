@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 01:34:14 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 02:35:35 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 59: the practice-run guide, run for real</title>
+      <link>https://yarriva.github.io/FlowSol/guide-deploy.html</link>
+      <guid isPermaLink="false">flowsol-cycle-59</guid>
+      <pubDate>Fri, 04 Dec 2026 02:35:35 +0000</pubDate>
+      <description>The step-by-step guide for a first practice deployment is now played on the real code of both contracts by an automatic test, with the guide's own numbers: deploy with your address as owner, buy a few tokens, close the first milestone, collect the money (next version only), add a second milestone of 1,000 tokens at 1 coin, open it and buy again. Every step works as the guide says. One sentence was imprecise. It said the online editor fetches the library the contract uses. In fact it fetches the newest version of that library, while the project's tests use version 5.2.0, so a newer one hasn't been tested with the template. The guide now says exactly that.</description>
+    </item>
     <item>
       <title>Cycle 58: the guides checked against the code</title>
       <link>https://yarriva.github.io/FlowSol/guide-supporters.html</link>

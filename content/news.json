@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-59",
+      "time": "2026-12-04T02:35:35Z",
+      "title": "Cycle 59: the practice-run guide, run for real",
+      "description": "The step-by-step guide for a first practice deployment is now played on the real code of both contracts by an automatic test, with the guide's own numbers: deploy with your address as owner, buy a few tokens, close the first milestone, collect the money (next version only), add a second milestone of 1,000 tokens at 1 coin, open it and buy again. Every step works as the guide says. One sentence was imprecise. It said the online editor fetches the library the contract uses. In fact it fetches the newest version of that library, while the project's tests use version 5.2.0, so a newer one hasn't been tested with the template. The guide now says exactly that.",
+      "link": "https://yarriva.github.io/FlowSol/guide-deploy.html"
+    },
+    {
       "guid": "flowsol-cycle-58",
       "time": "2026-12-04T01:34:14Z",
       "title": "Cycle 58: the guides checked against the code",

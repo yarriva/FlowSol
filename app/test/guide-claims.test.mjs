@@ -6,8 +6,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createSandbox } from "../src/engine.js";
 
-const text = (f) => fs.readFileSync(new URL("../../web/" + f, import.meta.url), "utf8").replace(/<[^>]*>/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ");
-const GUIDE = { s: text("guide-supporters.html"), c: text("guide-creators.html") };
+const text = (f) => fs.readFileSync(new URL("../../web/" + f, import.meta.url), "utf8").replace(/<[^>]*>/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").replace(/ ([.,:;)])/g, "$1");
+const GUIDE = { s: text("guide-supporters.html"), c: text("guide-creators.html"), d: text("guide-deploy.html"), t: text("tool-amounts.html"), a: text("app/console.html") };
 const DAY = 86400, BOTH = ["0.1.68", "v0.2.0"];
 async function setup(version) {
   const s = await createSandbox({ version }); const [maya, sam, noa, avi, lea, omer] = s.accounts, p = s.units.parse;
@@ -134,4 +134,61 @@ claim("c", "After the last milestone is closed, mark the project Completed. From
 
 claim("c", "Marking a project completed is part of the next version. The live contract has no way to do it.", async () => {
   const { s } = await setup("0.1.68"); assert.equal(s.has("setProjectStatus"), false);
+});
+
+// ---- deploy guide (I7-2): the practice cycle, run on both versions with the guide's own numbers
+claim("d", "In the box next to Deploy, paste your own wallet address: that's the project owner.", async () => {
+  for (const v of BOTH) { const { s, maya } = await setup(v); assert.equal((await s.read("owner")).toLowerCase(), maya.address.toLowerCase(), v); }
+});
+
+claim("d", "Buy: at the top of the deploy panel, set Value to a small amount (for example 3 of the test coin), then press buyCurrentOpenMilestoneTokens. Your wallet now holds tokens.", async () => {
+  for (const v of BOTH) {
+    const { s, maya, buy } = await setup(v); // the guide's practice run: the owner buys from their own project
+    assert.ok((await buy(maya, "3")).ok, v);
+    assert.ok((await s.read("balanceOf", [maya.address])) > 0n, v);
+  }
+});
+
+claim("d", "Close milestone 0: type 0 next to approveFinishMilestone and press it. Collect the test money (next version only): press withdrawReleasedFunds. Your MetaMask balance goes up. Add milestone 1: fill in addMilestone. Amounts use 18 decimals, so 1,000 tokens is 1000000000000000000000, and a price of 1 coin is 1000000000000000000. Open it: setMilestoneStatus with 1, 0 (milestone 1, status Active).", async () => {
+  for (const v of BOTH) {
+    const { s, maya, buy, p } = await setup(v); await buy(maya, "3");
+    assert.equal(await s.read("decimals"), 18n);
+    assert.ok((await s.call("approveFinishMilestone", [0])).ok, v);
+    if (v === "v0.2.0") { const b = await s.balanceOf(maya.address); assert.ok((await s.call("withdrawReleasedFunds")).ok); assert.ok((await s.balanceOf(maya.address)) > b); }
+    else assert.equal(s.has("withdrawReleasedFunds"), false);
+    assert.ok((await s.call("addMilestone", [1000000000000000000000n, 1000000000000000000n, "One", "y"])).ok, v);
+    assert.ok((await s.call("setMilestoneStatus", [1, 0])).ok, v);
+    assert.equal(await s.read("getActiveMilestone"), 1n, v);
+    assert.ok((await buy(maya, "1")).ok, v);
+  }
+});
+
+claim("d", "In this version the money raised can't be collected.", async () => {
+  const { s } = await setup("0.1.68"); assert.equal(s.has("withdrawReleasedFunds"), false);
+});
+
+claim("d", "The automated tests use 5.2.0, so a newer release hasn't been tested with this template.", async () => {
+  const pkg = JSON.parse(fs.readFileSync(new URL("../../testing/node_modules/@openzeppelin/contracts/package.json", import.meta.url), "utf8"));
+  assert.equal(pkg.version, "5.2.0");
+});
+
+claim("d", "Choose version 0.8.29, or a later 0.8 version", async () => {
+  const src = (f) => fs.readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+  for (const f of ["templates/v0.2/FlowSol.sol", "contracts/flow_flattened.sol"]) {
+    for (const m of src(f).matchAll(/pragma solidity \^0\.8\.(\d+);/g)) assert.ok(Number(m[1]) <= 29, f + " needs 0.8." + m[1]);
+  }
+  assert.equal([...src("contracts/flow_flattened.sol").matchAll(/^import /gm)].length, 0, "the flattened file imports nothing");
+});
+
+claim("t", "The conversion uses exact decimal arithmetic, and it's checked against the ethers library by an automated test.", async () => {
+  const t = fs.readFileSync(new URL("../../testing/test/amounts.test.js", import.meta.url), "utf8");
+  assert.match(t, /ethers/); assert.match(t, /parseEther|parseUnits/);
+});
+
+// ---- sandbox help text (console)
+claim("a", "After this no milestone can be opened again. You can still collect money that was released.", async () => {
+  const { s, sam, p, buy } = await setup("v0.2.0"); await buy(sam, "27.2"); await s.call("approveFinishMilestone", [0]);
+  assert.ok((await s.call("setProjectStatus", [2])).ok);
+  assert.equal((await s.call("addMilestone", [p("10"), p("3"), "x", "y"])).error, "Project is not active");
+  assert.ok((await s.call("withdrawReleasedFunds")).ok);
 });
