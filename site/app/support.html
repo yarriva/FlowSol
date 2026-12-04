@@ -31,7 +31,9 @@
     @media (max-width: 900px) { .sup { grid-template-columns: 1fr; } }
       .promise { margin: 0; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--band); border-radius: 0 10px 10px 0; font-style: italic; overflow-wrap: anywhere; }
     .mini { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 4px; }
-</style>
+    select.pickone { font: 600 16px system-ui; padding: 10px; border-radius: 10px; border: 1.5px solid var(--line); min-height: 44px; width: 100%; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } @media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body class="app">
   <a class="skip" href="#main">Skip to content</a>
@@ -70,6 +72,10 @@
       const status = String(await sb.read("getProjectStatus")).split(".")[0].replace(/^Pause$/, "Paused");
       const tokens = await sb.read("balanceOf", [acc.address]), coins = await sb.balanceOf(acc.address);
       const ownerAddr = String(await sb.read("owner")).toLowerCase(), ownerName = sb.accounts.find((a) => a.address.toLowerCase() === ownerAddr)?.name || ownerAddr;
+      /* I9-2: allowances (approve / transferFrom) without code */
+      const others = sb.accounts.map((a, k) => k).filter((k) => k !== me);
+      const gave = [], got = []; for (const k of others) { const g = await sb.read("allowance", [acc.address, sb.accounts[k].address]); if (g > 0n) gave.push([k, g]); const r = await sb.read("allowance", [sb.accounts[k].address, acc.address]); if (r > 0n) got.push([k, r]); }
+      const opt = (ks) => ks.map((k) => `<option value="${k}">${esc(sb.accounts[k].name)}</option>`).join("");
       const last = Number(await sb.read("getLastOwnerActivityTimestamp")), idleDays = Math.floor((Number(sb.time()) - last) / 86400);
       const released = await sb.read("getReleasedFunds"), held = await sb.balanceOf(sb.contract);
       const cap = BigInt(cfg.maxCoinsPerPurchase);
@@ -115,6 +121,16 @@
             <div class="f"><label for="tamt">Tokens</label><input id="tamt" inputmode="decimal" value="1"></div>
             <div class="tools"><button id="give">Send tokens</button></div>
             <p class="fine">In this sandbox (the next version) the holder list behind the safeguard follows transfers. In the contract live today it doesn't.</p></div>
+          <div class="box" id="allow"><h2>Let someone move your tokens</h2>
+            <p class="fine">An allowance lets another account send up to a set number of your tokens for you, for example an app that acts on your behalf. It doesn't move anything by itself. Setting it again replaces the old amount, and 0 cancels it.</p>
+            <div class="row2"><div class="f"><label for="spender">Who</label><select id="spender" class="pickone">${opt(others)}</select></div><div class="f"><label for="aamt">Up to (tokens)</label><input id="aamt" inputmode="decimal" value="1"></div></div>
+            <div class="tools"><button id="setallow">Set allowance</button></div>
+            <p class="fine" id="gave">${gave.length ? "You allow: " + gave.map(([k, g]) => `${esc(sb.accounts[k].name)} up to ${f(g)} tokens`).join(", ") + "." : "You haven't allowed anyone."}</p>
+            ${got.length ? `<h3 class="mini">Tokens you may move for others</h3><p class="fine" id="got">${got.map(([k, g]) => `${esc(sb.accounts[k].name)} allows you up to ${f(g)} of their tokens`).join(", ")}.</p>
+            <div class="row2"><div class="f"><label for="ffrom">From</label><select id="ffrom" class="pickone">${opt(got.map(([k]) => k))}</select></div><div class="f"><label for="fto">To</label><select id="fto" class="pickone">${opt(sb.accounts.map((a, k) => k))}</select></div></div>
+            <div class="f"><label for="famt">Tokens</label><input id="famt" inputmode="decimal" value="1"></div>
+            <div class="tools"><button id="movefor">Move their tokens</button></div>
+            <p class="fine">Moving their tokens uses up that much of the allowance.</p>` : ""}</div>
           <div class="box"><h2>If the creator goes silent</h2>
             <p>After 180 days without owner activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity.</p>
             <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
@@ -144,6 +160,9 @@
         $("amt").oninput = quote; quote();
         $("buy").onclick = () => { const v = quote(); if (v === null) return; act({ fn: "buyCurrentOpenMilestoneTokens", value: String(v), label: `${sb.accounts[me].name} bought for ${f(v)} coins` }); };
       }
+      const amt = (id) => { try { return A.toUnits($(id).value); } catch (e) { note = { t: e.message, c: "var(--bad)" }; render(); return null; } };
+      $("setallow").onclick = () => { const t = amt("aamt"); if (t === null) return; const k = +$("spender").value; act({ fn: "approve", args: [sb.accounts[k].address, { $big: t }], label: BigInt(t) === 0n ? `${sb.accounts[me].name} cancelled ${sb.accounts[k].name}'s allowance` : `${sb.accounts[me].name} allowed ${sb.accounts[k].name} to move up to ${f(BigInt(t))} tokens` }); };
+      if ($("movefor")) $("movefor").onclick = () => { const t = amt("famt"); if (t === null) return; const fr = +$("ffrom").value, to = +$("fto").value; act({ fn: "transferFrom", args: [sb.accounts[fr].address, sb.accounts[to].address, { $big: t }], label: `${sb.accounts[me].name} moved ${f(BigInt(t))} of ${sb.accounts[fr].name}'s tokens to ${sb.accounts[to].name}` }); };
       $("give").onclick = () => { let t; try { t = A.toUnits($("tamt").value); } catch (e) { note = { t: e.message, c: "var(--bad)" }; return render(); } const to = +$("to").value; act({ fn: "transfer", args: [sb.accounts[to].address, { $big: t }], label: `${sb.accounts[me].name} sent ${f(BigInt(t))} tokens to ${sb.accounts[to].name}` }); };
       $("takeover").onclick = () => act({ fn: "triggerInactivityTakeover", label: `${sb.accounts[me].name} handed control to the largest holder` }, "Hand over control?", "This works only after 180 days without creator activity. Control goes to the largest current holder, and buying pauses until they restart the project.");
       $("wait").onclick = async () => { await S.advance(181 * 86400, "Time moves forward 181 days"); note = { t: "181 days passed in the sandbox.", c: "var(--muted)" }; await render(); };

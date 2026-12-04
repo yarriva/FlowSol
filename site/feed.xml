@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 07:40:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:55:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 65: every action in the contract, without code</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-65</guid>
+      <pubDate>Fri, 04 Dec 2026 08:55:00 +0000</pubDate>
+      <description>The sandbox now covers every action of the next contract version, the one it runs. A supporter can let another account move some of their tokens, and that account can then move them, using up the allowance. While a project is paused, its owner can still open or pause milestones, which the contract allows only through a separate function. An automatic check now fails if any action in the contract has no button in the sandbox, isn't accepted in shared project links, or has no explanation of what the contract checked. One mistake was caught on a phone-size screenshot: a paused project still offered to close a milestone, which the contract refuses. The button is now hidden while the project is paused. To try it, open the story where the creator goes silent.</description>
+    </item>
     <item>
       <title>Cycle 64: what supporters see, and handing a project over on purpose</title>
       <link>https://yarriva.github.io/FlowSol/app/play.html</link>

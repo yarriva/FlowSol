@@ -105,14 +105,14 @@
         <p class="note" id="note" aria-live="polite"></p>
         <div class="con">
           <div>
-            <div class="box"><h2>Milestones</h2>${ms.map((m) => {
+            <div class="box"><h2>Milestones</h2>${/^Paused/.test(status) ? `<p class="fine" id="paused-ms">The project is paused, so nobody can buy and no milestone can be closed. You can still open or pause milestones, so the right one is open when the project restarts.</p>` : ""}${ms.map((m) => {
               const cls = m.status === 0 ? "open" : m.status === 2 ? "done" : "";
               const realSold = m.status === 2 && soldAtClose[m.i] !== undefined ? soldAtClose[m.i] : m.sold; // the contract fills the counter on close (F4), so show the real figure from MilestoneClosed
               const pct = m.alloc > 0n ? Number((realSold * 1000n) / m.alloc) / 10 : 0;
               const money = m.status === 2 ? `${f(m.funds)} coins released` : `${f(m.funds)} coins locked`;
               return `<div class="ms ${cls}"><div class="ms-h"><strong>${m.i + 1}. ${esc(m.title)}</strong><span class="chip">${STATUS[m.status]}</span></div>
                 <div class="bar"><i style="width:${pct}%"></i></div><small>${f(realSold)} of ${f(m.alloc)} tokens sold at ${f(m.price)} · ${money}</small>
-                <div class="acts">${closedProject ? "" : m.status === 0 ? `<button class="primary" data-close="${m.i}">Close: work delivered</button><button data-pause="${m.i}">Pause</button>` : m.status === 1 ? `<button data-open="${m.i}">Open for supporters</button>` : ""}</div></div>`; }).join("")}
+                <div class="acts">${closedProject ? "" : m.status === 0 ? `${/^Paused/.test(status) ? "" : `<button class="primary" data-close="${m.i}">Close: work delivered</button>`}<button data-pause="${m.i}">Pause</button>` : m.status === 1 ? `<button data-open="${m.i}">Open for supporters</button>` : ""}</div></div>`; }).join("")}
             </div>
             <div class="box" style="margin-top:16px"><h2>Add the next milestone</h2>
               <div class="f"><label for="nt">Title</label><input id="nt" value="Next step"></div>
@@ -135,9 +135,11 @@
             <div class="box" style="margin-top:16px"><h2>Activity</h2><ol class="tl" reversed tabindex="0" aria-label="Activity, newest first">${S.timeline.slice().reverse().map((e) => `<li class="${e.ok ? "" : "bad"}"><time>${day(e.t)} · ${esc(e.who)}</time>${esc(e.text)}${e.ok ? "" : ` — ${esc(explain(e.error))}`}${e.fn ? `<details class="whyd"><summary>Why? What the contract checked</summary>${whyHtml(e, WHYCTX)}</details>` : ""}</li>`).join("") || "<li>Project created.</li>"}</ol></div>
           </div>
         </div>`;
+      /* I9-2: setMilestoneStatus refuses while the project is paused; updateMilestoneStatus is the contract's own way to do it then */
+      const msFn = /^Paused/.test(status) ? "updateMilestoneStatus" : "setMilestoneStatus";
       document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.close]; doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `Close it only if the work is delivered. Its ${f(m.funds)} coins become yours to collect, and its unsold tokens move to you. A closed milestone can't be reopened.`); });
-      document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.pause]; doAct({ fn: "setMilestoneStatus", args: [m.i, 1], label: `Paused “${m.title}”` }); });
-      document.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.open]; doAct({ fn: "setMilestoneStatus", args: [m.i, 0], label: `Opened “${m.title}” for supporters` }); });
+      document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.pause]; doAct({ fn: msFn, args: [m.i, 1], label: `Paused “${m.title}”` }); });
+      document.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.open]; doAct({ fn: msFn, args: [m.i, 0], label: `Opened “${m.title}” for supporters` }); });
       showNote();
       $("add").onclick = () => { let k, p; try { k = A.toUnits($("nk").value); p = A.toUnits($("np").value); } catch (e) { lastNote = { t: e.message, c: "var(--bad)" }; showNote(); return; } doAct({ fn: "addMilestone", args: [B(k), B(p), $("nt").value, $("nd").value], label: `Added “${$("nt").value}”` }); };
       $("collect").onclick = () => doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` });

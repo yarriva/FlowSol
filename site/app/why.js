@@ -40,6 +40,17 @@ export const RULES = {
   updateOwnerLastActivity: [OWNER],
   transfer: [{ t: "The receiver is a valid address", r: (e) => e.startsWith("ERC20InvalidReceiver") },
     { t: "You hold enough tokens", r: (e) => e.startsWith("ERC20InsufficientBalance") }],
+  updateMilestoneStatus: [OWNER,
+    { t: "The milestone exists", r: "Invalid milestone index" },
+    { t: "The milestone isn't closed", r: "Cannot change status of a completed milestone" },
+    { t: "The new status is open or paused", r: "Cannot manually set milestone to Completed" },
+    { t: "The project isn't completed or archived (a paused project is fine)", r: "Project is closed" },
+    { t: "No other milestone is open", r: "Another milestone is active" }],
+  transferOwnership: [OWNER, { t: "The new owner is a valid address", r: (e) => e.startsWith("OwnableInvalidOwner") }],
+  approve: [{ t: "The account you allow is a valid address", r: (e) => e.startsWith("ERC20InvalidSpender") }],
+  transferFrom: [{ t: "You're allowed to move that many of their tokens", r: (e) => e.startsWith("ERC20InsufficientAllowance") },
+    { t: "The receiver is a valid address", r: (e) => e.startsWith("ERC20InvalidReceiver") },
+    { t: "They hold enough tokens", r: (e) => e.startsWith("ERC20InsufficientBalance") }],
 };
 const MS = ["open", "paused", "closed"];
 const STATUS = ["Active", "Paused", "Completed", "Archived"];

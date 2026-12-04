@@ -2,7 +2,7 @@
 // A whole sandbox project is its settings plus a list of actions, so it fits in a link. It goes after "#",
 // which browsers never send to a server: opening the link shares nothing with anyone but the browser.
 // Links can come from anyone, so everything is validated before it is saved or replayed.
-const FNS = new Set(["buyCurrentOpenMilestoneTokens", "addMilestone", "approveFinishMilestone", "withdrawReleasedFunds", "setProjectStatus", "setMilestoneStatus", "updateOwnerLastActivity", "triggerInactivityTakeover", "transferOwnership", "transfer"]);
+const FNS = new Set(["buyCurrentOpenMilestoneTokens", "addMilestone", "approveFinishMilestone", "withdrawReleasedFunds", "setProjectStatus", "setMilestoneStatus", "updateOwnerLastActivity", "triggerInactivityTakeover", "transferOwnership", "transfer", "approve", "transferFrom", "updateMilestoneStatus"]);
 const CFG_TEXT = { project: 120, name: 60, symbol: 11, commitment: 500, firstTitle: 120, firstDescription: 500 };
 const CFG_NUM = ["totalSupply", "minPrice", "firstTokens", "firstPrice", "maxCoinsPerPurchase"];
 const NUM = /^[0-9]{1,40}$/; // whole numbers in the contract's smallest units
@@ -27,6 +27,8 @@ export function validateProject(d) {
     if (a.args !== undefined && !(Array.isArray(a.args) && a.args.length <= 4 && a.args.every(arg))) bad(`details of action ${i + 1}`);
     if (a.fn === "transfer" && !(a.args && ADDR.test(String(a.args[0])))) bad(`receiver in action ${i + 1}`);
     if (a.fn === "transferOwnership" && !(a.args && ADDR.test(String(a.args[0])))) bad(`new owner in action ${i + 1}`);
+    if (a.fn === "approve" && !(a.args && ADDR.test(String(a.args[0])))) bad(`allowed account in action ${i + 1}`);
+    if (a.fn === "transferFrom" && !(a.args && ADDR.test(String(a.args[0])) && ADDR.test(String(a.args[1])))) bad(`accounts in action ${i + 1}`);
   });
   return { config: { ...Object.fromEntries([...Object.keys(CFG_TEXT), ...CFG_NUM].map((k) => [k, c[k]])) }, actions: d.actions };
 }

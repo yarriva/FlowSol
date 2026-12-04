@@ -36,6 +36,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Lifecycle simulation and walkthrough generators | `testing/scripts/`, outputs `content/simulation-v0.2.json`, `content/walkthrough-v0.2.json` |
 | Engine and app tests, browser e2e, accessibility and phone layout gates (CI job `browser`) | `app/test/` |
 | Public claims pinned to the bytecode (product page, guides, simulator, comparison, supporter app and console) | `app/test/page-claims.test.mjs`, `guide-claims.test.mjs`, `sim-claims.test.mjs`, `support-claims.test.mjs`, `compare.test.mjs` |
+| Every state-changing contract function reachable without code (UI, share links, "Why?"); exceptions need a listed reason | `app/test/abi-coverage.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews

@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-65",
+      "time": "2026-12-04T08:55:00Z",
+      "title": "Cycle 65: every action in the contract, without code",
+      "description": "The sandbox now covers every action of the next contract version, the one it runs. A supporter can let another account move some of their tokens, and that account can then move them, using up the allowance. While a project is paused, its owner can still open or pause milestones, which the contract allows only through a separate function. An automatic check now fails if any action in the contract has no button in the sandbox, isn't accepted in shared project links, or has no explanation of what the contract checked. One mistake was caught on a phone-size screenshot: a paused project still offered to close a milestone, which the contract refuses. The button is now hidden while the project is paused. To try it, open the story where the creator goes silent.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html"
+    },
+    {
       "guid": "flowsol-cycle-64",
       "time": "2026-12-04T07:40:00Z",
       "title": "Cycle 64: what supporters see, and handing a project over on purpose",

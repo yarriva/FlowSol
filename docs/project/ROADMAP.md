@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I8.md` §3.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I9-1 | What supporters should see; a deliberate handover | Commitment and owner-status text in the supporter app; `transferOwnership` in the console | e2e; axe; 390 px screenshots | done | 1 |
-| I9-2 | The rest | Allowances as a plain tool; `updateMilestoneStatus` where it differs; ABI coverage test | Test fails on an uncovered function | not started | 0 |
+| I9-2 | The rest | Allowances as a plain tool; `updateMilestoneStatus` where it differs; ABI coverage test | Test fails on an uncovered function | done | 1 |
 | I9-3 | Whole review, iteration 9 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ---

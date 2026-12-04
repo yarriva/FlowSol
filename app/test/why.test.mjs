@@ -8,7 +8,7 @@ const src = readFileSync(new URL("../../templates/v0.2-configurable/FlowSol.sol"
 
 test("every check in the explainer matches a revert reason in the contract source", () => {
   for (const [fn, rules] of Object.entries(RULES)) {
-    if (fn === "transfer") continue; // OpenZeppelin ERC-20 errors, not in this file
+    if (["transfer", "approve", "transferFrom", "transferOwnership"].includes(fn)) continue; // OpenZeppelin errors, not in this file
     assert.ok(src.includes(`function ${fn}(`), `${fn} exists`);
     for (const r of rules) {
       if (typeof r.r !== "string") continue;

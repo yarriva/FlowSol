@@ -36,3 +36,36 @@ test("handover: the new owner closes milestones and collects released money not 
   const b = await s.balanceOf(noa.address); assert.ok((await s.call("withdrawReleasedFunds", [], { from: noa.address })).ok);
   const got = (await s.balanceOf(noa.address)) - b; assert.ok(got > p("27.1") && got <= p("27.2"), String(got)); // minus gas
 });
+
+// I9-2: allowances in the supporter app
+test("allowance: moves nothing by itself; setting again replaces it; 0 cancels; moving uses it up", async () => {
+  for (const t of ["It doesn't move anything by itself. Setting it again replaces the old amount, and 0 cancels it.", "Moving their tokens uses up that much of the allowance."]) assert.ok(SUPPORT.includes(t), t);
+  const s = await createSandbox(); const [, sam, noa, avi] = s.accounts, p = s.units.parse;
+  await s.call("buyCurrentOpenMilestoneTokens", [], { from: sam.address, value: p("27.2") });
+  const held = await s.read("balanceOf", [sam.address]);
+  assert.ok((await s.call("approve", [noa.address, p("5")], { from: sam.address })).ok);
+  assert.equal(await s.read("balanceOf", [sam.address]), held);
+  assert.ok((await s.call("approve", [noa.address, p("3")], { from: sam.address })).ok);
+  assert.equal(await s.read("allowance", [sam.address, noa.address]), p("3")); // replaced, not added
+  assert.ok((await s.call("transferFrom", [sam.address, avi.address, p("2")], { from: noa.address })).ok);
+  assert.equal(await s.read("allowance", [sam.address, noa.address]), p("1"));
+  assert.match((await s.call("transferFrom", [sam.address, avi.address, p("2")], { from: noa.address })).error, /^ERC20InsufficientAllowance/);
+  assert.ok((await s.call("approve", [noa.address, 0n], { from: sam.address })).ok);
+  assert.match((await s.call("transferFrom", [sam.address, avi.address, 1n], { from: noa.address })).error, /^ERC20InsufficientAllowance/);
+});
+
+// I9-2: the console's note while the project is paused
+test("paused project: nobody can buy and no milestone can be closed, but milestones can still be opened or paused", async () => {
+  assert.ok(CONSOLE.includes("The project is paused, so nobody can buy and no milestone can be closed. You can still open or pause milestones, so the right one is open when the project restarts."));
+  const s = await createSandbox(); const [, sam, noa] = s.accounts, p = s.units.parse;
+  await s.call("buyCurrentOpenMilestoneTokens", [], { from: sam.address, value: p("27.2") });
+  await s.call("addMilestone", [p("1000"), p("3"), "x", "y"]);
+  s.advance(181 * DAY); await s.call("triggerInactivityTakeover", [], { from: noa.address });
+  assert.match(await s.read("getProjectStatus"), /^Pause/);
+  assert.equal((await s.call("buyCurrentOpenMilestoneTokens", [], { from: noa.address, value: p("2.72") })).error, "Project is not active");
+  assert.equal((await s.call("approveFinishMilestone", [0], { from: sam.address })).error, "Project is not active");
+  assert.equal((await s.call("setMilestoneStatus", [0, 1], { from: sam.address })).error, "Project is not active");
+  assert.ok((await s.call("updateMilestoneStatus", [0, 1], { from: sam.address })).ok);
+  assert.ok((await s.call("updateMilestoneStatus", [1, 0], { from: sam.address })).ok);
+  assert.equal(Number((await s.read("getMilestone", [1]))[5]), 0);
+});
