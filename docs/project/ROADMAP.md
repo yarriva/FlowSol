@@ -7,7 +7,7 @@ Source: `docs/product/REVIEW_I6.md`.
 
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
-| I7-1 | Supporter and creator guides | Classify every statement about contract behavior and check each on its bytecode | A failing test on disagreement or on an unclassified changed statement | not started | 0 |
+| I7-1 | Supporter and creator guides | Classify every statement about contract behavior and check each on its bytecode | A failing test on disagreement or on an unclassified changed statement | **done** (cycle 58, `app/test/guide-claims.test.mjs`: 14 statements, none wrong) | 1 |
 | I7-2 | Deploy guide and remaining pages | The same for the deploy guide, the amounts tool, the kit and sandbox help texts | As I7-1 | not started | 0 |
 | I7-3 | Whole review, iteration 7 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 

@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-58",
+      "time": "2026-12-04T01:34:14Z",
+      "title": "Cycle 58: the guides checked against the code",
+      "description": "Every statement in the supporter and creator guides about what the contracts do is now run on the real code of the version it describes: 14 statements in all, from the purchase cap and the rounding of payments to the handover after six months of silence, both ways the safeguard can be captured, and each setting in the creator's table. All 14 held, so nothing in the guides needed correcting this time. Two statements can't be run as a test, so they were checked by reading the code: that a launched contract can't be changed, and who becomes its owner. The checks now run on every change. Next: the deploy guide and the remaining pages.",
+      "link": "https://yarriva.github.io/FlowSol/guide-supporters.html"
+    },
+    {
       "guid": "flowsol-cycle-57",
       "time": "2026-12-04T00:36:09Z",
       "title": "Cycle 57: checking the product page's claims against the code",

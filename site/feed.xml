@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:36:09 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 01:34:14 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 58: the guides checked against the code</title>
+      <link>https://yarriva.github.io/FlowSol/guide-supporters.html</link>
+      <guid isPermaLink="false">flowsol-cycle-58</guid>
+      <pubDate>Fri, 04 Dec 2026 01:34:14 +0000</pubDate>
+      <description>Every statement in the supporter and creator guides about what the contracts do is now run on the real code of the version it describes: 14 statements in all, from the purchase cap and the rounding of payments to the handover after six months of silence, both ways the safeguard can be captured, and each setting in the creator's table. All 14 held, so nothing in the guides needed correcting this time. Two statements can't be run as a test, so they were checked by reading the code: that a launched contract can't be changed, and who becomes its owner. The checks now run on every change. Next: the deploy guide and the remaining pages.</description>
+    </item>
     <item>
       <title>Cycle 57: checking the product page's claims against the code</title>
       <link>https://yarriva.github.io/FlowSol/#details</link>
