@@ -34,15 +34,6 @@ WEB, CONTENT, SITE = ROOT / "web", ROOT / "content", ROOT / "site"
 BLOCKERS = ROOT / "docs" / "project" / "BLOCKERS.md"
 OWNER_HEADING = "## Requires owner action"
 
-STATUS_CLASS = {
-    "done": "done",
-    "done (gaps)": "done",
-    "awaiting approval": "review",
-    "in progress": "active",
-    "not started": "todo",
-}
-
-
 def parse(ts: str) -> dt.datetime:
     return dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
@@ -59,22 +50,57 @@ def owner_actions() -> list[str]:
     return items
 
 
+# Shared stage labels (HQ task flowsol-owner-stage-signoff, D56). The label is about approval, the work
+# status is shown next to it in words. Green ("Signed off") only with an owner decision naming the stage and scope.
+STAGE_LABELS = {
+    "pending": "Pending",
+    "progress": "In progress",
+    "awaiting": "Awaiting approval",
+    "signed": "Signed off",
+    "blocked": "Blocked",
+}
+
+
+def stage_label(s: dict) -> str:
+    if s.get("blocked"):
+        return "blocked"
+    if s.get("approval", {}).get("decision") and s.get("approval", {}).get("scope"):
+        return "signed"
+    st = s["status"]
+    if st.startswith("done") or st == "awaiting approval":
+        return "awaiting"
+    if st == "in progress":
+        return "progress"
+    return "pending"
+
+
 def render_stages(progress: dict) -> str:
     out = []
     for s in progress["stages"]:
-        cls = STATUS_CLASS.get(s["status"], "todo")
+        key = stage_label(s)
         open_attr = " open" if s["n"] == progress.get("current_stage") else ""
         outputs = "".join(f"<li>{html.escape(o)}</li>" for o in s["outputs"]) or "<li>None yet.</li>"
+        gaps = "".join(f"<li>{html.escape(g)}</li>" for g in s.get("gaps", [])) or "<li>None recorded.</li>"
         concl = "".join(f"<li>{html.escape(c)}</li>" for c in s["conclusions"])
         concl_html = f"<h4>Conclusions</h4><ul>{concl}</ul>" if concl else ""
         cycles = f'{s["cycles"]} cycle' + ("" if s["cycles"] == 1 else "s")
+        ap = s.get("approval")
+        if key == "signed":
+            appr = f'<p class="stage-approval">Signed off by the owner: <strong>{html.escape(ap["decision"])}</strong>. Scope: {html.escape(ap["scope"])}</p>'
+        elif key == "blocked":
+            appr = f'<p class="stage-approval">Blocked: {html.escape(str(s.get("blocked")))}</p>'
+        else:
+            appr = '<p class="stage-approval">No owner decision covers this stage yet.</p>'
+        work = "work " + s["status"].replace("done (gaps)", "done, with gaps")
         out.append(
-            f'<details class="stage stage-{cls}" id="stage-{s["n"]}"{open_attr}>'
+            f'<details class="stage stage-{key}" id="stage-{s["n"]}"{open_attr}>'
             f'<summary><span class="stage-n">{s["n"]:02d}</span>'
             f'<span class="stage-name">{html.escape(s["name"])}</span>'
-            f'<span class="stage-meta"><span class="pill pill-{cls}">{html.escape(s["status"])}</span>'
+            f'<span class="stage-meta"><span class="pill pill-{key}" data-label="{key}">{STAGE_LABELS[key]}</span>'
+            f'<span class="work">{html.escape(work)}</span>'
             f'<span class="cycles">{cycles}</span></span></summary>'
-            f'<div class="stage-body"><h4>Outputs</h4><ul>{outputs}</ul>{concl_html}</div></details>'
+            f'<div class="stage-body">{appr}<h4>Completed work</h4><ul>{outputs}</ul>'
+            f'<h4>Remaining gaps</h4><ul>{gaps}</ul>{concl_html}</div></details>'
         )
     return "\n".join(out)
 
@@ -192,7 +218,8 @@ def main() -> int:
         "current_stage": progress["current_stage"],
         "updated_at": updated.isoformat().replace("+00:00", "Z"),
         "latest_news_guid": news["items"][0]["guid"],
-        "stages": [{k: s[k] for k in ("n", "name", "status", "cycles")} for s in progress["stages"]],
+        "stages": [{**{k: s[k] for k in ("n", "name", "status", "cycles")}, "label": STAGE_LABELS[stage_label(s)],
+                    "gaps": s.get("gaps", []), "approval": s.get("approval")} for s in progress["stages"]],
         "urls": {"page": BASE_URL, "feed": BASE_URL + "feed.xml", "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/"},
     }
     (SITE / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")

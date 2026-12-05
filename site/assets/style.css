@@ -250,6 +250,9 @@ details.more.wide { max-width: 920px; margin: 0 auto; }
 .map { display: grid; gap: 8px; }
 .map-row { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--inset); }
 .pill { border-radius: 999px; padding: 2px 10px; font-weight: 650; font-size: .76rem; border: 1px solid currentColor; text-align: center; }
+/* shared stage labels (HQ flowsol-owner-stage-signoff): gray, blue, amber, green, red; always with the label in text */
+.pill-pending { color: var(--todo); } .pill-progress { color: var(--accent-2); } .pill-awaiting { color: var(--warn); } .pill-signed { color: var(--ok); } .pill-blocked { color: var(--bad); }
+.stage-meta { flex-wrap: wrap; } .stage-meta .pill { white-space: nowrap; } .stage-meta { flex-wrap: wrap; } .stage-meta .pill { white-space: nowrap; } .stage-meta .work { color: var(--muted); } .stage-approval { margin: .6em 0 0; }
 .pill-done { color: var(--ok); } .pill-active { color: var(--accent); } .pill-review { color: var(--review); } .pill-todo { color: var(--todo); } .pill-warn { color: var(--warn); }
 .walkthrough { list-style: none; counter-reset: w; padding: 0; display: grid; gap: 8px; }
 .walkthrough li { counter-increment: w; display: grid; grid-template-columns: 36px 120px 1fr; column-gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--inset); }

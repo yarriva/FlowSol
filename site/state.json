@@ -1,70 +1,122 @@
 {
   "product": "Flow.Sol",
-  "cycle": 104,
-  "page_version": "0.1.0",
+  "cycle": 105,
+  "page_version": "0.2.0",
   "current_stage": 10,
-  "updated_at": "2026-12-05T23:00:00Z",
-  "latest_news_guid": "flowsol-cycle-104",
+  "updated_at": "2026-12-06T00:00:00Z",
+  "latest_news_guid": "flowsol-cycle-105",
   "stages": [
     {
       "n": 1,
       "name": "Study: project, vision, need, sources",
       "status": "done",
-      "cycles": 1
+      "cycles": 1,
+      "label": "Signed off",
+      "gaps": [
+        "Live on-chain state was not read: no RPC host in this environment (BLOCKERS B4).",
+        "Lab management documents were not available (B2); lab media assets were not downloaded."
+      ],
+      "approval": {
+        "decision": "D10",
+        "scope": "The Stage 1 conclusions, as the basis for development, subject to practical verification of the contract findings in the relevant stages (Stage 4 tests)."
+      }
     },
     {
       "n": 2,
       "name": "Capability map",
       "status": "done",
-      "cycles": 2
+      "cycles": 2,
+      "label": "Awaiting approval",
+      "gaps": [],
+      "approval": null
     },
     {
       "n": 3,
       "name": "End-to-end product page",
       "status": "done (gaps)",
-      "cycles": 4
+      "cycles": 4,
+      "label": "Awaiting approval",
+      "gaps": [
+        "Live on-chain figures (B4).",
+        "The experience direction is the owner's choice: concepts A to D are kept (D22)."
+      ],
+      "approval": null
     },
     {
       "n": 4,
       "name": "Review of existing functionality",
       "status": "done",
-      "cycles": 2
+      "cycles": 2,
+      "label": "Awaiting approval",
+      "gaps": [],
+      "approval": null
     },
     {
       "n": 5,
       "name": "Entrepreneur flow: polish and accessibility",
       "status": "done (gaps)",
-      "cycles": 2
+      "cycles": 2,
+      "label": "Awaiting approval",
+      "gaps": [
+        "The guide for non-developers was moved to Stage 8, where it was written."
+      ],
+      "approval": null
     },
     {
       "n": 6,
       "name": "Investor flow: polish and accessibility",
       "status": "done (gaps)",
-      "cycles": 2
+      "cycles": 2,
+      "label": "Awaiting approval",
+      "gaps": [
+        "The guide to reading milestone data was moved to Stage 8, where it was written."
+      ],
+      "approval": null
     },
     {
       "n": 7,
       "name": "Code quality, reliability and security",
       "status": "done (gaps)",
-      "cycles": 2
+      "cycles": 2,
+      "label": "Awaiting approval",
+      "gaps": [
+        "Template branch coverage was 67.8%; moved to Stage 10, which raised it to 82.2%."
+      ],
+      "approval": null
     },
     {
       "n": 8,
       "name": "Documentation, guides and illustrations",
       "status": "done (gaps)",
-      "cycles": 3
+      "cycles": 3,
+      "label": "Awaiting approval",
+      "gaps": [
+        "Network and faucet names were not verified live from this environment (flagged in the guide).",
+        "18-decimal amounts were hard to enter; Stage 10 added the amount helper."
+      ],
+      "approval": null
     },
     {
       "n": 9,
       "name": "Full project lifecycle simulation",
       "status": "done (gaps)",
-      "cycles": 1
+      "cycles": 1,
+      "label": "Awaiting approval",
+      "gaps": [
+        "The interactive simulator was not extended at the time, because of the design freeze (D21)."
+      ],
+      "approval": null
     },
     {
       "n": 10,
       "name": "Polish the whole and close gaps",
       "status": "done (gaps)",
-      "cycles": 3
+      "cycles": 3,
+      "label": "Awaiting approval",
+      "gaps": [
+        "Every remaining gap was accepted, disclosed or assigned (WHOLE_REVIEW \u00a72); development continues in iterations."
+      ],
+      "approval": null
     }
   ],
   "urls": {

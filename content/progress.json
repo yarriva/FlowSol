@@ -1,6 +1,6 @@
 {
-  "cycle": 104,
-  "page_version": "0.1.0",
+  "cycle": 105,
+  "page_version": "0.2.0",
   "current_stage": 10,
   "stages": [
     {
@@ -20,7 +20,15 @@
         "Limitations are disclosed on this page next to the value proposition.",
         "Entrepreneur and investor journeys should remove Remix and wei-level friction. Reliability work starts with a real test suite.",
         "Approved by the owner as the basis for development. The contract findings will be verified by tests in Stage 4."
-      ]
+      ],
+      "gaps": [
+        "Live on-chain state was not read: no RPC host in this environment (BLOCKERS B4).",
+        "Lab management documents were not available (B2); lab media assets were not downloaded."
+      ],
+      "approval": {
+        "decision": "D10",
+        "scope": "The Stage 1 conclusions, as the basis for development, subject to practical verification of the contract findings in the relevant stages (Stage 4 tests)."
+      }
     },
     {
       "n": 2,
@@ -37,7 +45,8 @@
         "Two capabilities that the vision or guide promise are missing in the deployed version: releasing raised funds to the entrepreneur, and marking a project completed (the guide's setProjectStatus doesn't exist).",
         "The investor-protection safeguard exists in code but is unreachable in practice. Purchases also continue while a project is paused.",
         "Most read functions and the core buy, add and close flow work as designed. The gaps are concentrated in the money flow, completion and safeguards."
-      ]
+      ],
+      "gaps": []
     },
     {
       "n": 3,
@@ -53,6 +62,10 @@
       ],
       "conclusions": [
         "The current page and three alternative concepts are all kept. Development continues while the owner considers a direction, and new directions can be proposed in the final review."
+      ],
+      "gaps": [
+        "Live on-chain figures (B4).",
+        "The experience direction is the owner's choice: concepts A to D are kept (D22)."
       ]
     },
     {
@@ -71,7 +84,8 @@
         "Two more limitations surfaced: a 50-coin cap per purchase (about 18 FLW per transaction at the first milestone's price), and several milestones can be active at once.",
         "The code published in the repository is the code running on Polygon. Findings about the source apply to the live contract.",
         "Two more gaps found: a milestone can be published with more tokens than remain, and transferring ownership keeps the old inactivity clock."
-      ]
+      ],
+      "gaps": []
     },
     {
       "n": 5,
@@ -89,6 +103,9 @@
       "conclusions": [
         "The template fixes the two missing capabilities with small, isolated changes. The live contract is untouched.",
         "An entrepreneur can now follow every step from planning to completion with a documented, tested way to do it. The plain-language guide is part of Stage 8."
+      ],
+      "gaps": [
+        "The guide for non-developers was moved to Stage 8, where it was written."
       ]
     },
     {
@@ -106,6 +123,9 @@
         "The safeguard the original design promised now works in the template: after 180 days of owner inactivity, any supporter can hand ownership to the largest current holder.",
         "What code can't solve stays disclosed: closing a milestone is the owner's decision, and nothing on-chain proves delivery.",
         "A handover has a consequence supporters should know: the new owner decides when the open milestone is done and receives its money. This is now disclosed."
+      ],
+      "gaps": [
+        "The guide to reading milestone data was moved to Stage 8, where it was written."
       ]
     },
     {
@@ -122,6 +142,9 @@
       "conclusions": [
         "No actionable high or medium security issue in Flow.Sol's own code, and CI now prevents new ones in the next version.",
         "The safeguard has a modest, accepted cost: a transfer to a new holder costs about twice today's fee."
+      ],
+      "gaps": [
+        "Template branch coverage was 67.8%; moved to Stage 10, which raised it to 82.2%."
       ]
     },
     {
@@ -139,6 +162,10 @@
       "conclusions": [
         "Both sides now have plain-language guides, and creators can practice end to end without real money.",
         "The hardest remaining step for creators is entering amounts with 18 decimals."
+      ],
+      "gaps": [
+        "Network and faucet names were not verified live from this environment (flagged in the guide).",
+        "18-decimal amounts were hard to enter; Stage 10 added the amount helper."
       ]
     },
     {
@@ -154,6 +181,9 @@
       "conclusions": [
         "In every simulated step, all money in the contract is accounted for as locked or released, and no token is created or lost.",
         "Under the 50-coin purchase cap, selling a large milestone takes a very large number of purchases, so the cap and the price must be planned together."
+      ],
+      "gaps": [
+        "The interactive simulator was not extended at the time, because of the design freeze (D21)."
       ]
     },
     {
@@ -170,6 +200,9 @@
       "conclusions": [
         "The engineering core is complete and verified. What remains is mostly simplicity for people: plain numbers for creators, plainer words, and a direction for the experience.",
         "Every remaining gap is fixed, disclosed, accepted or assigned. Development now loops back over the stages with gaps."
+      ],
+      "gaps": [
+        "Every remaining gap was accepted, disclosed or assigned (WHOLE_REVIEW §2); development continues in iterations."
       ]
     }
   ]

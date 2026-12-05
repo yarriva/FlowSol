@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 23:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 105: stage status shows owner approval separately from finished work (HQ task flowsol-owner-stage-signoff, done)</title>
+      <link>https://yarriva.github.io/FlowSol/#development</link>
+      <guid isPermaLink="false">flowsol-cycle-105</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The development progress list now uses the labels shared across YARRIVA projects: Pending, In progress, Awaiting approval, Signed off and Blocked, each in words as well as colour. Green, Signed off, appears only where an owner decision covers the stage, and the page names that decision and its scope: today that is Stage 1 (decision D10). Stages 2 to 10 have their work done but no owner decision, so they now read Awaiting approval instead of a green "done". Inside each stage, completed work, remaining gaps and the number of cycles are listed separately, and state.json carries the same labels. Page version 0.2.0. This completes the three tasks of HQ dispatch hq-flowsol-20261204-a. Changed: infra/build_site.py, content/progress.json, web/index.html, web/assets/style.css, app/test/stage-labels.test.mjs, app/test/e2e-playground.cjs.</description>
+    </item>
     <item>
       <title>Cycle 104: the product page shows its version (HQ task flowsol-publisher-page-version, done)</title>
       <link>https://yarriva.github.io/FlowSol/state.json</link>
