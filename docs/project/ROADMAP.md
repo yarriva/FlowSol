@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 19 is active (agent plan under MANDATE §15 authority, D51).** Iterations 1–18 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 20 is active (agent plan under MANDATE §15 authority, D52).** Iterations 1–19 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 20: no prediction without a run
+Source: `docs/product/REVIEW_I19.md` §4, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I20-1 | The inventory | Every app sentence that says what the contract would or will do, with its source: copy run, bytecode test, or neither | Kept in `docs/product/`, generated where possible | not started | 0 |
+| I20-2 | Close the "neither" rows | Each derived from a copy run, pinned by a test across the matrix states, or removed | A check per row | not started | 0 |
+| I20-3 | Whole review, iteration 20 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 19: the supporter's side of the end states
 Source: `docs/product/REVIEW_I18.md` §4, §5.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I18.md` §4, §5.
 |---|---|---|---|---|---|
 | I19-1 | Ending the project, for supporters | The F32 case (creator returns after 180 days and ends the project) in the safeguard table on every version, with what a supporter can still do; said in the supporter app once 180 days have passed | Bytecode test; e2e | done (cycle 95): new safeguard case "The creator comes back after 180 days and ends the project first" (all three versions; next and P-S1: Maya keeps control, 27.2 coins locked; today: Sam) and the supporter option "ask as soon as 180 days have passed" (gets control on both); supporter app at day 180+ says the owner can still end the project; the table's stake step now opens a paused milestone before closing it (no existing cell changed); `safeguard-table.test.mjs`, `project-end.test.mjs` (11), e2e i141/i142/i162 | 1 |
 | I19-2 | Supporter confirmations, every state | Each supporter action's confirmation and note compared with the matrix states | A check per fix | done (cycle 96): supporter app checked in five states (10 days, 181 days, paused by a handover, that owner silent 181 more days, ended). Three mismatches fixed: the handover confirmation was the same text in every state (now from a copy: refused with the reason, or who would get control); the purchase quote promised tokens while the bytecode refuses buying in a paused project; the day-180 step said "any supporter can now hand control over" even when nobody but the owner is on the list (and "a later buyer" while buying is paused). Send and allowance work in every matrix state, so they need no warning. `project-end.test.mjs` (13), e2e i191; i132 and i162 updated | 1 |
-| I19-3 | Whole review, iteration 19 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I19-3 | Whole review, iteration 19 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | done (cycle 97): `docs/product/REVIEW_I19.md`; day-150 supporter step fixed (same copy check as at 180 days); allowances added to the action matrix; iteration 20 planned (D52) | 1 |
 
 ## Iteration 18: every action, in every state
 Source: `docs/product/REVIEW_I17.md` §4, §5.

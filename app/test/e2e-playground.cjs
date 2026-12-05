@@ -135,6 +135,7 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
    const mk=async(steps)=>{ await w.goto('http://localhost:8128/app/play.html'); await w.evaluate(async(steps)=>{ const { SCENARIOS }=await import('./scenarios.js'); const { saveNew, openSession }=await import('./session.js'); saveNew(SCENARIOS.find(x=>x.id==='silent').config); const S=await openSession(); for (const st of steps) { if (st.wait) await S.advance(st.wait*86400,'w'); else await S.act(st); } },steps); await w.goto('http://localhost:8128/app/support.html'); await w.waitForSelector('#promise'); await w.waitForTimeout(1500); };
    const ask=async()=>{ await w.click('button#takeover'); await w.waitForSelector('dialog[open]'); const t=await T('#dlg-b'); await w.click('#dlg-no'); return t; };
    const buy={fn:'buyCurrentOpenMilestoneTokens',from:1,value:'20000000000000000000',label:'b'}, tk={fn:'triggerInactivityTakeover',from:2,label:'t'};
+   await mk([{wait:160}]); R.i191.d160none=await T('.next-step');
    await mk([buy,{wait:10}]); R.i191.early=await ask();
    await mk([buy,{wait:181}]); R.i191.due=await ask();
    await mk([buy,{wait:181},tk]); R.i191.quote=await T('#quote');
@@ -146,6 +147,7 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
      || !/^Buying is paused, so the contract would refuse a purchase now\. It opens again when Sam restarts the project\.$/.test(R.i191.quote)
      || !/Sam, who runs the project now, has been silent for 181 days, but the contract would refuse a handover now\. No holder other than the owner is on the contract's list/.test(R.i191.alone) || /Any supporter can now/.test(R.i191.alone)
      || !/^The contract would refuse this now\. No holder other than the owner/.test(R.i191.aloneAsk)
+     || !/The creator has been silent for 160 days\. Even after 180 days, the contract would refuse a handover as things stand: No holder other than the owner is on the contract's list/.test(R.i191.d160none)
      || !/^The contract would refuse this now\. The project is completed or archived, so control can no longer be handed over\.$/.test(R.i191.ended); }
  // I18-2 (F31): the console says only "I'm still active" restarts the 180-day count, and the handover confirmation says the new owner inherits it
  { R.i182={}; const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i182: '+x.message));

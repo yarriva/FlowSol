@@ -19,6 +19,8 @@ Setup: Sam buys for 27.2 and Noa for 5.44 in the first milestone, then the state
 | Give up ownership | control → nobody | control → nobody | control → nobody | control → nobody | control → nobody | state not in this contract | state not in this contract | no owner to act |
 | Supporter buys (Avi, 5.44) | contract coins 32.64 → 38.08 | refused: Error: No active milestone for purchase. | refused: Error: No active milestone for purchase. | contract coins 32.64 → 38.08 | contract coins 32.64 → 38.08 | state not in this contract | state not in this contract | contract coins 32.64 → 38.08 |
 | Supporter sends 1 token (Noa to Avi) | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | state not in this contract | state not in this contract | tokens moved |
+| Supporter allows Avi to move 1 token (Noa) | allowance set | allowance set | allowance set | allowance set | allowance set | state not in this contract | state not in this contract | allowance set |
+| Avi moves 1 of Sam's tokens to Lea, with Sam's allowance | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | state not in this contract | state not in this contract | tokens moved |
 | Supporter asks for the handover (Avi) | not in this contract | not in this contract | not in this contract | not in this contract | not in this contract | state not in this contract | state not in this contract | not in this contract |
 
 ## Next: 0.2.0
@@ -37,4 +39,6 @@ Setup: Sam buys for 27.2 and Noa for 5.44 in the first milestone, then the state
 | Give up ownership | refused: Renouncing ownership is disabled | refused: Renouncing ownership is disabled | refused: Renouncing ownership is disabled | refused: Renouncing ownership is disabled | refused: Renouncing ownership is disabled | refused: Renouncing ownership is disabled | refused: Renouncing ownership is disabled | state not reachable |
 | Supporter buys (Avi, 5.44) | contract coins 32.64 → 38.08 | refused: Error: No active milestone for purchase. | refused: Error: No active milestone for purchase. | contract coins 32.64 → 38.08 | refused: Project is not active | refused: Project is not active | refused: Project is not active | state not reachable |
 | Supporter sends 1 token (Noa to Avi) | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | state not reachable |
+| Supporter allows Avi to move 1 token (Noa) | allowance set | allowance set | allowance set | allowance set | allowance set | allowance set | allowance set | state not reachable |
+| Avi moves 1 of Sam's tokens to Lea, with Sam's allowance | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | tokens moved | state not reachable |
 | Supporter asks for the handover (Avi) | refused: Owner is not inactive | refused: Owner is not inactive | refused: Owner is not inactive | control → Sam; project Active → Pause | refused: Owner is not inactive | refused: Project is closed | refused: Project is closed | state not reachable |

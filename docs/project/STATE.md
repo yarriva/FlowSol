@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 19, stage I19-3 (iteration review). MANDATE §15, §16.
-**Last cycle:** 96 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 20, stage I20-1 (inventory of predictive sentences). MANDATE §15, §16.
+**Last cycle:** 97 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -20,7 +20,7 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I19-3 Whole review, iteration 19** (ROADMAP Iteration 19): review against MANDATE §1, §15, §16; neighbour checks (D46) on the new safeguard case and the supporter texts; plan iteration 20.
+3. **I20-1 The inventory** (ROADMAP Iteration 20, D52): every app sentence that says what the contract would or will do, with its source (copy run, bytecode test, or neither), kept in `docs/product/`.
 4. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -123,3 +123,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 94 | 2026-12-05 | Hourly. I18-3 done: iteration 18 review (`docs/product/REVIEW_I18.md`), iteration 19 planned (D51). Neighbour checks found two own errors from cycles 92–93: the handover confirmation named who would take control from the common case (wrong when the new owner is the largest holder: the next version refuses, 0.1.68 only pauses), and F30's advice "open and close it first" is wrong after 180 silent days (closing hands control over). Both are now worked out on a copy (`previewHandover(heir)`). New FINDINGS F32: after 180 silent days, completing or archiving happens and blocks the handover for good; the console now says so. Tests: `project-end` 10, `owner-clock` 31; e2e i182 extended. |
 | 95 | 2026-12-05 | Hourly. I19-1 done. Safeguard table: eighth case, "The creator comes back after 180 days and ends the project first" (F32, F30): on the next version and P-S1 Maya keeps control and Sam's request is refused ("Project is closed"), with 27.2 coins locked; on today's contract Sam gets control. Supporter option: asking as soon as 180 days pass gets Sam control on both. Summary now 5/7/4 of 8. The table's stake step now opens a paused milestone before closing it; no existing cell changed. Supporter app at day 180+: the owner can still pause the milestone and end the project (tested: works with a milestone open). 390 px screenshots checked. |
 | 96 | 2026-12-05 | Hourly. I19-2 done. The supporter app, checked in five states, had three texts that didn't match the bytecode: the handover confirmation was one fixed text (now worked out on a copy: refused and why, or who gets control); the purchase quote promised tokens in a project paused by a handover, where buying is refused; and the day-180 step said "any supporter can now hand control over" when nobody but the owner holds tokens, which the contract refuses (pre-existing; e2e i162 had pinned it with a project nobody had bought into). Tested: a project paused by a handover, whose new owner is then silent 181 days, refuses purchases, accepts a new request, and can still be ended by its owner. `project-end` 13, e2e i191. |
+| 97 | 2026-12-05 | Hourly. I19-3 done: iteration 19 review (`docs/product/REVIEW_I19.md`), iteration 20 planned (D52). Neighbour check found the day-180 flaw also in the supporter app's day-150 step ("in N days any supporter can ask" when nobody but the owner holds tokens); fixed with the same copy check. Allowances (approve, transferFrom) added to `ACTION_MATRIX.md`: they work in every state on both versions, which pins cycle 96's unpinned claim. e2e i191 extended. |

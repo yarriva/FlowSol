@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-97",
+      "time": "2026-12-05T17:00:00Z",
+      "title": "Cycle 97: review of iteration 19, and a list of every prediction next",
+      "description": "The review of iteration 19 tried each new sentence in a neighbouring case. It found the supporter app still promising, 150 days into a silence, that any supporter could ask for the handover soon, in a project nobody else holds tokens in, where the contract would refuse. That is fixed. For the third iteration in a row, a review found a sentence about what the contract would do that was written for the usual case. So the next iteration lists every such sentence in the apps and checks each against a run of the contract.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I19.md"
+    },
+    {
       "guid": "flowsol-cycle-96",
       "time": "2026-12-05T16:00:00Z",
       "title": "Cycle 96: the supporter app says what the contract would do, in every state",

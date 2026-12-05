@@ -36,6 +36,9 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D52 · 2026-12-05 · Iteration 19 closed; iteration 20 "no prediction without a run" (agent, reversible)
+The iteration 19 review (`docs/product/REVIEW_I19.md`) found, for the third iteration running, an app sentence predicting the contract's behaviour that was written for the common case (the supporter app's day-150 step). Each review has fixed what it found; none has listed all such sentences. Iteration 20 inventories every predictive sentence in the apps with its source (copy run, bytecode test, or neither) and closes the "neither" rows. Under MANDATE §15 authority; reversible.
+
 ## D51 · 2026-12-05 · Iteration 18 closed; iteration 19 "the supporter's side of the end states" (agent, reversible)
 The iteration 18 review (`docs/product/REVIEW_I18.md`) found two more texts written from the common case (who would take control after a handover; how to avoid F30 after 180 silent days), fixed them on a copy of the project, and found FINDINGS F32: after 180 days a returning creator can end the project and block the handover. Iteration 19 shows this to supporters (safeguard table, supporter app) and compares the supporter app's confirmations with every state. Under MANDATE §15 authority; reversible.
 

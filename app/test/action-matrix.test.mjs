@@ -36,6 +36,8 @@ const ACTIONS = [
   ["Give up ownership", "owner", "renounceOwnership", () => []],
   ["Supporter buys (Avi, 5.44)", 3, "buyCurrentOpenMilestoneTokens", () => [], "5.44"],
   ["Supporter sends 1 token (Noa to Avi)", 2, "transfer", (s) => [s.accounts[3].address, T(1)]],
+  ["Supporter allows Avi to move 1 token (Noa)", 2, "approve", (s) => [s.accounts[3].address, T(1)]],
+  ["Avi moves 1 of Sam's tokens to Lea, with Sam's allowance", 3, "transferFrom", (s) => [s.accounts[1].address, s.accounts[4].address, T(1)], null, async (s) => { await s.call("approve", [s.accounts[3].address, T(1)], { from: s.accounts[1].address }); }],
   ["Supporter asks for the handover (Avi)", 3, "triggerInactivityTakeover", () => []],
 ];
 
@@ -64,6 +66,7 @@ async function cell(version, state, action) {
   let [, who, fn, args, value] = action;
   if (fn === "setMilestoneStatus" && /^Pause/.test(before.status) && s.has("updateMilestoneStatus")) fn = "updateMilestoneStatus";
   if (!s.has(fn)) return "not in this contract";
+  if (action[5]) await action[5](s); /* a supporter's own step before the action, e.g. an allowance */
   const from = who === "owner" ? await own() : s.accounts[who].address;
   if (/^0x0+$/.test(from)) return "no owner to act";
   const r = await s.call(fn, args(s), { from, value: value ? s.units.parse(value) : 0n });
@@ -75,6 +78,7 @@ async function cell(version, state, action) {
   if (after.rel !== before.rel) d.push(`released ${before.rel} → ${after.rel}`);
   if (after.held !== before.held) d.push(`contract coins ${before.held} → ${after.held}`);
   if (after.bal !== before.bal && !d.length) d.push("tokens moved");
+  if (fn === "approve" && !d.length && (await s.read("allowance", [s.accounts[2].address, s.accounts[3].address])) > 0n) d.push("allowance set");
   return d.length ? d.join("; ") : "done, no visible change";
 }
 

@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 16:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 17:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 97: review of iteration 19, and a list of every prediction next</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I19.md</link>
+      <guid isPermaLink="false">flowsol-cycle-97</guid>
+      <pubDate>Sat, 05 Dec 2026 17:00:00 +0000</pubDate>
+      <description>The review of iteration 19 tried each new sentence in a neighbouring case. It found the supporter app still promising, 150 days into a silence, that any supporter could ask for the handover soon, in a project nobody else holds tokens in, where the contract would refuse. That is fixed. For the third iteration in a row, a review found a sentence about what the contract would do that was written for the usual case. So the next iteration lists every such sentence in the apps and checks each against a run of the contract.</description>
+    </item>
     <item>
       <title>Cycle 96: the supporter app says what the contract would do, in every state</title>
       <link>https://yarriva.github.io/FlowSol/app/support.html</link>
