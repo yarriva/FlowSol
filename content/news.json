@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-90",
+      "time": "2026-12-05T10:00:00Z",
+      "title": "Cycle 90: closing and collecting, with the numbers first",
+      "description": "In the creator console, closing a milestone and collecting money now show their consequences in numbers before you confirm, worked out by trying the action on a copy of your project. Closing says how many unsold tokens move to you, what you'll hold and what share of all tokens that is. Collecting now asks first, and says how many coins move to your account and how much stays locked in milestones that aren't closed yet, which would go to a new owner if control were handed over first. If an action would be refused, or would also hand control over after 180 days of inactivity, the confirmation says so.",
+      "link": "https://yarriva.github.io/FlowSol/app/console.html"
+    },
+    {
       "guid": "flowsol-cycle-89",
       "time": "2026-12-05T09:00:00Z",
       "title": "Cycle 89: see what a new milestone does before you add it",

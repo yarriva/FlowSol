@@ -55,7 +55,7 @@
     import { whyHtml, WHY_CSS, RULES_TODAY } from "./why.js";
     document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
-    import { openSession, explain, B, previewAddMilestone } from "./session.js";
+    import { openSession, explain, B, previewAddMilestone, previewAct } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
@@ -152,7 +152,13 @@
         </div>`;
       /* I9-2: setMilestoneStatus refuses while the project is paused; updateMilestoneStatus is the contract's own way to do it then */
       const msFn = /^Paused/.test(status) ? "updateMilestoneStatus" : "setMilestoneStatus";
-      document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.close]; doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `${today ? "Close it only if the work is delivered. Its unsold tokens move to you. The coins stay in the contract, because today's contract can't pay them out. A closed milestone can't be reopened." : `Close it only if the work is delivered. Its ${f(m.funds)} coins become yours to collect, and its unsold tokens move to you. A closed milestone can't be reopened.`}`); });
+      /* I17-2: the confirmations give numbers from a copy of the project */
+      const pctOf = (a, b) => { const x = b > 0n ? Number((a * 1000n) / b) / 10 : 0; return x > 0 && x < 0.1 ? "under 0.1%" : `${x}%`; };
+      const consequences = (v) => !v ? "" : !v.ok ? ` The contract would refuse this now: ${explain(v.error)}` : v.handedTo ? ` Because you've been inactive for more than 180 days, this would also hand control to ${v.handedTo}.` : "";
+      document.querySelectorAll("[data-close]").forEach((b) => b.onclick = async () => { const m = ms[+b.dataset.close];
+        const v = await previewAct("approveFinishMilestone", [m.i]), got = v && v.ok ? v.tokens[1] - v.tokens[0] : 0n;
+        const tok = v && v.ok ? ` ${got > 0n ? `${f(got)} unsold tokens move to you, so you'll hold ${f(v.tokens[1])} of the ${f(v.supply)} tokens (${pctOf(v.tokens[1], v.supply)}).` : "Every token was sold, so none move to you."}${today ? "" : " While you run the project, the contract's handover list doesn't count tokens you receive (FINDINGS F25)."}` : "";
+        doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `Close it only if the work is delivered.${today ? " The coins stay in the contract, because today's contract can't pay them out." : ` Its ${f(m.funds)} coins become yours to collect.`}${tok} A closed milestone can't be reopened.${consequences(v)}`); });
       document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.pause]; doAct({ fn: msFn, args: [m.i, 1], label: `Paused “${m.title}”` }); });
       document.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.open]; doAct({ fn: msFn, args: [m.i, 0], label: `Opened “${m.title}” for supporters` }); });
       showNote();
@@ -179,7 +185,9 @@
       preview();
       $("add").onclick = () => { let k, p; try { k = A.toUnits($("nk").value); p = A.toUnits($("np").value); } catch (e) { lastNote = { t: e.message, c: "var(--bad)" }; showNote(); return; } doAct({ fn: "addMilestone", args: [B(k), B(p), $("nt").value, $("nd").value], label: `Added “${$("nt").value}”` }); };
       if (today) $("renounce").onclick = () => doAct({ fn: "renounceOwnership", label: "Gave up ownership of the project" }, "Give up ownership?", "Nobody will own the project. No milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. You can't undo this.");
-      if (!today) $("collect").onclick = () => doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` });
+      if (!today) $("collect").onclick = async () => { const v = await previewAct("withdrawReleasedFunds");
+        const body = v && v.ok ? `${f(v.coins[1] - v.coins[0])} coins move to your account. ${v.held[1] > 0n ? `The contract keeps ${f(v.held[1])} coins, locked in milestones that aren't closed yet. Each is released to whoever runs the project when it closes, so if control is handed over first, that money goes to the new owner (FINDINGS T1).` : "Nothing is left in the contract."}` : `Nothing would be collected now.${consequences(v)}`;
+        doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` }, `Collect ${f(released)} coins?`, body); };
       $("active").onclick = () => doAct({ fn: "updateOwnerLastActivity", label: "Confirmed the creator is still active" });
       if (!today) $("complete").onclick = () => doAct({ fn: "setProjectStatus", args: [2], label: "Marked the project completed" }, "Mark the project completed?", "After this no milestone can be opened again. You can still collect money that was released.");
       $("handover").onclick = () => { const k = +$("heir").value, who = sb.accounts[k].name; doAct({ fn: "transferOwnership", args: [sb.accounts[k].address], label: `Handed the project to ${who}` }, `Hand the project to ${who}?`, `${who} becomes the owner: they close milestones and collect released money, including any not yet collected. You can't undo this.`); };

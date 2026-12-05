@@ -20,7 +20,9 @@ const isOwner = async (s, a) => (await s.read("owner")).toLowerCase() === a.addr
 test("no payout: closing moves the unsold tokens to the creator, and the coins stay in the contract", async () => {
   has(SUPPORT, "It has no function that pays money out, not even to the creator, and closing a milestone doesn't change that.");
   has(SUPPORT, "the coins stay in the contract: today's contract never pays them out.");
-  has(CONSOLE, "Its unsold tokens move to you. The coins stay in the contract, because today's contract can't pay them out.");
+  // I17-2: the close confirmation now gives numbers from a copy (e2e i172); the claim's wording is pinned here
+  has(CONSOLE, " The coins stay in the contract, because today's contract can't pay them out.");
+  has(CONSOLE, "unsold tokens move to you, so you'll hold");
   for (const f of ["withdrawReleasedFunds", "setProjectStatus"]) assert.ok(!FNS.includes(f), f);
   has(CONSOLE, "Not in today's contract: collecting money, and marking the project completed or archived.");
   const { s, maya, sam, p, buy } = await setup(); await buy(sam, "27.2");

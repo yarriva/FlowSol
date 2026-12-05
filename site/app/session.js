@@ -130,3 +130,18 @@ export async function previewAddMilestone(tokens, price) {
   return { ok: r.ok && added, error: r.ok ? (added ? null : "not added") : r.error, handedTo: after !== before ? name(after) : null,
     unallocAfter: today ? null : await sb.read("getUnallocatedTokens"), prev: last ? { title: last.title, price: last.price } : null };
 }
+
+// I17-2: what an owner action would do, worked out on a copy of the project (the saved project is unchanged).
+// Returns { ok, error, handedTo, tokens: [before, after] of the acting owner, coins: [before, after] of the acting owner,
+// held: [before, after] coins in the contract, supply }.
+export async function previewAct(fn, args = []) {
+  const keep = CONTRACT, copy = await openSession(); CONTRACT = keep;
+  if (!copy) return null;
+  const { sb } = copy, name = (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || ad;
+  const owner = String(await sb.read("owner")).toLowerCase();
+  const snap = async () => [await sb.read("balanceOf", [owner]), await sb.balanceOf(owner), await sb.balanceOf(sb.contract)];
+  const [t0, c0, h0] = await snap();
+  const r = await sb.call(fn, args.map((x) => (x && x.$big !== undefined ? BigInt(x.$big) : x)), { from: owner });
+  const [t1, c1, h1] = await snap(), after = String(await sb.read("owner")).toLowerCase();
+  return { ok: r.ok, error: r.error, handedTo: after !== owner ? name(after) : null, tokens: [t0, t1], coins: [c0, c1], held: [h0, h1], supply: await sb.read("totalSupply") };
+}
