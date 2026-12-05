@@ -47,6 +47,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Every action in every project state, on both versions (I18-1), generated from the bytecode | `docs/product/ACTION_MATRIX.md`, `app/test/action-matrix.test.mjs` |
 | Ending a project with a paused milestone locks its coins (FINDINGS F30); ending it after 180 silent days blocks the handover (F32) | `app/test/project-end.test.mjs` |
 | Which owner actions restart the 180-day count, on each version (FINDINGS F31) | `app/test/owner-clock.test.mjs` |
+| Every app sentence that predicts what the contract would do, with its source (I20-1) | `docs/product/PREDICTIONS.md`, `app/test/predictions.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews

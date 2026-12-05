@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-98",
+      "time": "2026-12-05T18:00:00Z",
+      "title": "Cycle 98: every prediction in the apps, and where it comes from",
+      "description": "The apps tell people what the contract would do before they press a button. This cycle lists every such sentence, 51 of them, with its source. 21 are worked out by running the action on a copy of the project when they're shown, and 26 are pinned by tests on the contract's code. One has no source yet: a warning in the say-it page that the contract should refuse an action by someone who isn't the owner. A new sentence of this kind now fails the tests until its source is stated. The list finds sentences by their wording, so some predictions phrased differently are not in it yet.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md"
+    },
+    {
       "guid": "flowsol-cycle-97",
       "time": "2026-12-05T17:00:00Z",
       "title": "Cycle 97: review of iteration 19, and a list of every prediction next",
