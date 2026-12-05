@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-88",
+      "time": "2026-12-05T08:00:00Z",
+      "title": "Cycle 88: a correction in the supporter app, and what's next for creators",
+      "description": "A review of the last two cycles found a sentence in the supporter app that went further than the tests: it said nothing a supporter does can undo what was done before the deadline, but buying more before the deadline does win control back. It now says: after the deadline nothing undoes it; before the deadline, only holding more does. Two more checks: anyone can ask for the handover, even someone holding no tokens, and control still goes to the largest holder; and at exactly 180 days the request is refused, one second later it goes through. Next, the creator console will show the consequences of a creator's decisions before they are made, starting with adding a milestone.",
+      "link": "https://yarriva.github.io/FlowSol/app/support.html"
+    },
+    {
       "guid": "flowsol-cycle-87",
       "time": "2026-12-05T07:00:00Z",
       "title": "Cycle 87: the supporter app says what helps, when it matters",

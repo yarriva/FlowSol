@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 16 is active (agent plan under MANDATE §15 authority, D48).** Iterations 1–15 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 17 is active (agent plan under MANDATE §15 authority, D49).** Iterations 1–16 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 17: the creator's decisions, shown before they happen
+Source: `docs/product/REVIEW_I16.md` §4, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I17-1 | Add a milestone | As the creator types tokens and price, the console shows what changes for supporters: tokens per coin against the previous milestone (S4), supply still unallocated, the floor; worked out on a copy of the project | Figures checked against the bytecode in a test; e2e; 390 px screenshots | not started | 0 |
+| I17-2 | Close and collect | The confirmations give numbers from a copy: where unsold tokens go, what the creator then holds and how that affects the handover list, what collecting leaves in the contract | Same | not started | 0 |
+| I17-3 | Whole review, iteration 17 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 16: what a supporter can do about it
 Source: `docs/product/REVIEW_I15.md` §3.1, §5.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I15.md` §3.1, §5.
 |---|---|---|---|---|---|
 | I16-1 | Actions, tested | For each case of the safeguard table, whether a supporter action changes the outcome (asking promptly after 180 days, buying more before the deadline, nothing), with limits stated (transaction ordering on a real network) | Each answer a run on the bytecode, pinned in a test | done (cycle 86): six actions (`ACTIONS` in `safeguard.js`), each compared with the same case without it, pinned in `safeguard-table.test.mjs`; shown under "What a supporter can do" on `/app/safeguard.html` with the ordering limit; e2e i141 | 100 |
 | I16-2 | Offer them at the moment of choice | The supporter app's safeguard box and next step, and the supporter guide, say what helps and what doesn't, linked to the runs | A check per link (D37); 390 px screenshots | done (cycle 87): supporter app (next version) warns from day 150 with a link to the tested options, the next step after 180 days says what asking soon does, the safeguard box has "What helps" (`#helps`); the supporter guide states F28 with a link; e2e i162 (days 160 and 181, both links); 390 px screenshot | 100 |
-| I16-3 | Whole review, iteration 16 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I16-3 | Whole review, iteration 16 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | done (cycle 88): `docs/product/REVIEW_I16.md`; a summary sentence that contradicted F28 corrected; `ask-claims.test.mjs`; iteration 17 planned (D49) | 100 |
 
 ## Iteration 15: what is at stake, in coins
 Source: `docs/product/REVIEW_I14.md` §3.2, §3.3, §5.

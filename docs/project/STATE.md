@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 16, stage I16-3 (iteration review). MANDATE §15, §16.
-**Last cycle:** 87 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 17, stage I17-1 (preview of adding a milestone in the creator console). MANDATE §15, §16.
+**Last cycle:** 88 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -20,7 +20,7 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I16-3 Whole review, iteration 16** (ROADMAP): review against MANDATE §1, §15, §16; gaps accepted or assigned; plan iteration 17.
+3. **I17-1 Add a milestone** (ROADMAP Iteration 17, D49): the creator console's add form previews what changes for supporters (tokens per coin against the previous milestone, S4; supply left; floor), from a copy of the project; figures checked against the bytecode.
 4. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -114,3 +114,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 85 | 2026-12-05 | Hourly. I15-3 done: iteration 15 review (`docs/product/REVIEW_I15.md`), iteration 16 planned (D48). Neighbour checks of this iteration's claims all held: 0.1.68's only coin transfer out is an overpayment refund (`flow.sol:151`); under P-S1 a small purchase before the deadline doesn't let a later one count (new test in `capture-gain.test.mjs`). Fixed: fix-pair stories on the comparison page now end with a link to the safeguard table (the `capture` summary named it without a link). New material: asking for the handover promptly on day 181 blocks a later capture in the sandbox on 0.2.0 and P-S1; transaction ordering on a real network is an unknown. |
 | 86 | 2026-12-05 | Hourly. I16-1 done: six supporter actions tested on 0.2.0 and P-S1, each against the same case without it (FINDINGS F28). Asking promptly after 180 days blocks a later capture; it doesn't help against a day-179 purchase or a second wallet. Buying more before the deadline wins control back, but against a creator's buying second wallet only after the money is gone (Sam −77.2). Nothing helps against a former owner's stale weight (buying refused while paused). Shown on `/app/safeguard.html` under "What a supporter can do", with the real-network ordering limit. Pinned in `safeguard-table.test.mjs` (5 tests); e2e i141 checks every verdict. Own review: the first render said "Gets control" where the case gives that supporter control anyway; each action is now compared with the case without it ("Not needed"). |
 | 87 | 2026-12-05 | Hourly. I16-2 done: on the next version the supporter app now says what helps at the moment it matters. From day 150 of the owner's silence the next step warns that asking soon after day 180 stops a later buyer, linking the tested options; after 180 days the next step adds that asking soon stops anyone who buys from then on, without undoing what was done before; the safeguard box has a "What helps" paragraph with the real-network limit. The supporter guide states FINDINGS F28 with a link. e2e i162 checks days 160 and 181 and both links. Own review: the first draft said asking "always works" in the sandbox and that no one could buy control "after that"; reworded to what the runs show (that handover) because the new owner can restart buying later. |
+| 88 | 2026-12-05 | Hourly. I16-3 done: iteration 16 review (`docs/product/REVIEW_I16.md`), iteration 17 planned (D49). Found and fixed an own error: the supporter app said "nothing a supporter does undoes what was done before the deadline", which contradicts F28 (buying more before the deadline does). D46 extended to summary sentences. Neighbour checks: anyone can ask, even a non-holder (control still goes to the largest holder; the app now says so); at exactly 180 days the request is refused, a second later accepted (negligible for the app's day count). New test `ask-claims.test.mjs` (5). |

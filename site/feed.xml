@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 88: a correction in the supporter app, and what's next for creators</title>
+      <link>https://yarriva.github.io/FlowSol/app/support.html</link>
+      <guid isPermaLink="false">flowsol-cycle-88</guid>
+      <pubDate>Sat, 05 Dec 2026 08:00:00 +0000</pubDate>
+      <description>A review of the last two cycles found a sentence in the supporter app that went further than the tests: it said nothing a supporter does can undo what was done before the deadline, but buying more before the deadline does win control back. It now says: after the deadline nothing undoes it; before the deadline, only holding more does. Two more checks: anyone can ask for the handover, even someone holding no tokens, and control still goes to the largest holder; and at exactly 180 days the request is refused, one second later it goes through. Next, the creator console will show the consequences of a creator's decisions before they are made, starting with adding a milestone.</description>
+    </item>
     <item>
       <title>Cycle 87: the supporter app says what helps, when it matters</title>
       <link>https://yarriva.github.io/FlowSol/app/safeguard.html#act-h</link>
