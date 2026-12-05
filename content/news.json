@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-93",
+      "time": "2026-12-05T13:00:00Z",
+      "title": "Cycle 93: only one button keeps a creator in control",
+      "description": "The contract hands a project to its supporters after 180 days without owner activity. Tests on every version show that only one action restarts that count: \"I'm still active\". Adding, closing, pausing or opening milestones, collecting money and handing the project to someone else don't. So a new owner inherits the old count, and after a long silence can lose control the moment they take over. The creator console now shows when the count was last restarted and which button restarts it, and the handover confirmation says what the new owner inherits.",
+      "link": "https://yarriva.github.io/FlowSol/app/console.html"
+    },
+    {
       "guid": "flowsol-cycle-92",
       "time": "2026-12-05T12:00:00Z",
       "title": "Cycle 92: every action in every state, and money a creator could lock by mistake",
