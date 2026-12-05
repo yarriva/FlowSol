@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 21:10:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 22:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 103: every story says which contract it runs (HQ task flowsol-sandbox-version-label, done)</title>
+      <link>https://yarriva.github.io/FlowSol/app/play.html</link>
+      <guid isPermaLink="false">flowsol-cycle-103</guid>
+      <pubDate>Sat, 05 Dec 2026 22:00:00 +0000</pubDate>
+      <description>The story chooser used to say that every story runs the next version of the contract, although four of them run the contract live on Polygon today (0.1.68). Its introduction now names both, and each story's card names its own contract. The creator console, the supporter app and "Say it" now also say when a project runs the next version (template 0.2, in testing), as they already did for today's contract. An end-to-end check plays one story of each kind and compares the card with the console's banner. Changed: web/app/play.html, console.html, support.html, say.html, app/test/e2e-playground.cjs.</description>
+    </item>
     <item>
       <title>Cycle 102: receipt of HQ dispatch hq-flowsol-20261204-a, three tasks accepted</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/project/STATE.md#hq-dispatches</link>

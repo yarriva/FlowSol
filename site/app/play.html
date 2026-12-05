@@ -24,7 +24,7 @@
   <main id="main"><section class="hero guide-hero"><div class="wrap">
     <p class="kicker">Stories</p>
     <h1>Start from a story, <span class="accent">then take over.</span></h1>
-    <p class="lead">Each scenario plays a sequence of actions on the next version of the contract, in your sandbox. Then you continue from that point, as the creator or as a supporter.</p>
+    <p class="lead">Each story plays a sequence of actions in your sandbox, on the contract named on its card: most run the next version (template 0.2, in testing), and the stories marked “Today's contract” run the code live on Polygon (0.1.68). Then you continue from that point, as the creator or as a supporter.</p>
     <p id="st" aria-live="polite"></p>
     <div class="sc" id="list"></div>
     <p class="fine">Starting a scenario replaces your current sandbox project in this browser. Export it first from the playground bar if you want to keep it.</p>
@@ -35,7 +35,7 @@
     import { saveNew, openSession, explain } from "./session.js";
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    $("list").innerHTML = SCENARIOS.map((s) => `<article data-story="${s.id}"><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><small>${s.actions.length} steps · opens in the ${s.open.startsWith("support") ? "supporter app" : "creator console"}</small><div><button class="btn small ghost" data-id="${s.id}">Play this story <span class="arr" aria-hidden="true">→</span></button></div></article>`).join("");
+    $("list").innerHTML = SCENARIOS.map((s) => `<article data-story="${s.id}"><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p><small class="ver">${s.contract === "0.1.68" ? "Today's live contract (0.1.68)" : "Next version (template 0.2, in testing)"}</small> <small>${s.actions.length} steps · opens in the ${s.open.startsWith("support") ? "supporter app" : "creator console"}</small><div><button class="btn small ghost" data-id="${s.id}">Play this story <span class="arr" aria-hidden="true">→</span></button></div></article>`).join("");
     /* I11-2: a link such as play.html#today-sold marks that story and moves focus to its button; it doesn't play it */
     function pick() {
       const id = decodeURIComponent(location.hash.slice(1)), sc = SCENARIOS.find((x) => x.id === id);

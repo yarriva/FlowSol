@@ -9,55 +9,55 @@ Limit: a sentence that predicts in other words isn't found by this list; the wor
 
 | Where | Sentence | Source | Evidence |
 |---|---|---|---|
-| console.html:96 | Supporters can still buy into an open milestone, and nobody can close it. | test | ACTION_MATRIX (today, ownership given up: buying works; no owner to act) |
-| console.html:120 | >The project is paused, so no milestone can be added or closed. | test | ACTION_MATRIX (today, after a handover: add and close refused) |
-| console.html:120 | >The project is paused, so nobody can buy and no milestone can be closed. | test | ACTION_MATRIX (next, after a handover: buying and closing refused) |
-| console.html:131 | >What will you deliver?</label><input id= | other | a form label |
-| console.html:142 | Nobody owns it afterwards: no milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. | test | ACTION_MATRIX (today, ownership given up: no owner to act; no request in today's contract) |
-| console.html:142 | The next version refuses this. | test | ACTION_MATRIX (next, give up ownership: refused) |
-| console.html:148 | You can't take it back." : "Gives ownership away on purpose: the new owner closes milestones and collects released money, including any not yet collected. | test | non-owner.test.mjs (transferOwnership by anyone but the owner is refused) |
-| console.html:160 | ` Because you've been inactive for more than 180 days, this would also hand control to ${v.handedTo} and pause the project.` : | copy | previewAct |
-| console.html:160 | ` The contract would refuse this now: ${explain(v.error)}` : | copy | previewAct |
-| console.html:161 | Confirming would not ${what}: the next version hands control to ${v.handedTo} instead and pauses the project. | copy | previewAct; owner-silence.test.mjs |
-| console.html:166 | }${tok} A closed milestone can't be reopened.${consequences(v)} | test | ACTION_MATRIX (milestone closed: opening refused) |
-| console.html:178 | <p class="bad"><strong>The contract would refuse this:</strong> ${esc(explain(v.error))}</p> | copy | previewAddMilestone |
-| console.html:180 | <p class="bad"><strong>This would also hand control to ${esc(v.handedTo)}</strong>, because you've been inactive for more than 180 days.</p> | copy | previewAddMilestone |
-| console.html:181 | Today's contract accepts this, but it holds only ${f(tokensHeld)} tokens in all, so purchases would be refused once those run out, before this milestone sells out (FINDINGS F19). | test | today-claims.test.mjs (F19) |
-| console.html:193 | Nobody will own the project. | test | ACTION_MATRIX (today, ownership given up) |
-| console.html:193 | No milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. | test | ACTION_MATRIX (today, ownership given up) |
-| console.html:195 | Nothing would be collected now.${consequences(v)} | copy | previewAct |
-| console.html:201 | The contract would refuse this now: ${explain(v.error)} | copy | previewAct (endProject) |
-| console.html:203 | "they" : "it"} can't be closed or reopened, and nobody can collect ${stuck.length > 1 ? | test | project-end.test.mjs (F30) |
-| console.html:203 | "those coins" : "them"}: they stay locked in the contract for good (FINDINGS F30). | test | project-end.test.mjs (F30) |
-| console.html:203 | "press “I'm still active” first (closing now would hand control over instead), then " : ""}open the milestone and close it before ending the project. | test | project-end.test.mjs (confirm first, then open and close); owner-silence.test.mjs |
-| console.html:205 | You've been inactive for more than 180 days, so supporters can ask for the handover now. | copy | previewHandover (shown only if a request would hand control over) |
-| console.html:205 | Ending the project stops that for good: the handover is refused once a project is completed or archived (FINDINGS F32). | test | project-end.test.mjs (F32) |
-| console.html:207 | You can still collect money that was released. | test | ACTION_MATRIX (next, completed: collecting works) |
-| console.html:210 | the next milestone ${who} adds or closes would | copy | previewHandover(heir) |
-| console.html:210 | any supporter can ask for the handover, which would | copy | previewHandover(heir) |
-| console.html:211 | `The first milestone ${who} adds or closes would` : | copy | previewHandover(heir) |
-| support.html:102 | In today's contract supporters can't trigger it: it happens only when the owner comes back and uses the contract. | test | ACTION_MATRIX (today: no request; owner's add or close hands over); owner-silence.test.mjs |
-| support.html:102 | the owner has been silent for 180 days or more, so the contract calls a handover due (“token distribution”), but it would refuse one now: ${hv.none.replace(/^No handover would happen now\. | copy | previewHandover |
-| support.html:102 | the owner has been silent for 180 days or more, so any supporter can hand control over now. | copy | previewHandover (otherwise the refusal is shown) |
-| support.html:102 | : "any supporter can hand control over. | copy | previewHandover (otherwise the refusal is shown) |
-| support.html:110 | } has been silent for ${idleDays} days, but the contract would refuse a handover now. | copy | previewHandover |
-| support.html:110 | ${hv.none.replace(/^No handover would happen now\. | copy | previewHandover |
-| support.html:111 | Any supporter can now hand control over. | copy | previewHandover (otherwise the refusal is shown) |
-| support.html:111 | The safeguard below says whom the contract would pick. | copy | previewHandover (the box it points to) |
-| support.html:111 | "}Until someone asks, the owner can still pause the milestone and mark the project completed, which blocks the handover for good and locks the coins in the paused milestone (FINDINGS F32, F30). | test | project-end.test.mjs (pause and end after 181 days; paused by a handover) |
-| support.html:112 | Even after 180 days, the contract would refuse a handover as things stand: ${hv.none.replace(/^No handover would happen now\. | copy | previewHandover |
-| support.html:113 | "" : "s"} any supporter can ask for the handover. | copy | previewHandover (otherwise the refusal is shown) |
-| support.html:134 | Today's contract didn't check this when the milestone was added, and refuses any purchase of more than it holds (FINDINGS F19).</p> | test | today-claims.test.mjs (F19) |
-| support.html:156 | In today's contract supporters can't hand control over. | test | ACTION_MATRIX (today: no request) |
-| support.html:161 | After 180 days without owner activity, any supporter can ask the contract to hand control to the holder it picks from its list, shown below. | copy | previewHandover (the pick shown below it) |
-| support.html:164 | >What helps: asking for the handover as soon as 180 days have passed pauses buying at once, so a later purchase can't buy control at that handover. | test | safeguard-table.test.mjs (asking promptly); ask-claims.test.mjs |
-| support.html:164 | Anyone can ask, even someone who holds no tokens. | test | ask-claims.test.mjs |
-| support.html:198 | ).textContent = `Buying is paused, so the contract would refuse a purchase now. | test | project-end.test.mjs (paused by a handover: purchase refused); ACTION_MATRIX |
-| support.html:198 | : `The contract holds only ${f(stock)} tokens, so it would refuse this purchase. | test | today-claims.test.mjs (F19) |
-| support.html:216 | The contract would refuse this now. | copy | previewHandover |
-| support.html:216 | ${h.none.replace(/^No handover would happen now\. | copy | previewHandover |
-| support.html:217 | The contract would refuse this now: it works only after 180 days without owner activity, which is ${h.waitDays} day${h.waitDays === 1 ? | copy | previewHandover |
-| support.html:218 | Control would go to ${h.pick}, who holds ${f(h.pickBal)} tokens, and buying pauses until they restart the project. | copy | previewHandover |
+| console.html:97 | Supporters can still buy into an open milestone, and nobody can close it. | test | ACTION_MATRIX (today, ownership given up: buying works; no owner to act) |
+| console.html:121 | >The project is paused, so no milestone can be added or closed. | test | ACTION_MATRIX (today, after a handover: add and close refused) |
+| console.html:121 | >The project is paused, so nobody can buy and no milestone can be closed. | test | ACTION_MATRIX (next, after a handover: buying and closing refused) |
+| console.html:132 | >What will you deliver?</label><input id= | other | a form label |
+| console.html:143 | Nobody owns it afterwards: no milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. | test | ACTION_MATRIX (today, ownership given up: no owner to act; no request in today's contract) |
+| console.html:143 | The next version refuses this. | test | ACTION_MATRIX (next, give up ownership: refused) |
+| console.html:149 | You can't take it back." : "Gives ownership away on purpose: the new owner closes milestones and collects released money, including any not yet collected. | test | non-owner.test.mjs (transferOwnership by anyone but the owner is refused) |
+| console.html:161 | ` Because you've been inactive for more than 180 days, this would also hand control to ${v.handedTo} and pause the project.` : | copy | previewAct |
+| console.html:161 | ` The contract would refuse this now: ${explain(v.error)}` : | copy | previewAct |
+| console.html:162 | Confirming would not ${what}: the next version hands control to ${v.handedTo} instead and pauses the project. | copy | previewAct; owner-silence.test.mjs |
+| console.html:167 | }${tok} A closed milestone can't be reopened.${consequences(v)} | test | ACTION_MATRIX (milestone closed: opening refused) |
+| console.html:179 | <p class="bad"><strong>The contract would refuse this:</strong> ${esc(explain(v.error))}</p> | copy | previewAddMilestone |
+| console.html:181 | <p class="bad"><strong>This would also hand control to ${esc(v.handedTo)}</strong>, because you've been inactive for more than 180 days.</p> | copy | previewAddMilestone |
+| console.html:182 | Today's contract accepts this, but it holds only ${f(tokensHeld)} tokens in all, so purchases would be refused once those run out, before this milestone sells out (FINDINGS F19). | test | today-claims.test.mjs (F19) |
+| console.html:194 | Nobody will own the project. | test | ACTION_MATRIX (today, ownership given up) |
+| console.html:194 | No milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. | test | ACTION_MATRIX (today, ownership given up) |
+| console.html:196 | Nothing would be collected now.${consequences(v)} | copy | previewAct |
+| console.html:202 | The contract would refuse this now: ${explain(v.error)} | copy | previewAct (endProject) |
+| console.html:204 | "they" : "it"} can't be closed or reopened, and nobody can collect ${stuck.length > 1 ? | test | project-end.test.mjs (F30) |
+| console.html:204 | "those coins" : "them"}: they stay locked in the contract for good (FINDINGS F30). | test | project-end.test.mjs (F30) |
+| console.html:204 | "press “I'm still active” first (closing now would hand control over instead), then " : ""}open the milestone and close it before ending the project. | test | project-end.test.mjs (confirm first, then open and close); owner-silence.test.mjs |
+| console.html:206 | You've been inactive for more than 180 days, so supporters can ask for the handover now. | copy | previewHandover (shown only if a request would hand control over) |
+| console.html:206 | Ending the project stops that for good: the handover is refused once a project is completed or archived (FINDINGS F32). | test | project-end.test.mjs (F32) |
+| console.html:208 | You can still collect money that was released. | test | ACTION_MATRIX (next, completed: collecting works) |
+| console.html:211 | the next milestone ${who} adds or closes would | copy | previewHandover(heir) |
+| console.html:211 | any supporter can ask for the handover, which would | copy | previewHandover(heir) |
+| console.html:212 | `The first milestone ${who} adds or closes would` : | copy | previewHandover(heir) |
+| support.html:103 | In today's contract supporters can't trigger it: it happens only when the owner comes back and uses the contract. | test | ACTION_MATRIX (today: no request; owner's add or close hands over); owner-silence.test.mjs |
+| support.html:103 | the owner has been silent for 180 days or more, so the contract calls a handover due (“token distribution”), but it would refuse one now: ${hv.none.replace(/^No handover would happen now\. | copy | previewHandover |
+| support.html:103 | the owner has been silent for 180 days or more, so any supporter can hand control over now. | copy | previewHandover (otherwise the refusal is shown) |
+| support.html:103 | : "any supporter can hand control over. | copy | previewHandover (otherwise the refusal is shown) |
+| support.html:111 | } has been silent for ${idleDays} days, but the contract would refuse a handover now. | copy | previewHandover |
+| support.html:111 | ${hv.none.replace(/^No handover would happen now\. | copy | previewHandover |
+| support.html:112 | Any supporter can now hand control over. | copy | previewHandover (otherwise the refusal is shown) |
+| support.html:112 | The safeguard below says whom the contract would pick. | copy | previewHandover (the box it points to) |
+| support.html:112 | "}Until someone asks, the owner can still pause the milestone and mark the project completed, which blocks the handover for good and locks the coins in the paused milestone (FINDINGS F32, F30). | test | project-end.test.mjs (pause and end after 181 days; paused by a handover) |
+| support.html:113 | Even after 180 days, the contract would refuse a handover as things stand: ${hv.none.replace(/^No handover would happen now\. | copy | previewHandover |
+| support.html:114 | "" : "s"} any supporter can ask for the handover. | copy | previewHandover (otherwise the refusal is shown) |
+| support.html:135 | Today's contract didn't check this when the milestone was added, and refuses any purchase of more than it holds (FINDINGS F19).</p> | test | today-claims.test.mjs (F19) |
+| support.html:157 | In today's contract supporters can't hand control over. | test | ACTION_MATRIX (today: no request) |
+| support.html:162 | After 180 days without owner activity, any supporter can ask the contract to hand control to the holder it picks from its list, shown below. | copy | previewHandover (the pick shown below it) |
+| support.html:165 | >What helps: asking for the handover as soon as 180 days have passed pauses buying at once, so a later purchase can't buy control at that handover. | test | safeguard-table.test.mjs (asking promptly); ask-claims.test.mjs |
+| support.html:165 | Anyone can ask, even someone who holds no tokens. | test | ask-claims.test.mjs |
+| support.html:199 | ).textContent = `Buying is paused, so the contract would refuse a purchase now. | test | project-end.test.mjs (paused by a handover: purchase refused); ACTION_MATRIX |
+| support.html:199 | : `The contract holds only ${f(stock)} tokens, so it would refuse this purchase. | test | today-claims.test.mjs (F19) |
+| support.html:217 | The contract would refuse this now. | copy | previewHandover |
+| support.html:217 | ${h.none.replace(/^No handover would happen now\. | copy | previewHandover |
+| support.html:218 | The contract would refuse this now: it works only after 180 days without owner activity, which is ${h.waitDays} day${h.waitDays === 1 ? | copy | previewHandover |
+| support.html:219 | Control would go to ${h.pick}, who holds ${f(h.pickBal)} tokens, and buying pauses until they restart the project. | copy | previewHandover |
 | session.js:77 | Only the open milestone can be closed. | past | explains a refusal that happened |
 | session.js:78 | Can only close the currently active milestone | past | the contract's own refusal text |
 | session.js:78 | Only the open milestone can be closed. | past | explains a refusal that happened |

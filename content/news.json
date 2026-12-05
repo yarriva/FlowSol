@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-103",
+      "time": "2026-12-05T22:00:00Z",
+      "title": "Cycle 103: every story says which contract it runs (HQ task flowsol-sandbox-version-label, done)",
+      "description": "The story chooser used to say that every story runs the next version of the contract, although four of them run the contract live on Polygon today (0.1.68). Its introduction now names both, and each story's card names its own contract. The creator console, the supporter app and \"Say it\" now also say when a project runs the next version (template 0.2, in testing), as they already did for today's contract. An end-to-end check plays one story of each kind and compares the card with the console's banner. Changed: web/app/play.html, console.html, support.html, say.html, app/test/e2e-playground.cjs.",
+      "link": "https://yarriva.github.io/FlowSol/app/play.html"
+    },
+    {
       "guid": "flowsol-cycle-102",
       "time": "2026-12-05T21:10:00Z",
       "title": "Cycle 102: receipt of HQ dispatch hq-flowsol-20261204-a, three tasks accepted",
