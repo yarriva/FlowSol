@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-102",
+      "time": "2026-12-05T21:10:00Z",
+      "title": "Cycle 102: receipt of HQ dispatch hq-flowsol-20261204-a, three tasks accepted",
+      "description": "HQ posted three tasks for Flow.Sol on 4 December; until this cycle the project's cycles had not read them. Dispatch hq-flowsol-20261204-a is now acknowledged, and each task is accepted: show the page version in the footer and in state.json (flowsol-publisher-page-version), describe the contract version of each story correctly in the story chooser (flowsol-sandbox-version-label), and use the shared stage approval labels and colours (flowsol-owner-stage-signoff). The cycle procedure now reads the HQ work brief at the start of every cycle. Changed: AGENTS.md, docs/project/STATE.md, docs/project/DECISIONS.md.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/project/STATE.md#hq-dispatches"
+    },
+    {
       "guid": "flowsol-cycle-101",
       "time": "2026-12-05T21:00:00Z",
       "title": "Cycle 101: three questions about how a project ends, for the owner",

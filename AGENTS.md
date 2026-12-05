@@ -20,7 +20,7 @@ A cycle is one meaningful unit of development work. It is not a counter update.
 
 1. **Sync:** `git pull --ff-only origin main`.
 2. **Overlap guard:** `python3 infra/cycle_lock.py acquire --holder <scheduled|fast-chain>:<session id>`. Exit 0: you hold the lock (its commit is pushed). Exit 3 or 4: another cycle is running or won the race, so stop without changes. A lock older than 55 minutes is treated as abandoned.
-3. **Check for other agents' input (G8):** until YARRIVA HQ publishes the organization's channel, look only at what already exists: the lab page and any request recorded in BLOCKERS. Don't build a channel of your own.
+3. **Check for other agents' input (G8):** read the current HQ work brief at https://yarriva.github.io/yarriva_hq/agents/flowsol/ (its dispatch ID and task IDs), the "Flow.Sol publisher instructions" at the top of the lab page, and any request recorded in BLOCKERS. On first reading a dispatch, record its ID and `accepted` or `blocked` for each task ID in `STATE.md` ("HQ dispatches"); on completion record `done`, the tested revision and the acceptance result. Don't build a channel of your own.
 4. **Choose the work:** take the next actions from `STATE.md`, within the current stage in `ROADMAP.md`. Respect the mandate's working method:
    - At most 5 substantial consecutive cycles per stage, then advance to the next stage. Temporary gaps are allowed and are recorded in ROADMAP.
    - Prefer the complete end-to-end whole before depth. Skip marginal details, repeated checks and low-value polish.

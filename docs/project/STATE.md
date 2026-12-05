@@ -2,7 +2,7 @@
 
 **Phase:** Product development under the mandate of 2026-12-02.
 **Current stage:** Iteration 21, stage I21-2 (link the brief where people meet it). MANDATE §15, §16.
-**Last cycle:** 101 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Last cycle:** 102 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -17,11 +17,22 @@
 ## Design freeze (D21, D22, MANDATE §14, lifted in part by §16)
 Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" design language and may be changed for accessibility and UX. The concepts A, B, C and D at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) stay unchanged as alternatives awaiting the owner's choice (D22), except to fix factual errors.
 
+## HQ dispatches
+Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21:00 UTC; also listed at the top of the lab page).
+
+| Dispatch | Task ID | Disposition | Notes |
+|---|---|---|---|
+| hq-flowsol-20261204-a | (receipt) | received 2026-12-05, cycle 102 | Dated 2026-12-04 21:30 UTC. Not read by the cycles that ran after it was posted: step 3 of the cycle procedure named the lab page, and those cycles checked it only for mirroring (L1). Step 3 now names the brief (D54) |
+| hq-flowsol-20261204-a | flowsol-publisher-page-version | accepted | Page version in the site footer and as `page_version` in `state.json`; starts at 0.1.0 if none exists; changes with interface or behaviour, not data |
+| hq-flowsol-20261204-a | flowsol-sandbox-version-label | accepted | Confirmed: the story chooser's introduction (`web/app/play.html`) still says each scenario runs the next version, while one story runs 0.1.68 |
+| hq-flowsol-20261204-a | flowsol-owner-stage-signoff | accepted | Shared stage labels and colours with text; green only where an owner decision covers the stage and scope (D10 for Stage 1, within its stated scope) |
+
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I21-2 Where people meet it** (ROADMAP Iteration 21): the creator and supporter guides link `END_STATE_OPTIONS.md` where they describe ending a project or the 180-day count; a check per link.
-4. **Rule (D37):** every new public link or claim gets a check in the same cycle.
+3. **HQ dispatch hq-flowsol-20261204-a** (see "HQ dispatches"): the three accepted tasks, each with its acceptance check, before I21-2. Smallest first: sandbox version label, page version, stage colours.
+4. **I21-2 Where people meet it** (ROADMAP Iteration 21): the creator and supporter guides link `END_STATE_OPTIONS.md` where they describe ending a project or the 180-day count; a check per link.
+5. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
 | Cycle | Date (UTC) | Summary |
@@ -128,3 +139,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 99 | 2026-12-05 | Hourly. I20-2 done. `non-owner.test.mjs` (25 + 2 skipped) pins the last unsourced prediction. The prediction finder now also catches "can ask/hand/buy…" and "in N days": 81 sentences, none without a source. It found three more "any supporter can" sentences that are wrong when nobody but the owner holds tokens (the supporter app's reading of the contract's countdown, twice; the console's F32 warning), now worked out on a copy, and the safeguard box's "to the largest holder", now "the holder it picks from its list". e2e i192. |
 | 100 | 2026-12-05 | Hourly. I20-3 done: iteration 20 review (`docs/product/REVIEW_I20.md`), iteration 21 planned (D53). The 44 predictions sourced to a test were read against the tests and matrix cells they name; no gap. New check in `predictions.test.mjs`: each named test file exists and each "test" source names one. Next: put F30, F31 and F32 to the owner as design questions, without changing contract code. |
 | 101 | 2026-12-05 | Hourly. I21-1 done: `docs/product/END_STATE_OPTIONS.md`, three questions for the owner. Q1 (F30): ending with a paused milestone locks its coins; options keep and warn, refuse while a paused milestone holds coins, or send the coins somewhere. Q2 (F31): only "I'm still active" counts; options keep, count every owner action, or restart on handing over (which would let a silent owner relay the project to avoid the safeguard). Q3 (F32): ending after 180 days blocks the handover; options keep and warn, hand over instead (as F29), or refuse while a handover is due. Each behaviour cites its test; options in words, no Solidity, no recommendation. Added to `BLOCKERS.md` as D53, non-blocking. |
+| 102 | 2026-12-05 | Receipt of HQ dispatch `hq-flowsol-20261204-a` (dated 2026-12-04 21:30 UTC, unread until now): three tasks accepted (page version, version labels in the story chooser, stage approval colours), recorded under "HQ dispatches". Cause of the miss: the cycle procedure pointed at the lab page and cycles read it only for L1. AGENTS.md step 3 now names the HQ work brief and the receipt format (D54). Owner approval to write in `yarriva/engineering_exchange` for HQ request `hq-control-map-claude-review-20261205` recorded (D54) |
