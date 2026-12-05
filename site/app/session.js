@@ -116,3 +116,17 @@ export async function previewHandover() {
   const pickBal = await sb.read("balanceOf", [after]);
   return { pick: name(after), pickBal, waitDays, top: top && top.address.toLowerCase() !== after && topBal > pickBal ? { name: top.name, bal: topBal } : null };
 }
+
+// I17-1: what adding a milestone would do, worked out on a copy of the project (the saved project is unchanged).
+// tokens and price in base units (BigInt). Returns { ok, error, handedTo, unallocAfter, prev: {title, price} | null }.
+export async function previewAddMilestone(tokens, price) {
+  const keep = CONTRACT, copy = await openSession(); CONTRACT = keep;
+  if (!copy) return null;
+  const { sb, today } = copy, name = (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || ad;
+  const before = String(await sb.read("owner")).toLowerCase(), count = Number(await sb.read("getMilestoneCount"));
+  const last = count ? await sb.read("getMilestone", [count - 1]) : null;
+  const r = await sb.call("addMilestone", [tokens, price, "preview", "preview"], { from: before });
+  const after = String(await sb.read("owner")).toLowerCase(), added = Number(await sb.read("getMilestoneCount")) > count;
+  return { ok: r.ok && added, error: r.ok ? (added ? null : "not added") : r.error, handedTo: after !== before ? name(after) : null,
+    unallocAfter: today ? null : await sb.read("getUnallocatedTokens"), prev: last ? { title: last.title, price: last.price } : null };
+}

@@ -36,6 +36,7 @@
     
     .empty { text-align: center; padding: 40px 10px; }
     @media (max-width: 900px) { .con { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } .row2 { grid-template-columns: 1fr; } }
+    .addpre { margin-top: 10px; font-size: .92rem; } .addpre p { margin: 4px 0; } .addpre .bad { color: var(--bad); } .addpre h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
   </style>
 </head>
 <body class="app">
@@ -54,7 +55,7 @@
     import { whyHtml, WHY_CSS, RULES_TODAY } from "./why.js";
     document.head.insertAdjacentHTML("beforeend", `<style>${WHY_CSS}</style>`);
     keepFocusAndAnnounce(document.getElementById("app"));
-    import { openSession, explain, B } from "./session.js";
+    import { openSession, explain, B, previewAddMilestone } from "./session.js";
     const $ = (id) => document.getElementById(id), A = window.FlowAmounts;
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 4 });
@@ -128,6 +129,7 @@
               <div class="f"><label for="nd">What will you deliver?</label><input id="nd" value="Describe a result supporters can check"></div>
               <div class="row2"><div class="f"><label for="nk">Tokens</label><input id="nk" inputmode="decimal" value="1000"></div><div class="f"><label for="np">Price per token</label><input id="np" inputmode="decimal" value="${esc(sb.units.format(BigInt(S.data.config.minPrice)))}"></div></div>
               <small class="fine">${today ? `Today's contract doesn't check this against the tokens left (FINDINGS F19): ${f(tokensHeld)} tokens are still in the contract, including the unsold ones of any open milestone.` : `Up to ${f(unalloc)} tokens are left.`} The price can't go below your floor of ${f(BigInt(S.data.config.minPrice))}.</small>
+              <div class="addpre" id="addpre" aria-live="polite"></div>
               <div class="tools" style="margin-top:10px"><button class="primary" id="add">Add milestone (starts paused)</button></div>
             </div>
           </div>
@@ -154,6 +156,27 @@
       document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.pause]; doAct({ fn: msFn, args: [m.i, 1], label: `Paused “${m.title}”` }); });
       document.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.open]; doAct({ fn: msFn, args: [m.i, 0], label: `Opened “${m.title}” for supporters` }); });
       showNote();
+      /* I17-1: preview what adding this milestone would do, on a copy of the project */
+      let preSeq = 0;
+      const preview = async () => {
+        const seq = ++preSeq, out = $("addpre"); if (!out) return;
+        let k, p; try { k = A.toUnits($("nk").value); p = A.toUnits($("np").value); } catch (e) { out.innerHTML = `<p>${esc(e.message)}</p>`; return; }
+        const v = await previewAddMilestone(BigInt(k), BigInt(p)); if (seq !== preSeq || !v) return;
+        const lines = [];
+        if (!v.ok) lines.push(`<p class="bad"><strong>The contract would refuse this:</strong> ${esc(explain(v.error))}</p>`);
+        else {
+          if (v.handedTo) lines.push(`<p class="bad"><strong>This would also hand control to ${esc(v.handedTo)}</strong>, because you've been inactive for more than 180 days.</p>`);
+          if (today && BigInt(k) > tokensHeld) lines.push(`<p class="bad">Today's contract accepts this, but it holds only ${f(tokensHeld)} tokens in all, so purchases would be refused once those run out, before this milestone sells out (FINDINGS F19).</p>`);
+          const raise = (BigInt(k) * BigInt(p)) / 10n ** 18n;
+          if (!(today && BigInt(k) > tokensHeld)) lines.push(`<p>If every token sells, this milestone raises ${f(raise)} coins.</p>`);
+          if (v.prev) { const a = Number(sb.units.format(v.prev.price)), b = Number(sb.units.format(BigInt(p))), pc = Math.round((a / b - 1) * 1000) / 10;
+            lines.push(`<p>${pc > 0 ? `Supporters get <strong>${pc}% more tokens per coin</strong> than in “${esc(v.prev.title)}” (priced ${fmt(a)}): the same coins buy later supporters more of the project than earlier supporters got (SCENARIOS S4).` : pc < 0 ? `Supporters get ${-pc}% fewer tokens per coin than in “${esc(v.prev.title)}” (priced ${fmt(a)}).` : `Same price as “${esc(v.prev.title)}”.`}</p>`); }
+          if (v.unallocAfter !== null) lines.push(`<p>Afterwards ${f(v.unallocAfter)} tokens are left for later milestones.</p>`);
+        }
+        out.innerHTML = `<h3>Before you add it</h3>${lines.join("")}`;
+      };
+      for (const id of ["nk", "np"]) $(id).addEventListener("input", preview);
+      preview();
       $("add").onclick = () => { let k, p; try { k = A.toUnits($("nk").value); p = A.toUnits($("np").value); } catch (e) { lastNote = { t: e.message, c: "var(--bad)" }; showNote(); return; } doAct({ fn: "addMilestone", args: [B(k), B(p), $("nt").value, $("nd").value], label: `Added “${$("nt").value}”` }); };
       if (today) $("renounce").onclick = () => doAct({ fn: "renounceOwnership", label: "Gave up ownership of the project" }, "Give up ownership?", "Nobody will own the project. No milestone can be added, opened, paused or closed again, and the handover to the top supporter can never happen. You can't undo this.");
       if (!today) $("collect").onclick = () => doAct({ fn: "withdrawReleasedFunds", label: `Collected released money` });

@@ -7,7 +7,7 @@ Source: `docs/product/REVIEW_I16.md` §4, §5.
 
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
-| I17-1 | Add a milestone | As the creator types tokens and price, the console shows what changes for supporters: tokens per coin against the previous milestone (S4), supply still unallocated, the floor; worked out on a copy of the project | Figures checked against the bytecode in a test; e2e; 390 px screenshots | not started | 0 |
+| I17-1 | Add a milestone | As the creator types tokens and price, the console shows what changes for supporters: tokens per coin against the previous milestone (S4), supply still unallocated, the floor; worked out on a copy of the project | Figures checked against the bytecode in a test; e2e; 390 px screenshots | done (cycle 89): "Before you add it" in the console's add form, from `previewAddMilestone()` (addMilestone run on a copy): refusals in plain words, a handover the addition would trigger, coins raised if all sell, tokens per coin against the previous milestone (S4), supply left; on today's contract a warning when the request exceeds the tokens the contract holds (F19). e2e i171 (saved project unchanged); 390 px screenshot | 100 |
 | I17-2 | Close and collect | The confirmations give numbers from a copy: where unsold tokens go, what the creator then holds and how that affects the handover list, what collecting leaves in the contract | Same | not started | 0 |
 | I17-3 | Whole review, iteration 17 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 

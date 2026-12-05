@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-89",
+      "time": "2026-12-05T09:00:00Z",
+      "title": "Cycle 89: see what a new milestone does before you add it",
+      "description": "In the creator console, the form for adding a milestone now shows what it would do while you type, worked out by trying it on a copy of your project. It says whether the contract would refuse it and why, how many coins it raises if every token sells, how many more or fewer tokens per coin supporters get than in the previous milestone, and how many tokens remain for later milestones. If you've been inactive for more than 180 days, it warns that adding it would also hand control over. On today's contract, which doesn't check a milestone against the tokens it holds, it warns when the milestone is bigger than what the contract can sell.",
+      "link": "https://yarriva.github.io/FlowSol/app/console.html"
+    },
+    {
       "guid": "flowsol-cycle-88",
       "time": "2026-12-05T08:00:00Z",
       "title": "Cycle 88: a correction in the supporter app, and what's next for creators",
