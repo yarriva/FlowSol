@@ -102,7 +102,7 @@
       const floor = BigInt(cfg.minPrice);
       const ownerIsCreator = ownerAddr === sb.accounts[0].address.toLowerCase(), paused = /^Paused/.test(status);
       let next; /* I3-1: one plain next step */
-      if (/^(Completed|Archived)/.test(status)) next = { t: `The project is ${status.toLowerCase()}. Nothing is for sale any more; your tokens stay yours.`, href: ["play.html", "Watch another story"] };
+      if (/^(Completed|Archived)/.test(status)) next = { t: `The project is ${status.toLowerCase()}. Nothing is for sale any more; your tokens stay yours.${!today && held > released ? ` The contract still holds ${f(held - released)} coins from a milestone that was paused when the project ended. Nobody can release or collect them now: they stay locked in the contract for good (FINDINGS F30).` : ""}`, href: ["play.html", "Watch another story"] };
       else if (today && ownerIsCreator && idleDays >= 180) next = { t: `The creator has been silent for ${idleDays} days. In today's contract supporters can't do anything about it: the handover happens only if the creator comes back and uses the contract.`, href: ["#takeover", "Read how it works"] };
       else if (stock === 0n) next = { t: `“${open.title}” is open, but the contract holds no tokens, so no purchase can go through (FINDINGS F19).`, href: ["#short", "Read why"] };
       else if (today && paused && open) next = { t: `The project is paused, yet today's contract still accepts purchases into “${open.title}”. ${ownerName} runs the project now.`, href: ["#amt", "Choose an amount"] };

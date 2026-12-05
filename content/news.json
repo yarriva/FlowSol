@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-92",
+      "time": "2026-12-05T12:00:00Z",
+      "title": "Cycle 92: every action in every state, and money a creator could lock by mistake",
+      "description": "Every action in the apps was run in every state a project can be in, on both contract versions, and the results are kept as one generated table. It found a trap in the next version: if a creator marks the project completed or archived while a milestone is paused, the coins in that milestone stay in the contract for good. Nobody can reopen it, close it or collect them. The creator console now warns before completing or archiving, names the milestone and its coins, and says to open and close it first. The supporter app says when coins are locked this way.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/ACTION_MATRIX.md"
+    },
+    {
       "guid": "flowsol-cycle-91",
       "time": "2026-12-05T11:00:00Z",
       "title": "Cycle 91: a correction to the creator previews, and a wider check next",

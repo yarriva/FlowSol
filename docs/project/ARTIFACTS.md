@@ -44,6 +44,8 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | What a handover is worth in coins: a last-moment captor's net on 0.2.0, P-S1 (day 181 and day 179) and 0.1.68 (FINDINGS F27) | `app/test/capture-gain.test.mjs` |
 | Asking for the handover: anyone can ask, the 180-day boundary, and the supporter app's "What helps" text (FINDINGS F28) | `app/test/ask-claims.test.mjs` |
 | What an owner's action does after 180 days of inactivity, on each version (FINDINGS F29) | `app/test/owner-silence.test.mjs` |
+| Every action in every project state, on both versions (I18-1), generated from the bytecode | `docs/product/ACTION_MATRIX.md`, `app/test/action-matrix.test.mjs` |
+| Ending a project with a paused milestone locks its coins (FINDINGS F30) | `app/test/project-end.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews
