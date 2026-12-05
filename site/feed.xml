@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:50:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 01:55:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 82: taking control at the last moment pays</title>
+      <link>https://yarriva.github.io/FlowSol/app/safeguard.html</link>
+      <guid isPermaLink="false">flowsol-cycle-82</guid>
+      <pubDate>Sat, 05 Dec 2026 01:55:00 +0000</pubDate>
+      <description>Reviewing the new table of who can end up in control, we asked what control is worth. On the next version, the person in control can close the open milestone and withdraw its money. So someone who buys the most just after a creator has been silent for 180 days, for 50 coins in the test, takes control and then withdraws everything raised: their own 50 and the 27.2 an earlier supporter paid. The proposed fix stops this for a purchase after the deadline, but not for one made two days before it. On today's contract the money never leaves the contract, so a captor gets control but no coins. Next, the table will show the coins at stake in every case.</description>
+    </item>
     <item>
       <title>Cycle 81: the safeguard table, one click from where you need it</title>
       <link>https://yarriva.github.io/FlowSol/app/safeguard.html</link>

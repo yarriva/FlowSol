@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 14, stage I14-3 (iteration review). MANDATE §15, §16.
-**Last cycle:** 81 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 15, stage I15-1 (coins per cell in the safeguard table). MANDATE §15, §16.
+**Last cycle:** 82 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -20,7 +20,7 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I14-3 Whole review, iteration 14** (ROADMAP): review against MANDATE §1, §15, §16; gaps accepted or assigned; plan iteration 15.
+3. **I15-1 Coins per cell, and a summary** (ROADMAP Iteration 15, D47): each cell of `/app/safeguard.html` also shows what the person in control can take out and their net coins (FINDINGS F27); concern counts per contract at the top; pinned in the table test.
 4. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -108,3 +108,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 79 | 2026-12-04 | Hourly. I13-4 done: iteration 13 review (`docs/product/REVIEW_I13.md`), iteration 14 planned (D46). The planned check of P-S1 claims, each tried with one neighbouring variation, found FINDINGS F26: a second wallet of the creator that *buys* tokens before the deadline wins the handover in both the next version and P-S1, and closing the milestone gives the creator that money back (the creator's side ends 27.2 coins up in the test). SCENARIOS' "S2 closed" held only for a wallet that receives tokens. New comparison story `puppetbuys`, linked from the supporter guide (e2e `i133`, comparison-link check now 9); SCENARIOS, FINDINGS and the guide corrected. Rule D46 for "X closes Y" claims. 147 app tests; axe 13 pages plus 3 with a 0.1.68 project; buy field 820 px |
 | 80 | 2026-12-04 | Hourly. I14-1 done: `/app/safeguard.html` runs every known case where control can go to someone other than the supporter it is meant for on 0.1.68, 0.2.0 and P-S1 and shows who controls the project at the end, with their tokens. Seven rows: F3 and the D29 trade-off are one timeline. Today's column replaces each handover request with the owner adding a milestone, because 0.1.68 checks for a handover only then; after a handover 0.1.68 leaves the project paused, so the F25 stories have no second handover there (stated on the page). Concern marks: today 5 of 7 rows, the next version 6 of 7, P-S1 3 of 7 (F26, day 179, F25 c); in the F3 row, Avi (next) versus Noa (P-S1) is the open decision D29 and is not marked. New test `safeguard-table.test.mjs` (3), e2e i141, a11y now 14 pages. Fixed a stale lead on the comparison page ("the last five stories"). Own review: corrected the page's lead, which said the contract hands over on silence (today's contract needs the owner to act), and dropped an unchecked "any holder can ask". |
 | 81 | 2026-12-05 | Hourly. I14-2 done: the safeguard table (`/app/safeguard.html`) is linked from the supporter app's safeguard box (today's contract and the next version), the supporter guide's warning about the next version's gap, and the comparison page's lead. e2e i142 follows each of the four links and checks the table loads with its seven cases; 390 px screenshot of the supporter box. |
+| 82 | 2026-12-05 | Hourly. I14-3 done: iteration 14 review (`docs/product/REVIEW_I14.md`), iteration 15 planned (D47). The today column's model (owner adds a milestone) was tried against the other trigger (owner closes the open milestone): same outcome wherever a milestone is open. Found FINDINGS F27: a last-moment capture pays. On 0.2.0 the captor buys for 50, takes control, closes and withdraws, and ends 27.2 coins up, the earlier supporter's money; P-S1 still allows it with a purchase on day 179; on 0.1.68 the captor gets no coins. New test `capture-gain.test.mjs` (3). SCENARIOS S1 updated. The safeguard page is 7.1 screens at 390 px: assigned to I15-1. |

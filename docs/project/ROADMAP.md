@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 14 is active (agent plan under MANDATE §15 authority, D46).** Iterations 1–13 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 15 is active (agent plan under MANDATE §15 authority, D47).** Iterations 1–14 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 15: what is at stake, in coins
+Source: `docs/product/REVIEW_I14.md` §3.2, §3.3, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I15-1 | Coins per cell, and a summary | Each cell of the safeguard table also shows what the person in control can take out (restart, close the open milestone, withdraw) and their net coins; concern counts per contract at the top | Generated from the same runs and pinned in the table test; e2e; 390 px screenshots | not started | 0 |
+| I15-2 | Say it where it is decided | FINDINGS F27 in the supporter guide, a `capture` story on the comparison page (material for D29), SCENARIOS | A check per link (D37); claims pinned by `capture-gain.test.mjs` | not started | 0 |
+| I15-3 | Whole review, iteration 15 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 14: the safeguard, case by case, in one place
 Source: `docs/product/REVIEW_I13.md` §4, §5.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I13.md` §4, §5.
 |---|---|---|---|---|---|
 | I14-1 | One table | For supporters: every known case where control can go to someone other than the intended supporter, with today's contract, the next version and P-S1 per case, each cell backed by a run on the bytecode and a link to play or compare it | The table is generated from the tests' own runs; e2e; 390 px screenshots | done (cycle 80): `/app/safeguard.html`, seven rows (the eight cases of REVIEW_I13 §4, with F3 and the D29 trade-off as one timeline), pinned by `safeguard-table.test.mjs`, e2e i141 | 100 |
 | I14-2 | Link it | From the supporter app's safeguard box, the supporter guide and the comparison page | A check per link (D37) | done (cycle 81): links from both versions of the supporter app's safeguard box, the supporter guide's warning and the comparison page's lead; e2e i142 follows each to the table | 100 |
-| I14-3 | Whole review, iteration 14 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I14-3 | Whole review, iteration 14 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | done (cycle 82): `docs/product/REVIEW_I14.md`; FINDINGS F27; iteration 15 planned (D47) | 100 |
 
 ## Iteration 13: who gets control, shown before it happens
 Source: `docs/product/REVIEW_I12.md` §3.2, §5.
