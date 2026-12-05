@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-85",
+      "time": "2026-12-05T05:00:00Z",
+      "title": "Cycle 85: review, and the next question: what can a supporter do?",
+      "description": "A review of the last two cycles tried each new claim with a small variation, and they held: today's contract never pays coins out except to refund an overpayment, and with the proposed fix a small early purchase doesn't let a later one count. Every story about the proposed fix on the comparison page now links to the table of all cases. The review also found what the site doesn't yet say: what a supporter can do about these risks. A first test in the sandbox: a supporter who asks for the handover as soon as 180 days have passed pauses buying, so a later buyer can't take control. On a real network a buyer might get a purchase in first, which the sandbox can't show. The next cycles test such actions case by case and offer them in the supporter app.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html#capture"
+    },
+    {
       "guid": "flowsol-cycle-84",
       "time": "2026-12-05T03:55:00Z",
       "title": "Cycle 84: watch a last-moment capture pay, side by side",

@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 15 is active (agent plan under MANDATE §15 authority, D47).** Iterations 1–14 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 16 is active (agent plan under MANDATE §15 authority, D48).** Iterations 1–15 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 16: what a supporter can do about it
+Source: `docs/product/REVIEW_I15.md` §3.1, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I16-1 | Actions, tested | For each case of the safeguard table, whether a supporter action changes the outcome (asking promptly after 180 days, buying more before the deadline, nothing), with limits stated (transaction ordering on a real network) | Each answer a run on the bytecode, pinned in a test | not started | 0 |
+| I16-2 | Offer them at the moment of choice | The supporter app's safeguard box and next step, and the supporter guide, say what helps and what doesn't, linked to the runs | A check per link (D37); 390 px screenshots | not started | 0 |
+| I16-3 | Whole review, iteration 16 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 15: what is at stake, in coins
 Source: `docs/product/REVIEW_I14.md` §3.2, §3.3, §5.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I14.md` §3.2, §3.3, §5.
 |---|---|---|---|---|---|
 | I15-1 | Coins per cell, and a summary | Each cell of the safeguard table also shows what the person in control can take out (restart, close the open milestone, withdraw) and their net coins; concern counts per contract at the top | Generated from the same runs and pinned in the table test; e2e; 390 px screenshots | done (cycle 83): each cell shows what the one in control can take out and their coins overall (both creator wallets together where there are two); summary of concern counts on top; pinned in `safeguard-table.test.mjs`; e2e i141. Page at 390 px: 8.5 screens (7.1 before; the summary makes scrolling optional) | 100 |
 | I15-2 | Say it where it is decided | FINDINGS F27 in the supporter guide, a `capture` story on the comparison page (material for D29), SCENARIOS | A check per link (D37); claims pinned by `capture-gain.test.mjs` | done (cycle 84): comparison story `capture` (0.2.0: Avi ends +27.2; P-S1: Sam receives control and collects Avi's 50), pinned in `compare.test.mjs`; F27 sentence and link in the supporter guide, e2e i152; SCENARIOS S1 cites F27 since cycle 82 | 100 |
-| I15-3 | Whole review, iteration 15 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I15-3 | Whole review, iteration 15 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | done (cycle 85): `docs/product/REVIEW_I15.md`; neighbour checks held; fix-pair stories link the safeguard table; iteration 16 planned (D48) | 100 |
 
 ## Iteration 14: the safeguard, case by case, in one place
 Source: `docs/product/REVIEW_I13.md` §4, §5.

@@ -132,8 +132,8 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
  // I15-2: the guide's F27 link opens the capture story; the late buyer ends +27.2 in 0.2.0, the earlier supporter +50 with the fix
  { const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i152: '+x.message));
    await w.goto('http://localhost:8128/guide-supporters.html'); await w.click('a[href="app/compare.html#capture"]'); await w.waitForFunction(()=>/What this shows/.test(document.getElementById('out')?.textContent||''),null,{timeout:60000});
-   const t=(await w.textContent('#out')).replace(/\s+/g,' '); R.i152={title:/F27: taking control at the last moment pays/.test(t), avi:/Avi's coins, change\+27\.2/.test(t), sam:/Sam's coins, change\+50/.test(t)}; await c.close();
-   R.i152Fail = !R.i152.title || !R.i152.avi || !R.i152.sam; }
+   const t=(await w.textContent('#out')).replace(/\s+/g,' '); R.i152={sg:await w.locator('.sum .sg-link a').count(), title:/F27: taking control at the last moment pays/.test(t), avi:/Avi's coins, change\+27\.2/.test(t), sam:/Sam's coins, change\+50/.test(t)}; await c.close();
+   R.i152Fail = !R.i152.title || !R.i152.avi || !R.i152.sam || R.i152.sg!==1; }
  // I14-2: the safeguard table is reached from the guide, the comparison page and the supporter app (next and today)
  { R.i142={}; const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i142: '+x.message));
    const lands=async(k)=>{ await w.waitForURL(/safeguard\.html$/,{timeout:30000}); await w.waitForSelector('.case',{timeout:90000}); R.i142[k]=(await w.$$('.case')).length; };
