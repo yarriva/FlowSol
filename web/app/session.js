@@ -80,6 +80,7 @@ const PLAIN = {
   "Allocation exceeds remaining supply": "That's more tokens than are left unassigned.",
   "Price per token must be at least the minimum defined": "The price is below your price floor.",
   "Close the active milestone first": "Close the open milestone before completing the project.",
+  "No eligible investor found for ownership transfer": "No holder other than the owner is on the contract's list, so there is no one to hand control to.",
   "Project is not active": "The project isn't active right now, for example because it's completed or paused.",
   "Project is archived": "The project is archived.",
   "Cannot change status of a completed milestone": "A closed milestone can't be reopened.",
@@ -96,10 +97,12 @@ export const explain = (reason) => PLAIN[reason] || (reason?.startsWith("Ownable
    there if needed, and the handover is run on the copy's contract, so the answer is the contract's own, not a re-derived
    rule. On the next version anyone triggers it; on today's contract (0.1.68) it happens when the creator comes back and
    uses the contract, here by adding a small milestone. The saved project is not touched. */
-export async function previewHandover() {
+// heir (optional, an account index): first hand the project to that account on the copy, as the console's handover does (I18-3).
+export async function previewHandover(heir) {
   const keep = CONTRACT, copy = await openSession(); CONTRACT = keep;
   if (!copy) return null;
   const { sb, today } = copy, name = (ad) => sb.accounts.find((x) => x.address.toLowerCase() === String(ad).toLowerCase())?.name || ad;
+  if (heir !== undefined) { const t = await sb.call("transferOwnership", [sb.accounts[heir].address], { from: String(await sb.read("owner")) }); if (!t.ok) return { none: explain(t.error) }; }
   const before = String(await sb.read("owner")).toLowerCase();
   if (/^0x0+$/.test(before)) return { none: "Nobody owns the project, so there is no one to take control from." };
   const due = Number(await sb.read("getLastOwnerActivityTimestamp")) + 180 * 86400 + 1 - Number(sb.time()), waitDays = due > 0 ? Math.ceil(due / 86400) : 0;
@@ -107,6 +110,7 @@ export async function previewHandover() {
   const caller = sb.accounts.find((x) => x.address.toLowerCase() !== before) || sb.accounts[1];
   const r = today ? await sb.call("addMilestone", [10n ** 18n, (17n * 10n ** 17n) / 2n, "x", "x"], { from: before }) : await sb.call("triggerInactivityTakeover", [], { from: caller.address });
   const after = String(await sb.read("owner")).toLowerCase();
+  if (today && r.ok && after === before) return { waitDays, self: true, none: "The top supporter on the contract's list is the owner already, so that action would keep control with them but pause the project." };
   if (!r.ok || after === before) return { waitDays, none: r.error === "Project is closed" ? "The project is completed or archived, so control can no longer be handed over."
     : today && r.error === "Project is not active" ? "While the project is paused, today's contract can't hand control over: the actions that would trigger it are refused, and restarting the project resets the 180 days."
     : "No handover would happen now. " + (r.ok ? "" : explain(r.error)) };

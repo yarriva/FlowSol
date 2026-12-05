@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-94",
+      "time": "2026-12-05T14:00:00Z",
+      "title": "Cycle 94: a review finds two more guesses, and a way to block the safeguard",
+      "description": "The review of the last two cycles tried each new sentence in a neighbouring case. Two were guesses. Handing a project to its largest holder doesn't expose them to a takeover the way the console said, and the advice for unlocking a paused milestone was wrong once a creator had been silent for 180 days. Both are now worked out on a copy of the project. The review also found that on the next version, a creator who comes back after 180 days can mark the project completed before any supporter asks for the handover, and that blocks the handover for good. The console now warns about this. The next iteration shows it to supporters.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I18.md"
+    },
+    {
       "guid": "flowsol-cycle-93",
       "time": "2026-12-05T13:00:00Z",
       "title": "Cycle 93: only one button keeps a creator in control",

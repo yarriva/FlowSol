@@ -53,3 +53,14 @@ for (const v of ["0.1.68", "configurable", "v0.2-committed"]) {
     }
   });
 }
+
+// I18-3 neighbour: handed to the largest holder after 181 silent days
+test("handed to the largest holder after 181 silent days: the next version finds no one else; 0.1.68 keeps control with them but pauses", async () => {
+  for (const v of ["0.1.68", "configurable"]) {
+    const s = await setup(v), A = s.accounts; s.advance(181 * DAY);
+    await s.call("transferOwnership", [A[1].address], { from: A[0].address });
+    if (v === "0.1.68") { assert.equal((await s.call("approveFinishMilestone", [0], { from: A[1].address })).ok, true); assert.match(String(await s.read("getProjectStatus")), /^Pause/); }
+    else assert.match((await s.call("triggerInactivityTakeover", [], { from: A[2].address })).error, /No eligible investor/);
+    assert.equal(await owner(s), "Sam");
+  }
+});

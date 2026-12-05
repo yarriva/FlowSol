@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 18, stage I18-3 (iteration review). MANDATE §15, §16.
-**Last cycle:** 93 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 19, stage I19-1 (ending the project, for supporters). MANDATE §15, §16.
+**Last cycle:** 94 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -20,7 +20,7 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I18-3 Whole review, iteration 18** (ROADMAP Iteration 18): review against MANDATE §1, §15, §16; neighbour checks (D46) on F30 and F31 texts; plan iteration 19.
+3. **I19-1 Ending the project, for supporters** (ROADMAP Iteration 19, D51): the F32 case in the safeguard table on every version, and in the supporter app once 180 days have passed.
 4. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -120,3 +120,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 91 | 2026-12-05 | Hourly. I17-3 done: iteration 17 review (`docs/product/REVIEW_I17.md`), iteration 18 planned (D50). Found and fixed an own error: on the next version, after 180 days of owner inactivity, closing or adding a milestone doesn't happen, the call only hands control over (FINDINGS F29); the console's new previews said the action would happen and "also" hand control. Now they say it would not happen and control would pass instead; on 0.1.68 both happen, as the preview says. Also found: collecting still works after 180 days, triggers no handover and doesn't reset the clock. New test `owner-silence.test.mjs` (7); e2e i173. |
 | 92 | 2026-12-05 | Hourly. I18-1 done: `docs/product/ACTION_MATRIX.md` (13 actions × 8 states × 2 versions), generated from the bytecode by `action-matrix.test.mjs`. It found FINDINGS F30: on the next version, marking a project completed or archived while a milestone is paused locks that milestone's coins for good (no function can reopen, close, collect or hand over). The console's confirmation said only "no milestone can be opened again". Now it names the paused milestone and its coins and says how to avoid it; the supporter app says the coins are locked. `project-end.test.mjs` (5), e2e i181. Also: pausing, opening, handing over and collecting don't reset the 180-day clock (input to I18-2). |
 | 93 | 2026-12-05 | Hourly. I18-2 done. FINDINGS F31 (tested on all three versions): only "I'm still active" restarts the 180-day count; adding, closing, pausing, opening, collecting, completing and handing over don't. A new owner inherits the count and, after 181 silent days, loses control at once. Corrected an own error: cycle 92's STATE and ROADMAP said add/close restart the count on 0.1.68, which was not checked and is wrong. The console now shows when the count was last restarted and which action restarts it; the handover confirmation says what the new owner inherits. Also fixed: on 0.1.68 that confirmation said the new owner would collect released money. `owner-clock.test.mjs` (28 + 2 skipped), e2e i182. |
+| 94 | 2026-12-05 | Hourly. I18-3 done: iteration 18 review (`docs/product/REVIEW_I18.md`), iteration 19 planned (D51). Neighbour checks found two own errors from cycles 92–93: the handover confirmation named who would take control from the common case (wrong when the new owner is the largest holder: the next version refuses, 0.1.68 only pauses), and F30's advice "open and close it first" is wrong after 180 silent days (closing hands control over). Both are now worked out on a copy (`previewHandover(heir)`). New FINDINGS F32: after 180 silent days, completing or archiving happens and blocks the handover for good; the console now says so. Tests: `project-end` 10, `owner-clock` 31; e2e i182 extended. |

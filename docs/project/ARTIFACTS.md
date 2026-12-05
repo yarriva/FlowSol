@@ -45,7 +45,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Asking for the handover: anyone can ask, the 180-day boundary, and the supporter app's "What helps" text (FINDINGS F28) | `app/test/ask-claims.test.mjs` |
 | What an owner's action does after 180 days of inactivity, on each version (FINDINGS F29) | `app/test/owner-silence.test.mjs` |
 | Every action in every project state, on both versions (I18-1), generated from the bytecode | `docs/product/ACTION_MATRIX.md`, `app/test/action-matrix.test.mjs` |
-| Ending a project with a paused milestone locks its coins (FINDINGS F30) | `app/test/project-end.test.mjs` |
+| Ending a project with a paused milestone locks its coins (FINDINGS F30); ending it after 180 silent days blocks the handover (F32) | `app/test/project-end.test.mjs` |
 | Which owner actions restart the 180-day count, on each version (FINDINGS F31) | `app/test/owner-clock.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
@@ -58,7 +58,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Scenario library (use cases, failures, security, economics) | `docs/product/SCENARIOS.md` |
 | Whole-product review, iteration 1 | `docs/product/WHOLE_REVIEW.md` |
 | Iteration 2 accessibility and claims audit | `docs/product/AUDIT_I2.md` |
-| Whole reviews, iterations 2–17 | `docs/product/REVIEW_I2.md` … `REVIEW_I17.md` |
+| Whole reviews, iterations 2–18 | `docs/product/REVIEW_I2.md` … `REVIEW_I18.md` |
 | Original accessibility research | `docs/product/A11Y_RESEARCH.md` |
 
 ## Original material (preserved, not modified)

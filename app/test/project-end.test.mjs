@@ -30,3 +30,24 @@ test("configurable: marking completed is refused while a milestone is open, so t
   await s.call("buyCurrentOpenMilestoneTokens", [], { from: A[1].address, value: s.units.parse("27.2") });
   assert.match((await s.call("setProjectStatus", [2], { from: A[0].address })).error, /Close the active milestone first/);
 });
+
+// I18-3 (FINDINGS F32): after 180 silent days, ending the project is not replaced by a handover (unlike adding or
+// closing, F29): it happens, and the handover is refused from then on.
+for (const v of ["configurable", "v0.2-committed"]) for (const [st, name] of [[2, "completing"], [3, "archiving"]]) {
+  test(`${v}: ${name} after 181 silent days happens, and blocks the handover for good`, async () => {
+    const s = await createSandbox({ version: v, config: LIVE_SETTINGS }), A = s.accounts, M = A[0].address;
+    await s.call("buyCurrentOpenMilestoneTokens", [], { from: A[1].address, value: s.units.parse("27.2") });
+    await s.call("setMilestoneStatus", [0, 1], { from: M }); s.advance(181 * 86400);
+    assert.equal((await s.call("setProjectStatus", [st], { from: M })).ok, true);
+    assert.equal(String(await s.read("owner")).toLowerCase(), M.toLowerCase());
+    assert.match((await s.call("triggerInactivityTakeover", [], { from: A[1].address })).error, /Project is closed/);
+  });
+}
+test("configurable: after 181 silent days, confirming first lets the owner open and close the paused milestone", async () => {
+  const s = await createSandbox({ version: "configurable", config: LIVE_SETTINGS }), A = s.accounts, M = A[0].address;
+  await s.call("buyCurrentOpenMilestoneTokens", [], { from: A[1].address, value: s.units.parse("27.2") });
+  await s.call("setMilestoneStatus", [0, 1], { from: M }); s.advance(181 * 86400);
+  for (const [fn, a] of [["updateOwnerLastActivity", []], ["setMilestoneStatus", [0, 0]], ["approveFinishMilestone", [0]]]) assert.equal((await s.call(fn, a, { from: M })).ok, true);
+  assert.equal(String(await s.read("owner")).toLowerCase(), M.toLowerCase());
+  assert.equal(s.units.format(await s.read("getReleasedFunds")), "27.2");
+});
