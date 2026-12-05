@@ -36,6 +36,9 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D53 · 2026-12-05 · Iteration 20 closed; iteration 21 "the end-state questions, put to the owner" (agent, reversible)
+The iteration 20 review (`docs/product/REVIEW_I20.md`) found every predictive sentence in the apps sourced and added a check that the named evidence exists. Three behaviours of the next version's template found in iterations 18–19 (FINDINGS F30, F31, F32) are warned about in the apps but haven't been put to the owner as design questions. Iteration 21 writes a brief with options in words, as `FUNDS_RULE_OPTIONS.md` did; no contract code is written or changed. Under MANDATE §15 authority; reversible.
+
 ## D52 · 2026-12-05 · Iteration 19 closed; iteration 20 "no prediction without a run" (agent, reversible)
 The iteration 19 review (`docs/product/REVIEW_I19.md`) found, for the third iteration running, an app sentence predicting the contract's behaviour that was written for the common case (the supporter app's day-150 step). Each review has fixed what it found; none has listed all such sentences. Iteration 20 inventories every predictive sentence in the apps with its source (copy run, bytecode test, or neither) and closes the "neither" rows. Under MANDATE §15 authority; reversible.
 

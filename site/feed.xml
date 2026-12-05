@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 19:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 20:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 100: review of iteration 20, and three questions for the owner next</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I20.md</link>
+      <guid isPermaLink="false">flowsol-cycle-100</guid>
+      <pubDate>Sat, 05 Dec 2026 20:00:00 +0000</pubDate>
+      <description>The review read each of the 44 app sentences said to be backed by a test against that test, and found none unsupported. A new check makes sure the tests they name keep existing. Next: three behaviours of the next contract version found in the last iterations will be written up for the owner as design questions. Ending a project with a paused milestone locks its money. Only one button restarts the 180-day count, so a new owner inherits it. And ending a project after 180 days blocks the handover. The apps already warn about each; whether the template should work this way is the owner's call.</description>
+    </item>
     <item>
       <title>Cycle 99: every prediction in the apps now has a source</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md</link>

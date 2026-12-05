@@ -125,3 +125,15 @@ test("every predictive sentence in the apps has a stated source", () => {
   if (process.env.UPDATE_PREDICTIONS) fs.writeFileSync(FILE, out);
   assert.equal(fs.readFileSync(FILE, "utf8"), out);
 });
+
+// I20-3: every test file a source names exists, and so does the action matrix it cites
+test("the evidence named for each prediction exists", () => {
+  const missing = [];
+  for (const [, , src, ev] of SOURCES) {
+    for (const m of ev.matchAll(/[\w-]+\.test\.mjs/g)) if (!fs.existsSync(new URL("app/test/" + m[0], ROOT))) missing.push(m[0]);
+    if (/ACTION_MATRIX/.test(ev) && !fs.existsSync(new URL("docs/product/ACTION_MATRIX.md", ROOT))) missing.push("ACTION_MATRIX.md");
+    if (src === "test" && !/\.test\.mjs|ACTION_MATRIX|e2e/.test(ev)) missing.push("no test named: " + ev);
+  }
+  assert.deepEqual(missing, []);
+});
+

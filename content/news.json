@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-100",
+      "time": "2026-12-05T20:00:00Z",
+      "title": "Cycle 100: review of iteration 20, and three questions for the owner next",
+      "description": "The review read each of the 44 app sentences said to be backed by a test against that test, and found none unsupported. A new check makes sure the tests they name keep existing. Next: three behaviours of the next contract version found in the last iterations will be written up for the owner as design questions. Ending a project with a paused milestone locks its money. Only one button restarts the 180-day count, so a new owner inherits it. And ending a project after 180 days blocks the handover. The apps already warn about each; whether the template should work this way is the owner's call.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I20.md"
+    },
+    {
       "guid": "flowsol-cycle-99",
       "time": "2026-12-05T19:00:00Z",
       "title": "Cycle 99: every prediction in the apps now has a source",
