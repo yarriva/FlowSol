@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I15.md` §3.1, §5.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I16-1 | Actions, tested | For each case of the safeguard table, whether a supporter action changes the outcome (asking promptly after 180 days, buying more before the deadline, nothing), with limits stated (transaction ordering on a real network) | Each answer a run on the bytecode, pinned in a test | done (cycle 86): six actions (`ACTIONS` in `safeguard.js`), each compared with the same case without it, pinned in `safeguard-table.test.mjs`; shown under "What a supporter can do" on `/app/safeguard.html` with the ordering limit; e2e i141 | 100 |
-| I16-2 | Offer them at the moment of choice | The supporter app's safeguard box and next step, and the supporter guide, say what helps and what doesn't, linked to the runs | A check per link (D37); 390 px screenshots | not started | 0 |
+| I16-2 | Offer them at the moment of choice | The supporter app's safeguard box and next step, and the supporter guide, say what helps and what doesn't, linked to the runs | A check per link (D37); 390 px screenshots | done (cycle 87): supporter app (next version) warns from day 150 with a link to the tested options, the next step after 180 days says what asking soon does, the safeguard box has "What helps" (`#helps`); the supporter guide states F28 with a link; e2e i162 (days 160 and 181, both links); 390 px screenshot | 100 |
 | I16-3 | Whole review, iteration 16 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 15: what is at stake, in coins

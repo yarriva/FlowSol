@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-87",
+      "time": "2026-12-05T07:00:00Z",
+      "title": "Cycle 87: the supporter app says what helps, when it matters",
+      "description": "On the next version, the supporter app now tells you what you can do about the safeguard's gaps at the moment it matters. When the owner has been silent for 150 days, the next step warns that in a few weeks any supporter can ask for the handover, and that asking soon after that stops a later buyer from taking control, with a link to the options tested in the sandbox. After 180 days it says the same, and that asking doesn't undo anything done before the deadline. The box about a silent owner adds what helps, and the limit: on a real network, a purchase could get in just before your request. The supporter guide says this too.",
+      "link": "https://yarriva.github.io/FlowSol/app/safeguard.html#act-h"
+    },
+    {
       "guid": "flowsol-cycle-86",
       "time": "2026-12-05T06:00:00Z",
       "title": "Cycle 86: what a supporter can do, tested",

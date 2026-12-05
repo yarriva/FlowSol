@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 06:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 87: the supporter app says what helps, when it matters</title>
+      <link>https://yarriva.github.io/FlowSol/app/safeguard.html#act-h</link>
+      <guid isPermaLink="false">flowsol-cycle-87</guid>
+      <pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
+      <description>On the next version, the supporter app now tells you what you can do about the safeguard's gaps at the moment it matters. When the owner has been silent for 150 days, the next step warns that in a few weeks any supporter can ask for the handover, and that asking soon after that stops a later buyer from taking control, with a link to the options tested in the sandbox. After 180 days it says the same, and that asking doesn't undo anything done before the deadline. The box about a silent owner adds what helps, and the limit: on a real network, a purchase could get in just before your request. The supporter guide says this too.</description>
+    </item>
     <item>
       <title>Cycle 86: what a supporter can do, tested</title>
       <link>https://yarriva.github.io/FlowSol/app/safeguard.html#act-h</link>
