@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 19:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 99: every prediction in the apps now has a source</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md</link>
+      <guid isPermaLink="false">flowsol-cycle-99</guid>
+      <pubDate>Sat, 05 Dec 2026 19:00:00 +0000</pubDate>
+      <description>The list of sentences in which the apps say what the contract would do now looks for more ways of saying it, such as "can ask" and "in N days". It finds 81, and each now has a source: a run on a copy of the project, a test on the contract's code, or a report of what already happened. The wider search caught three more promises that any supporter could take over, made even when nobody but the owner held tokens, where the contract refuses. Those now come from a run. A test also now shows that every owner action is refused when someone else tries it, on every version.</description>
+    </item>
     <item>
       <title>Cycle 98: every prediction in the apps, and where it comes from</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md</link>

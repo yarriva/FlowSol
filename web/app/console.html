@@ -201,7 +201,8 @@
         if (v && !v.ok) return doAct({ fn: "setProjectStatus", args: [st], label }, title, `The contract would refuse this now: ${explain(v.error)}`);
         const stuck = ms.filter((m) => m.status === 1 && m.funds > 0n);
         const warn = stuck.length ? ` ${stuck.map((m) => `“${m.title}” is paused with ${f(m.funds)} coins in it.`).join(" ")} After this ${stuck.length > 1 ? "they" : "it"} can't be closed or reopened, and nobody can collect ${stuck.length > 1 ? "those coins" : "them"}: they stay locked in the contract for good (FINDINGS F30). To be paid for delivered work, ${idleDays >= 180 ? "press “I'm still active” first (closing now would hand control over instead), then " : ""}open the milestone and close it before ending the project.` : "";
-        const block = idleDays >= 180 ? " You've been inactive for more than 180 days, so supporters can ask for the handover now. Ending the project stops that for good: the handover is refused once a project is completed or archived (FINDINGS F32)." : "";
+        const hq = idleDays >= 180 ? await previewHandover() : null; /* I20-2: only if a supporter's request would work */
+        const block = hq && hq.pick && !hq.waitDays ? " You've been inactive for more than 180 days, so supporters can ask for the handover now. Ending the project stops that for good: the handover is refused once a project is completed or archived (FINDINGS F32)." : "";
         doAct({ fn: "setProjectStatus", args: [st], label }, title, base + warn + block); };
       if (!today) $("complete").onclick = () => endProject(2, "mark the project completed", "Marked the project completed", "Mark the project completed?", "After this no milestone can be opened again. You can still collect money that was released.");
       /* I18-3: who would take control from the new owner is worked out on a copy, not assumed (the new owner may be the largest holder) */
