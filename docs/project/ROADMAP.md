@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I13.md` §4, §5.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I14-1 | One table | For supporters: every known case where control can go to someone other than the intended supporter, with today's contract, the next version and P-S1 per case, each cell backed by a run on the bytecode and a link to play or compare it | The table is generated from the tests' own runs; e2e; 390 px screenshots | done (cycle 80): `/app/safeguard.html`, seven rows (the eight cases of REVIEW_I13 §4, with F3 and the D29 trade-off as one timeline), pinned by `safeguard-table.test.mjs`, e2e i141 | 100 |
-| I14-2 | Link it | From the supporter app's safeguard box, the supporter guide and the comparison page | A check per link (D37) | not started | 0 |
+| I14-2 | Link it | From the supporter app's safeguard box, the supporter guide and the comparison page | A check per link (D37) | done (cycle 81): links from both versions of the supporter app's safeguard box, the supporter guide's warning and the comparison page's lead; e2e i142 follows each to the table | 100 |
 | I14-3 | Whole review, iteration 14 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 13: who gets control, shown before it happens

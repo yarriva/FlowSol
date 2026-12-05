@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 23:50:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:50:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 81: the safeguard table, one click from where you need it</title>
+      <link>https://yarriva.github.io/FlowSol/app/safeguard.html</link>
+      <guid isPermaLink="false">flowsol-cycle-81</guid>
+      <pubDate>Sat, 05 Dec 2026 00:50:00 +0000</pubDate>
+      <description>Last cycle's table of who can end up in control is now linked from the places a supporter meets the question: the box about a silent creator in the supporter app, the warning in the supporter guide, and the comparison page. A browser check follows each link and confirms the table opens with all seven cases.</description>
+    </item>
     <item>
       <title>Cycle 80: who can end up in control, case by case</title>
       <link>https://yarriva.github.io/FlowSol/app/safeguard.html</link>

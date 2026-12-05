@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-81",
+      "time": "2026-12-05T00:50:00Z",
+      "title": "Cycle 81: the safeguard table, one click from where you need it",
+      "description": "Last cycle's table of who can end up in control is now linked from the places a supporter meets the question: the box about a silent creator in the supporter app, the warning in the supporter guide, and the comparison page. A browser check follows each link and confirms the table opens with all seven cases.",
+      "link": "https://yarriva.github.io/FlowSol/app/safeguard.html"
+    },
+    {
       "guid": "flowsol-cycle-80",
       "time": "2026-12-04T23:50:00Z",
       "title": "Cycle 80: who can end up in control, case by case",

@@ -152,11 +152,13 @@
             <p>It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity. In today's contract supporters can't hand control over. After 180 days of silence, the handover happens only when the creator comes back and uses the contract: that same action gives control to the top supporter on the contract's list and pauses the project, and the creator's action is still carried out.</p>
             <div class="risk">The list is updated only by purchases, so it can name someone who has since sent all their tokens away. <a href="compare.html#silent">See it next to the next version</a>.</div>
             <p class="pick" id="pick" aria-live="polite"></p>
+            <p class="fine sg-link"><a href="safeguard.html">Every known case where control can go to someone else, on three contracts</a></p>
             <div class="tools" style="margin-top:10px"><button id="wait">Sandbox: +181 days</button></div></div>` : `<div class="box"><h2>If the creator goes silent</h2>
             <p>After 180 days without owner activity, any supporter can hand control to the largest holder. It's been <strong>${idleDays}</strong> day${idleDays === 1 ? "" : "s"} since the owner's last activity.</p>
             <div class="risk">If you trigger it, buying pauses until the new owner restarts the project. The new owner decides when the open milestone is done, and receives its locked money.</div>
             <p class="fine" id="f25">"Largest holder" is the largest on the contract's own list, not always the largest in fact. The contract's list of holders doesn't record token movements by whoever runs the project. A former owner is ranked by the balance recorded before they took over, or not at all, until their tokens move again (FINDINGS F25).</p>
             <p class="pick" id="pick" aria-live="polite"></p>
+            <p class="fine sg-link"><a href="safeguard.html">Every known case where control can go to someone else, on three contracts</a></p>
             <div class="tools" style="margin-top:10px"><button class="warn" id="takeover">Hand control over</button><button id="wait">Sandbox: +181 days</button></div></div>`}
         </div><div>
           <div class="box"><h2>Your wallet</h2><dl class="kv"><dt>Project tokens</dt><dd>${f(tokens)} ${esc(await sb.read("symbol"))}</dd><dt>Coins</dt><dd>${f(coins)}</dd></dl><p class="fine">Tokens split into small parts, like cents, so amounts like 33.3333 are normal.</p></div>
