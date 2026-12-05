@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-96",
+      "time": "2026-12-05T16:00:00Z",
+      "title": "Cycle 96: the supporter app says what the contract would do, in every state",
+      "description": "The supporter app was checked in five states a project can be in, and three of its texts didn't match what the contract does. The confirmation for asking for the handover was the same in every state. It now says whether the contract would refuse, and why, or who would get control. The purchase estimate promised tokens while a project was paused, when the contract refuses any purchase. And after 180 days of silence the app said any supporter could hand control over, even when nobody but the owner held tokens and the contract would refuse.",
+      "link": "https://yarriva.github.io/FlowSol/app/support.html"
+    },
+    {
       "guid": "flowsol-cycle-95",
       "time": "2026-12-05T15:00:00Z",
       "title": "Cycle 95: the safeguard table shows the creator who comes back and ends the project",

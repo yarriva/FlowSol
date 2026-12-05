@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 15:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 16:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 96: the supporter app says what the contract would do, in every state</title>
+      <link>https://yarriva.github.io/FlowSol/app/support.html</link>
+      <guid isPermaLink="false">flowsol-cycle-96</guid>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 +0000</pubDate>
+      <description>The supporter app was checked in five states a project can be in, and three of its texts didn't match what the contract does. The confirmation for asking for the handover was the same in every state. It now says whether the contract would refuse, and why, or who would get control. The purchase estimate promised tokens while a project was paused, when the contract refuses any purchase. And after 180 days of silence the app said any supporter could hand control over, even when nobody but the owner held tokens and the contract would refuse.</description>
+    </item>
     <item>
       <title>Cycle 95: the safeguard table shows the creator who comes back and ends the project</title>
       <link>https://yarriva.github.io/FlowSol/app/safeguard.html</link>

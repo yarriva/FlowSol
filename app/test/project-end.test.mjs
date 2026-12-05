@@ -59,3 +59,19 @@ test("configurable: after 181 silent days with a milestone open, the owner can s
   assert.equal(String(await s.read("owner")).toLowerCase(), M.toLowerCase());
   assert.match((await s.call("triggerInactivityTakeover", [], { from: A[1].address })).error, /Project is closed/);
 });
+
+// I19-2: a project paused by a handover, whose new owner then stays silent for 181 days
+for (const v of ["configurable", "v0.2-committed"]) test(`${v}: paused by a handover, then 181 silent days: buying is refused, a supporter can ask again, the owner can still end it`, async () => {
+  const mk = async () => { const s = await createSandbox({ version: v, config: LIVE_SETTINGS }), A = s.accounts;
+    await s.call("buyCurrentOpenMilestoneTokens", [], { from: A[1].address, value: s.units.parse("27.2") });
+    await s.call("buyCurrentOpenMilestoneTokens", [], { from: A[2].address, value: s.units.parse("5.44") });
+    s.advance(181 * 86400); await s.call("triggerInactivityTakeover", [], { from: A[3].address }); s.advance(181 * 86400); return s; };
+  let s = await mk(); const A = s.accounts;
+  assert.match((await s.call("buyCurrentOpenMilestoneTokens", [], { from: A[3].address, value: s.units.parse("5") })).error, /Project is not active/);
+  assert.equal((await s.call("triggerInactivityTakeover", [], { from: A[3].address })).ok, true);
+  assert.equal(String(await s.read("owner")).toLowerCase(), A[2].address.toLowerCase()); // Noa
+  s = await mk();
+  assert.match((await s.call("setMilestoneStatus", [0, 1], { from: A[1].address })).error, /Project is not active/);
+  assert.equal((await s.call("updateMilestoneStatus", [0, 1], { from: A[1].address })).ok, true);
+  assert.equal((await s.call("setProjectStatus", [2], { from: A[1].address })).ok, true);
+});
