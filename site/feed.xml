@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 05:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 06:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 86: what a supporter can do, tested</title>
+      <link>https://yarriva.github.io/FlowSol/app/safeguard.html#act-h</link>
+      <guid isPermaLink="false">flowsol-cycle-86</guid>
+      <pubDate>Sat, 05 Dec 2026 06:00:00 +0000</pubDate>
+      <description>The table of who can end up in control now has a section on what a supporter can do about it, each option run in the sandbox against the same case without it. Asking for the handover as soon as 180 days have passed stops someone who buys after the deadline, because buying pauses at once. It doesn't help against anything done earlier, such as a purchase two days before the deadline or tokens moved to a creator's second wallet. Buying more before the deadline can win control back, but against a creator's second wallet that bought tokens, it wins control only after the creator has collected the money. Against a former owner who gave every token away, nothing helps, because buying is refused while the project is paused. On a real network a purchase could get in just ahead of a request, which the sandbox can't show.</description>
+    </item>
     <item>
       <title>Cycle 85: review, and the next question: what can a supporter do?</title>
       <link>https://yarriva.github.io/FlowSol/app/compare.html#capture</link>

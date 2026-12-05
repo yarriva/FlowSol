@@ -16,6 +16,9 @@
     .cell h3 { font: 600 .76rem var(--font); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
     .cell .who { font-weight: 650; margin: 0; }
     .cell .bal { margin: 0 0 6px; font-size: .92rem; }
+    .cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case.act h3 { font: 650 1rem var(--font); margin: 0 0 4px; } .cell h4 { font: 600 .76rem var(--font); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
+    #act-h { font: 650 1.3rem var(--font); margin: 28px 0 8px; }
     .cell .coins { margin: 0 0 6px; font-size: .92rem; }
     .sum-h { font: 650 1.08rem var(--font); margin: 0 0 6px; }
     .sum { margin: 0 0 18px; padding-left: 1.2em; } .sum li { margin: 4px 0; }
@@ -26,7 +29,7 @@
     .case .note { font-size: .9rem; margin: 10px 0 0; }
     .case .links { font-size: .92rem; margin: 8px 0 0; }
     .case .links a { display: inline-block; min-height: 24px; }
-    @media (max-width: 640px) { .cols { grid-template-columns: 1fr; gap: 8px; } .cell { padding: 8px 12px; } .cell .who, .cell .bal { display: inline; } .cell .bal::before { content: " · "; } .cell .coins { margin-top: 4px; } }
+    @media (max-width: 640px) { .cols, .cols.two { grid-template-columns: 1fr; gap: 8px; } .cell { padding: 8px 12px; } .cell .who, .cell .bal { display: inline; } .cell .bal::before { content: " · "; } .cell .coins { margin-top: 4px; } }
   </style>
 </head>
 <body class="app">
@@ -41,13 +44,15 @@
     </div></section>
     <section><div class="wrap">
       <div id="out" aria-live="polite"><p>Running every case on three contracts…</p></div>
+      <h2 id="act-h">What a supporter can do</h2>
+      <div id="acts" aria-live="polite"><p>Running the supporter's options…</p></div>
       <p class="fine">How to read the today column: today's contract has no button for supporters. It checks for a handover only when the owner adds or completes a milestone after 180 silent days, and after a handover it leaves the project paused, where those actions are refused. So the today column plays the same timeline with the owner adding a milestone wherever a supporter asks for the handover in the other two. A paused project can't be handed over on today's contract at all (see the supporter app).</p>
       <p class="fine">How to read the coins: after the story, the person in control restarts the project if it is paused, closes the open milestone and withdraws the money it releases. "Can take out" is what that withdrawal pays them. "Overall" is their coins at the end against the start of the story, so it counts what they paid for tokens. In the two cases with a creator's second wallet, one more line shows both wallets together, which is what the creator gained or lost.</p>
       <p class="fine">The cases come from the project's findings (<a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/FINDINGS.md">FINDINGS</a>). Who a case should reach is our reading of it, stated in each case; where that is itself an open decision for the owner, no cell is marked. The same runs are pinned by the project's tests, so this page and the tests show the same results.</p>
     </div></section>
   </main>
   <script type="module">
-    import { COLUMNS, buildTable, summarize } from "./safeguard.js";
+    import { COLUMNS, buildTable, summarize, runActions } from "./safeguard.js";
     import { explain } from "./session.js";
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -69,6 +74,9 @@
       const rows = await buildTable(engine);
       const sum = summarize(rows).map((x) => `<li><strong>${esc(x.label)}:</strong> a concern in ${x.concerns} of ${x.of} cases${x.paysOut ? "" : ", but no coins can be taken out, because the money never leaves the contract"}.</li>`).join("");
       $("out").innerHTML = `<h2 class="sum-h">In short</h2><ul class="sum">${sum}</ul><ol class="cases">${rows.map((r) => `<li class="case" data-case="${esc(r.story)}"><h2>${esc(r.title)}</h2><p class="meant">Meant for: ${esc(r.meant)} · ${esc(r.ref)}</p><ul class="cols">${r.cells.map((x, i) => cell(r, x, COLUMNS[i])).join("")}</ul>${r.moneyNote ? `<p class="note">${esc(r.moneyNote)}</p>` : ""}${r.todayNote ? `<p class="note">${esc(r.todayNote)}</p>` : ""}${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}<p class="links">Watch it step by step: ${r.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p></li>`).join("")}</ol>`;
+      const acts = await runActions(engine);
+      const verdict = (x, who) => !x.needed ? `Not needed: control reaches ${who} anyway` : !x.helps ? "Doesn't help" : x.net.startsWith("-") ? `Gets control, but the money is already gone: ${sgn(x.net)} overall` : `Gets control · ${sgn(x.net)} overall`;
+      $("acts").innerHTML = `<p>Each answer below is the same case with one step of the supporter's changed, run on the next version and on the proposed fix. Today's contract has no request for supporters, so it isn't shown.</p><ol class="cases">${acts.map((a) => `<li class="case act" data-act="${esc(a.story)}"><h3>${esc(a.title)}</h3><p class="meant">${esc(a.who)}: ${esc(a.action.toLowerCase())}</p><ul class="cols two">${a.cells.map((x, i) => `<li class="cell ${!x.needed ? "" : x.helps ? "fine-run" : "concern"}"><h4>${esc(COLUMNS[i + 1].label)}</h4><p class="who">Control: ${esc(x.owner)}</p><p class="mark">${esc(verdict(x, a.who))}</p></li>`).join("")}</ul></li>`).join("")}</ol><p class="fine">The limit: the sandbox runs one action at a time. On a real network, someone watching for a request could get a purchase in just before it, so asking first is a race, not a guarantee. And nothing a supporter does helps against a purchase made before the deadline by someone who then holds more, unless they buy even more themselves.</p>`;
     } catch (e) { $("out").innerHTML = `<p>The contracts couldn't start in this browser: ${esc(e.message)}</p>`; }
   </script>
 </body>

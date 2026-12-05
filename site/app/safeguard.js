@@ -36,7 +36,7 @@ export async function runCase(createSandbox, c, version) {
   const today = version === "0.1.68", f = s.units.format, steps = [];
   const ownerAddr = async () => String(await s.read("owner")).toLowerCase();
   const coins0 = []; for (const a of s.accounts) coins0.push(await s.balanceOf(a.address));
-  for (const st of story.steps) {
+  for (const st of c.steps || story.steps) {
     if (st.wait) s.advance(st.wait * DAY);
     if (st.fn === "triggerInactivityTakeover" && today) {
       const r = await s.call("addMilestone", [10n ** 18n, (17n * 10n ** 17n) / 2n, "x", "x"], { from: await ownerAddr() });
@@ -84,4 +84,38 @@ export async function buildTable(createSandbox) {
     rows.push({ ...c, cells });
   }
   return rows;
+}
+
+// I16-1: what a supporter can do. Each action is the same case with the supporter's step added or changed,
+// run on the next version and on P-S1 (today's contract has no request for supporters: control moves only when
+// the owner acts again). helps: whether the supporter it is meant for ends in control.
+const S = (id) => STORIES.find((x) => x.id === id).steps;
+const ASK = (who, say, wait) => ({ ...(wait ? { wait } : {}), who, say, fn: "triggerInactivityTakeover" });
+export const ACTIONS = [
+  { story: "lastminute", who: "Sam", action: "Ask for the handover as soon as 180 days have passed",
+    steps: [S("lastminute")[0], ASK(1, "181 days later, Sam asks the contract to hand the project to a supporter", 181), { ...S("lastminute")[1], wait: 0, say: "Avi tries to buy for 50 coins" }, { ...S("lastminute")[2], say: "Avi asks for the handover" }] },
+  { story: "justbefore", who: "Sam", action: "Ask for the handover as soon as 180 days have passed",
+    steps: [S("justbefore")[0], S("justbefore")[1], ASK(1, "2 days later, Sam asks the contract to hand the project to a supporter", 2)] },
+  { story: "justbefore", who: "Sam", action: "Buy more before the deadline, then ask",
+    steps: [S("justbefore")[0], S("justbefore")[1], { wait: 1, who: 1, say: "The next day, Sam buys for 50 coins more", fn: "buyCurrentOpenMilestoneTokens", value: "50" }, ASK(1, "1 day later, Sam asks the contract to hand the project to a supporter", 1)] },
+  { story: "wallet", who: "Sam", action: "Ask for the handover as soon as 180 days have passed",
+    steps: [...S("wallet").slice(0, 3), ASK(1, "181 days later, Sam asks the contract to hand the project to a supporter", 181)] },
+  { story: "puppetbuys", who: "Sam", action: "Buy more before the milestone closes",
+    steps: [S("puppetbuys")[0], S("puppetbuys")[1], { who: 1, say: "Sam buys for 50 coins more", fn: "buyCurrentOpenMilestoneTokens", value: "50" }, ...S("puppetbuys").slice(2)] },
+  { story: "staleowner", who: "Noa", action: "Buy more before the last handover",
+    steps: [...S("staleowner").slice(0, 5), { who: 2, say: "Noa tries to buy for 27.2 coins more", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" }, S("staleowner")[5]] },
+];
+
+export async function runActions(createSandbox) {
+  const out = [];
+  for (const a of ACTIONS) {
+    const base = CASES.find((c) => c.story === a.story), cells = [];
+    for (const v of ["configurable", "v0.2-committed"]) {
+      const x = await runCase(createSandbox, { ...base, steps: a.steps }, v), without = await runCase(createSandbox, base, v);
+      // needed: without the action, control would not reach this supporter
+      cells.push({ ...x, helps: x.owner === a.who, needed: without.owner !== a.who });
+    }
+    out.push({ ...a, title: base.title, cells });
+  }
+  return out;
 }

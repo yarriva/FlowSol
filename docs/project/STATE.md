@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 16, stage I16-1 (supporter actions, tested). MANDATE §15, §16.
-**Last cycle:** 85 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 16, stage I16-2 (offer supporter actions at the moment of choice). MANDATE §15, §16.
+**Last cycle:** 86 (2026-12-05). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -20,7 +20,7 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
-3. **I16-1 Actions, tested** (ROADMAP Iteration 16, D48): per case of the safeguard table, whether a supporter action changes the outcome (asking promptly, buying more, nothing), each a run on the bytecode pinned in a test, with the real-network ordering limit stated.
+3. **I16-2 Offer them at the moment of choice** (ROADMAP Iteration 16, D48): the supporter app's safeguard box and next step, and the supporter guide, say what helps and what doesn't (FINDINGS F28), linked to the runs on `/app/safeguard.html#act-h`; checks per link (D37); 390 px screenshots.
 4. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -112,3 +112,4 @@ Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" de
 | 83 | 2026-12-05 | Hourly. I15-1 done: every cell of `/app/safeguard.html` now shows what the person in control can take out (restart, close the open milestone, withdraw) and their coins overall; in the two second-wallet cases, both creator wallets together. A summary on top: a concern in 5 of 7 cases today (no coins can be taken out), 6 of 7 on the next version, 3 of 7 on P-S1. Pinned in `safeguard-table.test.mjs` (4 tests). Notable cells: on the next version the captor ends +27.2 (lastminute, justbefore), a creator who regains control takes out 40.8 that was released to her and not yet withdrawn (formerowner), and a former owner holding no tokens takes out 40.8 (staleowner, also on P-S1). Own review: the first render reused the global `.money` box style and made the page 10.3 screens at 390 px; renamed, compacted; now 8.5 (7.1 before). |
 | 84 | 2026-12-05 | Hourly. I15-2 done: comparison story `capture` (FINDINGS F27) plays a last-moment capture to the end, with both possible new owners trying to restart, close and collect: on 0.2.0 Avi collects 77.2 and ends +27.2; with P-S1 Sam receives control and collects Avi's 50 as well (T1). New watch type `coinsChange` in `compare.js` (one account's coins as a change; each watched line now keeps its own starting point). The supporter guide states F27 and links the story; e2e i152 follows it; comparison-link check now 10. 390 px screenshots of the summary and the collecting step. |
 | 85 | 2026-12-05 | Hourly. I15-3 done: iteration 15 review (`docs/product/REVIEW_I15.md`), iteration 16 planned (D48). Neighbour checks of this iteration's claims all held: 0.1.68's only coin transfer out is an overpayment refund (`flow.sol:151`); under P-S1 a small purchase before the deadline doesn't let a later one count (new test in `capture-gain.test.mjs`). Fixed: fix-pair stories on the comparison page now end with a link to the safeguard table (the `capture` summary named it without a link). New material: asking for the handover promptly on day 181 blocks a later capture in the sandbox on 0.2.0 and P-S1; transaction ordering on a real network is an unknown. |
+| 86 | 2026-12-05 | Hourly. I16-1 done: six supporter actions tested on 0.2.0 and P-S1, each against the same case without it (FINDINGS F28). Asking promptly after 180 days blocks a later capture; it doesn't help against a day-179 purchase or a second wallet. Buying more before the deadline wins control back, but against a creator's buying second wallet only after the money is gone (Sam −77.2). Nothing helps against a former owner's stale weight (buying refused while paused). Shown on `/app/safeguard.html` under "What a supporter can do", with the real-network ordering limit. Pinned in `safeguard-table.test.mjs` (5 tests); e2e i141 checks every verdict. Own review: the first render said "Gets control" where the case gives that supporter control anyway; each action is now compared with the case without it ("Not needed"). |

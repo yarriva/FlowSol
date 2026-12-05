@@ -58,3 +58,24 @@ test("each cell: what the one in control can take out, and the coins overall", a
   for (const r of rows) for (const x of r.cells.slice(1)) assert.equal(x.held, "0", `${r.story} ${x.version}`);
   assert.deepEqual(summarize(rows).map((x) => [x.concerns, x.paysOut]), [[5, false], [6, true], [3, true]]);
 });
+
+// I16-1: supporter actions. [owner, helps, coins overall for the one in control, needed (without it control goes elsewhere)] on the next version and P-S1.
+import { runActions } from "../../web/app/safeguard.js";
+const ACT = [
+  ["lastminute", "Ask for", [["Sam", true, "0", true], ["Sam", true, "0", false]]],
+  ["justbefore", "Ask for", [["Avi", false, "+27.2", true], ["Avi", false, "+27.2", true]]],
+  ["justbefore", "Buy more", [["Sam", true, "+50", true], ["Sam", true, "+50", true]]],
+  ["wallet", "Ask for", [["Omer", false, "+27.2", true], ["Sam", true, "0", false]]],
+  ["puppetbuys", "Buy more", [["Sam", true, "-77.2", true], ["Sam", true, "-77.2", true]]],
+  ["staleowner", "Buy more", [["Sam", false, "+13.6", true], ["Sam", false, "+13.6", true]]],
+];
+test("supporter actions: who ends in control, and at what cost", async () => {
+  const got = await runActions(createSandbox);
+  assert.equal(got.length, ACT.length);
+  got.forEach((a, i) => { assert.equal(a.story, ACT[i][0]); assert.ok(a.action.startsWith(ACT[i][1])); assert.deepEqual(a.cells.map((x) => [x.owner, x.helps, x.net, x.needed]), ACT[i][2], a.story + " " + a.action); });
+  // asking promptly blocks the later purchase and request; buying while paused is refused
+  const refused = (a) => a.cells[0].steps.filter((s) => !s.ok).map((s) => s.error);
+  assert.deepEqual(refused(got[0]), ["Project is not active", "Owner is not inactive"]);
+  assert.deepEqual(refused(got[5]), ["Project is not active"]);
+  for (const a of got.slice(1, 5)) assert.deepEqual(refused(a), []);
+});
