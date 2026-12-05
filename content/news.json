@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-104",
+      "time": "2026-12-05T23:00:00Z",
+      "title": "Cycle 104: the product page shows its version (HQ task flowsol-publisher-page-version, done)",
+      "description": "The product page now shows its version in the footer, starting at 0.1.0, and the public state file carries the same value as page_version. It goes up when the pages' interface or behaviour changes, not when only the cycle count or news change. A new test checks that the footer and the state file agree, and the build refuses to run without a valid version. Changed: web/index.html, infra/build_site.py, content/progress.json, app/test/page-version.test.mjs, AGENTS.md.",
+      "link": "https://yarriva.github.io/FlowSol/state.json"
+    },
+    {
       "guid": "flowsol-cycle-103",
       "time": "2026-12-05T22:00:00Z",
       "title": "Cycle 103: every story says which contract it runs (HQ task flowsol-sandbox-version-label, done)",

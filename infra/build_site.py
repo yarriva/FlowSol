@@ -21,6 +21,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import re
 import shutil
 import sys
 from email.utils import format_datetime
@@ -159,6 +160,10 @@ def main() -> int:
         return 1
 
     updated = max(parse(i["time"]) for i in news["items"])
+    page_version = progress.get("page_version", "")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", page_version):
+        print("content/progress.json needs page_version as MAJOR.MINOR.PATCH", file=sys.stderr)
+        return 1
     page = (WEB / "index.html").read_text(encoding="utf-8")
     for marker, value in {
         "<!--BUILD:STAGES-->": render_stages(progress),
@@ -166,6 +171,7 @@ def main() -> int:
         "<!--BUILD:UPDATED-->": f'<time datetime="{updated.isoformat().replace("+00:00", "Z")}">'
         f'{updated.strftime("%d %b %Y, %H:%M UTC")}</time>',
         "<!--BUILD:CYCLE-->": str(progress["cycle"]),
+        "<!--BUILD:PAGE_VERSION-->": page_version,
         "<!--BUILD:WALKTHROUGH-->": render_walkthrough(),
         "<!--BUILD:SIMULATION-->": render_simulation(),
     }.items():
@@ -182,6 +188,7 @@ def main() -> int:
     state = {
         "product": "Flow.Sol",
         "cycle": progress["cycle"],
+        "page_version": page_version,
         "current_stage": progress["current_stage"],
         "updated_at": updated.isoformat().replace("+00:00", "Z"),
         "latest_news_guid": news["items"][0]["guid"],
