@@ -154,10 +154,12 @@
       const msFn = /^Paused/.test(status) ? "updateMilestoneStatus" : "setMilestoneStatus";
       /* I17-2: the confirmations give numbers from a copy of the project */
       const pctOf = (a, b) => { const x = b > 0n ? Number((a * 1000n) / b) / 10 : 0; return x > 0 && x < 0.1 ? "under 0.1%" : `${x}%`; };
-      const consequences = (v) => !v ? "" : !v.ok ? ` The contract would refuse this now: ${explain(v.error)}` : v.handedTo ? ` Because you've been inactive for more than 180 days, this would also hand control to ${v.handedTo}.` : "";
+      const consequences = (v) => !v ? "" : v.handedTo ? (today ? ` Because you've been inactive for more than 180 days, this would also hand control to ${v.handedTo} and pause the project.` : "") : !v.ok ? ` The contract would refuse this now: ${explain(v.error)}` : "";
+      const insteadText = (v, what) => `You've been inactive for more than 180 days. Confirming would not ${what}: the next version hands control to ${v.handedTo} instead and pauses the project.`;
       document.querySelectorAll("[data-close]").forEach((b) => b.onclick = async () => { const m = ms[+b.dataset.close];
         const v = await previewAct("approveFinishMilestone", [m.i]), got = v && v.ok ? v.tokens[1] - v.tokens[0] : 0n;
         const tok = v && v.ok ? ` ${got > 0n ? `${f(got)} unsold tokens move to you, so you'll hold ${f(v.tokens[1])} of the ${f(v.supply)} tokens (${pctOf(v.tokens[1], v.supply)}).` : "Every token was sold, so none move to you."}${today ? "" : " While you run the project, the contract's handover list doesn't count tokens you receive (FINDINGS F25)."}` : "";
+        if (v && v.handedTo && !today) return doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, insteadText(v, `close “${m.title}”`));
         doAct({ fn: "approveFinishMilestone", args: [m.i], label: `Closed “${m.title}”` }, `Close “${m.title}”?`, `Close it only if the work is delivered.${today ? " The coins stay in the contract, because today's contract can't pay them out." : ` Its ${f(m.funds)} coins become yours to collect.`}${tok} A closed milestone can't be reopened.${consequences(v)}`); });
       document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.pause]; doAct({ fn: msFn, args: [m.i, 1], label: `Paused “${m.title}”` }); });
       document.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = ms[+b.dataset.open]; doAct({ fn: msFn, args: [m.i, 0], label: `Opened “${m.title}” for supporters` }); });
@@ -169,7 +171,8 @@
         let k, p; try { k = A.toUnits($("nk").value); p = A.toUnits($("np").value); } catch (e) { out.innerHTML = `<p>${esc(e.message)}</p>`; return; }
         const v = await previewAddMilestone(BigInt(k), BigInt(p)); if (seq !== preSeq || !v) return;
         const lines = [];
-        if (!v.ok) lines.push(`<p class="bad"><strong>The contract would refuse this:</strong> ${esc(explain(v.error))}</p>`);
+        if (v.handedTo && !today) lines.push(`<p class="bad"><strong>Not added if you press it:</strong> you've been inactive for more than 180 days, so the next version hands control to ${esc(v.handedTo)} instead and pauses the project.</p>`);
+        else if (!v.ok) lines.push(`<p class="bad"><strong>The contract would refuse this:</strong> ${esc(explain(v.error))}</p>`);
         else {
           if (v.handedTo) lines.push(`<p class="bad"><strong>This would also hand control to ${esc(v.handedTo)}</strong>, because you've been inactive for more than 180 days.</p>`);
           if (today && BigInt(k) > tokensHeld) lines.push(`<p class="bad">Today's contract accepts this, but it holds only ${f(tokensHeld)} tokens in all, so purchases would be refused once those run out, before this milestone sells out (FINDINGS F19).</p>`);

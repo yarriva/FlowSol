@@ -43,6 +43,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | The safeguard table: who controls the project at the end of each known case, on each of the three contracts (I14-1) | `app/test/safeguard-table.test.mjs` |
 | What a handover is worth in coins: a last-moment captor's net on 0.2.0, P-S1 (day 181 and day 179) and 0.1.68 (FINDINGS F27) | `app/test/capture-gain.test.mjs` |
 | Asking for the handover: anyone can ask, the 180-day boundary, and the supporter app's "What helps" text (FINDINGS F28) | `app/test/ask-claims.test.mjs` |
+| What an owner's action does after 180 days of inactivity, on each version (FINDINGS F29) | `app/test/owner-silence.test.mjs` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews
@@ -54,7 +55,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Scenario library (use cases, failures, security, economics) | `docs/product/SCENARIOS.md` |
 | Whole-product review, iteration 1 | `docs/product/WHOLE_REVIEW.md` |
 | Iteration 2 accessibility and claims audit | `docs/product/AUDIT_I2.md` |
-| Whole reviews, iterations 2–16 | `docs/product/REVIEW_I2.md` … `REVIEW_I16.md` |
+| Whole reviews, iterations 2–17 | `docs/product/REVIEW_I2.md` … `REVIEW_I17.md` |
 | Original accessibility research | `docs/product/A11Y_RESEARCH.md` |
 
 ## Original material (preserved, not modified)

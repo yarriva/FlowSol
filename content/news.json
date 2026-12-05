@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-91",
+      "time": "2026-12-05T11:00:00Z",
+      "title": "Cycle 91: a correction to the creator previews, and a wider check next",
+      "description": "A review of the new previews in the creator console found a mistake. On the next version, once a creator has been inactive for more than 180 days, closing or adding a milestone doesn't happen at all: the contract hands control to the largest holder instead. The previews said the action would happen and also hand control over. They now say what really happens: the action won't happen, and control will pass. On today's contract both happen, as its preview says. The review also found that collecting money still works after 180 days of silence and doesn't restart the clock. Next, every action in the apps will be checked in every state a project can be in.",
+      "link": "https://yarriva.github.io/FlowSol/app/console.html"
+    },
+    {
       "guid": "flowsol-cycle-90",
       "time": "2026-12-05T10:00:00Z",
       "title": "Cycle 90: closing and collecting, with the numbers first",

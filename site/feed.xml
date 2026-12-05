@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 10:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 11:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 91: a correction to the creator previews, and a wider check next</title>
+      <link>https://yarriva.github.io/FlowSol/app/console.html</link>
+      <guid isPermaLink="false">flowsol-cycle-91</guid>
+      <pubDate>Sat, 05 Dec 2026 11:00:00 +0000</pubDate>
+      <description>A review of the new previews in the creator console found a mistake. On the next version, once a creator has been inactive for more than 180 days, closing or adding a milestone doesn't happen at all: the contract hands control to the largest holder instead. The previews said the action would happen and also hand control over. They now say what really happens: the action won't happen, and control will pass. On today's contract both happen, as its preview says. The review also found that collecting money still works after 180 days of silence and doesn't restart the clock. Next, every action in the apps will be checked in every state a project can be in.</description>
+    </item>
     <item>
       <title>Cycle 90: closing and collecting, with the numbers first</title>
       <link>https://yarriva.github.io/FlowSol/app/console.html</link>
