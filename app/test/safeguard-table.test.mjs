@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSandbox } from "../src/engine.js";
-import { CASES, COLUMNS, buildTable } from "../../web/app/safeguard.js";
+import { CASES, COLUMNS, buildTable, summarize } from "../../web/app/safeguard.js";
 
 const EXPECT = {
   //            today: 0.1.68        next: 0.2.0             P-S1
@@ -38,4 +38,23 @@ test("today's column: after a handover the project is paused, so a second handov
   const puppet = rows.find((r) => r.story === "puppetbuys").cells[0];
   assert.deepEqual(puppet.steps.filter((s) => s.missing).map((s) => s.say), ["Maya collects the money raised, 77.2 coins"]);
   for (const r of rows) for (const x of r.cells.slice(1)) assert.equal(x.steps.every((s) => s.ok), true, `${r.story} ${x.version}`);
+});
+
+// I15-1: what control is worth, per cell: [taken out, overall for the one in control, both creator wallets together]
+const MONEY = {
+  market:      [["0", "-27.2"], ["32.64", "+32.64"], ["32.64", "+27.2"]],
+  wallet:      [["0", "-27.2", "0"], ["27.2", "+27.2", "+27.2"], ["27.2", "0", "0"]],
+  puppetbuys:  [["0", "-50", "-50"], ["0", "-50", "+27.2"], ["0", "-50", "+27.2"]],
+  lastminute:  [["0", "-50"], ["77.2", "+27.2"], ["77.2", "+50"]],
+  justbefore:  [["0", "-50"], ["77.2", "+27.2"], ["77.2", "+27.2"]],
+  formerowner: [["0", "-27.2"], ["40.8", "+40.8"], ["40.8", "+27.2"]],
+  staleowner:  [["0", "-27.2"], ["40.8", "+13.6"], ["40.8", "+13.6"]],
+};
+
+test("each cell: what the one in control can take out, and the coins overall", async () => {
+  const rows = await buildTable(createSandbox);
+  for (const r of rows) assert.deepEqual(r.cells.map((x) => [x.takeOut, x.net, ...(x.pairNet !== undefined ? [x.pairNet] : [])]), MONEY[r.story], r.story);
+  // every cell's money is withdrawn in full: nothing is left in the contract after the next version and P-S1 pay out
+  for (const r of rows) for (const x of r.cells.slice(1)) assert.equal(x.held, "0", `${r.story} ${x.version}`);
+  assert.deepEqual(summarize(rows).map((x) => [x.concerns, x.paysOut]), [[5, false], [6, true], [3, true]]);
 });

@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-83",
+      "time": "2026-12-05T03:00:00Z",
+      "title": "Cycle 83: the coins at stake in every case",
+      "description": "The table of who can end up in control now also shows what control is worth. In each case, the person in control restarts the project, closes the open milestone and withdraws what it releases; each cell shows the coins they can take out and their coins overall. A summary on top gives the count per contract: a concern in five of seven cases on today's contract, though no coins can be taken out there because the money never leaves the contract; six of seven on the next version; three of seven with the proposed fix. On the next version, someone who buys the most at the last moment ends 27.2 coins up, and a former owner who gave away every token can still take out 40.8.",
+      "link": "https://yarriva.github.io/FlowSol/app/safeguard.html"
+    },
+    {
       "guid": "flowsol-cycle-82",
       "time": "2026-12-05T01:55:00Z",
       "title": "Cycle 82: taking control at the last moment pays",

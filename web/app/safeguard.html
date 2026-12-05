@@ -16,6 +16,9 @@
     .cell h3 { font: 600 .76rem var(--font); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
     .cell .who { font-weight: 650; margin: 0; }
     .cell .bal { margin: 0 0 6px; font-size: .92rem; }
+    .cell .coins { margin: 0 0 6px; font-size: .92rem; }
+    .sum-h { font: 650 1.08rem var(--font); margin: 0 0 6px; }
+    .sum { margin: 0 0 18px; padding-left: 1.2em; } .sum li { margin: 4px 0; }
     .cell .mark { font-weight: 650; font-size: .9rem; margin: 0; }
     .cell.concern { border-color: var(--bad); } .cell.concern .mark { color: var(--bad); }
     .cell.fine-run .mark { color: var(--ok); } .cell.open .mark { color: var(--gold); }
@@ -23,7 +26,7 @@
     .case .note { font-size: .9rem; margin: 10px 0 0; }
     .case .links { font-size: .92rem; margin: 8px 0 0; }
     .case .links a { display: inline-block; min-height: 24px; }
-    @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .cols { grid-template-columns: 1fr; gap: 8px; } .cell { padding: 8px 12px; } .cell .who, .cell .bal { display: inline; } .cell .bal::before { content: " · "; } .cell .coins { margin-top: 4px; } }
   </style>
 </head>
 <body class="app">
@@ -39,27 +42,33 @@
     <section><div class="wrap">
       <div id="out" aria-live="polite"><p>Running every case on three contracts…</p></div>
       <p class="fine">How to read the today column: today's contract has no button for supporters. It checks for a handover only when the owner adds or completes a milestone after 180 silent days, and after a handover it leaves the project paused, where those actions are refused. So the today column plays the same timeline with the owner adding a milestone wherever a supporter asks for the handover in the other two. A paused project can't be handed over on today's contract at all (see the supporter app).</p>
+      <p class="fine">How to read the coins: after the story, the person in control restarts the project if it is paused, closes the open milestone and withdraws the money it releases. "Can take out" is what that withdrawal pays them. "Overall" is their coins at the end against the start of the story, so it counts what they paid for tokens. In the two cases with a creator's second wallet, one more line shows both wallets together, which is what the creator gained or lost.</p>
       <p class="fine">The cases come from the project's findings (<a href="https://github.com/yarriva/FlowSol/blob/main/docs/project/FINDINGS.md">FINDINGS</a>). Who a case should reach is our reading of it, stated in each case; where that is itself an open decision for the owner, no cell is marked. The same runs are pinned by the project's tests, so this page and the tests show the same results.</p>
     </div></section>
   </main>
   <script type="module">
-    import { CASES, COLUMNS, buildTable } from "./safeguard.js";
+    import { COLUMNS, buildTable, summarize } from "./safeguard.js";
     import { explain } from "./session.js";
     const $ = (id) => document.getElementById(id);
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const tokens = (t) => { const n = Number(t); return n === 0 ? "holds no tokens" : `holds ${n.toLocaleString("en-US", { maximumFractionDigits: 2 })} token${n === 1 ? "" : "s"}`; };
+    const num = (t) => Number(t).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const sgn = (t) => (t === "0" ? "no change" : (t[0] === "-" ? "−" : "+") + num(t.replace(/^[+-]/, "")) + " coins");
     const cell = (c, x, col) => {
       const open = !x.concern && c.note;
       const cls = x.concern ? "concern" : open ? "open" : "fine-run";
       const mark = x.concern ? "Concern: not the supporter it is meant for" : open ? "Open decision" : "No concern in this run";
       const off = x.steps.filter((s) => s.missing || !s.ok);
       const det = off.length ? `<details><summary>${off.length} step${off.length === 1 ? "" : "s"} didn't happen here</summary><ul>${off.map((s) => `<li>${esc(s.say)}: ${esc(s.missing ? "this contract has no such action" : explain(s.error))}</li>`).join("")}</ul></details>` : "";
-      return `<li class="cell ${cls}"><h3>${esc(col.label)}</h3><p class="who">Control: ${esc(x.owner)}</p><p class="bal">${esc(tokens(x.tokens))}</p><p class="mark">${mark}</p>${det}</li>`;
+      const money = x.takeOut === "0" ? (col.id === "0.1.68" ? "Can take out no coins: today's contract never pays out" : "Can take out no coins") : `Can take out ${num(x.takeOut)} coins` + (c.noNet ? "" : ` · overall ${sgn(x.net)}`);
+      const pair = x.pairNet !== undefined ? `<p class="coins">${esc(c.pair.label)}: ${sgn(x.pairNet)} overall</p>` : "";
+      return `<li class="cell ${cls}"><h3>${esc(col.label)}</h3><p class="who">Control: ${esc(x.owner)}</p><p class="bal">${esc(tokens(x.tokens))}</p><p class="coins">${esc(money)}</p>${pair}<p class="mark">${mark}</p>${det}</li>`;
     };
     try {
       const engine = (await import("./engine.js")).createSandbox;
       const rows = await buildTable(engine);
-      $("out").innerHTML = `<ol class="cases">${rows.map((r) => `<li class="case" data-case="${esc(r.story)}"><h2>${esc(r.title)}</h2><p class="meant">Meant for: ${esc(r.meant)} · ${esc(r.ref)}</p><ul class="cols">${r.cells.map((x, i) => cell(r, x, COLUMNS[i])).join("")}</ul>${r.todayNote ? `<p class="note">${esc(r.todayNote)}</p>` : ""}${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}<p class="links">Watch it step by step: ${r.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p></li>`).join("")}</ol>`;
+      const sum = summarize(rows).map((x) => `<li><strong>${esc(x.label)}:</strong> a concern in ${x.concerns} of ${x.of} cases${x.paysOut ? "" : ", but no coins can be taken out, because the money never leaves the contract"}.</li>`).join("");
+      $("out").innerHTML = `<h2 class="sum-h">In short</h2><ul class="sum">${sum}</ul><ol class="cases">${rows.map((r) => `<li class="case" data-case="${esc(r.story)}"><h2>${esc(r.title)}</h2><p class="meant">Meant for: ${esc(r.meant)} · ${esc(r.ref)}</p><ul class="cols">${r.cells.map((x, i) => cell(r, x, COLUMNS[i])).join("")}</ul>${r.moneyNote ? `<p class="note">${esc(r.moneyNote)}</p>` : ""}${r.todayNote ? `<p class="note">${esc(r.todayNote)}</p>` : ""}${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}<p class="links">Watch it step by step: ${r.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join(" · ")}</p></li>`).join("")}</ol>`;
     } catch (e) { $("out").innerHTML = `<p>The contracts couldn't start in this browser: ${esc(e.message)}</p>`; }
   </script>
 </body>

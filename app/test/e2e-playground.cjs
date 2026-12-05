@@ -142,10 +142,11 @@ const { serve, launch } = require('./browser-common.cjs'); const srv=serve(8128)
    await w.goto('http://localhost:8128/app/safeguard.html'); await w.waitForSelector('.case',{timeout:90000});
    R.i141.cells=await w.$$eval('.case',xs=>xs.map(x=>x.dataset.case+':'+[...x.querySelectorAll('.cell')].map(c=>c.querySelector('.who').textContent.replace('Control: ','')+(c.classList.contains('concern')?'!':'')).join(',')));
    R.i141.overflow=await w.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+  R.i141.sum=(await w.textContent('.sum')).replace(/\s+/g,' ').trim(); R.i141.lm=(await w.textContent('[data-case="lastminute"] .cell:nth-child(2) .coins')).trim();
    if (process.env.SHOTS) { await w.screenshot({path:process.env.SHOTS+'/safeguard-390-top.png'}); await w.locator('[data-case="staleowner"]').screenshot({path:process.env.SHOTS+'/safeguard-390-stale.png'}); }
    await w.click('[data-case="puppetbuys"] .links a'); await w.waitForFunction(()=>/What this shows/.test(document.getElementById('out')?.textContent||''),null,{timeout:60000});
    R.i141.link=/F26: the creator's second wallet buys its tokens/.test(await w.textContent('#out')); await c.close();
-   R.i141Fail = R.i141.overflow || !R.i141.link || R.i141.cells.join(' ')!=='market:Sam!,Avi,Noa wallet:Sam,Omer!,Sam puppetbuys:Omer!,Omer!,Omer! lastminute:Avi!,Avi!,Sam justbefore:Avi!,Avi!,Avi! formerowner:Sam,Maya!,Noa staleowner:Sam!,Sam!,Sam!'; }
+   R.i141Fail = R.i141.overflow || !R.i141.link || !/Today: 0\.1\.68: a concern in 5 of 7 cases, but no coins can be taken out.*Next: 0\.2\.0: a concern in 6 of 7 cases\..*Proposed fix \(P-S1\): a concern in 3 of 7 cases\./.test(R.i141.sum) || R.i141.lm!=='Can take out 77.2 coins · overall +27.2 coins' || R.i141.cells.join(' ')!=='market:Sam!,Avi,Noa wallet:Sam,Omer!,Sam puppetbuys:Omer!,Omer!,Omer! lastminute:Avi!,Avi!,Sam justbefore:Avi!,Avi!,Avi! formerowner:Sam,Maya!,Noa staleowner:Sam!,Sam!,Sam!'; }
  // I13-3: the cycle 78 news link opens the F25 comparison, and both sides end with Sam holding none
  { const c=await b.newContext({viewport:{width:390,height:844}}); const w=await c.newPage(); w.on('pageerror',x=>e.push('i133: '+x.message));
    await w.goto('http://localhost:8128/app/compare.html#staleowner'); await w.waitForFunction(()=>/What this shows/.test(document.getElementById('out').textContent),null,{timeout:60000});
