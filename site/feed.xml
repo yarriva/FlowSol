@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 15:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 95: the safeguard table shows the creator who comes back and ends the project</title>
+      <link>https://yarriva.github.io/FlowSol/app/safeguard.html</link>
+      <guid isPermaLink="false">flowsol-cycle-95</guid>
+      <pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
+      <description>The supporters' safeguard table has an eighth case. A creator is silent for 180 days, then comes back, pauses the milestone and marks the project completed before any supporter asks for the handover. On the next version and on the proposed fix, the creator keeps control, the request is refused, and the coins in the paused milestone stay in the contract for good. On today's contract the project can't be marked completed. The table also shows what helps: a supporter who asks as soon as the 180 days have passed gets control on both versions. The supporter app now says this once the 180 days have passed.</description>
+    </item>
     <item>
       <title>Cycle 94: a review finds two more guesses, and a way to block the safeguard</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I18.md</link>

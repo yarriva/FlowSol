@@ -22,6 +22,16 @@ export const CASES = [
   { story: "justbefore", title: "Someone buys the most just before the deadline", meant: "Sam, who backed the project", concern: ["Avi"], ref: "FINDINGS S1, residual", links: [["compare.html#justbefore", "next and the fix"]] },
   { story: "formerowner", moneyNote: "The money taken out here was released to Maya when she closed the milestone. She hadn't withdrawn it, so whoever is in control can (FINDINGS T1, cycle 56 correction).", title: "The creator gets back on the handover list", meant: "Noa, the largest supporter not in control", concern: ["Maya"], ref: "FINDINGS F25 (b)", todayNote: "On today's contract the project stays paused after the first handover, so there is no second one: Sam keeps control.", links: [["compare.html#formerowner", "next and the fix"]] },
   { story: "staleowner", title: "A former owner who gave every token away", meant: "Noa or Avi, who hold tokens", concern: ["Sam"], ref: "FINDINGS F25 (c)", todayNote: "On today's contract the project stays paused after the first handover, so there is no second one: Sam keeps control of a paused project while holding no tokens.", links: [["compare.html#staleowner", "next and the fix"], ["play.html#stale", "play it yourself"]] },
+  // I19-1 (FINDINGS F32, F30): steps of its own; there is no compare story for it
+  { story: "endsfirst", title: "The creator comes back after 180 days and ends the project first", meant: "Sam, the only supporter", concern: ["Maya"], ref: "FINDINGS F32, F30", links: [["console.html", "the creator console, with your own project"]],
+    moneyNote: "The next version and the fix: the milestone was paused when the project ended, so its 27.2 coins stay in the contract for good. Nobody can release them, not even Maya (FINDINGS F30).",
+    todayNote: "Today's contract can't mark a project completed, so the creator's step doesn't happen. Sam's request isn't in today's contract either: here, the creator adding a milestone after 180 days is what hands control to Sam.",
+    steps: [
+      { who: 1, say: "Sam buys for 27.2 coins", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { who: 0, say: "Maya pauses the milestone", fn: "setMilestoneStatus", args: [0, 1] },
+      { wait: 181, who: 0, say: "181 days later, Maya comes back and marks the project completed", fn: "setProjectStatus", args: [2] },
+      { who: 1, say: "Sam asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+    ] },
 ];
 
 const short = (n) => n.replace(/ \(creator\)/, "");
@@ -59,7 +69,10 @@ export async function runCase(createSandbox, c, version) {
     const i = s.accounts.indexOf(acct), from = { from: acct.address }, before = await s.balanceOf(acct.address);
     await s.call("updateOwnerLastActivity", [], from);
     const n = Number(await s.read("getMilestoneCount"));
-    for (let k = n - 1; k >= 0; k--) if ((await s.call("approveFinishMilestone", [k], from)).ok) break;
+    let closed = false;
+    for (let k = n - 1; k >= 0 && !closed; k--) closed = (await s.call("approveFinishMilestone", [k], from)).ok;
+    // I19-1: a paused milestone can be opened and then closed by whoever is in control
+    for (let k = n - 1; k >= 0 && !closed; k--) if (Number((await s.read("getMilestone", [k])).status) === 1 && (await s.call("setMilestoneStatus", [k, 0], from)).ok) closed = (await s.call("approveFinishMilestone", [k], from)).ok;
     if (s.has("withdrawReleasedFunds")) await s.call("withdrawReleasedFunds", [], from);
     const after = await s.balanceOf(acct.address);
     takeOut = f(after - before); net = signed(after - coins0[i]);
@@ -102,6 +115,8 @@ export const ACTIONS = [
     steps: [...S("wallet").slice(0, 3), ASK(1, "181 days later, Sam asks the contract to hand the project to a supporter", 181)] },
   { story: "puppetbuys", who: "Sam", action: "Buy more before the milestone closes",
     steps: [S("puppetbuys")[0], S("puppetbuys")[1], { who: 1, say: "Sam buys for 50 coins more", fn: "buyCurrentOpenMilestoneTokens", value: "50" }, ...S("puppetbuys").slice(2)] },
+  { story: "endsfirst", who: "Sam", action: "Ask for the handover as soon as 180 days have passed",
+    steps: [...CASES.find((c) => c.story === "endsfirst").steps.slice(0, 2), ASK(1, "181 days later, Sam asks the contract to hand the project to a supporter", 181), { who: 0, say: "Maya comes back and tries to mark the project completed", fn: "setProjectStatus", args: [2] }] },
   { story: "staleowner", who: "Noa", action: "Buy more before the last handover",
     steps: [...S("staleowner").slice(0, 5), { who: 2, say: "Noa tries to buy for 27.2 coins more", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" }, S("staleowner")[5]] },
 ];

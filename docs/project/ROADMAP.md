@@ -7,7 +7,7 @@ Source: `docs/product/REVIEW_I18.md` §4, §5.
 
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
-| I19-1 | Ending the project, for supporters | The F32 case (creator returns after 180 days and ends the project) in the safeguard table on every version, with what a supporter can still do; said in the supporter app once 180 days have passed | Bytecode test; e2e | not started | 0 |
+| I19-1 | Ending the project, for supporters | The F32 case (creator returns after 180 days and ends the project) in the safeguard table on every version, with what a supporter can still do; said in the supporter app once 180 days have passed | Bytecode test; e2e | done (cycle 95): new safeguard case "The creator comes back after 180 days and ends the project first" (all three versions; next and P-S1: Maya keeps control, 27.2 coins locked; today: Sam) and the supporter option "ask as soon as 180 days have passed" (gets control on both); supporter app at day 180+ says the owner can still end the project; the table's stake step now opens a paused milestone before closing it (no existing cell changed); `safeguard-table.test.mjs`, `project-end.test.mjs` (11), e2e i141/i142/i162 | 1 |
 | I19-2 | Supporter confirmations, every state | Each supporter action's confirmation and note compared with the matrix states | A check per fix | not started | 0 |
 | I19-3 | Whole review, iteration 19 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 

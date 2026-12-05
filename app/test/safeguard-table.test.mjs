@@ -14,6 +14,7 @@ const EXPECT = {
   justbefore:  [["Avi", "18.382352941176470588", true], ["Avi", "18.382352941176470588", true], ["Avi", "18.382352941176470588", true]],
   formerowner: [["Sam", "10", false], ["Maya", "89984", true], ["Noa", "6", false]],
   staleowner:  [["Sam", "0", true], ["Sam", "0", true], ["Sam", "0", true]],
+  endsfirst:   [["Sam", "10", false], ["Maya", "0", true], ["Maya", "0", true]],
 };
 
 test("every case and column is covered, in the page's order", () => {
@@ -37,7 +38,9 @@ test("today's column: after a handover the project is paused, so a second handov
   // the only other step that doesn't happen today: collecting released money, which today's contract lacks
   const puppet = rows.find((r) => r.story === "puppetbuys").cells[0];
   assert.deepEqual(puppet.steps.filter((s) => s.missing).map((s) => s.say), ["Maya collects the money raised, 77.2 coins"]);
-  for (const r of rows) for (const x of r.cells.slice(1)) assert.equal(x.steps.every((s) => s.ok), true, `${r.story} ${x.version}`);
+  for (const r of rows) for (const x of r.cells.slice(1)) assert.equal(x.steps.every((s) => s.ok), r.story !== "endsfirst", `${r.story} ${x.version}`);
+  // I19-1 (F32): once the creator has ended the project, the request is refused
+  for (const x of rows.find((r) => r.story === "endsfirst").cells.slice(1)) assert.deepEqual(x.steps.filter((s) => !s.ok).map((s) => s.error), ["Project is closed"]);
 });
 
 // I15-1: what control is worth, per cell: [taken out, overall for the one in control, both creator wallets together]
@@ -49,14 +52,16 @@ const MONEY = {
   justbefore:  [["0", "-50"], ["77.2", "+27.2"], ["77.2", "+27.2"]],
   formerowner: [["0", "-27.2"], ["40.8", "+40.8"], ["40.8", "+27.2"]],
   staleowner:  [["0", "-27.2"], ["40.8", "+13.6"], ["40.8", "+13.6"]],
+  endsfirst:   [["0", "-27.2"], ["0", "0"], ["0", "0"]],
 };
 
 test("each cell: what the one in control can take out, and the coins overall", async () => {
   const rows = await buildTable(createSandbox);
   for (const r of rows) assert.deepEqual(r.cells.map((x) => [x.takeOut, x.net, ...(x.pairNet !== undefined ? [x.pairNet] : [])]), MONEY[r.story], r.story);
   // every cell's money is withdrawn in full: nothing is left in the contract after the next version and P-S1 pay out
-  for (const r of rows) for (const x of r.cells.slice(1)) assert.equal(x.held, "0", `${r.story} ${x.version}`);
-  assert.deepEqual(summarize(rows).map((x) => [x.concerns, x.paysOut]), [[5, false], [6, true], [3, true]]);
+  // except where the creator ended the project with the milestone paused: its coins stay locked (F30, F32)
+  for (const r of rows) for (const x of r.cells.slice(1)) assert.equal(x.held, r.story === "endsfirst" ? "27.2" : "0", `${r.story} ${x.version}`);
+  assert.deepEqual(summarize(rows).map((x) => [x.concerns, x.paysOut]), [[5, false], [7, true], [4, true]]);
 });
 
 // I16-1: supporter actions. [owner, helps, coins overall for the one in control, needed (without it control goes elsewhere)] on the next version and P-S1.
@@ -67,6 +72,7 @@ const ACT = [
   ["justbefore", "Buy more", [["Sam", true, "+50", true], ["Sam", true, "+50", true]]],
   ["wallet", "Ask for", [["Omer", false, "+27.2", true], ["Sam", true, "0", false]]],
   ["puppetbuys", "Buy more", [["Sam", true, "-77.2", true], ["Sam", true, "-77.2", true]]],
+  ["endsfirst", "Ask for", [["Sam", true, "0", true], ["Sam", true, "0", true]]],
   ["staleowner", "Buy more", [["Sam", false, "+13.6", true], ["Sam", false, "+13.6", true]]],
 ];
 test("supporter actions: who ends in control, and at what cost", async () => {
@@ -76,6 +82,8 @@ test("supporter actions: who ends in control, and at what cost", async () => {
   // asking promptly blocks the later purchase and request; buying while paused is refused
   const refused = (a) => a.cells[0].steps.filter((s) => !s.ok).map((s) => s.error);
   assert.deepEqual(refused(got[0]), ["Project is not active", "Owner is not inactive"]);
-  assert.deepEqual(refused(got[5]), ["Project is not active"]);
+  assert.deepEqual(refused(got[6]), ["Project is not active"]);
+  // asking first: the creator who comes back is no longer the owner, so she can't end the project (F32)
+  assert.match(refused(got[5])[0], /OwnableUnauthorizedAccount/);
   for (const a of got.slice(1, 5)) assert.deepEqual(refused(a), []);
 });

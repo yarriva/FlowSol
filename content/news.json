@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-95",
+      "time": "2026-12-05T15:00:00Z",
+      "title": "Cycle 95: the safeguard table shows the creator who comes back and ends the project",
+      "description": "The supporters' safeguard table has an eighth case. A creator is silent for 180 days, then comes back, pauses the milestone and marks the project completed before any supporter asks for the handover. On the next version and on the proposed fix, the creator keeps control, the request is refused, and the coins in the paused milestone stay in the contract for good. On today's contract the project can't be marked completed. The table also shows what helps: a supporter who asks as soon as the 180 days have passed gets control on both versions. The supporter app now says this once the 180 days have passed.",
+      "link": "https://yarriva.github.io/FlowSol/app/safeguard.html"
+    },
+    {
       "guid": "flowsol-cycle-94",
       "time": "2026-12-05T14:00:00Z",
       "title": "Cycle 94: a review finds two more guesses, and a way to block the safeguard",

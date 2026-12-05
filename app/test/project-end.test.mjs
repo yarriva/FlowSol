@@ -51,3 +51,11 @@ test("configurable: after 181 silent days, confirming first lets the owner open 
   assert.equal(String(await s.read("owner")).toLowerCase(), M.toLowerCase());
   assert.equal(s.units.format(await s.read("getReleasedFunds")), "27.2");
 });
+test("configurable: after 181 silent days with a milestone open, the owner can still pause it and end the project", async () => {
+  const s = await createSandbox({ version: "configurable", config: LIVE_SETTINGS }), A = s.accounts, M = A[0].address;
+  await s.call("buyCurrentOpenMilestoneTokens", [], { from: A[1].address, value: s.units.parse("27.2") }); s.advance(181 * 86400);
+  assert.equal((await s.call("setMilestoneStatus", [0, 1], { from: M })).ok, true);
+  assert.equal((await s.call("setProjectStatus", [2], { from: M })).ok, true);
+  assert.equal(String(await s.read("owner")).toLowerCase(), M.toLowerCase());
+  assert.match((await s.call("triggerInactivityTakeover", [], { from: A[1].address })).error, /Project is closed/);
+});
