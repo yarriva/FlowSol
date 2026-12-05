@@ -159,6 +159,25 @@ export const STORIES = [
       { wait: 181, who: 1, say: "181 days later, Sam asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
     ],
   },
+  // I15-2: FINDINGS F27. What a last-moment capture is worth: the new owner closes the open milestone and collects.
+  {
+    id: "capture",
+    pair: "fix",
+    title: "F27: taking control at the last moment pays",
+    question: "Sam backs the project. Maya goes silent. After 180 days Avi buys more than Sam and at once asks for the handover. Then whoever received control restarts the project, closes the milestone and collects the money it raised.",
+    watch: [{ label: "Avi's coins, change", coinsChange: 3 }, { label: "Sam's coins, change", coinsChange: 1 }],
+    steps: [
+      { who: 1, say: "Sam backs the project with 27.2 coins (10 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "27.2" },
+      { wait: 181, who: 3, say: "181 days later, Avi buys for 50 coins (about 18 tokens)", fn: "buyCurrentOpenMilestoneTokens", value: "50" },
+      { who: 3, say: "Avi asks the contract to hand the project to a supporter", fn: "triggerInactivityTakeover" },
+      { who: 3, say: "Avi restarts the project", fn: "updateOwnerLastActivity" },
+      { who: 3, say: "Avi marks the milestone as done", fn: "approveFinishMilestone", args: [0] },
+      { who: 3, say: "Avi collects the money raised", fn: "withdrawReleasedFunds" },
+      { who: 1, say: "Sam restarts the project", fn: "updateOwnerLastActivity" },
+      { who: 1, say: "Sam marks the milestone as done", fn: "approveFinishMilestone", args: [0] },
+      { who: 1, say: "Sam collects the money raised", fn: "withdrawReleasedFunds" },
+    ],
+  },
   // I13-3: FINDINGS F25 in the D29 material. The list behind the handover skips movements by whoever runs the project.
   {
     id: "formerowner",
@@ -195,8 +214,9 @@ export const STORIES = [
 async function snapshot(s, watch = []) {
   const f = s.units.format, owner = (await s.read("owner")).toLowerCase();
   const extra = {};
-  for (const w of watch) if (w.pairCoins) { const sum = async () => (await s.balanceOf(s.accounts[w.pairCoins[0]].address)) + (await s.balanceOf(s.accounts[w.pairCoins[1]].address)); s.__base ??= await sum(); const d = (await sum()) - s.__base; extra[w.label] = (d > 0n ? "+" : d < 0n ? "-" : "") + f(d < 0n ? -d : d); }
-  for (const w of watch) if (w.pairCoins) continue; else extra[w.label] = w.read ? String(await s.read(w.read)) : w.coinsOf !== undefined ? f(await s.balanceOf(s.accounts[w.coinsOf].address)) : f(await s.read("balanceOf", [s.accounts[w.tokensOf].address]));
+  // pairCoins: two accounts' coins together, as a change from the start; coinsChange: one account's (I15-2)
+  for (const w of watch) if (w.pairCoins || w.coinsChange !== undefined) { const who = w.pairCoins || [w.coinsChange]; let sum = 0n; for (const k of who) sum += await s.balanceOf(s.accounts[k].address); s.__bases ??= {}; s.__bases[w.label] ??= sum; const d = sum - s.__bases[w.label]; extra[w.label] = (d > 0n ? "+" : d < 0n ? "-" : "") + f(d < 0n ? -d : d); }
+  for (const w of watch) if (w.pairCoins || w.coinsChange !== undefined) continue; else extra[w.label] = w.read ? String(await s.read(w.read)) : w.coinsOf !== undefined ? f(await s.balanceOf(s.accounts[w.coinsOf].address)) : f(await s.read("balanceOf", [s.accounts[w.tokensOf].address]));
   const ownerIdx = s.accounts.findIndex((a) => a.address.toLowerCase() === owner);
   return {
     held: f(await s.balanceOf(s.contract)),

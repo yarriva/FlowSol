@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-84",
+      "time": "2026-12-05T03:55:00Z",
+      "title": "Cycle 84: watch a last-moment capture pay, side by side",
+      "description": "A new story on the comparison page plays last cycle's finding to the end. Sam backs a project; its creator goes silent; after 180 days Avi buys more than Sam and asks for the handover. Then whoever received control restarts the project, closes the milestone and collects. On the next version Avi collects everything raised, his 50 coins and Sam's 27.2, and ends 27.2 up. With the proposed fix Sam receives control instead, and collects Avi's 50 too, because the contract pays released money to whoever owns the project. The supporter guide now says this and links to the story.",
+      "link": "https://yarriva.github.io/FlowSol/app/compare.html#capture"
+    },
+    {
       "guid": "flowsol-cycle-83",
       "time": "2026-12-05T03:00:00Z",
       "title": "Cycle 83: the coins at stake in every case",

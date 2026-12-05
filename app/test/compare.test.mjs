@@ -96,6 +96,17 @@ test("F26: the creator's second wallet that buys wins in both, and the creator's
   const page = (await import("node:fs")).readFileSync(new URL("../../web/app/compare.html", import.meta.url), "utf8");
   assert.ok(page.includes("so together they end 27.2 coins up, Sam's money, apart from network fees, which the sandbox doesn't charge. The proposed fix stops a second wallet that only receives tokens, not one that buys them."));
 });
+test("capture (F27): in 0.2.0 the late buyer collects and ends 27.2 up; with the fix the earlier supporter collects", async () => {
+  const { a, b } = await fix("capture");
+  const tail = (r) => r.rows.slice(3).map((x) => x.ok);
+  assert.equal(a.rows[2].after.owner, "Avi"); assert.deepEqual(tail(a), [true, true, true, false, false, false]);
+  assert.deepEqual(last(a).after.extra, { "Avi's coins, change": "+27.2", "Sam's coins, change": "-27.2" });
+  assert.equal(b.rows[2].after.owner, "Sam"); assert.deepEqual(tail(b), [false, false, false, true, true, true]);
+  assert.deepEqual(last(b).after.extra, { "Avi's coins, change": "-50", "Sam's coins, change": "+50" });
+  for (const r of [a, b]) assert.equal(last(r).after.held, "0");
+  const page = (await import("node:fs")).readFileSync(new URL("../../web/app/compare.html", import.meta.url), "utf8");
+  assert.ok(page.includes("so he ends 27.2 coins up. With the proposed fix Avi's purchase after the deadline carries no weight, so Sam receives control and collects Avi's 50 too"));
+});
 test("F25 summaries on the comparison page match the runs", async () => {
   const page = (await import("node:fs")).readFileSync(new URL("../../web/app/compare.html", import.meta.url), "utf8");
   for (const t of ["One token sent puts her on the list with her whole balance: in 0.2.0 she wins the next handover. With the proposed fix she carries no weight, because she bought none of her tokens, and control goes to Noa.",
