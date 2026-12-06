@@ -4,7 +4,7 @@
 // check, so the checks before it passed and the ones after it were never reached. A done action passed all of them.
 const OWNER = { t: "You are the project's current owner", r: (e) => e.startsWith("OwnableUnauthorizedAccount") };
 const ACTIVE = { t: "The project is active (not paused, completed or archived)", r: "Project is not active" };
-const HANDOVER = { note: "If the owner has been inactive for more than 180 days, this action first hands control to the largest holder, and then stops" };
+const HANDOVER = { note: "If the owner has been inactive for more than 180 days, this action first hands control to the largest holder other than the owner, and then stops" };
 export const RULES = {
   buyCurrentOpenMilestoneTokens: [ACTIVE,
     { t: "You sent some coins", r: "Error: You must send ETH to buy tokens." },

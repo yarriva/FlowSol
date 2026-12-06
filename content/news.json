@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-107",
+      "time": "2026-12-06T02:00:00Z",
+      "title": "Cycle 107: review of iteration 21, and \"the largest holder\" corrected in nine places",
+      "description": "The review of iteration 21 replayed four stories on the contract and found that nine sentences across the site were imprecise: they said a handover gives control to \"the largest holder\". On the next version it goes to the largest holder other than the owner; in the story where the creator goes silent, the creator holds 1,720 tokens and control goes to Sam, who holds 286. The product page, both guides, the comparison, the engine check, two story descriptions, a story step and an explanation now say so. These sentences were outside the inventory of predictions built in iteration 20, so iteration 22 widens it to the product page and the guides. Page version 0.2.2. Changed: web/index.html, web/guide-creators.html, web/guide-supporters.html, web/app/compare.html, check.html, scenarios.js, why.js, docs/product/REVIEW_I21.md.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I21.md"
+    },
+    {
       "guid": "flowsol-cycle-106",
       "time": "2026-12-06T01:00:00Z",
       "title": "Cycle 106: the guides now say how a project can end badly, and link the owner's open questions",

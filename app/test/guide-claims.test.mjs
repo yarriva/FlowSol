@@ -53,7 +53,7 @@ claim("s", "One purchase is capped (in the live project at 50 coins, about 18 to
   }
 });
 
-claim("s", "180 days of silence Any supporter presses \"hand over\" Control goes to the largest holder Buying pauses until the new owner restarts", async () => {
+claim("s", "180 days of silence Any supporter presses \"hand over\" Control goes to the largest holder other than the creator Buying pauses until the new owner restarts", async () => {
   const { s, sam, noa, buy } = await setup("v0.2.0"); await buy(sam, "27.2"); await buy(noa, "5.44");
   s.advance(179 * DAY); assert.equal((await s.call("triggerInactivityTakeover", [], { from: noa.address })).ok, false);
   s.advance(2 * DAY); assert.ok((await s.call("triggerInactivityTakeover", [], { from: noa.address })).ok);

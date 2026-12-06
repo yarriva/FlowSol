@@ -15,7 +15,7 @@ test("money: today the money stays in the contract, next the creator collects it
   assert.equal(b.rows[2].after.held, "0");
 });
 
-test("silent: today supporters can't act, next the project passes to the largest holder and is paused", async () => {
+test("silent: today supporters can't act, next the project passes to the largest holder other than the owner and is paused", async () => {
   const { a, b } = await run("silent");
   assert.equal(a.rows[2].missing, true);
   assert.deepEqual(a.rows[2].after, { held: "32.64", owner: "Maya", status: "Active", extra: {} });

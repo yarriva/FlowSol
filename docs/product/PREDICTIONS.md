@@ -74,7 +74,7 @@ Limit: a sentence that predicts in other words isn't found by this list; the wor
 | safeguard.html:68 | Can take out no coins | test | safeguard-table.test.mjs (MONEY) |
 | safeguard.html:68 | Can take out ${num(x.takeOut)} coins | test | safeguard-table.test.mjs (MONEY) |
 | safeguard.js:27 | The next version and the fix: the milestone was paused when the project ended, so its 27.2 coins stay in the contract for good. | test | safeguard-table.test.mjs (held 27.2); project-end.test.mjs |
-| compare.html:61 | In the next version a supporter can trigger the handover after 180 days: the project passes to the largest holder and is paused, and the returning creator is refused. | test | compare.test.mjs |
+| compare.html:61 | In the next version a supporter can trigger the handover after 180 days: the project passes to the largest holder other than the owner and is paused, and the returning creator is refused. | test | compare.test.mjs |
 | compare.html:63 | In the next version the ranking follows every transfer, so Noa's request hands the project to Avi, the largest holder, and Maya's return is refused. | test | compare.test.mjs |
 | why.js:22 | Can only close the currently active milestone | past | the contract's own refusal text |
 | why.js:71 | Can only close the currently active milestone | past | the contract's own refusal text |

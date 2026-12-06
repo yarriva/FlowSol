@@ -48,7 +48,7 @@
       s.advance(181 * 86400);
       r = await s.call("triggerInactivityTakeover", [], { from: noa.address });
       const ownerNow = String(await s.read("owner")).toLowerCase();
-      add(r.ok, "181 days later, a supporter triggers the takeover", r.ok ? `New owner: ${s.accounts.find((a) => a.address.toLowerCase() === ownerNow)?.name}, the largest holder.` : r.error);
+      add(r.ok, "181 days later, a supporter triggers the takeover", r.ok ? `New owner: ${s.accounts.find((a) => a.address.toLowerCase() === ownerNow)?.name}, the largest holder other than the owner.` : r.error);
       st.textContent = `Engine ready in ${Math.round(performance.now() - t0)} ms. All steps ran against the real bytecode.`;
     } catch (e) { st.textContent = "The engine couldn't start in this browser: " + e.message; }
   </script>
