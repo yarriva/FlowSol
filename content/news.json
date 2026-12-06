@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-115",
+      "time": "2026-12-06T10:00:00Z",
+      "title": "Cycle 115: the main page opens with crowdfunding and Flow.Sol side by side",
+      "description": "The owner's chosen experience, the side-by-side comparison, now opens the main page. A musician raises $10,000 for three songs: drag through twelve months to see where the money is in a typical campaign and in Flow.Sol's next version, or switch on the case where the creator goes silent in month 5. A table gives the same comparison row by row. Two things were corrected on the way: anyone, not only a supporter, can trigger the handover after 180 days, and the person who receives control can then close the open milestone and collect its money, which the concept left out. The comparison is a simplified illustration in pretend dollars; in the contract live today, money raised can't be paid out at all. Page version 0.3.0. Changed: web/index.html, web/assets/compare.js, web/assets/style.css.",
+      "link": "https://yarriva.github.io/FlowSol/#compare"
+    },
+    {
       "guid": "flowsol-cycle-114",
       "time": "2026-12-06T09:00:00Z",
       "title": "Cycle 114: work turns to the owner's two choices",

@@ -1,6 +1,6 @@
 # D22: bringing concept D to the main page (I25-1)
 
-**Status:** plan, cycle 114, 2026-12-06. The owner selected concept D, the side-by-side comparison, as the product experience direction (D22, 2026-12-06), and recorded that applying it to the main page is separate work. This document is the inventory for that work: what the main page has today, what concept D has, and where each part goes, so that nothing is lost on the way.
+**Status:** plan written in cycle 114; built in cycle 115 (I25-2), see "What was built" at the end. 2026-12-06. The owner selected concept D, the side-by-side comparison, as the product experience direction (D22, 2026-12-06), and recorded that applying it to the main page is separate work. This document is the inventory for that work: what the main page has today, what concept D has, and where each part goes, so that nothing is lost on the way.
 
 ## What each page is today
 | | Main page `/` (v2, "Dusk") | Concept D `/concepts/d-side-by-side/` |
@@ -31,3 +31,10 @@
 ## What this plan doesn't decide
 - Whether the comparison should use dollars, coins or the project's own currency: D uses dollars "for a musician". Kept as in D; the owner can change it.
 - Whether "Typical campaign" should name an all-or-nothing or a keep-it-all model: D says "a simplified, generic all-or-nothing model"; kept.
+
+## What was built (cycle 115, I25-2)
+- `/` opens with the promise (kicker, headline, one paragraph), then the comparison (`#compare`): the 12-month slider, the "creator goes silent in month 5" switch, the two lanes and the two story cards. The two doors ("Try the sandbox", "See how it works") follow directly under it, then D's table as "The same comparison, row by row", then the note that the live contract can't pay out, linking to `#risks`. Logic in `web/assets/compare.js`, styles in the shared stylesheet; no external fonts.
+- **Removed:** the hero's money-flow picture (three steps: delivered, open and 64% funded, next). The Flow.Sol lane shows the same three states over time. It stays in Git history.
+- **Changed from D, for accuracy:** "any supporter can hand control" became "anyone can", because `triggerInactivityTakeover` in the next version has no caller check. Added, in the silent case and in the table: the new owner "can then close the open milestone and collect its money". D left this out; it is an economic consequence of the handover (checked by the e2e `newOwner` block).
+- **Checks:** every section id still exists; the e2e `vs` block drives the slider with the keyboard to month 4, presses the switch with Enter, and reads the cards at 1280 and 390 with no overflow; axe 0 on all 14 pages; the new sentence has a source in `PREDICTIONS.md`. Page version 0.3.0.
+- **Not checked:** how a screen reader announces the cards as the slider moves (`aria-live="polite"` fires on every step). Only automated checks were run, no person.

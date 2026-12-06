@@ -32,47 +32,51 @@
   </header>
 
   <main id="main">
-    <!-- 1. Hero -->
+    <!-- 1. Hero: the promise, then the side-by-side comparison (D22) -->
     <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div>
+      <div class="wrap">
+        <div class="hero-text">
           <p class="kicker">Milestone funding, in the open</p>
           <h1>Fund the work, <span class="accent">one step at a time.</span></h1>
           <p class="lead">Break a project into milestones. Supporters back the step that's open now, and its money is unlocked only when that step is delivered. No platform in the middle.</p>
-          <div class="cta">
-            <a class="btn" href="app/">Try the sandbox <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+
+        <div class="vs" id="compare" aria-labelledby="vs-h">
+          <h2 id="vs-h"><span class="vs-camp">Crowdfunding</span> <span class="vs-word">vs</span> <span class="vs-flow">Flow.Sol</span>: the same album, two ways</h2>
+          <p class="vs-intro">A musician raises $10,000 for an album of three songs. Drag through twelve months and watch where the money is in each model. Then try the bad case. A simplified illustration in pretend dollars.</p>
+          <div class="vs-controls">
+            <div class="vs-scrub"><label for="vs-m"><span>Time</span><span id="vs-mlabel">Month 0</span></label><input id="vs-m" type="range" min="0" max="12" value="0"></div>
+            <button type="button" class="vs-toggle" id="vs-silent" aria-pressed="false">The creator goes silent in month 5</button>
           </div>
-          <p class="hero-note"><span>No wallet needed</span><span>Pretend coins only</span><span>Runs in your browser</span></p>
+          <div class="vs-lanes" aria-hidden="true">
+            <div class="vs-lane c"><div><h3 class="vs-camp">Typical campaign</h3><small>All the money up front</small></div><div class="vs-track" id="vs-tc"></div></div>
+            <div class="vs-lane f"><div><h3 class="vs-flow">Flow.Sol</h3><small>One milestone at a time (next version)</small></div><div class="vs-track" id="vs-tf"></div></div>
+          </div>
+          <div class="vs-story" aria-live="polite">
+            <div class="vs-card c"><b class="vs-camp">Typical campaign</b><div class="vs-big" id="vs-cbig">$0</div><p id="vs-ctext">The campaign is being prepared.</p></div>
+            <div class="vs-card f"><b class="vs-flow">Flow.Sol</b><div class="vs-big" id="vs-fbig">$0</div><p id="vs-ftext">Three milestones are planned: song one, song two, the release.</p></div>
+          </div>
         </div>
-        <div class="flow-art">
-          <svg viewBox="0 0 560 440" role="img" aria-labelledby="art-t">
-            <title id="art-t">A project as a path of three milestones. The first is delivered and its money released, the second is open and 64% funded, the third opens next.</title>
-            <defs><linearGradient id="flowGrad" x1="0" x2="1"><stop offset="0" stop-color="#74e4c6"/><stop offset="1" stop-color="#8fd0ff"/></linearGradient></defs>
-            <path class="track" d="M44 360 C 160 360, 180 238, 290 222 S 430 92, 520 74"/>
-            <path class="lit" id="litPath" d="M44 360 C 160 360, 180 238, 290 222"/>
-            <circle class="coin" r="4.5"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0s" path="M44 360 C 160 360, 180 238, 290 222"/></circle>
-            <circle class="coin" r="3.5" opacity=".8"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.6s" path="M44 360 C 160 360, 180 238, 290 222"/></circle>
-            <circle class="node-done" cx="44" cy="360" r="11"/>
-            <path d="M38.5 360 l4 4 l7.5 -8" fill="none" stroke="#04231c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle class="halo" cx="290" cy="222" r="14"/>
-            <circle class="node-live" cx="290" cy="222" r="11"/>
-            <circle class="node-next" cx="520" cy="74" r="10"/>
-            <text class="lbl-a" x="30" y="392">STEP 1 · DELIVERED</text>
-            <text class="lbl" x="30" y="413">Prototype</text>
-            <text class="lbl-s" x="30" y="432">Money released to the creator</text>
-            <g transform="translate(312 236)">
-              <rect width="214" height="86" rx="14" fill="#172a31" stroke="rgba(205,232,224,.22)"/>
-              <text class="lbl-a" x="16" y="26">STEP 2 · OPEN NOW</text>
-              <text class="lbl" x="16" y="48">First batch</text>
-              <rect x="16" y="60" width="182" height="7" rx="3.5" fill="rgba(255,255,255,.08)"/>
-              <rect x="16" y="60" width="116" height="7" rx="3.5" fill="url(#flowGrad)"/>
-              <text class="lbl-s" x="198" y="80" text-anchor="end">64% funded · locked</text>
-            </g>
-            <text class="lbl-g" x="520" y="40" text-anchor="end">STEP 3 · NEXT</text>
-            <text class="lbl" x="494" y="80" text-anchor="end">Launch</text>
-          </svg>
+
+        <div class="cta">
+          <a class="btn" href="app/">Try the sandbox <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#how">See how it works</a>
         </div>
+        <p class="hero-note"><span>No wallet needed</span><span>Pretend coins only</span><span>Runs in your browser</span></p>
+
+        <table class="plain vs-table">
+          <caption>The same comparison, row by row</caption>
+          <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Typical campaign</th><th scope="col">Flow.Sol (next version)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">When supporters pay</th><td>Once, for the whole project</td><td>Per milestone, for the step that's open</td></tr>
+            <tr><th scope="row">When the creator gets the money</th><td>Soon after the campaign ends</td><td>When each milestone is closed</td></tr>
+            <tr><th scope="row">What supporters can see</th><td>Updates the creator chooses to post</td><td>Every purchase and closed milestone, in public</td></tr>
+            <tr><th scope="row">If the creator disappears</th><td>The money is usually already with the creator</td><td>Only closed milestones' money has been released. After 180 days of inactivity, anyone can hand control to the largest holder other than the creator, who can then close the open milestone and collect its money</td></tr>
+            <tr><th scope="row">Middleman</th><td>A platform, with its rules and fees</td><td>None. Network fees still apply</td></tr>
+            <tr><th scope="row">Proof the work was done</th><td>Not guaranteed</td><td>Not guaranteed either: closing a milestone is the creator's call</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">“Typical campaign” is a simplified, generic all-or-nothing model, not any specific platform. Flow.Sol here is the next version (template 0.2), which is in testing. In the contract live today, money raised can't be paid out at all: see <a href="#risks">Know before you rely on it</a>.</p>
       </div>
     </section>
 
@@ -386,7 +390,7 @@
           <p class="kicker">Built in the open</p>
           <h2 id="dev-h">Development at the lab.</h2>
         </div>
-        <p class="sub center">Cycle 114 · updated <time datetime="2026-12-06T09:00:00Z">06 Dec 2026, 09:00 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">follow via RSS</a></p>
+        <p class="sub center">Cycle 115 · updated <time datetime="2026-12-06T10:00:00Z">06 Dec 2026, 10:00 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">follow via RSS</a></p>
         <div class="approval" role="status">
           <h3>Awaiting owner decision</h3>
           <ul><li>No owner actions pending.</li></ul>
@@ -395,7 +399,7 @@
         <div class="stages">
 <details class="stage stage-signed" id="stage-1"><summary><span class="stage-n">01</span><span class="stage-name">Study: project, vision, need, sources</span><span class="stage-meta"><span class="pill pill-signed" data-label="signed">Signed off</span><span class="work">work done</span><span class="cycles">1 cycle</span></span></summary><div class="stage-body"><p class="stage-approval">Signed off by the owner: <strong>D10</strong>. Scope: The Stage 1 conclusions, as the basis for development, subject to practical verification of the contract findings in the relevant stages (Stage 4 tests).</p><h4>Completed work</h4><ul><li>Read the source site, repository, deployed contract 0.1.68, deployment data and lab page</li><li>Vision, need and mechanics documented with source quotes</li><li>11 gaps and risks identified (F1–F11)</li></ul><h4>Remaining gaps</h4><ul><li>Live on-chain state was not read: no RPC host in this environment (BLOCKERS B4).</li><li>Lab management documents were not available (B2); lab media assets were not downloaded.</li></ul><h4>Conclusions</h4><ul><li>Flow.Sol is a single-file, open-source ERC-20 milestone-funding contract template with one live deployment (Polygon, 0.1.68). The product to mature is the template, its guides and its interface.</li><li>The deployed version has no function that releases purchase proceeds to the entrepreneur, and its investor-takeover safeguard can&#x27;t be triggered by investors. These are the main gaps against the vision.</li><li>The deployed contract stays unchanged. Improvements become a new template version, tested only off mainnet.</li><li>Limitations are disclosed on this page next to the value proposition.</li><li>Entrepreneur and investor journeys should remove Remix and wei-level friction. Reliability work starts with a real test suite.</li><li>Approved by the owner as the basis for development. The contract findings will be verified by tests in Stage 4.</li></ul></div></details>
 <details class="stage stage-awaiting" id="stage-2"><summary><span class="stage-n">02</span><span class="stage-name">Capability map</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Capability map of the deployed contract: every function and event by role, lifecycle step and status</li><li>The original guide&#x27;s six steps mapped to the functions they rely on</li><li>Five new source-level findings (F12–F16)</li><li>Capability map of the next version: what was added and changed against the live contract, with nothing removed</li></ul><h4>Remaining gaps</h4><ul><li>None recorded.</li></ul><h4>Conclusions</h4><ul><li>Two capabilities that the vision or guide promise are missing in the deployed version: releasing raised funds to the entrepreneur, and marking a project completed (the guide&#x27;s setProjectStatus doesn&#x27;t exist).</li><li>The investor-protection safeguard exists in code but is unreachable in practice. Purchases also continue while a project is paused.</li><li>Most read functions and the core buy, add and close flow work as designed. The gaps are concentrated in the money flow, completion and safeguards.</li></ul></div></details>
-<details class="stage stage-awaiting" id="stage-3"><summary><span class="stage-n">03</span><span class="stage-name">End-to-end product page</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">4 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Three alternative experience concepts for review: an interactive story where you play the creator or the supporter, a scroll journey along a trail, and a planning workbench</li><li>A fourth concept from the whole-product review: Flow.Sol side by side with a typical crowdfunding campaign on one timeline</li><li>Experience v2: a five-second hero, &quot;How it works&quot; in three pictures, an interactive funding simulator, creator and supporter perspectives, plain-language risks, and all technical detail in collapsible sections</li><li>The simulator: play as a supporter or a creator, compare the live contract with the next version, and see where the money is at every step</li><li>Earlier: FAQ, lab audit archive, accessibility and mobile pass</li></ul><h4>Remaining gaps</h4><ul><li>Live on-chain figures (B4).</li><li>The owner selected the side-by-side experience (D22). Applying it to the main product page remains open.</li></ul><h4>Conclusions</h4><ul><li>The current page and three alternative concepts are all kept. Development continues while the owner considers a direction, and new directions can be proposed in the final review.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-3"><summary><span class="stage-n">03</span><span class="stage-name">End-to-end product page</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">4 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Three alternative experience concepts for review: an interactive story where you play the creator or the supporter, a scroll journey along a trail, and a planning workbench</li><li>A fourth concept from the whole-product review: Flow.Sol side by side with a typical crowdfunding campaign on one timeline</li><li>Experience v2: a five-second hero, &quot;How it works&quot; in three pictures, an interactive funding simulator, creator and supporter perspectives, plain-language risks, and all technical detail in collapsible sections</li><li>The simulator: play as a supporter or a creator, compare the live contract with the next version, and see where the money is at every step</li><li>Earlier: FAQ, lab audit archive, accessibility and mobile pass</li></ul><h4>Remaining gaps</h4><ul><li>Live on-chain figures (B4).</li><li>The owner selected the side-by-side experience (D22). Since cycle 115 it opens the main product page (D61); a screen reader check is still open.</li></ul><h4>Conclusions</h4><ul><li>The current page and three alternative concepts are all kept. Development continues while the owner considers a direction, and new directions can be proposed in the final review.</li></ul></div></details>
 <details class="stage stage-awaiting" id="stage-4"><summary><span class="stage-n">04</span><span class="stage-name">Review of existing functionality</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Local test toolchain (Hardhat, solc-js 0.8.29) with CI on every contract change</li><li>Provenance: the repository source compiles to the live contract&#x27;s bytecode, byte for byte except the metadata hash</li><li>22 automated tests: every public function, plus one test per contract finding</li><li>Corrected a public claim: only sub-unit rounding is refunded, the rest of a payment buys tokens</li></ul><h4>Remaining gaps</h4><ul><li>None recorded.</li></ul><h4>Conclusions</h4><ul><li>Every source-level finding was confirmed in execution: raised funds have no exit, the investor takeover can&#x27;t be triggered by investors and can pick a former holder, the project can&#x27;t be completed, and purchases continue while it&#x27;s paused.</li><li>Two more limitations surfaced: a 50-coin cap per purchase (about 18 FLW per transaction at the first milestone&#x27;s price), and several milestones can be active at once.</li><li>The code published in the repository is the code running on Polygon. Findings about the source apply to the live contract.</li><li>Two more gaps found: a milestone can be published with more tokens than remain, and transferring ownership keeps the old inactivity clock.</li></ul></div></details>
 <details class="stage stage-awaiting" id="stage-5"><summary><span class="stage-n">05</span><span class="stage-name">Entrepreneur flow: polish and accessibility</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Entrepreneur journey: 9 steps, today vs. target</li><li>Template 0.2.0 (testing only): per-milestone funds release and withdrawal, project completion, supply check, correct activity countdown</li><li>32 automated tests passing (deployed version and template)</li><li>Configuration table that maps human values to the contract constants, and a pre-flight checklist</li><li>A runnable lifecycle walkthrough of the template, shown step by step on this page</li><li>Options paper on the money release rule, with a tested prototype of a waiting period before withdrawal</li></ul><h4>Remaining gaps</h4><ul><li>The guide for non-developers was moved to Stage 8, where it was written.</li></ul><h4>Conclusions</h4><ul><li>The template fixes the two missing capabilities with small, isolated changes. The live contract is untouched.</li><li>An entrepreneur can now follow every step from planning to completion with a documented, tested way to do it. The plain-language guide is part of Stage 8.</li></ul></div></details>
 <details class="stage stage-awaiting" id="stage-6"><summary><span class="stage-n">06</span><span class="stage-name">Investor flow: polish and accessibility</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Investor journey: 8 steps, today vs. target, with the remaining risks stated</li><li>Template 0.2.0: a takeover anyone can trigger, a holder ranking that follows transfers, no buying into a paused project, one open milestone, and refunds that work for contract wallets</li><li>37 automated tests passing</li><li>A recorded scenario where the creator goes silent: supporters hand control to the largest holder, buying pauses, and the new owner restarts</li></ul><h4>Remaining gaps</h4><ul><li>The guide to reading milestone data was moved to Stage 8, where it was written.</li></ul><h4>Conclusions</h4><ul><li>The safeguard the original design promised now works in the template: after 180 days of owner inactivity, any supporter can hand ownership to the largest current holder.</li><li>What code can&#x27;t solve stays disclosed: closing a milestone is the owner&#x27;s decision, and nothing on-chain proves delivery.</li><li>A handover has a consequence supporters should know: the new owner decides when the open milestone is done and receives its money. This is now disclosed.</li></ul></div></details>
@@ -412,10 +416,11 @@
     <div class="wrap">
       <p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · Product in development. Nothing here is financial advice or an offer of tokens.</p>
       <p><a href="kit.html">Try it with someone: a five-minute test kit</a></p>
-      <p class="fine" id="page-version">Page v0.2.4</p>
+      <p class="fine" id="page-version">Page v0.3.0</p>
     </div>
   </footer>
   <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("animateMotion").forEach((a) => a.parentNode.remove());</script>
   <script src="assets/sim.js" defer></script>
+  <script src="assets/compare.js" defer></script>
 </body>
 </html>

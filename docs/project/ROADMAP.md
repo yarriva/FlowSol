@@ -8,7 +8,7 @@ Source: owner selections of 2026-12-06 (DECISIONS D22, D25; STATE "Next actions"
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I25-1 | D22 inventory and plan | `docs/product/D22_PROMOTION.md`: what `/` and concept D each have, where each part goes, what the plan doesn't decide | Every section of `/` placed; checks for I25-2 listed | done (cycle 114) | 1 |
-| I25-2 | D22 built into `/` | Concept D's comparison opens `/` in the shared style; every other section stays | The I25-1 checks pass | not started | 0 |
+| I25-2 | D22 built into `/` | Concept D's comparison opens `/` in the shared style; every other section stays | The I25-1 checks pass | done (cycle 115) | 1 |
 | I25-3 | D25 design brief | `docs/product/OBJECTION_WINDOW.md`: options for window length, objection threshold and outcome, each with what it protects and risks; interactions with the handover, F30 and T1 | In words; no recommendation; question to the owner on modelling it in Solidity (D60) | not started | 0 |
 | I25-4 | Whole review, iteration 25 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 

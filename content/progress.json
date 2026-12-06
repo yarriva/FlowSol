@@ -1,6 +1,6 @@
 {
-  "cycle": 114,
-  "page_version": "0.2.4",
+  "cycle": 115,
+  "page_version": "0.3.0",
   "current_stage": 10,
   "stages": [
     {
@@ -65,7 +65,7 @@
       ],
       "gaps": [
         "Live on-chain figures (B4).",
-        "The owner selected the side-by-side experience (D22). Applying it to the main product page remains open."
+        "The owner selected the side-by-side experience (D22). Since cycle 115 it opens the main product page (D61); a screen reader check is still open."
       ]
     },
     {
@@ -207,7 +207,7 @@
     }
   ],
   "page_fingerprint": {
-    "version": "0.2.4",
-    "sha256": "58090399eec5c233d1a82fddfba77eb3a07e37cc5d695bd5096c4feb6aa23e54"
+    "version": "0.3.0",
+    "sha256": "b52d14b8cd19a572db1f5481ec080c33308399f8032b0113fc369f9daa822a71"
   }
 }

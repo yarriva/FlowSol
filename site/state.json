@@ -1,10 +1,10 @@
 {
   "product": "Flow.Sol",
-  "cycle": 114,
-  "page_version": "0.2.4",
+  "cycle": 115,
+  "page_version": "0.3.0",
   "current_stage": 10,
-  "updated_at": "2026-12-06T09:00:00Z",
-  "latest_news_guid": "flowsol-cycle-114",
+  "updated_at": "2026-12-06T10:00:00Z",
+  "latest_news_guid": "flowsol-cycle-115",
   "stages": [
     {
       "n": 1,
@@ -38,7 +38,7 @@
       "label": "Awaiting approval",
       "gaps": [
         "Live on-chain figures (B4).",
-        "The owner selected the side-by-side experience (D22). Applying it to the main product page remains open."
+        "The owner selected the side-by-side experience (D22). Since cycle 115 it opens the main product page (D61); a screen reader check is still open."
       ],
       "approval": null
     },

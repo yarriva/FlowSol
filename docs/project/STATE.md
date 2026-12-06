@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 25, stage I25-2 (concept D built into `/`). MANDATE §15, §16.
-**Last cycle:** 114 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 25, stage I25-3 (D25 design brief). MANDATE §15, §16.
+**Last cycle:** 115 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -31,7 +31,7 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner design and template decisions (D22, D25):** use concept D for the product experience. When preparing the future template, model the supporter objection window; its duration, threshold and resolution are unspecified. Keep current and deployed behavior clearly identified.
 3. **HQ dispatch hq-flowsol-20261204-a**: all three tasks done (cycles 103–105); HQ verifies. Read the brief at each cycle start for a new edition.
-4. **I25-2 D22 built into `/`** (ROADMAP Iteration 25, D60): follow `docs/product/D22_PROMOTION.md`; then I25-3, the D25 design brief. Iteration 24 is deferred.
+4. **I25-3 D25 design brief** (ROADMAP Iteration 25, D60): `docs/product/OBJECTION_WINDOW.md`, options for window length, objection threshold and outcome, in words; then I25-4, the review. Iteration 24 is deferred.
 5. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -152,3 +152,4 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 | 112 | 2026-12-06 | Hourly. I23-2 done: the build keeps a fingerprint of `web/` with the page version it was recorded at, refuses a changed `web/` under the same version, and records the new fingerprint once the version is raised. Tested both ways and end to end (one byte added to `web/kit.html`: build refused); a CI test checks the committed `web/` against the record. AGENTS.md step 7 and D55 updated. HQ intake check at cycle start: exit 0 |
 | 113 | 2026-12-06 | Hourly. I23-3 done: iteration 23 review (`docs/product/REVIEW_I23.md`), iteration 24 planned (D59). Two weaknesses in the page-version guard fixed and tested: a lower version is refused, and a raise not yet committed covers further edits in the same cycle. Two limits of the intake check accepted (it reads the brief, not the lab page; it checks that IDs are recorded, not that dispositions are current). HQ intake: exit 0 |
 | 114 | 2026-12-06 | Hourly. Re-planned around the owner's selections of 2026-12-06 (D22 concept D; D25 option C): iteration 25 "the owner's choices" replaces iteration 24, which is deferred (D60). I25-1 done: `docs/product/D22_PROMOTION.md`, the inventory of `/` and concept D and the plan to bring D's comparison to the top of `/` without dropping anything. Found and corrected "the largest holder" (without "other than the creator") in all four concepts, nine places, as factual errors. Whether to model D25 in Solidity is put to the owner (D60). Page version 0.2.4 |
+| 115 | 2026-12-06 | Hourly. I25-2 done: concept D's comparison now opens the main page in the shared style (`#compare`, `web/assets/compare.js`), after the promise and before the doors into the sandbox; the table follows as "the same comparison, row by row"; the hero picture is removed (D61). Two accuracy changes to D's text: "anyone", not "any supporter", can trigger the handover; and the new owner can then close the open milestone and collect its money, which D left out. New e2e block `vs` (keyboard, 1280 and 390). Not checked: screen reader announcements. Page version 0.3.0 |

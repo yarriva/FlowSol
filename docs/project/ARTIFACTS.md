@@ -52,6 +52,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | End-state questions for the owner: F30, F31, F32 with options in words (I21-1) | `docs/product/END_STATE_OPTIONS.md` |
 | HQ intake check: dispatch and task IDs in the HQ brief that STATE doesn't record (I23-1) | `infra/hq_intake.py`, `app/test/hq-intake.test.mjs` |
 | D22 inventory and plan: bringing concept D to the main page (I25-1) | `docs/product/D22_PROMOTION.md` |
+| Main page comparison "Crowdfunding vs Flow.Sol" (D22, I25-2) | `web/assets/compare.js`; `web/index.html#compare` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews

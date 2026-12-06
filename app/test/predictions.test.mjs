@@ -143,6 +143,7 @@ export const SOURCES = [
   ["guide-supporters.html", "its coins stay locked for good (FINDINGS F30).", T, "project-end.test.mjs (F30)"],
   ["guide-supporters.html", "Control can go to someone who sent all their tokens away", T, "today-claims.test.mjs (today-sold); compare.test.mjs (F25 (c))"],
   ["guide-supporters.html", "A milestone that can never be closed", T, "today-claims.test.mjs (F19)"],
+  ["index.html", "After 180 days of inactivity, anyone can hand control to the largest holder other than the creator, who can then close the open milestone and collect its money", T, "owner-clock.test.mjs (181 silent days, then handed over; the owner is left out); story-heirs.test.mjs (silent); templates/v0.2-committed triggerInactivityTakeover has no caller check; e2e-playground newOwner (close it to release; released to you)"],
   ["index.html", "any supporter can hand control to the largest holder other than the creator (next version).", T, "ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out); story-heirs.test.mjs (silent: the creator holds more and is left out)"],
   ["index.html", "anyone can hand ownership to the largest current holder other than the owner.", T, "ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out); story-heirs.test.mjs (silent: the creator holds more and is left out)"],
   ["index.html", "Purchases go to the earliest.", T, "guide-claims.test.mjs (the earliest milestone)"],
