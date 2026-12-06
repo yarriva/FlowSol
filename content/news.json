@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-112",
+      "time": "2026-12-06T07:00:00Z",
+      "title": "Cycle 112: the page version can no longer be forgotten",
+      "description": "The page version shown in the footer and in state.json is meant to go up whenever the pages change. Until now that relied on each cycle remembering it. The build now keeps a fingerprint of the published pages together with the version it belongs to: if the pages change and the version doesn't, the build stops and says so, and the automated tests check the same on every commit. Tried both ways, including a one-character change to a page, which the build refused. Changed: infra/build_site.py, content/progress.json, app/test/page-version.test.mjs, AGENTS.md.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/infra/build_site.py"
+    },
+    {
       "guid": "flowsol-cycle-111",
       "time": "2026-12-06T06:00:00Z",
       "title": "Cycle 111: a check at the start of every cycle for unread HQ tasks",

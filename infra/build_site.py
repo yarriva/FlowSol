@@ -19,6 +19,7 @@ Usage: python3 infra/build_site.py
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -72,6 +73,27 @@ def stage_label(s: dict) -> str:
     if st == "in progress":
         return "progress"
     return "pending"
+
+
+def web_fingerprint(web: Path) -> str:
+    """sha256 over every file in web/ (path and bytes, sorted): the published interface (I23-2, D58)."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in web.rglob("*") if p.is_file()):
+        h.update(f.relative_to(web).as_posix().encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def check_page_version(progress: dict, fingerprint: str) -> tuple[bool, str]:
+    """A changed web/ needs a raised page_version (D55). Returns (ok, message); when ok and the version was
+    raised, records the new fingerprint and version in progress (the caller writes it back)."""
+    rec = progress.get("page_fingerprint", {})
+    if rec.get("sha256") == fingerprint:
+        return True, ""
+    if rec.get("version") == progress["page_version"]:
+        return False, (f"web/ changed but page_version is still {progress['page_version']}: raise it in "
+                       "content/progress.json (MINOR for a feature, PATCH for a fix; AGENTS.md step 7)")
+    progress["page_fingerprint"] = {"version": progress["page_version"], "sha256": fingerprint}
+    return True, f"page_version {progress['page_version']}: fingerprint recorded"
 
 
 def render_stages(progress: dict) -> str:
@@ -190,6 +212,13 @@ def main() -> int:
     if not re.fullmatch(r"\d+\.\d+\.\d+", page_version):
         print("content/progress.json needs page_version as MAJOR.MINOR.PATCH", file=sys.stderr)
         return 1
+    ok, msg = check_page_version(progress, web_fingerprint(WEB))
+    if not ok:
+        print(msg, file=sys.stderr)
+        return 1
+    if msg:
+        (CONTENT / "progress.json").write_text(json.dumps(progress, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(msg)
     page = (WEB / "index.html").read_text(encoding="utf-8")
     for marker, value in {
         "<!--BUILD:STAGES-->": render_stages(progress),

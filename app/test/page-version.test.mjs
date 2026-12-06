@@ -16,3 +16,25 @@ test("footer page version equals state.json page_version and content/progress.js
   assert.equal(m[1], state.page_version);
   assert.equal(state.page_version, progress.page_version);
 });
+
+// I23-2 (D58): a changed web/ under an unchanged page_version is refused; raising the version records the change.
+import { execFileSync } from "node:child_process";
+const py = (code) => execFileSync("python3", ["-I", "-c", `import sys,json,tempfile,pathlib; sys.path.insert(0, ${JSON.stringify(new URL("../../infra", import.meta.url).pathname)}); import build_site as b\n${code}`]).toString().trim();
+
+test("the guard: same web/ passes; changed web/ with the same version fails; a raised version records the new fingerprint", () => {
+  const out = py(`d=pathlib.Path(tempfile.mkdtemp()); (d/"index.html").write_text("a")
+fp=b.web_fingerprint(d); prog={"page_version":"1.0.0","page_fingerprint":{"version":"1.0.0","sha256":fp}}
+r1=b.check_page_version(prog, fp)[0]
+(d/"index.html").write_text("b"); fp2=b.web_fingerprint(d)
+r2=b.check_page_version(prog, fp2)[0]
+prog["page_version"]="1.0.1"; r3=b.check_page_version(prog, fp2)[0]
+print(json.dumps([r1, r2, r3, fp!=fp2, prog["page_fingerprint"]=={"version":"1.0.1","sha256":fp2}]))`);
+  assert.deepEqual(JSON.parse(out), [true, false, true, true, true]);
+});
+
+test("the committed web/ matches the fingerprint recorded with the current page_version", () => {
+  const progress = JSON.parse(readFileSync(new URL("progress.json", content), "utf8"));
+  const fp = py(`print(b.web_fingerprint(b.WEB))`);
+  assert.equal(progress.page_fingerprint.sha256, fp, "web/ changed without raising page_version and rebuilding");
+  assert.equal(progress.page_fingerprint.version, progress.page_version);
+});

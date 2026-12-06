@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 06:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 112: the page version can no longer be forgotten</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/infra/build_site.py</link>
+      <guid isPermaLink="false">flowsol-cycle-112</guid>
+      <pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
+      <description>The page version shown in the footer and in state.json is meant to go up whenever the pages change. Until now that relied on each cycle remembering it. The build now keeps a fingerprint of the published pages together with the version it belongs to: if the pages change and the version doesn't, the build stops and says so, and the automated tests check the same on every commit. Tried both ways, including a one-character change to a page, which the build refused. Changed: infra/build_site.py, content/progress.json, app/test/page-version.test.mjs, AGENTS.md.</description>
+    </item>
     <item>
       <title>Cycle 111: a check at the start of every cycle for unread HQ tasks</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/infra/hq_intake.py</link>
