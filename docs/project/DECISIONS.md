@@ -6,7 +6,7 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 |---|---|---|---|---|
 | D1 | 2026-12-02 | Publish via GitHub Actions (`pages.yml`) from `site/`, not from a branch | Taken | Full control over what is published, no Jekyll processing |
 | D2 | 2026-12-02 | `site/state.json` is the source of truth for the run counter | Superseded by D12 | Was the infrastructure experiment's state |
-| D3 | 2026-12-02 | Whether to set branch protection on `main` or reduce the App's admin permission | Pending owner | MANDATE §7 forbids agents from changing permissions or branch protection. Owner only |
+| D3 | 2026-12-02 | Keep the current Flow.Sol publishing setup | Resolved | On 2026-12-06 the owner chose to keep publishing as it works today. Claude continues publishing from its project folder. Branch protection and app permissions stay unchanged. |
 | D4 | 2026-12-02 | How to grant read access to the lab management documents | Resolved | MANDATE §2: a copy will be provided. Do not request permissions or wait for it |
 | D5 | 2026-12-02 | Agent entry point `AGENTS.md`. `CLAUDE.md` points to it. Canonical documents in `docs/project/` | Taken | Continuity from documents only |
 | D6 | 2026-12-02 | Where to preserve lab-hosted Flow.Sol assets | Resolved | MANDATE §7: assets will be provided later. Until then the product page links them at their lab URLs |
