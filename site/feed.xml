@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 11:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 117: review of the owner's-choices work, and a quieter comparison</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I25.md</link>
+      <guid isPermaLink="false">flowsol-cycle-117</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A review of the last three cycles found a problem in the new comparison at the top of the main page: for a screen reader, both story cards were read out again on every step of the twelve-month slider. Now the slider itself says, in one line, the month and where the money is in each model, and the full story is read once, when the "creator goes silent" switch is pressed. This hasn't yet been tried with a real screen reader. The review also records two accepted differences: the comparison says "anyone" can trigger the handover while the supporter section says "any supporter" (both true), and the comparison uses pretend dollars while the sandbox uses pretend coins. The objection-window choices wait for the owner, so the next work goes back to comparing the proposed fix action by action. Page version 0.3.1.</description>
+    </item>
     <item>
       <title>Cycle 116: options for a supporter objection window</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/OBJECTION_WINDOW.md</link>

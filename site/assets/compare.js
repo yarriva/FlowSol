@@ -42,12 +42,16 @@
       ft = fs.notRaised > 0 ? `Supporters pay only for the open step. ${usd(fs.notRaised)} hasn't been asked for yet. Money for a step is released when that step is closed.` : "All three steps have been funded and delivered one at a time, each in public.";
     }
     $("vs-cbig").textContent = cb; $("vs-ctext").textContent = ct; $("vs-fbig").textContent = fb; $("vs-ftext").textContent = ft;
+    // One short summary on the slider itself (read as its value), instead of announcing both cards on every step.
+    $("vs-m").setAttribute("aria-valuetext", `Month ${month}. Typical campaign: ${cb}. Flow.Sol: ${fb}.`);
+    return { cb, ct, fb, ft, month };
   }
   $("vs-m").addEventListener("input", draw);
   $("vs-silent").addEventListener("click", (e) => {
     silent = !silent; e.currentTarget.setAttribute("aria-pressed", String(silent));
     if (silent && +$("vs-m").value < 7) $("vs-m").value = 9;
-    draw();
+    const r = draw();
+    $("vs-say").textContent = `${silent ? "The creator goes silent in month 5." : "The creator keeps working."} Month ${r.month}. Typical campaign: ${r.cb}. ${r.ct} Flow.Sol: ${r.fb}. ${r.ft}`;
   });
   draw();
 })();

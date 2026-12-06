@@ -48,11 +48,12 @@
             <div class="vs-scrub"><label for="vs-m"><span>Time</span><span id="vs-mlabel">Month 0</span></label><input id="vs-m" type="range" min="0" max="12" value="0"></div>
             <button type="button" class="vs-toggle" id="vs-silent" aria-pressed="false">The creator goes silent in month 5</button>
           </div>
+          <p class="sr" id="vs-say" aria-live="polite"></p>
           <div class="vs-lanes" aria-hidden="true">
             <div class="vs-lane c"><div><h3 class="vs-camp">Typical campaign</h3><small>All the money up front</small></div><div class="vs-track" id="vs-tc"></div></div>
             <div class="vs-lane f"><div><h3 class="vs-flow">Flow.Sol</h3><small>One milestone at a time (next version)</small></div><div class="vs-track" id="vs-tf"></div></div>
           </div>
-          <div class="vs-story" aria-live="polite">
+          <div class="vs-story">
             <div class="vs-card c"><b class="vs-camp">Typical campaign</b><div class="vs-big" id="vs-cbig">$0</div><p id="vs-ctext">The campaign is being prepared.</p></div>
             <div class="vs-card f"><b class="vs-flow">Flow.Sol</b><div class="vs-big" id="vs-fbig">$0</div><p id="vs-ftext">Three milestones are planned: song one, song two, the release.</p></div>
           </div>

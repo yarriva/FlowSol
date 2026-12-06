@@ -54,6 +54,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | D22 inventory and plan: bringing concept D to the main page (I25-1) | `docs/product/D22_PROMOTION.md` |
 | Main page comparison "Crowdfunding vs Flow.Sol" (D22, I25-2) | `web/assets/compare.js`; `web/index.html#compare` |
 | D25 objection window design brief: options for weighting, length, threshold and outcome (I25-3) | `docs/product/OBJECTION_WINDOW.md` |
+| Whole review, iteration 25 (I25-4) | `docs/product/REVIEW_I25.md` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews

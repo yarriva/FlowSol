@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-117",
+      "time": "2026-12-06T12:00:00Z",
+      "title": "Cycle 117: review of the owner's-choices work, and a quieter comparison",
+      "description": "A review of the last three cycles found a problem in the new comparison at the top of the main page: for a screen reader, both story cards were read out again on every step of the twelve-month slider. Now the slider itself says, in one line, the month and where the money is in each model, and the full story is read once, when the \"creator goes silent\" switch is pressed. This hasn't yet been tried with a real screen reader. The review also records two accepted differences: the comparison says \"anyone\" can trigger the handover while the supporter section says \"any supporter\" (both true), and the comparison uses pretend dollars while the sandbox uses pretend coins. The objection-window choices wait for the owner, so the next work goes back to comparing the proposed fix action by action. Page version 0.3.1.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I25.md"
+    },
+    {
       "guid": "flowsol-cycle-116",
       "time": "2026-12-06T11:00:00Z",
       "title": "Cycle 116: options for a supporter objection window",

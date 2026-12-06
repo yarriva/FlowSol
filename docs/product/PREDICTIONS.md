@@ -140,16 +140,16 @@ Limit: a sentence that predicts in other words isn't found by this list; the wor
 | scenarios.js:49 | While running the project he sends all his tokens to Avi, then goes silent too, and control passes to Avi. | test | handover-list.test.mjs (stale) |
 | scenarios.js:49 | As Noa, see whom the next handover would pick, and press the button. | copy | previewHandover (in the supporter app) |
 | scenarios.js:56 | The close isn't performed: control passes to the largest holder other than the creator, who decides from now on. | test | story-heirs.test.mjs (latereturn) |
-| /index.html:74 | After 180 days of inactivity, anyone can hand control to the largest holder other than the creator, who can then close the open milestone and collect its money | test | owner-clock.test.mjs (181 silent days, then handed over; the owner is left out); story-heirs.test.mjs (silent); templates/v0.2-committed triggerInactivityTakeover has no caller check; e2e-playground newOwner (close it to release; released to you) |
-| /index.html:242 | for 6 months, any supporter can hand control to the largest holder other than the creator (next version). | test | ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out); story-heirs.test.mjs (silent: the creator holds more and is left out) |
-| /index.html:266 | Supporters can't trigger the inactivity safeguard | test | ACTION_MATRIX (today: no request) |
-| /index.html:270 | Purchases go to the earliest. | test | guide-claims.test.mjs (the earliest milestone) |
-| /index.html:276 | The deployed contract will not be changed. | other | a commitment of the project, not contract behaviour |
-| /index.html:306 | The full supply is minted to the contract at deployment and can never grow. | test | guide-claims.test.mjs (the total can never grow) |
-| /index.html:324 | Releasing raised funds to the creator · marking the project completed · an inactivity safeguard supporters can trigger | test | ACTION_MATRIX (today: no collect, no completion, no request) |
-| /index.html:333 | after 180 days of owner inactivity, anyone can hand ownership to the largest current holder other than the owner. | test | ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out); story-heirs.test.mjs (silent: the creator holds more and is left out) |
-| /index.html:335 | Money the creator already withdrew stays theirs, but money released and not yet withdrawn goes to the new owner too. | test | compare.test.mjs (T1) |
-| /index.html:336 | A creator can move unsold tokens to a second wallet that then wins the handover, and anyone can buy the most tokens at the last moment. | test | safeguard-table.test.mjs; compare.test.mjs (P-S1) |
+| /index.html:75 | After 180 days of inactivity, anyone can hand control to the largest holder other than the creator, who can then close the open milestone and collect its money | test | owner-clock.test.mjs (181 silent days, then handed over; the owner is left out); story-heirs.test.mjs (silent); templates/v0.2-committed triggerInactivityTakeover has no caller check; e2e-playground newOwner (close it to release; released to you) |
+| /index.html:243 | for 6 months, any supporter can hand control to the largest holder other than the creator (next version). | test | ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out); story-heirs.test.mjs (silent: the creator holds more and is left out) |
+| /index.html:267 | Supporters can't trigger the inactivity safeguard | test | ACTION_MATRIX (today: no request) |
+| /index.html:271 | Purchases go to the earliest. | test | guide-claims.test.mjs (the earliest milestone) |
+| /index.html:277 | The deployed contract will not be changed. | other | a commitment of the project, not contract behaviour |
+| /index.html:307 | The full supply is minted to the contract at deployment and can never grow. | test | guide-claims.test.mjs (the total can never grow) |
+| /index.html:325 | Releasing raised funds to the creator · marking the project completed · an inactivity safeguard supporters can trigger | test | ACTION_MATRIX (today: no collect, no completion, no request) |
+| /index.html:334 | after 180 days of owner inactivity, anyone can hand ownership to the largest current holder other than the owner. | test | ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out); story-heirs.test.mjs (silent: the creator holds more and is left out) |
+| /index.html:336 | Money the creator already withdrew stays theirs, but money released and not yet withdrawn goes to the new owner too. | test | compare.test.mjs (T1) |
+| /index.html:337 | A creator can move unsold tokens to a second wallet that then wins the handover, and anyone can buy the most tokens at the last moment. | test | safeguard-table.test.mjs; compare.test.mjs (P-S1) |
 | /guide-creators.html:57 | You choose them once, and the total can never grow later. | test | guide-claims.test.mjs |
 | /guide-creators.html:63 | All the tokens your project will ever have | test | guide-claims.test.mjs (the total can never grow) |
 | /guide-creators.html:110 | If you're silent for 180 days, the next version lets supporters hand control to the largest holder other than you. | test | ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out); story-heirs.test.mjs (silent: the creator holds more and is left out) |

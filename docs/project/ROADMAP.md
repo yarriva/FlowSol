@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Iteration 25 is active (the owner's choices D22 and D25, D60).** Iteration 24 is deferred (D60). Iterations 1–23 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 24 is active again (D62).** Iteration 25, the owner's choices D22 and D25, is complete (D60, `REVIEW_I25.md`); the D25 parameters wait for the owner. Iterations 1–23 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
 
 ## Iteration 25: the owner's choices (D22, D25)
 Source: owner selections of 2026-12-06 (DECISIONS D22, D25; STATE "Next actions"); D60.
@@ -10,7 +10,7 @@ Source: owner selections of 2026-12-06 (DECISIONS D22, D25; STATE "Next actions"
 | I25-1 | D22 inventory and plan | `docs/product/D22_PROMOTION.md`: what `/` and concept D each have, where each part goes, what the plan doesn't decide | Every section of `/` placed; checks for I25-2 listed | done (cycle 114) | 1 |
 | I25-2 | D22 built into `/` | Concept D's comparison opens `/` in the shared style; every other section stays | The I25-1 checks pass | done (cycle 115) | 1 |
 | I25-3 | D25 design brief | `docs/product/OBJECTION_WINDOW.md`: options for window length, objection threshold and outcome, each with what it protects and risks; interactions with the handover, F30 and T1 | In words; no recommendation; question to the owner on modelling it in Solidity (D60) | done (cycle 116) | 1 |
-| I25-4 | Whole review, iteration 25 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I25-4 | Whole review, iteration 25 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | done (cycle 117) | 1 |
 
 ## Iteration 24: the proposed fix, action by action
 Source: `docs/product/REVIEW_I23.md` §4, §5.

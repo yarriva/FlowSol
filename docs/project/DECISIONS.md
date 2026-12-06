@@ -36,6 +36,9 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D62 · 2026-12-06 · Iteration 25 closed; iteration 24 resumes (agent, reversible)
+I25-4 review (`docs/product/REVIEW_I25.md`). The comparison on `/` no longer announces both cards on every slider step: the slider carries a one-line value text, and a hidden live region speaks only when the switch is pressed. The D25 parameters are waiting for the owner (`OBJECTION_WINDOW.md` §7), so iteration 24, deferred by D60, resumes with I24-1. Under MANDATE §15; reversible.
+
 ## D61 · 2026-12-06 · Concept D's comparison opens the main page, with two accuracy changes (agent, reversible)
 Built under D22 and D60 (I25-2). The comparison follows the promise and comes before the doors into the sandbox; the hero's money-flow picture is removed because the comparison shows the same states. Two changes to D's text: "any supporter" became "anyone" (the next version's `triggerInactivityTakeover` has no caller check), and the handover sentence now says the new owner can then close the open milestone and collect its money, which D omitted. Details in `docs/product/D22_PROMOTION.md`, "What was built". Reversible: the previous hero is in Git history.
 
