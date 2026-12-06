@@ -281,7 +281,7 @@ Status values: `not started` · `in progress` · `awaiting approval` · `done (g
 |---|---|---|---|
 | 1 | Study: project, vision, need, sources | done (approved, D10) | 1 |
 | 2 | Capability map | done | 2 |
-| 3 | End-to-end product page | done (gaps): v2 live, concepts A to C kept, direction open (D22) | 4 |
+| 3 | End-to-end product page | done (gaps): v2 live, concepts retained, side-by-side direction selected (D22) | 4 |
 | 4 | Review of existing functionality | done | 2 |
 | 5 | Entrepreneur flow: polish and accessibility | done (gaps) | 2 |
 | 6 | Investor flow: polish and accessibility | done (gaps) | 2 |
