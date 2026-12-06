@@ -3,7 +3,6 @@
 Agents maintain this file. The product page automatically shows the "Requires owner action" section: each line in it starts with `- `, and only that first line is shown.
 
 ## Requires owner action
-- D3: Branch protection and the App's admin permission on FlowSol are owner-only decisions (agents may not change permissions).
 
 ## Pending on other parties (non-blocking)
 - HQ1: YARRIVA HQ (being set up by the CEO) is the organization's channel and shared location. When it is available, hand it `docs/org/COLLABORATION.md` as input, tell it that cross-project packages are stored in `yarriva/engineering_exchange` (D34), and merge G7 and G8 into the central guidelines (D33). Nothing in Flow.Sol waits for it.
