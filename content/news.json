@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-111",
+      "time": "2026-12-06T06:00:00Z",
+      "title": "Cycle 111: a check at the start of every cycle for unread HQ tasks",
+      "description": "HQ's tasks of 4 December went unread for about a day because reading the brief was a step that could be skipped. A new script now runs at the start of every cycle: it reads the HQ work brief, extracts the dispatch and task IDs, and fails with a list if any is missing from the project's state. If the brief can't be fetched, or no IDs are found in it, the script fails too instead of reporting nothing new. On today's brief it finds one dispatch and three tasks, all recorded. Changed: infra/hq_intake.py, app/test/hq-intake.test.mjs, AGENTS.md.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/infra/hq_intake.py"
+    },
+    {
       "guid": "flowsol-cycle-110",
       "time": "2026-12-06T05:00:00Z",
       "title": "Cycle 110: review of iteration 22, and two process steps to become checks",

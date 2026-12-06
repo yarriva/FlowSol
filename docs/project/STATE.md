@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 23, stage I23-1 (HQ intake check). MANDATE §15, §16.
-**Last cycle:** 110 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 23, stage I23-2 (page version guard). MANDATE §15, §16.
+**Last cycle:** 111 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -31,7 +31,7 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
 3. **HQ dispatch hq-flowsol-20261204-a**: all three tasks done (cycles 103–105); HQ verifies. Read the brief at each cycle start for a new edition.
-4. **I23-1 HQ intake check** (ROADMAP Iteration 23, D58): `infra/hq_intake.py` lists dispatch and task IDs in the HQ brief that STATE "HQ dispatches" doesn't record; run it in AGENTS.md step 3.
+4. **I23-2 Page version guard** (ROADMAP Iteration 23, D58): the build stores a fingerprint of `web/` with `page_version` and refuses a changed `web/` under an unchanged version.
 5. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -148,3 +148,4 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 | 108 | 2026-12-06 | Hourly. I22-1 done: `predictions.test.mjs` now reads the product page, the creator, supporter and deploy guides, the test kit and the amount helper, and also finds "goes to", "passes to", "hands control". `PREDICTIONS.md`: 159 sentences (was 81), none 2 (the heirs in the stories `silent` and `latereturn`, replayed only by hand). Found and corrected one more imprecise handover sentence on the product page ("the largest current holder", now "other than the owner"). Page version 0.2.3 |
 | 109 | 2026-12-06 | Hourly. I22-2 done: new test `story-heirs.test.mjs` replays every next-version story with a handover on the bytecode; each goes to the largest holder other than the owner at that moment (silent: Sam, while the creator holds more; latereturn: Sam, and the close isn't performed). `PREDICTIONS.md`: 159 sentences, none 0. Ten of the cycle-108 "test" sources read against their tests; no mismatch. No page change, so the page version stays 0.2.3 |
 | 110 | 2026-12-06 | Hourly. I22-3 done: iteration 22 review (`docs/product/REVIEW_I22.md`), iteration 23 planned (D58). The cycle-108 sources checked against the test bodies they rest on (the rest by title); one pointed at the wrong test (compare "F25 summaries" instead of "F25 (c)"), corrected. Next: turn the two steps that failed silently, reading the HQ brief and raising the page version, into checks |
+| 111 | 2026-12-06 | Hourly. I23-1 done: `infra/hq_intake.py` compares the HQ work brief with STATE "HQ dispatches" and exits 2 with a list when an ID is unrecorded; a fetch failure (3) or a brief with no IDs (4) is never "nothing new". Live run: dispatch hq-flowsol-20261204-a and its 3 tasks, all recorded. Test `hq-intake.test.mjs`; AGENTS.md step 3 runs the script |

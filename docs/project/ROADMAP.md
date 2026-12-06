@@ -7,7 +7,7 @@ Source: `docs/product/REVIEW_I22.md` §4, §5.
 
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
-| I23-1 | HQ intake check | `infra/hq_intake.py` lists dispatch and task IDs in the HQ brief that STATE doesn't record; AGENTS.md step 3 runs it | Tested on the current brief and on a brief with an unrecorded ID; a fetch failure is reported as a failure | not started | 0 |
+| I23-1 | HQ intake check | `infra/hq_intake.py` lists dispatch and task IDs in the HQ brief that STATE doesn't record; AGENTS.md step 3 runs it | Tested on the current brief and on a brief with an unrecorded ID; a fetch failure is reported as a failure | done (cycle 111): `infra/hq_intake.py` (exit 0 all recorded, 2 unrecorded IDs listed, 3 fetch failed, 4 no IDs found); live run on the brief: 1 dispatch and 3 tasks, all recorded; `app/test/hq-intake.test.mjs` (5 cases, including an ID mentioned outside the STATE section); AGENTS.md step 3 runs it | 1 |
 | I23-2 | Page version guard | The build refuses a changed `web/` under an unchanged `page_version` | Tested both ways | not started | 0 |
 | I23-3 | Whole review, iteration 23 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
