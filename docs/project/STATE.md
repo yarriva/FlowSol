@@ -15,7 +15,7 @@
 - Experiment tasks are disabled (D15).
 
 ## Design freeze (D21, D22, MANDATE §14, lifted in part by §16)
-Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" design language and may be changed for accessibility and UX. The concepts A, B, C and D at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) stay unchanged as alternatives awaiting the owner's choice (D22), except to fix factual errors.
+Since cycle 40 (MANDATE §16, D31) `/`, the guides and `/app/` use the "Dusk" design language and may be changed for accessibility and UX. The concepts A, B, C and D at https://yarriva.github.io/FlowSol/concepts/ (`web/concepts/`) remain available for comparison. The owner selected concept D on 2026-12-06 (D22). The published reference is /concepts/d-side-by-side/.
 
 ## HQ dispatches
 Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21:00 UTC; also listed at the top of the lab page).
@@ -29,7 +29,7 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 
 ## Next actions (in order)
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
-2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
+2. **Owner design and template decisions (D22, D25):** use concept D for the product experience. When preparing the future template, model the supporter objection window; its duration, threshold and resolution are unspecified. Keep current and deployed behavior clearly identified.
 3. **HQ dispatch hq-flowsol-20261204-a**: all three tasks done (cycles 103–105); HQ verifies. Read the brief at each cycle start for a new edition.
 4. **I24-1 P-S1 in the action matrix** (ROADMAP Iteration 24, D59): add `v0.2-committed` to `action-matrix.test.mjs` and regenerate `ACTION_MATRIX.md`.
 5. **Rule (D37):** every new public link or claim gets a check in the same cycle.

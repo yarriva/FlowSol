@@ -1,6 +1,6 @@
 # Funds release rule: options (G1)
 
-**Status:** proposal for the owner (cycle 24, 2026-12-02). Template v0.2 is unchanged. The deployed contract is unchanged.
+**Status:** the owner selected C for future template versions on 2026-12-06 (D25). The duration, objection threshold and resolution were not specified. The options below are the original proposal. Template v0.2 is unchanged. The deployed contract is unchanged.
 **Question:** in template v0.2, closing a milestone releases its funds and the owner can withdraw them immediately (D19). Closing is the owner's own decision, and nothing on-chain proves delivery. Should supporters get any protection between "closed" and "paid out"?
 
 ## Options
@@ -25,5 +25,5 @@
 - If objections exceed a threshold (e.g. 50% of the sold tokens), the release is cancelled, the milestone is reopened or marked failed, and buyers can claim refunds pro rata (a pull pattern, so there's no unbounded loop).
 - Needs about 4 functions, new events, and a substantial test suite, including griefing and transfer edge cases.
 
-## Recommendation (for the owner to decide)
-Option **B with a per-milestone release time** is the smallest change that gives supporters a visible "cooling-off" period without new governance risks. Option **C** is the only one that adds real recourse. It's a larger design decision about who judges delivery, and it should be decided with that in mind. Until the owner decides, v0.2 stays on option A, which is disclosed on the product page (WHOLE_REVIEW G1).
+## Original recommendation (prior to D25)
+Option **B with a per-milestone release time** is the smallest change that gives supporters a visible "cooling-off" period without new governance risks. Option **C** is the only one that adds real recourse. It's a larger design decision about who judges delivery, and it should be decided with that in mind. Existing v0.2 uses option A. See D25 for the subsequent decision about future templates.
