@@ -1,6 +1,6 @@
 # Funds release rule: options (G1)
 
-**Status:** the owner selected C for future template versions on 2026-12-06 (D25). The duration, objection threshold and resolution were not specified. The options below are the original proposal. Template v0.2 is unchanged. The deployed contract is unchanged.
+**Status:** the owner selected C for future template versions on 2026-12-06 (D25). The duration, objection threshold and resolution were not specified. Options for those three are in `OBJECTION_WINDOW.md` (cycle 116). The options below are the original proposal. Template v0.2 is unchanged. The deployed contract is unchanged.
 **Question:** in template v0.2, closing a milestone releases its funds and the owner can withdraw them immediately (D19). Closing is the owner's own decision, and nothing on-chain proves delivery. Should supporters get any protection between "closed" and "paid out"?
 
 ## Options

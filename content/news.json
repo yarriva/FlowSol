@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-116",
+      "time": "2026-12-06T11:00:00Z",
+      "title": "Cycle 116: options for a supporter objection window",
+      "description": "For future contract versions, the owner chose to give supporters time to object after a milestone is closed and before its money is released. Three things were left open: how long the window lasts, how many objections are enough, and what happens then. A new design brief lays out options for each, plus a fourth question underneath them: who may object and with what weight. Each option says what it protects and what it risks, including the creator buying their own milestone, a second wallet, the handover to the largest holder, and ending a project while money is pending. It gives examples of light, protective and balanced combinations without recommending one. Nothing is built, and the contracts are unchanged.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/OBJECTION_WINDOW.md"
+    },
+    {
       "guid": "flowsol-cycle-115",
       "time": "2026-12-06T10:00:00Z",
       "title": "Cycle 115: the main page opens with crowdfunding and Flow.Sol side by side",

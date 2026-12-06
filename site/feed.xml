@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 10:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 11:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 116: options for a supporter objection window</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/OBJECTION_WINDOW.md</link>
+      <guid isPermaLink="false">flowsol-cycle-116</guid>
+      <pubDate>Sun, 06 Dec 2026 11:00:00 +0000</pubDate>
+      <description>For future contract versions, the owner chose to give supporters time to object after a milestone is closed and before its money is released. Three things were left open: how long the window lasts, how many objections are enough, and what happens then. A new design brief lays out options for each, plus a fourth question underneath them: who may object and with what weight. Each option says what it protects and what it risks, including the creator buying their own milestone, a second wallet, the handover to the largest holder, and ending a project while money is pending. It gives examples of light, protective and balanced combinations without recommending one. Nothing is built, and the contracts are unchanged.</description>
+    </item>
     <item>
       <title>Cycle 115: the main page opens with crowdfunding and Flow.Sol side by side</title>
       <link>https://yarriva.github.io/FlowSol/#compare</link>
