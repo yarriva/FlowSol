@@ -1,10 +1,10 @@
 {
   "product": "Flow.Sol",
-  "cycle": 105,
-  "page_version": "0.2.0",
+  "cycle": 106,
+  "page_version": "0.2.1",
   "current_stage": 10,
-  "updated_at": "2026-12-06T00:00:00Z",
-  "latest_news_guid": "flowsol-cycle-105",
+  "updated_at": "2026-12-06T01:00:00Z",
+  "latest_news_guid": "flowsol-cycle-106",
   "stages": [
     {
       "n": 1,

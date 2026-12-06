@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-106",
+      "time": "2026-12-06T01:00:00Z",
+      "title": "Cycle 106: the guides now say how a project can end badly, and link the owner's open questions",
+      "description": "The creator guide now warns, where it explains completing a project, that ending it while a milestone is paused locks that milestone's money for good, and that ending it after 180 days of silence stops supporters from asking for the handover. Its tip about staying active now says that only the \"I'm still active\" button restarts the 180-day count. The supporter guide advises asking for the handover soon after the 180 days pass, before a returning creator can end the project. Each links the brief that puts these rules to the owner as open questions. A new test checks every link and the findings it cites. Page version 0.2.1. Changed: web/guide-creators.html, web/guide-supporters.html, app/test/end-state-links.test.mjs.",
+      "link": "https://yarriva.github.io/FlowSol/guide-creators.html"
+    },
+    {
       "guid": "flowsol-cycle-105",
       "time": "2026-12-06T00:00:00Z",
       "title": "Cycle 105: stage status shows owner approval separately from finished work (HQ task flowsol-owner-stage-signoff, done)",

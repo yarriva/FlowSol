@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I20.md` §4, §5.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I21-1 | The brief | `docs/product/END_STATE_OPTIONS.md`: F30, F31, F32, each with what happens (and the test showing it), who it can harm, and options in words with trade-offs. No Solidity written or changed | Each behaviour claim cites a test; listed in `BLOCKERS.md` as non-blocking | done (cycle 101): `docs/product/END_STATE_OPTIONS.md`: Q1 (F30), Q2 (F31), Q3 (F32), each with tested behaviour, who it can harm, what the apps do now, and options A–C in words; no recommendation; what the agent can't judge. Listed in `BLOCKERS.md` (D53, non-blocking) | 1 |
-| I21-2 | Where people meet it | The creator and supporter guides link the brief where they describe ending a project or the 180-day count | A check per new link (D37) | not started | 0 |
+| I21-2 | Where people meet it | The creator and supporter guides link the brief where they describe ending a project or the 180-day count | A check per new link (D37) | done (cycle 106): the creator guide links the brief from the 180-day tip (Q2, with F31 stated) and from "Complete the project" (new warning: F30, F32); the supporter guide from the safeguard step (new tip: ask soon, F32, F30). `app/test/end-state-links.test.mjs` checks each link, its heading anchor and the cited findings | 1 |
 | I21-3 | Whole review, iteration 21 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 20: no prediction without a run

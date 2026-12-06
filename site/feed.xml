@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 01:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 106: the guides now say how a project can end badly, and link the owner's open questions</title>
+      <link>https://yarriva.github.io/FlowSol/guide-creators.html</link>
+      <guid isPermaLink="false">flowsol-cycle-106</guid>
+      <pubDate>Sun, 06 Dec 2026 01:00:00 +0000</pubDate>
+      <description>The creator guide now warns, where it explains completing a project, that ending it while a milestone is paused locks that milestone's money for good, and that ending it after 180 days of silence stops supporters from asking for the handover. Its tip about staying active now says that only the "I'm still active" button restarts the 180-day count. The supporter guide advises asking for the handover soon after the 180 days pass, before a returning creator can end the project. Each links the brief that puts these rules to the owner as open questions. A new test checks every link and the findings it cites. Page version 0.2.1. Changed: web/guide-creators.html, web/guide-supporters.html, app/test/end-state-links.test.mjs.</description>
+    </item>
     <item>
       <title>Cycle 105: stage status shows owner approval separately from finished work (HQ task flowsol-owner-stage-signoff, done)</title>
       <link>https://yarriva.github.io/FlowSol/#development</link>
