@@ -40,7 +40,7 @@ claim("Supply check, one open milestone at a time, no buying while paused.", asy
   assert.equal((await buy(noa, "2.72")).error, "Project is not active");
 });
 
-claim("after 180 days of owner inactivity, anyone can hand ownership to the largest current holder. The ranking follows transfers, except those made by whoever runs the project", async () => { // the exception: handover-list.test.mjs (F25)
+claim("after 180 days of owner inactivity, anyone can hand ownership to the largest current holder other than the owner. The ranking follows transfers, except those made by whoever runs the project", async () => { // the exception: handover-list.test.mjs (F25)
   const { s, sam, noa, avi, p, buy } = await setup(); await buy(sam, "27.2"); await buy(noa, "5.44");
   s.advance(179 * DAY); assert.equal((await s.call("triggerInactivityTakeover", [], { from: avi.address })).error, "Owner is not inactive");
   await s.call("transfer", [avi.address, p("10")], { from: sam.address });

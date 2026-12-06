@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-108",
+      "time": "2026-12-06T03:00:00Z",
+      "title": "Cycle 108: the list of the site's predictions now covers the product page and the guides",
+      "description": "The inventory of every sentence that says what the contract would do now also reads the product page, the guides, the test kit and the amount helper, and it catches sentences about who control goes to. It lists 159 sentences, up from 81, each with where it comes from: a test, a calculation shown at the moment, a past event, or not a claim about the contract. Two are not yet backed by a test: who receives control in the stories \"The creator goes silent\" and \"The creator comes back too late\"; the next cycle adds that test. The wider search found one more imprecise sentence on the product page, which said control goes to \"the largest current holder\"; it now says the largest holder other than the owner. Page version 0.2.3. Changed: app/test/predictions.test.mjs, docs/product/PREDICTIONS.md, web/index.html.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md"
+    },
+    {
       "guid": "flowsol-cycle-107",
       "time": "2026-12-06T02:00:00Z",
       "title": "Cycle 107: review of iteration 21, and \"the largest holder\" corrected in nine places",

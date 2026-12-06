@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 02:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 03:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 108: the list of the site's predictions now covers the product page and the guides</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md</link>
+      <guid isPermaLink="false">flowsol-cycle-108</guid>
+      <pubDate>Sun, 06 Dec 2026 03:00:00 +0000</pubDate>
+      <description>The inventory of every sentence that says what the contract would do now also reads the product page, the guides, the test kit and the amount helper, and it catches sentences about who control goes to. It lists 159 sentences, up from 81, each with where it comes from: a test, a calculation shown at the moment, a past event, or not a claim about the contract. Two are not yet backed by a test: who receives control in the stories "The creator goes silent" and "The creator comes back too late"; the next cycle adds that test. The wider search found one more imprecise sentence on the product page, which said control goes to "the largest current holder"; it now says the largest holder other than the owner. Page version 0.2.3. Changed: app/test/predictions.test.mjs, docs/product/PREDICTIONS.md, web/index.html.</description>
+    </item>
     <item>
       <title>Cycle 107: review of iteration 21, and "the largest holder" corrected in nine places</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I21.md</link>

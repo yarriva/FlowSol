@@ -7,7 +7,7 @@ Source: `docs/product/REVIEW_I21.md` §4, §5.
 
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
-| I22-1 | The inventory, widened | `PREDICTIONS.md` also covers `web/index.html` and the four guides, and the finder also catches "goes to", "passes to", "hands control to" | Every found sentence has a source or is listed "none" | not started | 0 |
+| I22-1 | The inventory, widened | `PREDICTIONS.md` also covers `web/index.html` and the four guides, and the finder also catches "goes to", "passes to", "hands control to" | Every found sentence has a source or is listed "none" | done (cycle 108): the inventory reads `web/index.html`, the creator, supporter and deploy guides, the test kit and the amount helper, and finds handover phrasings. 159 sentences (was 81): copy 33, test 89, past 10, other 25, none 2 (the heirs in the stories `silent` and `latereturn`). It found one more imprecise sentence on the product page ("the largest current holder"), corrected. The new "test" sources are assigned by test name and not yet read against their tests | 1 |
 | I22-2 | Close the "none" rows | Each gets a test, a rewrite or a correction | 0 "none" rows | not started | 0 |
 | I22-3 | Whole review, iteration 22 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 

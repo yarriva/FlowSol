@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 22, stage I22-1 (the prediction inventory, widened to the product page and guides). MANDATE §15, §16.
-**Last cycle:** 107 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 22, stage I22-2 (close the "none" rows). MANDATE §15, §16.
+**Last cycle:** 108 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -31,7 +31,7 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
 3. **HQ dispatch hq-flowsol-20261204-a**: all three tasks done (cycles 103–105); HQ verifies. Read the brief at each cycle start for a new edition.
-4. **I22-1 The inventory, widened** (ROADMAP Iteration 22, D57): `predictions.test.mjs` also reads `web/index.html` and the four guides, and finds "goes to", "passes to", "hands control to"; each sentence gets a source or "none".
+4. **I22-2 Close the "none" rows** (ROADMAP Iteration 22): a test that replays the stories `silent` and `latereturn` and pins who gets control; then read the new "test" sources (assigned by test name in cycle 108) against their tests, as REVIEW_I20 did.
 5. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -145,3 +145,4 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 | 105 | 2026-12-05 | Hourly. HQ task `flowsol-owner-stage-signoff` done: the progress list uses the shared labels (Pending, In progress, Awaiting approval, Signed off, Blocked) in text and colour, with a key. Signed off only with an owner decision and scope: Stage 1 (D10). Stages 2–10, previously green as "done", now read Awaiting approval; work status, completed work, remaining gaps (from ROADMAP) and cycles are shown separately. `state.json` carries `label`, `gaps`, `approval`. Tests `stage-labels.test.mjs`, e2e `stg`. Page version 0.2.0 (D55, D56). All three tasks of dispatch hq-flowsol-20261204-a are done |
 | 106 | 2026-12-06 | Hourly. I21-2 done: the guides link `END_STATE_OPTIONS.md` where people meet the rules. Creator guide: the 180-day tip now says only "I'm still active" restarts the count (F31) and links Q2; "Complete the project" warns that ending with a paused milestone locks its coins (F30) and that ending after 180 days stops the handover (F32). Supporter guide: a tip to ask soon after 180 days (F32, F30), linking Q3. Check `end-state-links.test.mjs` (links, anchors, findings). Page version 0.2.1 |
 | 107 | 2026-12-06 | Hourly. I21-3 done: iteration 21 review (`docs/product/REVIEW_I21.md`), iteration 22 planned (D57). Neighbour check found nine general sentences saying control goes to "the largest holder"; on the next version the handover leaves the owner out (story "The creator goes silent": Maya holds 1,720, Sam with 286 gets control, replayed on the bytecode). Corrected in the product page, both guides, compare, check, two story texts, a story step and an explanation note. Page version 0.2.2 |
+| 108 | 2026-12-06 | Hourly. I22-1 done: `predictions.test.mjs` now reads the product page, the creator, supporter and deploy guides, the test kit and the amount helper, and also finds "goes to", "passes to", "hands control". `PREDICTIONS.md`: 159 sentences (was 81), none 2 (the heirs in the stories `silent` and `latereturn`, replayed only by hand). Found and corrected one more imprecise handover sentence on the product page ("the largest current holder", now "other than the owner"). Page version 0.2.3 |

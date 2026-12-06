@@ -8,8 +8,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const ROOT = new URL("../../", import.meta.url), FILE = new URL("docs/product/PREDICTIONS.md", ROOT);
-const FILES = ["web/app/console.html", "web/app/support.html", "web/app/session.js", "web/app/safeguard.html", "web/app/safeguard.js", "web/app/compare.html", "web/app/compare.js", "web/app/play.html", "web/app/why.js", "web/app/check.html", "web/app/say.js", "web/app/scenarios.js"];
-const PRED = /\b(would|will|won't|for good|can no longer|can never|refuses?|refused)\b|\b(can|can't|cannot) (now |still |only |then )?(ask|hand|buy|close|add|collect|take|trigger|be (handed|closed|added|reopened|collected))\b|\bin \$\{[^}]+\} days?\b/i; /* I20-2: also "can ask", "can't hand", "in ${n} days" */
+const FILES = ["web/app/console.html", "web/app/support.html", "web/app/session.js", "web/app/safeguard.html", "web/app/safeguard.js", "web/app/compare.html", "web/app/compare.js", "web/app/play.html", "web/app/why.js", "web/app/check.html", "web/app/say.js", "web/app/scenarios.js",
+  /* I22-1: the pages a first-time reader starts from */ "web/index.html", "web/guide-creators.html", "web/guide-supporters.html", "web/guide-deploy.html", "web/kit.html", "web/tool-amounts.html"];
+const PRED = /\b(would|will|won't|for good|can no longer|can never|refuses?|refused)\b|\b(can|can't|cannot) (now |still |only |then )?(ask|hand|buy|close|add|collect|take|trigger|be (handed|closed|added|reopened|collected))\b|\bin \$\{[^}]+\} days?\b|\b(goes|go|passes|pass|passed) to\b|\bhands? (control|the project|ownership)\b/i; /* I20-2: also "can ask", "can't hand", "in ${n} days" */
 
 export function extract() {
   const out = [];
@@ -104,6 +105,70 @@ export const SOURCES = [
   ["safeguard.html", "Can take out", T, "safeguard-table.test.mjs (MONEY)"],
   ["why.js", "Can only close the currently active milestone", "past", "the contract's own refusal text"],
   ["say.js", "In today's contract (0.1.68) supporters can't hand control over.", T, "ACTION_MATRIX (today: no request)"],
+  /* I22-1: handover phrasings, and the product page and guides */
+  ["compare.html", "If she waits and control passes to Sam, Sam collects them", T, "compare.test.mjs (T1: released money goes to whoever owns the project)"],
+  ["compare.html", "tokens received by transfer carry no weight, so control goes to Sam", T, "compare.test.mjs (P-S1: the creator's second wallet)"],
+  ["compare.html", "purchases made after the creator passed the deadline carry no weight, so control goes to Sam", T, "compare.test.mjs (P-S1: a last-moment buyer)"],
+  ["compare.html", "tokens bought from another holder carry no weight and Sam sold his, so control goes to Noa", T, "compare.test.mjs (P-S1 trade-off)"],
+  ["compare.html", "When Maya comes back, control goes to Sam, who no longer holds a single token.", T, "compare.test.mjs (sold)"],
+  ["compare.html", "because she bought none of her tokens, and control goes to Noa.", T, "compare.test.mjs (F25 (b))"],
+  ["compare.js", "asks the contract to hand the project to a supporter", "other", "a step label; the page shows the run's result"],
+  ["safeguard.js", "asks the contract to hand the project to a supporter", "other", "a step label; the table shows the run's result"],
+  ["console.html", "Hand the project to someone", "other", "a button label"],
+  ["console.html", "Hand the project to ${who}?", "other", "a dialog title"],
+  ["console.html", "Not added if you press it:", C, "previewAct"],
+  ["console.html", "hand control to ${h.pick}.", C, "previewHandover"],
+  ["safeguard.html", "These are the cases we know where it can go to someone else.", T, "safeguard-table.test.mjs"],
+  ["say.js", "Its unsold tokens go to the owner.", T, "compare.test.mjs (silent, today: she receives the unsold tokens); handover-list.test.mjs"],
+  ["say.js", "asks the contract to hand control to the holder it picks from its list", T, "handover-list.test.mjs; ask-claims.test.mjs"],
+  ["scenarios.js", "Control goes to Sam, who holds nothing (F3).", T, "today-claims.test.mjs (today-sold)"],
+  ["scenarios.js", "That hands control to Sam and pauses the project", T, "today-claims.test.mjs (today-paused)"],
+  ["scenarios.js", "A supporter hands control to the largest holder other than the creator.", "none", "replayed by hand in REVIEW_I21; no test pins the silent story's heir"],
+  ["scenarios.js", "then goes silent too, and control passes to Avi.", T, "handover-list.test.mjs (stale)"],
+  ["session.js", "so control passed to ${r.handedTo} instead", "past", "reports a handover that happened"],
+  ["why.js", "Control passed to ${esc(nameOf(a[0]))}", "past", "reports a handover that happened"],
+  ["why.js", "this action first hands control to the largest holder other than the owner, and then stops", T, "owner-silence.test.mjs (F29); owner-clock.test.mjs (the owner is left out)"],
+  ["support.html", "Go to the safeguard", "other", "a link label"],
+  ["support.html", "Every known case where control can go to someone else, on three contracts", T, "safeguard-table.test.mjs"],
+  ["support.html", ">Hand control over</button>", "other", "a button label"],
+  ["support.html", "If someone hands control over now,", C, "previewHandover"],
+  ["support.html", "Control goes to the holder the contract picks from its list, named in the safeguard box, and buying pauses", T, "ask-claims.test.mjs"],
+  ["guide-creators.html", "whatever is still in the contract at a handover goes to the new owner.", T, "compare.test.mjs (T1)"],
+  ["guide-creators.html", "From then on no milestone can be reopened.", T, "ACTION_MATRIX (next, completed: open refused)"],
+  ["guide-creators.html", "the total can never grow later.", T, "guide-claims.test.mjs"],
+  ["guide-creators.html", "All the tokens your project will ever have", T, "guide-claims.test.mjs (the total can never grow)"],
+  ["guide-deploy.html", "A network directory such as Chainlist can add it to MetaMask", "other", "about a wallet tool, not the contract"],
+  ["guide-supporters.html", "Control goes to the largest holder other than the creator", T, "ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out)"],
+  ["guide-supporters.html", "after that nobody can ask for the handover (FINDINGS F32).", T, "project-end.test.mjs (F32)"],
+  ["guide-supporters.html", "its coins stay locked for good (FINDINGS F30).", T, "project-end.test.mjs (F30)"],
+  ["guide-supporters.html", "Control can go to someone who sent all their tokens away", T, "today-claims.test.mjs (today-sold); compare.test.mjs (F25 (c))"],
+  ["guide-supporters.html", "A milestone that can never be closed", T, "today-claims.test.mjs (F19)"],
+  ["index.html", "any supporter can hand control to the largest holder other than the creator (next version).", T, "ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out)"],
+  ["index.html", "anyone can hand ownership to the largest current holder other than the owner.", T, "ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out)"],
+  ["index.html", "Purchases go to the earliest.", T, "guide-claims.test.mjs (the earliest milestone)"],
+  ["index.html", "The deployed contract will not be changed.", "other", "a commitment of the project, not contract behaviour"],
+  ["index.html", "The full supply is minted to the contract at deployment and can never grow.", T, "guide-claims.test.mjs (the total can never grow)"],
+  ["index.html", "Releasing raised funds to the creator · marking the project completed · an inactivity safeguard supporters can trigger", T, "ACTION_MATRIX (today: no collect, no completion, no request)"],
+  ["index.html", "money released and not yet withdrawn goes to the new owner too.", T, "compare.test.mjs (T1)"],
+  ["index.html", "A creator can move unsold tokens to a second wallet that then wins the handover", T, "safeguard-table.test.mjs; compare.test.mjs (P-S1)"],
+  ["console.html", "unless ${who} presses “I'm still active” first.", C, "previewHandover"],
+  ["session.js", "No holder other than the owner is on the contract's list, so there is no one to hand control to.", C, "previewHandover (none)"],
+  ["safeguard.js", "the creator adding a milestone after 180 days is what hands control to Sam.", T, "safeguard-table.test.mjs"],
+  ["compare.html", "The handover happens only when the silent creator comes back and uses the contract", T, "compare.test.mjs (silent, today)"],
+  ["compare.html", "In the next version Maya's return also hands the project to Sam, but her own action is not carried out", T, "compare.test.mjs (paused)"],
+  ["compare.html", "In 0.2.0 control first goes to Avi, who received Sam's tokens; with the fix Avi carries no weight and it goes to Noa.", T, "compare.test.mjs (F25 summaries)"],
+  ["why.js", "this action first hands control to the top supporter on the contract's list and pauses the project, and then carries on", T, "compare.test.mjs (silent, today; paused)"],
+  ["scenarios.js", "Today's contract: control goes to someone who sold everything", T, "today-claims.test.mjs (today-sold)"],
+  ["scenarios.js", "The close isn't performed: control passes to the largest holder other than the creator, who decides from now on.", "none", "replayed by hand in REVIEW_I21; no test pins the latereturn story's heir"],
+  ["index.html", "Supporters can't trigger the inactivity safeguard", T, "ACTION_MATRIX (today: no request)"],
+  ["guide-creators.html", "the next version lets supporters hand control to the largest holder other than you.", T, "ask-claims.test.mjs; owner-clock.test.mjs (the owner is left out)"],
+  ["guide-creators.html", "Before you mark it completed or archived,", T, "project-end.test.mjs (F30, F32)"],
+  ["guide-supporters.html", "Taking control also pays: the new owner can close the open milestone and collect its money", T, "compare.test.mjs (capture, F27)"],
+  ["guide-supporters.html", "In today's live contract supporters can't trigger this.", T, "ACTION_MATRIX (today: no request)"],
+  ["guide-deploy.html", "In this version the money raised can't be collected.", T, "compare.test.mjs (money: today the money stays in the contract)"],
+  ["tool-amounts.html", "so addMilestone will refuse it.", T, "guide-claims.test.mjs (0.84 refused, 0.85 accepted)"],
+  ["kit.html", "What would make you trust it", "other", "a question to a tester"],
+  ["tool-amounts.html", "One purchase can buy at most", "other", "a calculator label"],
 ];
 
 // first matching entry wins, so a longer fragment listed earlier takes precedence
@@ -116,12 +181,12 @@ test("every predictive sentence in the apps has a stated source", () => {
   assert.deepEqual(unused.map((u) => u[0] + ": " + u[1]), [], "entries that match nothing any more");
   const esc = (t) => t.replace(/\|/g, "\\|");
   const count = (k) => rows.filter((x) => classify(x)[0][2] === k).length;
-  const out = ["# Predictions in the apps (I20-1)", "", "Generated by `app/test/predictions.test.mjs`; do not edit by hand.",
-    "Every sentence in the app files that says what the contract would or will do, found by the words would, will, won't, for good, can no longer, can never, refuse(s/d), \"can (now/still/only/then) ask, hand, buy, close, add, collect, take\" and \"in N days\", with where it comes from. **copy**: worked out by running the action on a copy of the project when it is shown. **test**: pinned by a bytecode test. **past**: reports something that already happened. **other**: not a claim about the contract. **none**: neither, to be closed (ROADMAP I20-2).",
+  const out = ["# Predictions in the apps, the product page and the guides (I20-1, I22-1)", "", "Generated by `app/test/predictions.test.mjs`; do not edit by hand.",
+    "Every sentence in the app files, the product page and the guides that says what the contract would or will do, found by the words would, will, won't, for good, can no longer, can never, refuse(s/d), \"can (now/still/only/then) ask, hand, buy, close, add, collect, take\" and \"in N days\", and (I22-1) \"goes to\", \"passes to\", \"hands control\", with where it comes from. **copy**: worked out by running the action on a copy of the project when it is shown. **test**: pinned by a bytecode test. **past**: reports something that already happened. **other**: not a claim about the contract. **none**: neither, to be closed (ROADMAP I22-2).",
     "", `Totals: ${rows.length} sentences; copy ${count("copy")}, test ${count("test")}, past ${count("past")}, other ${count("other")}, **none ${count("none")}**.`,
     "", "Limit: a sentence that predicts in other words isn't found by this list; the words were widened once (I20-2), after \"in N days any supporter can ask\" was missed.", "",
     "| Where | Sentence | Source | Evidence |", "|---|---|---|---|",
-    ...rows.map((x) => { const [, , src, ev] = classify(x)[0]; return `| ${x.f.replace("web/app/", "")}:${x.n} | ${esc(x.s)} | ${src === "none" ? "**none**" : src} | ${esc(ev)} |`; }), ""].join("\n");
+    ...rows.map((x) => { const [, , src, ev] = classify(x)[0]; return `| ${x.f.replace("web/app/", "").replace("web/", "/")}:${x.n} | ${esc(x.s)} | ${src === "none" ? "**none**" : src} | ${esc(ev)} |`; }), ""].join("\n");
   if (process.env.UPDATE_PREDICTIONS) fs.writeFileSync(FILE, out);
   assert.equal(fs.readFileSync(FILE, "utf8"), out);
 });
