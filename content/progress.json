@@ -1,6 +1,6 @@
 {
-  "cycle": 113,
-  "page_version": "0.2.3",
+  "cycle": 114,
+  "page_version": "0.2.4",
   "current_stage": 10,
   "stages": [
     {
@@ -207,7 +207,7 @@
     }
   ],
   "page_fingerprint": {
-    "version": "0.2.3",
-    "sha256": "9693fe194346fe3e0f2bca1514d5718ed4110bf852b868b97de9795ccb8eb42e"
+    "version": "0.2.4",
+    "sha256": "58090399eec5c233d1a82fddfba77eb3a07e37cc5d695bd5096c4feb6aa23e54"
   }
 }

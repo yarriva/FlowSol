@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-114",
+      "time": "2026-12-06T09:00:00Z",
+      "title": "Cycle 114: work turns to the owner's two choices",
+      "description": "The owner chose the side-by-side comparison (concept D) as the direction for the product experience, and, for future contract versions, a window in which supporters can object after a milestone closes and before its money is released. Development now follows these choices first. A new plan lists what the main page and concept D each contain and where every part goes when the comparison moves to the top of the main page, so that nothing is lost. A design brief for the objection window comes next, with options for its length, its threshold and what happens on an objection. The four concept pages also said control goes to \"the largest holder\"; they now say the largest holder other than the creator. Page version 0.2.4. Changed: docs/product/D22_PROMOTION.md, web/concepts/*.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/D22_PROMOTION.md"
+    },
+    {
       "guid": "flowsol-cycle-113",
       "time": "2026-12-06T08:00:00Z",
       "title": "Cycle 113: review of iteration 23; next, the proposed fix action by action",

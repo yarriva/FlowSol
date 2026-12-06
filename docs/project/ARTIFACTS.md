@@ -51,6 +51,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Every owner action, made by a supporter, is refused on every version (I20-2) | `app/test/non-owner.test.mjs` |
 | End-state questions for the owner: F30, F31, F32 with options in words (I21-1) | `docs/product/END_STATE_OPTIONS.md` |
 | HQ intake check: dispatch and task IDs in the HQ brief that STATE doesn't record (I23-1) | `infra/hq_intake.py`, `app/test/hq-intake.test.mjs` |
+| D22 inventory and plan: bringing concept D to the main page (I25-1) | `docs/product/D22_PROMOTION.md` |
 | Security and quality review (Slither, coverage, gas) | `docs/product/SECURITY_REVIEW.md` |
 
 ## Product research and reviews

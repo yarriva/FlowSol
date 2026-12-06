@@ -152,7 +152,7 @@
   });
   $("close").addEventListener("click", () => {
     const i = run.active; if (i >= steps.length) return say("All steps are closed.");
-    if (run.handed) return say("You went silent, and control passed to the largest holder. They decide now.");
+    if (run.handed) return say("You went silent, and control passed to the largest holder other than you. They decide now.");
     run.closed[i] = true; run.active++;
     if (version === "next") { run.creator += run.raised[i]; say(`“${steps[i].name}” closed. ${usd(run.raised[i])} released to you.${run.active >= steps.length ? " Project completed." : " Next step is open."}`); }
     else say(`“${steps[i].name}” closed, but the money stays in the live contract. There's no way to pay it out.`);
@@ -161,7 +161,7 @@
   $("vanish").addEventListener("click", () => {
     if (version === "today") return say("Six months pass. In the live contract supporters can't hand over control, so the project is stuck.");
     run.handed = true; render();
-    say("Six months of silence. Any supporter can hand control to the largest holder. The open step's money stays locked, and the new owner decides when it's done.");
+    say("Six months of silence. Any supporter can hand control to the largest holder other than the creator. The open step's money stays locked, and the new owner decides when it's done.");
   });
   $("reset").addEventListener("click", () => { resetRun(); say(""); render(); });
   const setV = (v) => { version = v; $("v-next").setAttribute("aria-pressed", String(v === "next")); $("v-today").setAttribute("aria-pressed", String(v === "today")); resetRun(); say(v === "today" ? "Planning against the contract live today (0.1.68)." : "Planning with the next version (0.2, in testing)."); render(); };

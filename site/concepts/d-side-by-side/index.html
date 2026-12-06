@@ -84,7 +84,7 @@
       <tr><td>When supporters pay</td><td>Once, for the whole project</td><td>Per milestone, for the step that's open</td></tr>
       <tr><td>When the creator gets the money</td><td>Soon after the campaign ends</td><td>When each milestone is closed</td></tr>
       <tr><td>What supporters can see</td><td>Updates the creator chooses to post</td><td>Every purchase and closed milestone, in public</td></tr>
-      <tr><td>If the creator disappears</td><td>The money is usually already with the creator</td><td>Only closed milestones' money has been released. Any supporter can hand control to the largest holder after 180 days</td></tr>
+      <tr><td>If the creator disappears</td><td>The money is usually already with the creator</td><td>Only closed milestones' money has been released. Any supporter can hand control to the largest holder other than the creator after 180 days</td></tr>
       <tr><td>Middleman</td><td>A platform, with its rules and fees</td><td>None. Network fees still apply</td></tr>
       <tr><td>Proof the work was done</td><td>Not guaranteed</td><td>Not guaranteed either: closing a milestone is the creator's call</td></tr>
     </tbody>
@@ -125,7 +125,7 @@ function draw() {
   else { $("cbig").textContent = usd(10000) + " with creator"; $("ctext").textContent = month >= 11 ? "If all goes well, the album is out. Supporters relied on trust for eleven months." : "The money is with the creator. Supporters wait for updates."; }
   if (silent && month > 5) {
     $("fbig").textContent = `${usd(fs.released)} released · ${usd(fs.locked)} locked`;
-    $("ftext").textContent = `The creator went silent. Only song one's ${usd(3000)} was released, after it was delivered. Song two's money stays locked, later steps were never raised, and after 180 days any supporter can hand control to the largest holder.`;
+    $("ftext").textContent = `The creator went silent. Only song one's ${usd(3000)} was released, after it was delivered. Song two's money stays locked, later steps were never raised, and after 180 days any supporter can hand control to the largest holder other than the creator.`;
   } else if (month === 0) { $("fbig").textContent = "$0"; $("ftext").textContent = "Three milestones are planned: song one, song two, the release."; }
   else {
     $("fbig").textContent = `${usd(fs.released)} released · ${usd(fs.locked)} locked`;

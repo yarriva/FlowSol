@@ -138,7 +138,7 @@
       chapter: "Maya · A different ending",
       story: () => today()
         ? `<h1>Six months of silence.</h1><p>Supporters want to hand the project to someone active. In the live contract <strong>they can't</strong>: the safeguard only runs when the silent owner acts.</p><div class="reality"><b>Reality check:</b> confirmed by test (finding F2). Fixed in the next version.</div>`
-        : `<h1>Six months of silence.</h1><p>Any supporter can now press <strong>“hand over”</strong>. Control moves to the largest holder, buying pauses, and the ${usd(S.raised)} for song one <strong>stays locked</strong>. The new owner decides when the song counts as done.</p><div class="lesson">Supporters aren't stuck with an absent creator. They're still trusting someone to judge “done”.</div>`,
+        : `<h1>Six months of silence.</h1><p>Any supporter can now press <strong>“hand over”</strong>. Control moves to the largest holder other than the creator, buying pauses, and the ${usd(S.raised)} for song one <strong>stays locked</strong>. The new owner decides when the song counts as done.</p><div class="lesson">Supporters aren't stuck with an absent creator. They're still trusting someone to judge “done”.</div>`,
       visual: () => `<div class="row"><div class="big">${today() ? "🔒🙁" : "🛟"}</div></div>${jar(S.sold / 10, false, "Money for song 1 · locked")}`,
       choices: [{ k: "↺", label: "Go back and finish the song", go: "m3", primary: true }, { k: "🎧", label: "See it as Sam", go: "s1" }],
     },
@@ -186,7 +186,7 @@
       chapter: "Sam · Ending",
       story: () => today()
         ? `<h1>The button doesn't work.</h1><p>In the live contract, supporters can't trigger the handover. Only the silent owner's own action could. The project is stuck.</p><div class="reality"><b>Reality check:</b> confirmed by test (finding F2). Fixed in the next version.</div>`
-        : `<h1>Control moves to the largest holder.</h1><p>Buying pauses until the new owner restarts the project. The money for song two stays locked, and the new owner decides when the milestone is done. Then that money goes to them.</p><div class="lesson">The safety net works, but it hands trust to another person. Know who the big holders are.</div>`,
+        : `<h1>Control moves to the largest holder other than the creator.</h1><p>Buying pauses until the new owner restarts the project. The money for song two stays locked, and the new owner decides when the milestone is done. Then that money goes to them.</p><div class="lesson">The safety net works, but it hands trust to another person. Know who the big holders are.</div>`,
       visual: () => `<div class="row"><div class="big">${today() ? "🚫" : "🛟➡️🧑"}</div></div>`,
       choices: [{ k: "🎤", label: "Now play as Maya", go: "m1", primary: true }, { k: "📄", label: "See the full product page", href: "../../" }, { k: "🧭", label: "Compare the other concepts", href: "../" }],
     },

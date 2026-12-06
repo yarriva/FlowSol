@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 08:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 09:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 114: work turns to the owner's two choices</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/D22_PROMOTION.md</link>
+      <guid isPermaLink="false">flowsol-cycle-114</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The owner chose the side-by-side comparison (concept D) as the direction for the product experience, and, for future contract versions, a window in which supporters can object after a milestone closes and before its money is released. Development now follows these choices first. A new plan lists what the main page and concept D each contain and where every part goes when the comparison moves to the top of the main page, so that nothing is lost. A design brief for the objection window comes next, with options for its length, its threshold and what happens on an objection. The four concept pages also said control goes to "the largest holder"; they now say the largest holder other than the creator. Page version 0.2.4. Changed: docs/product/D22_PROMOTION.md, web/concepts/*.</description>
+    </item>
     <item>
       <title>Cycle 113: review of iteration 23; next, the proposed fix action by action</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I23.md</link>

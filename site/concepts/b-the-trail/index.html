@@ -93,7 +93,7 @@
         <div class="dot">!</div>
         <div class="k">A fork in the trail</div>
         <h2>What if the guide disappears?</h2>
-        <p>Six months of silence. In the next version, any supporter can hand the trail to the largest holder. The coins in the open station stay locked until the new owner decides it's done.</p>
+        <p>Six months of silence. In the next version, any supporter can hand the trail to the largest holder other than the creator. The coins in the open station stay locked until the new owner decides it's done.</p>
         <div class="act"><button class="glow ghost" data-act="vanish">Skip six months</button></div>
         <div class="good" data-out></div>
       </div>
@@ -155,8 +155,8 @@
       const out = document.querySelector("[data-out]");
       if (mode === "today") { out.className = "warn"; out.textContent = "In today's live contract supporters can't trigger the handover. Only the silent owner's own action could. The trail is stuck."; return render("Six months pass. Nothing can be done in today's version."); }
       st.vanished = true; out.className = "good";
-      out.textContent = "Handed over. The largest holder now leads, buying pauses, and the coins in the open station stay locked. The new owner decides when it's done, and would receive those coins.";
-      render("Six months of silence. Control passed to the largest holder.");
+      out.textContent = "Handed over. The largest holder other than the creator now leads, buying pauses, and the coins in the open station stay locked. The new owner decides when it's done, and would receive those coins.";
+      render("Six months of silence. Control passed to the largest holder other than the creator.");
     },
   };
   document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => act[b.dataset.act]()));
