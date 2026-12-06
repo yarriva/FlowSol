@@ -1,8 +1,8 @@
 {
-  "active": false,
-  "cycle": 107,
-  "started_at": "2026-12-06T01:32:52Z",
-  "finished_at": "2026-12-06T01:40:07Z",
+  "active": true,
+  "cycle": 108,
+  "started_at": "2026-12-06T02:32:46Z",
+  "finished_at": null,
   "note": "Overlap guard for development cycles. See AGENTS.md, cycle procedure step 2.",
   "holder": "scheduled:session_014A87J9Q4pbAjxDKRFqbXn4"
 }
