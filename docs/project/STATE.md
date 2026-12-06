@@ -1,8 +1,8 @@
 # Current state
 
 **Phase:** Product development under the mandate of 2026-12-02.
-**Current stage:** Iteration 23, stage I23-3 (iteration review). MANDATE §15, §16.
-**Last cycle:** 112 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
+**Current stage:** Iteration 24, stage I24-1 (P-S1 in the action matrix). MANDATE §15, §16.
+**Last cycle:** 113 (2026-12-06). Cadence: hourly only (D23). The hourly task fires into the persistent session (D24). The fast chain is paused (D23), and its mechanism is kept.
 
 ## Live outputs
 - Product page v1: https://yarriva.github.io/FlowSol/
@@ -31,7 +31,7 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 1. **Hourly cycles** run in session `session_014A87J9Q4pbAjxDKRFqbXn4` (task `trig_01HC65k386En7M6VcA5kKGhN`, minute 32 UTC). Use holder `scheduled:session_014A87J9Q4pbAjxDKRFqbXn4` for the lock.
 2. **Owner feedback on the cycle 40 design** takes priority when it arrives (MANDATE §16).
 3. **HQ dispatch hq-flowsol-20261204-a**: all three tasks done (cycles 103–105); HQ verifies. Read the brief at each cycle start for a new edition.
-4. **I23-3 Whole review, iteration 23** (ROADMAP Iteration 23): review against MANDATE §1, §15, §16; plan iteration 24.
+4. **I24-1 P-S1 in the action matrix** (ROADMAP Iteration 24, D59): add `v0.2-committed` to `action-matrix.test.mjs` and regenerate `ACTION_MATRIX.md`.
 5. **Rule (D37):** every new public link or claim gets a check in the same cycle.
 
 ## Cycle log
@@ -150,3 +150,4 @@ Source: https://yarriva.github.io/yarriva_hq/agents/flowsol/ (read 2026-12-05 21
 | 110 | 2026-12-06 | Hourly. I22-3 done: iteration 22 review (`docs/product/REVIEW_I22.md`), iteration 23 planned (D58). The cycle-108 sources checked against the test bodies they rest on (the rest by title); one pointed at the wrong test (compare "F25 summaries" instead of "F25 (c)"), corrected. Next: turn the two steps that failed silently, reading the HQ brief and raising the page version, into checks |
 | 111 | 2026-12-06 | Hourly. I23-1 done: `infra/hq_intake.py` compares the HQ work brief with STATE "HQ dispatches" and exits 2 with a list when an ID is unrecorded; a fetch failure (3) or a brief with no IDs (4) is never "nothing new". Live run: dispatch hq-flowsol-20261204-a and its 3 tasks, all recorded. Test `hq-intake.test.mjs`; AGENTS.md step 3 runs the script |
 | 112 | 2026-12-06 | Hourly. I23-2 done: the build keeps a fingerprint of `web/` with the page version it was recorded at, refuses a changed `web/` under the same version, and records the new fingerprint once the version is raised. Tested both ways and end to end (one byte added to `web/kit.html`: build refused); a CI test checks the committed `web/` against the record. AGENTS.md step 7 and D55 updated. HQ intake check at cycle start: exit 0 |
+| 113 | 2026-12-06 | Hourly. I23-3 done: iteration 23 review (`docs/product/REVIEW_I23.md`), iteration 24 planned (D59). Two weaknesses in the page-version guard fixed and tested: a lower version is refused, and a raise not yet committed covers further edits in the same cycle. Two limits of the intake check accepted (it reads the brief, not the lab page; it checks that IDs are recorded, not that dispositions are current). HQ intake: exit 0 |

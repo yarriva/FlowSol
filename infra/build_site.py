@@ -83,18 +83,36 @@ def web_fingerprint(web: Path) -> str:
     return h.hexdigest()
 
 
-def check_page_version(progress: dict, fingerprint: str) -> tuple[bool, str]:
-    """A changed web/ needs a raised page_version (D55). Returns (ok, message); when ok and the version was
-    raised, records the new fingerprint and version in progress (the caller writes it back)."""
+def _ver(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in v.split("."))
+
+
+def committed_page_version() -> str | None:
+    """page_version in the last commit, or None outside a git checkout."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "show", "HEAD:content/progress.json"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        return json.loads(out).get("page_version")
+    except Exception:
+        return None
+
+
+def check_page_version(progress: dict, fingerprint: str, head_version: str | None = None) -> tuple[bool, str]:
+    """A changed web/ needs a raised page_version (D55). Returns (ok, message); when ok and the fingerprint
+    changed, records it with the version in progress (the caller writes it back).
+    A version raised in the working tree (not yet committed) covers further edits in the same cycle (I23-3)."""
     rec = progress.get("page_fingerprint", {})
     if rec.get("sha256") == fingerprint:
         return True, ""
-    if rec.get("version") == progress["page_version"]:
-        return False, (f"web/ changed but page_version is still {progress['page_version']}: raise it in "
+    v, rv = progress["page_version"], rec.get("version")
+    raised_now = head_version is not None and v != head_version and rv == v
+    if rv == v and not raised_now:
+        return False, (f"web/ changed but page_version is still {v}: raise it in "
                        "content/progress.json (MINOR for a feature, PATCH for a fix; AGENTS.md step 7)")
-    progress["page_fingerprint"] = {"version": progress["page_version"], "sha256": fingerprint}
-    return True, f"page_version {progress['page_version']}: fingerprint recorded"
-
+    if rv and not raised_now and _ver(v) < _ver(rv):
+        return False, f"page_version {v} is lower than the recorded {rv}: versions only go up"
+    progress["page_fingerprint"] = {"version": v, "sha256": fingerprint}
+    return True, f"page_version {v}: fingerprint recorded"
 
 def render_stages(progress: dict) -> str:
     out = []
@@ -212,7 +230,7 @@ def main() -> int:
     if not re.fullmatch(r"\d+\.\d+\.\d+", page_version):
         print("content/progress.json needs page_version as MAJOR.MINOR.PATCH", file=sys.stderr)
         return 1
-    ok, msg = check_page_version(progress, web_fingerprint(WEB))
+    ok, msg = check_page_version(progress, web_fingerprint(WEB), committed_page_version())
     if not ok:
         print(msg, file=sys.stderr)
         return 1

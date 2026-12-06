@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 07:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 113: review of iteration 23; next, the proposed fix action by action</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I23.md</link>
+      <guid isPermaLink="false">flowsol-cycle-113</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0000</pubDate>
+      <description>The review found two weaknesses in the new page-version check and fixed them: a version could have been lowered, and a second edit in the same cycle would have forced a second version raise. It accepted two limits of the HQ intake check and wrote them down. Next: the table of every action in every project state, built in iteration 18 for today's contract and the next version, gets a third section for the proposed fix to the handover ranking, which is waiting for the owner's decision, so the owner can see exactly where it behaves differently. Changed: infra/build_site.py, app/test/page-version.test.mjs, docs/product/REVIEW_I23.md.</description>
+    </item>
     <item>
       <title>Cycle 112: the page version can no longer be forgotten</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/infra/build_site.py</link>

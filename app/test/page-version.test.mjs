@@ -38,3 +38,14 @@ test("the committed web/ matches the fingerprint recorded with the current page_
   assert.equal(progress.page_fingerprint.sha256, fp, "web/ changed without raising page_version and rebuilding");
   assert.equal(progress.page_fingerprint.version, progress.page_version);
 });
+
+test("the guard (I23-3): a lower version is refused; a version raised but not yet committed covers more edits", () => {
+  const out = py(`p={"page_version":"1.0.0","page_fingerprint":{"version":"1.2.0","sha256":"x"}}
+lower=b.check_page_version(p,"y","1.2.0")[0]
+q={"page_version":"1.0.1","page_fingerprint":{"version":"1.0.1","sha256":"a"}}
+again=b.check_page_version(q,"b","1.0.0")[0]
+r={"page_version":"1.0.1","page_fingerprint":{"version":"1.0.1","sha256":"a"}}
+committed=b.check_page_version(r,"b","1.0.1")[0]
+print(json.dumps([lower, again, committed]))`);
+  assert.deepEqual(JSON.parse(out), [false, true, false]);
+});
