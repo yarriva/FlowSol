@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-109",
+      "time": "2026-12-06T04:00:00Z",
+      "title": "Cycle 109: every sentence about what the contract would do now has a source",
+      "description": "A new test replays every story in which control changes hands on the next contract version, and checks who receives it: in each case, the largest holder other than the owner at that moment. In \"The creator goes silent\" the creator holds more tokens than the supporter who receives control, which is why the site now says \"other than the creator\". With this, all 159 sentences in the inventory have a source, and ten of those assigned in the last cycle were read against their tests without finding a mismatch. Changed: app/test/story-heirs.test.mjs, app/test/predictions.test.mjs, docs/product/PREDICTIONS.md.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md"
+    },
+    {
       "guid": "flowsol-cycle-108",
       "time": "2026-12-06T03:00:00Z",
       "title": "Cycle 108: the list of the site's predictions now covers the product page and the guides",

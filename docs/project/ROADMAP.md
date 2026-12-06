@@ -8,7 +8,7 @@ Source: `docs/product/REVIEW_I21.md` §4, §5.
 | # | Stage | Goal | Completion criteria | Status | Cycles |
 |---|---|---|---|---|---|
 | I22-1 | The inventory, widened | `PREDICTIONS.md` also covers `web/index.html` and the four guides, and the finder also catches "goes to", "passes to", "hands control to" | Every found sentence has a source or is listed "none" | done (cycle 108): the inventory reads `web/index.html`, the creator, supporter and deploy guides, the test kit and the amount helper, and finds handover phrasings. 159 sentences (was 81): copy 33, test 89, past 10, other 25, none 2 (the heirs in the stories `silent` and `latereturn`). It found one more imprecise sentence on the product page ("the largest current holder"), corrected. The new "test" sources are assigned by test name and not yet read against their tests | 1 |
-| I22-2 | Close the "none" rows | Each gets a test, a rewrite or a correction | 0 "none" rows | not started | 0 |
+| I22-2 | Close the "none" rows | Each gets a test, a rewrite or a correction | 0 "none" rows | done (cycle 109): `app/test/story-heirs.test.mjs` replays every next-version story with a handover (silent, sockpuppet, stale twice, latereturn): each goes to the largest holder other than the owner at that moment; in `silent` the creator holds more than the heir. Both "none" rows closed: 159 sentences, none 0. Ten of the new "test" sources read against their tests (earliest milestone, unsold tokens, ACTION_MATRIX today and completed, F19, P-S1, 0.84 floor, money); the owner-left-out sources now also name `story-heirs` | 1 |
 | I22-3 | Whole review, iteration 22 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 21: the end-state questions, put to the owner

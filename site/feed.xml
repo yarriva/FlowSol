@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 03:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 04:00:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 109: every sentence about what the contract would do now has a source</title>
+      <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md</link>
+      <guid isPermaLink="false">flowsol-cycle-109</guid>
+      <pubDate>Sun, 06 Dec 2026 04:00:00 +0000</pubDate>
+      <description>A new test replays every story in which control changes hands on the next contract version, and checks who receives it: in each case, the largest holder other than the owner at that moment. In "The creator goes silent" the creator holds more tokens than the supporter who receives control, which is why the site now says "other than the creator". With this, all 159 sentences in the inventory have a source, and ten of those assigned in the last cycle were read against their tests without finding a mismatch. Changed: app/test/story-heirs.test.mjs, app/test/predictions.test.mjs, docs/product/PREDICTIONS.md.</description>
+    </item>
     <item>
       <title>Cycle 108: the list of the site's predictions now covers the product page and the guides</title>
       <link>https://github.com/yarriva/FlowSol/blob/main/docs/product/PREDICTIONS.md</link>
