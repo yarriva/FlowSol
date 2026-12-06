@@ -156,7 +156,7 @@ export const SOURCES = [
   ["safeguard.js", "the creator adding a milestone after 180 days is what hands control to Sam.", T, "safeguard-table.test.mjs"],
   ["compare.html", "The handover happens only when the silent creator comes back and uses the contract", T, "compare.test.mjs (silent, today)"],
   ["compare.html", "In the next version Maya's return also hands the project to Sam, but her own action is not carried out", T, "compare.test.mjs (paused)"],
-  ["compare.html", "In 0.2.0 control first goes to Avi, who received Sam's tokens; with the fix Avi carries no weight and it goes to Noa.", T, "compare.test.mjs (F25 summaries)"],
+  ["compare.html", "In 0.2.0 control first goes to Avi, who received Sam's tokens; with the fix Avi carries no weight and it goes to Noa.", T, "compare.test.mjs (F25 (c): Avi in 0.2.0, Noa with the fix)"],
   ["why.js", "this action first hands control to the top supporter on the contract's list and pauses the project, and then carries on", T, "compare.test.mjs (silent, today; paused)"],
   ["scenarios.js", "Today's contract: control goes to someone who sold everything", T, "today-claims.test.mjs (today-sold)"],
   ["scenarios.js", "The close isn't performed: control passes to the largest holder other than the creator, who decides from now on.", T, "story-heirs.test.mjs (latereturn)"],

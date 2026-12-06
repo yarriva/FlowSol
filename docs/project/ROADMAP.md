@@ -1,6 +1,15 @@
 # Roadmap
 
-> **Iteration 22 is active (agent plan under MANDATE §15 authority, D57).** Iterations 1–21 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+> **Iteration 23 is active (agent plan under MANDATE §15 authority, D58).** Iterations 1–22 are complete and kept as history below. Owner feedback on the cycle 40 design (MANDATE §16) takes priority over every stage.
+
+## Iteration 23: the two steps that failed silently become checks
+Source: `docs/product/REVIEW_I22.md` §4, §5.
+
+| # | Stage | Goal | Completion criteria | Status | Cycles |
+|---|---|---|---|---|---|
+| I23-1 | HQ intake check | `infra/hq_intake.py` lists dispatch and task IDs in the HQ brief that STATE doesn't record; AGENTS.md step 3 runs it | Tested on the current brief and on a brief with an unrecorded ID; a fetch failure is reported as a failure | not started | 0 |
+| I23-2 | Page version guard | The build refuses a changed `web/` under an unchanged `page_version` | Tested both ways | not started | 0 |
+| I23-3 | Whole review, iteration 23 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
 
 ## Iteration 22: every claim a first-time reader meets has a source
 Source: `docs/product/REVIEW_I21.md` §4, §5.
@@ -9,7 +18,7 @@ Source: `docs/product/REVIEW_I21.md` §4, §5.
 |---|---|---|---|---|---|
 | I22-1 | The inventory, widened | `PREDICTIONS.md` also covers `web/index.html` and the four guides, and the finder also catches "goes to", "passes to", "hands control to" | Every found sentence has a source or is listed "none" | done (cycle 108): the inventory reads `web/index.html`, the creator, supporter and deploy guides, the test kit and the amount helper, and finds handover phrasings. 159 sentences (was 81): copy 33, test 89, past 10, other 25, none 2 (the heirs in the stories `silent` and `latereturn`). It found one more imprecise sentence on the product page ("the largest current holder"), corrected. The new "test" sources are assigned by test name and not yet read against their tests | 1 |
 | I22-2 | Close the "none" rows | Each gets a test, a rewrite or a correction | 0 "none" rows | done (cycle 109): `app/test/story-heirs.test.mjs` replays every next-version story with a handover (silent, sockpuppet, stale twice, latereturn): each goes to the largest holder other than the owner at that moment; in `silent` the creator holds more than the heir. Both "none" rows closed: 159 sentences, none 0. Ten of the new "test" sources read against their tests (earliest milestone, unsold tokens, ACTION_MATRIX today and completed, F19, P-S1, 0.84 floor, money); the owner-left-out sources now also name `story-heirs` | 1 |
-| I22-3 | Whole review, iteration 22 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | not started | 0 |
+| I22-3 | Whole review, iteration 22 | Review against MANDATE §1, §15, §16 | Gaps accepted or assigned | done (cycle 110): `docs/product/REVIEW_I22.md`; the new sources checked against the test bodies they rest on (others by title), one mislabel corrected; iteration 23 planned (D58) | 1 |
 
 ## Iteration 21: the end-state questions, put to the owner
 Source: `docs/product/REVIEW_I20.md` §4, §5.

@@ -103,7 +103,7 @@ Limit: a sentence that predicts in other words isn't found by this list; the wor
 | compare.html:63 | When Maya comes back, control goes to Sam, who no longer holds a single token. | test | compare.test.mjs (sold) |
 | compare.html:63 | In the next version the ranking follows every transfer, so Noa's request hands the project to Avi, the largest holder, and Maya's return is refused. | test | compare.test.mjs |
 | compare.html:67 | With the proposed fix she carries no weight, because she bought none of her tokens, and control goes to Noa. | test | compare.test.mjs (F25 (b)) |
-| compare.html:68 | In 0.2.0 control first goes to Avi, who received Sam's tokens; with the fix Avi carries no weight and it goes to Noa. | test | compare.test.mjs (F25 summaries) |
+| compare.html:68 | In 0.2.0 control first goes to Avi, who received Sam's tokens; with the fix Avi carries no weight and it goes to Noa. | test | compare.test.mjs (F25 (c): Avi in 0.2.0, Noa with the fix) |
 | compare.js:49 | 181 days later, Noa asks the contract to hand the project to a supporter | other | a step label; the page shows the run's result |
 | compare.js:73 | 181 days later, Noa asks the contract to hand the project to a supporter | other | a step label; the page shows the run's result |
 | compare.js:96 | 181 days later, Noa asks the contract to hand the project to a supporter | other | a step label; the page shows the run's result |

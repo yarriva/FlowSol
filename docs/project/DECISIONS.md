@@ -36,6 +36,9 @@ Statuses: **Taken** (within authority, implemented) · **Pending owner** · **Re
 ## D29 · 2026-12-03 · P-S1 kept as a proposal variant, not adopted (agent, reversible)
 The takeover ranked by committed tokens (`templates/v0.2-committed/`) closes S1 and S2 in tests, at about +15% purchase gas, with one residual case (a purchase just before the threshold) and one trade-off (secondary-market buyers get no takeover weight). It changes who can receive control, which is a product rule, so it stays a separate tested variant next to v0.2 and the configurable variant until the whole-review (I2-10) or an owner choice. The sandbox keeps running the configurable variant. Nothing is deployed.
 
+## D58 · 2026-12-06 · Iteration 22 closed; iteration 23 "the two steps that failed silently become checks" (agent, reversible)
+The iteration 22 review (`docs/product/REVIEW_I22.md`) found every sentence in the widened inventory sourced, and one evidence mislabelled (corrected). Two process steps have failed or can fail without anything noticing: reading the HQ brief (the dispatch of 2026-12-04 went unread for about a day) and raising the page version (D55). Iteration 23 turns each into a check: a cycle-start script for the brief, and a build guard for the version. Under MANDATE §15 authority; reversible.
+
 ## D57 · 2026-12-06 · Iteration 21 closed; iteration 22 "every claim a first-time reader meets has a source" (agent, reversible)
 The iteration 21 review (`docs/product/REVIEW_I21.md`) found nine general sentences saying control goes to "the largest holder", while the next version leaves the owner out; they were corrected in the same cycle. They sat in the product page and guides, which the prediction inventory (iteration 20) does not cover, and used phrasings it does not search for. Iteration 22 widens the inventory to the product page and the guides and to handover phrasings, then closes what has no source. Under MANDATE §15 authority; reversible.
 

@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-110",
+      "time": "2026-12-06T05:00:00Z",
+      "title": "Cycle 110: review of iteration 22, and two process steps to become checks",
+      "description": "The review read the tests behind many of the sources added to the inventory of the site's predictions, and found one source pointing at the wrong test, now corrected; the rest are matched by test name. It also looked at how the project's own process failed: HQ's tasks of 4 December went unread for about a day because reading them was a step that could be skipped, and raising the page version is a step nothing checks. The next iteration turns both into checks: a script at the start of each cycle that lists HQ task IDs the project hasn't recorded, and a build that refuses changed pages under an unchanged version. Changed: docs/product/REVIEW_I22.md, docs/project/ROADMAP.md, app/test/predictions.test.mjs.",
+      "link": "https://github.com/yarriva/FlowSol/blob/main/docs/product/REVIEW_I22.md"
+    },
+    {
       "guid": "flowsol-cycle-109",
       "time": "2026-12-06T04:00:00Z",
       "title": "Cycle 109: every sentence about what the contract would do now has a source",
