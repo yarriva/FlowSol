@@ -242,6 +242,25 @@ def render_simulation() -> str:
     )
 
 
+LAB_EXPORT = "lab/flow-sol/index.html"
+
+
+def lab_page(page: str) -> str:
+    """The product page for the lab page (owner, 2026-12-07): the same built index.html, one product source,
+    with every relative link and asset made absolute to BASE_URL so the file works as a direct page from the
+    lab's address, and the header not sticky (no floating header). No iframe."""
+    def absolute(m: re.Match) -> str:
+        attr, q, url = m.group(1), m.group(2), m.group(3)
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", url, re.I):
+            return m.group(0)
+        return f"{attr}={q}{BASE_URL}{url}{q}"
+    out = re.sub(r'\b(href|src)=(["\'])([^"\']*)\2', absolute, page)
+    out = out.replace("</head>", '  <link rel="canonical" href="' + BASE_URL + '">\n  <style>.top { position: static; }</style>\n</head>', 1)
+    if "<iframe" in out.lower():
+        raise ValueError("the lab page must not contain an iframe")
+    return out
+
+
 def render_rss(news: dict, updated: dt.datetime) -> str:
     items = "\n".join(
         f"""    <item>
@@ -320,6 +339,9 @@ def main() -> int:
     except ValueError as e:
         print(f"shared header/footer: {e}", file=sys.stderr)
         return 1
+    lab = SITE / LAB_EXPORT
+    lab.parent.mkdir(parents=True, exist_ok=True)
+    lab.write_text(lab_page((SITE / "index.html").read_text(encoding="utf-8")), encoding="utf-8")
     (SITE / "feed.xml").write_text(render_rss(news, updated), encoding="utf-8")
     state = {
         "product": "Flow.Sol",
@@ -330,7 +352,7 @@ def main() -> int:
         "latest_news_guid": news["items"][0]["guid"],
         "stages": [{**{k: s[k] for k in ("n", "name", "status", "cycles")}, "label": STAGE_LABELS[stage_label(s)],
                     "gaps": s.get("gaps", []), "approval": s.get("approval")} for s in progress["stages"]],
-        "urls": {"page": BASE_URL, "feed": BASE_URL + "feed.xml", "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/"},
+        "urls": {"page": BASE_URL, "feed": BASE_URL + "feed.xml", "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/", "lab_page_source": BASE_URL + LAB_EXPORT},
     }
     (SITE / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     print(f"built site/: cycle={progress['cycle']} items={len(guids)} updated={state['updated_at']}")

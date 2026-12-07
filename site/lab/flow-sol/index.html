@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow.Sol · Fund your project one step at a time</title>
+  <meta name="description" content="Flow.Sol lets a project raise money one milestone at a time. Supporters see exactly what they fund, and the money is unlocked step by step. Try a simulated funding round. In development at YARRIVA Experimental Labs.">
+  <link rel="alternate" type="application/rss+xml" title="Flow.Sol · Development updates" href="https://yarriva.github.io/FlowSol/feed.xml">
+  <link rel="stylesheet" href="https://yarriva.github.io/FlowSol/assets/style.css">
+  <link rel="icon" href="https://yarriva.github.io/FlowSol/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://yarriva.github.io/FlowSol/">
+  <style>.top { position: static; }</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <aside class="lab-banner" aria-label="Lab notice">
+    <strong>In development</strong> at YARRIVA Experimental Labs · This page explains and simulates the product. It doesn't sell tokens or move real money.
+  </aside>
+
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="#top" aria-label="Flow.Sol home">Flow<span>.Sol</span></a><nav aria-label="Sections"><a href="#how">How it works</a><a href="#try">Simulator</a><a href="#roles">Guides</a><a href="#risks">Risks</a><a href="#details">Under the hood</a><a href="#development">Progress</a><a class="nav-cta" href="https://yarriva.github.io/FlowSol/app/">Open the sandbox</a></nav></div></header>
+
+  <main id="main">
+    <!-- 1. Hero: the promise, then the side-by-side comparison (D22) -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-text">
+          <img class="hero-coin" src="https://yarriva.github.io/FlowSol/assets/coin.svg" alt="" width="300" height="300">
+          <p class="kicker">Milestone funding, in the open</p>
+          <h1>Fund the work, <span class="accent">one step at a time.</span></h1>
+          <p class="lead">Break a project into milestones. Supporters back the step that's open now, and its money is unlocked only when that step is delivered. No platform in the middle.</p>
+        </div>
+
+        <div class="vs" id="compare" aria-labelledby="vs-h">
+          <h2 id="vs-h"><span class="vs-camp">Crowdfunding</span> <span class="vs-word">vs</span> <span class="vs-flow">Flow.Sol</span>: the same album, two ways</h2>
+          <p class="vs-intro">A musician raises $10,000 for an album of three songs. Drag through twelve months and watch where the money is in each model. Then try the bad case. A simplified illustration in pretend dollars.</p>
+          <div class="vs-controls">
+            <div class="vs-scrub"><label for="vs-m"><span>Time</span><span id="vs-mlabel">Month 0</span></label><input id="vs-m" type="range" min="0" max="12" value="0"></div>
+            <button type="button" class="vs-toggle" id="vs-silent" aria-pressed="false">The creator goes silent in month 5</button>
+          </div>
+          <p class="sr" id="vs-say" aria-live="polite"></p>
+          <div class="vs-lanes" aria-hidden="true">
+            <div class="vs-lane c"><div><h3 class="vs-camp">Typical campaign</h3><small>All the money up front</small></div><div class="vs-track" id="vs-tc"></div></div>
+            <div class="vs-lane f"><div><h3 class="vs-flow">Flow.Sol</h3><small>One milestone at a time (next version)</small></div><div class="vs-track" id="vs-tf"></div></div>
+          </div>
+          <div class="vs-story">
+            <div class="vs-card c"><b class="vs-camp">Typical campaign</b><div class="vs-big" id="vs-cbig">$0</div><p id="vs-ctext">The campaign is being prepared.</p></div>
+            <div class="vs-card f"><b class="vs-flow">Flow.Sol</b><div class="vs-big" id="vs-fbig">$0</div><p id="vs-ftext">Three milestones are planned: song one, song two, the release.</p></div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="https://yarriva.github.io/FlowSol/app/">Try the sandbox <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note"><span>No wallet needed</span><span>Pretend coins only</span><span>Runs in your browser</span></p>
+
+        <table class="plain vs-table">
+          <caption>The same comparison, row by row</caption>
+          <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Typical campaign</th><th scope="col">Flow.Sol (next version)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">When supporters pay</th><td>Once, for the whole project</td><td>Per milestone, for the step that's open</td></tr>
+            <tr><th scope="row">When the creator gets the money</th><td>Soon after the campaign ends</td><td>When each milestone is closed</td></tr>
+            <tr><th scope="row">What supporters can see</th><td>Updates the creator chooses to post</td><td>Every purchase and closed milestone, in public</td></tr>
+            <tr><th scope="row">If the creator disappears</th><td>The money is usually already with the creator</td><td>Only closed milestones' money has been released. After 180 days of inactivity, anyone can hand control to the largest holder other than the creator, who can then close the open milestone and collect its money</td></tr>
+            <tr><th scope="row">Middleman</th><td>A platform, with its rules and fees</td><td>None. Network fees still apply</td></tr>
+            <tr><th scope="row">Proof the work was done</th><td>Not guaranteed</td><td>Not guaranteed either: closing a milestone is the creator's call</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">“Typical campaign” is a simplified, generic all-or-nothing model, not any specific platform. Flow.Sol here is the next version (template 0.2), which is in testing. In the contract live today, money raised can't be paid out at all: see <a href="#risks">Know before you rely on it</a>.</p>
+      </div>
+    </section>
+
+    <!-- 2. Doors into the sandbox -->
+    <section class="band" id="sandbox" aria-labelledby="sb-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The sandbox</p>
+          <h2 id="sb-h">Learn it by doing it.</h2>
+          <p class="sub center">A private playground with the real contract logic and pretend coins. Pick where to start. You can switch sides any time.</p>
+        </div>
+        <div class="doors">
+          <a class="door" href="https://yarriva.github.io/FlowSol/app/">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>I have a project</h3>
+            <p>Set it up in five plain steps, then run it: open milestones, close them, collect the money.</p>
+            <span class="go">Start a project <span class="arr" aria-hidden="true">→</span></span>
+          </a>
+          <a class="door gold" href="https://yarriva.github.io/FlowSol/app/open.html#v1.support.nZJPb9swDMW_CsGzMDh_OgS-de1xW4M1wA7DDrJCx1olUZBot0aQ7z7I7ZoM8w6tbhIe3--R1BENh9YesD5iTPyLjGCN12DY-z5YGaHRD5RGVBi0J6zx03SHHT9QQIV59A278v7tFhWWOiueQrH5ThD7xtncQexYOIMOe0hkyEbJ0HICGopZForQUMuJwDjONhzAygdU2NqUZWfFFfTdQOHZI1LyVvIfwS1lk2wUy6Ek6UeQRwZ-lR9IQDqCjrST7qW62AuLdvd9jG7EGjfV3EGF3oZtsqZkWMwKnmOWkWSscfk_n0n26nQ1i9JPN2xD3lLa9sl0OhftatbwpFCb0nTG-scR29J80483fUoU5C5S-GIdZeFAL9kUtok91kuFg3b9FGMuLSp0uqGy16-soeH-0Mm0sMWyAlMC4km9Cbk6I-fmfEG8HuwlcfNO4PoMXP876kvgZ_qrxfXVBVDvBx3KvhbV6uOmqs5VO-sJPA80_eRHnfawWMJejxlPP0-_AQ">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.4-2.5 1.8-2.5.8-2.5 1.8 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg></span>
+            <h3>I want to back one</h3>
+            <p>Join a community bakery's open milestone as a supporter. See what you get, and where your money waits.</p>
+            <span class="go">Back the bakery <span class="arr" aria-hidden="true">→</span></span>
+          </a>
+          <a class="door sky" href="https://yarriva.github.io/FlowSol/app/play.html">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+            <h3>Show me a story</h3>
+            <p>Play a ready-made situation: a healthy project, a creator who goes silent, a loophole. Then take over.</p>
+            <span class="go">Pick a story <span class="arr" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="doors-note">Everything runs in this browser. No sign-up, no wallet, nothing sent anywhere.</p>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-h">Three moves, repeated until it's built.</h2>
+        </div>
+        <ol class="pics">
+          <li><h3>Split it into steps</h3><p>The creator breaks the project into milestones, each with a goal and a price.</p></li>
+          <li><h3>Back the next step</h3><p>Supporters fund the step that's open now, and get the project's own tokens in return: digital tokens that sit in their wallet.</p></li>
+          <li><h3>Deliver, then unlock</h3><p>When the step is done, it's closed and its money is released. Then the next step opens.</p></li>
+        </ol>
+        <figure class="flow-fig">
+          <img src="https://yarriva.github.io/FlowSol/assets/money-flow.svg" alt="Where the money goes. Next version: supporters pay, the money is locked for the open milestone, released when the creator closes it, then withdrawn by the creator. Live today: supporters pay and the money stays in the contract with no way out." width="900" height="360">
+          <figcaption class="fine center">Where the money goes. The next version is in testing. The live contract works as shown in the bottom row.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Interactive simulator -->
+    <section class="band" id="try" aria-labelledby="try-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Sixty-second simulator</p>
+          <h2 id="try-h">Play one funding round.</h2>
+          <p class="sub center">A pretend album, pretend dollars. Back it, close a step, or skip six months of silence, and watch where the money goes.</p>
+        </div>
+
+        <div class="sim" id="sim">
+          <div class="sim-bar">
+            <div class="seg" role="radiogroup" aria-label="Your role">
+              <button type="button" role="radio" aria-checked="false" data-role="supporter">Supporter</button>
+              <button type="button" role="radio" aria-checked="false" data-role="creator">Creator</button>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Contract version">
+              <button type="button" role="radio" aria-checked="false" data-version="next" title="Template 0.2, in testing">Next version</button>
+              <button type="button" role="radio" aria-checked="false" data-version="today" title="The contract live today, 0.1.68">Live today</button>
+            </div>
+            <button type="button" class="link-btn" id="sim-reset">Start over</button>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-project">
+              <p class="sim-kicker">Example project, from the original guide</p>
+              <h3>A music album, three songs</h3>
+              <div id="sim-milestones"></div>
+            </div>
+
+            <div class="sim-side">
+              <div class="sim-panel" id="panel-supporter">
+                <h4>You, the supporter</h4>
+                <label for="amt">How much do you want to put in?</label>
+                <div class="amt-row"><input type="range" id="amt" min="10" max="300" step="10" value="50"><output id="amt-out" for="amt">$50</output></div>
+                <button type="button" class="btn" id="buy">Back the open step</button>
+                <p class="wallet">Your wallet: <strong id="my-tokens">0</strong> project tokens</p>
+                <button type="button" class="btn ghost small" id="crowd">Let other supporters join</button>
+              </div>
+              <div class="sim-panel" id="panel-creator">
+                <h4>You, the creator</h4>
+                <button type="button" class="btn" id="close">Step done: close it</button>
+                <button type="button" class="btn ghost" id="withdraw">Withdraw released money</button>
+                <p class="wallet">Released to you: <strong id="released">$0</strong> · In your account: <strong id="owner-cash">$0</strong></p>
+                <button type="button" class="btn ghost small" id="crowd2">Let supporters join</button>
+              </div>
+              <div class="sim-panel what-if">
+                <h4>What if the creator disappears?</h4>
+                <button type="button" class="btn ghost small" id="vanish">Skip 6 months of silence</button>
+              </div>
+              <div class="money" aria-label="Where the money is">
+                <div><span>🔒 Locked for the open step</span><strong id="m-locked">$0</strong></div>
+                <div><span>🔓 Released to the creator</span><strong id="m-released">$0</strong></div>
+                <div><span>🧊 Stuck in the contract</span><strong id="m-stuck">$0</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-log" aria-live="polite">
+            <h4>What just happened</h4>
+            <ol id="sim-log" reversed></ol>
+          </div>
+        </div>
+        <p class="fine center">Simplified illustration in dollars. Real contracts use a blockchain coin, and the rules shown come from the actual contract code and its automated tests.</p>
+      </div>
+    </section>
+
+    <!-- 4. Two perspectives -->
+    <section id="roles" aria-labelledby="roles-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Two sides, one record</p>
+          <h2 id="roles-h">Built for both sides.</h2>
+        </div>
+        <div class="cols2">
+          <article class="role-card">
+            <h3>If you're a creator</h3>
+            <ul class="ticks">
+              <li>Raise money for the next step, not the whole dream up front</li>
+              <li>Show supporters a clear plan they can follow</li>
+              <li>Keep full control, with no platform and no fees</li>
+              <li>Build trust step by step, with a public track record</li>
+            </ul>
+            <details class="more"><summary>Your journey, step by step</summary>
+              <ol>
+                <li><strong>Plan</strong> your first milestone: what you'll deliver and for how much.</li>
+                <li><strong>Set up</strong> the contract: total tokens, first milestone, price.</li>
+                <li><strong>Test</strong> it on a practice network before going live.</li>
+                <li><strong>Open</strong> the milestone and invite supporters.</li>
+                <li><strong>Deliver</strong>, close the milestone, and collect its money (next version).</li>
+                <li><strong>Repeat</strong> with the next milestone, then mark the project complete.</li>
+              </ol>
+              <p class="cta"><a class="btn small" href="https://yarriva.github.io/FlowSol/app/" data-role-link="creator">Start a project in the sandbox</a> <a class="btn small ghost" href="https://yarriva.github.io/FlowSol/guide-creators.html">Read the creator guide</a></p>
+            </details>
+          </article>
+          <article class="role-card">
+            <h3>If you're a supporter</h3>
+            <ul class="ticks">
+              <li>Back a specific step you understand, not a vague promise</li>
+              <li>See where the money is at every moment</li>
+              <li>Get the project's own tokens, which you can hold or trade</li>
+              <li>A safety net if the creator goes silent (next version)</li>
+            </ul>
+            <details class="more"><summary>Your journey, step by step</summary>
+              <ol>
+                <li><strong>Read</strong> the open milestone: what it delivers and its price.</li>
+                <li><strong>Get a wallet</strong>, for example MetaMask.</li>
+                <li><strong>Back the step</strong> and receive tokens straight into your wallet.</li>
+                <li><strong>Follow progress</strong>: everything is public.</li>
+                <li><strong>If the creator disappears</strong> for 6 months, any supporter can hand control to the largest holder other than the creator (next version).</li>
+              </ol>
+              <p class="cta"><a class="btn small" href="https://yarriva.github.io/FlowSol/app/open.html#v1.support.nZJPb9swDMW_CsGzMDh_OgS-de1xW4M1wA7DDrJCx1olUZBot0aQ7z7I7ZoM8w6tbhIe3--R1BENh9YesD5iTPyLjGCN12DY-z5YGaHRD5RGVBi0J6zx03SHHT9QQIV59A278v7tFhWWOiueQrH5ThD7xtncQexYOIMOe0hkyEbJ0HICGopZForQUMuJwDjONhzAygdU2NqUZWfFFfTdQOHZI1LyVvIfwS1lk2wUy6Ek6UeQRwZ-lR9IQDqCjrST7qW62AuLdvd9jG7EGjfV3EGF3oZtsqZkWMwKnmOWkWSscfk_n0n26nQ1i9JPN2xD3lLa9sl0OhftatbwpFCb0nTG-scR29J80483fUoU5C5S-GIdZeFAL9kUtok91kuFg3b9FGMuLSp0uqGy16-soeH-0Mm0sMWyAlMC4km9Cbk6I-fmfEG8HuwlcfNO4PoMXP876kvgZ_qrxfXVBVDvBx3KvhbV6uOmqs5VO-sJPA80_eRHnfawWMJejxlPP0-_AQ">Back a sandbox project</a> <a class="btn small ghost" href="https://yarriva.github.io/FlowSol/guide-supporters.html">Read the supporter guide</a></p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Honest risks, plain language -->
+    <section class="band" id="risks" aria-labelledby="risks-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Honest limits</p>
+          <h2 id="risks-h">Know before you rely on it.</h2>
+        </div>
+        <div class="risk-grid">
+          <div class="risk high"><h3>The live contract can't pay creators</h3><p>In today's version (0.1.68), money raised stays locked in the contract. The next version fixes this, but it's still in testing. <a href="https://yarriva.github.io/FlowSol/app/compare.html#money">See both contracts run it</a></p></div>
+          <div class="risk"><h3>"Done" is the creator's word</h3><p>The creator decides when a step is complete. Nothing on the blockchain proves the work was delivered.</p></div>
+          <div class="risk"><h3>Today's safety net doesn't work</h3><p>The live version's "creator disappears" protection can't be triggered by supporters. The next version fixes this. <a href="https://yarriva.github.io/FlowSol/app/compare.html#silent">See both contracts run it</a></p></div>
+        </div>
+        <details class="more wide"><summary>All known limitations of the live contract (tested)</summary>
+          <ul class="limits">
+            <li><strong>Raised funds stay in the contract.</strong> No function pays purchase money out to the creator. Only sub-unit rounding is ever returned.</li>
+            <li><strong>Supporters can't trigger the inactivity safeguard</strong>, and its holder list ignores transfers, so it can pick a former holder. <a href="https://yarriva.github.io/FlowSol/app/play.html#today-sold">Play it on the live code</a></li>
+            <li><strong>A project can't be marked completed.</strong> The original guide's <code>setProjectStatus</code> doesn't exist.</li>
+            <li><strong>Buying continues while a project is paused.</strong> <a href="https://yarriva.github.io/FlowSol/app/play.html#today-paused">Play it on the live code</a></li>
+            <li><strong>Small purchases per transaction:</strong> about 18 tokens at the first milestone's price.</li>
+            <li><strong>Several milestones can be open at once.</strong> Purchases go to the earliest.</li>
+            <li><strong>Milestones aren't checked against the remaining supply.</strong> One larger than the tokens left can be bought into but never closed. <a href="https://yarriva.github.io/FlowSol/app/play.html#today-oversized">Play it on the live code</a></li>
+            <li><strong>"Completed" doesn't mean "sold out".</strong> Closing marks the whole allocation as sold, including unsold tokens moved to the creator.</li>
+            <li><strong>The whole payment becomes tokens.</strong> There's no refund of "overpayment", only rounding dust.</li>
+          </ul>
+          <p>Or <a href="https://yarriva.github.io/FlowSol/app/play.html#today">run a project on the live contract's code</a> in the sandbox and try these yourself. Nothing is sent to a real network.</p>
+          <p class="fine">Each item is confirmed by an <a href="https://github.com/yarriva/FlowSol/tree/main/testing">automated test</a> against the exact code running on Polygon. The deployed contract will not be changed.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. Under the hood: everything technical, collapsed -->
+    <section id="details" aria-labelledby="details-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">For the curious</p>
+          <h2 id="details-h">Under the hood.</h2>
+          <p class="sub center">The technical detail, folded away. Open what you need.</p>
+        </div>
+        <div class="stack">
+          <details class="more wide glossary"><summary>Words used here, in plain language</summary>
+            <dl class="gloss">
+              <div><dt>Blockchain</dt><dd>A public record that many computers keep together. Anyone can read it, and no one can quietly change it.</dd></div>
+              <div><dt>Smart contract</dt><dd>A small program that lives on the blockchain and follows its rules automatically. Flow.Sol is one.</dd></div>
+              <div><dt>Token</dt><dd>A digital item the contract creates for a project. Supporters receive it when they pay, and can keep it or pass it on.</dd></div>
+              <div><dt>Milestone</dt><dd>One step of the project, with its own goal, number of tokens and price.</dd></div>
+              <div><dt>Wallet</dt><dd>An app, such as MetaMask, that holds your coins and tokens and approves your payments.</dd></div>
+              <div><dt>Coin</dt><dd>The blockchain's own money that you pay with, for example POL on Polygon.</dd></div>
+              <div><dt>Gas</dt><dd>A small fee paid to the blockchain for every action, such as a purchase.</dd></div>
+              <div><dt>Deploy</dt><dd>Publish a contract to a blockchain. After that it can't be changed.</dd></div>
+              <div><dt>Practice network</dt><dd>A copy of a blockchain for testing, with free coins that have no value.</dd></div>
+              <div><dt>Remix</dt><dd>A free website for opening, compiling and deploying contracts.</dd></div>
+              <div><dt>Wei</dt><dd>The smallest unit of a coin. One coin is 1 followed by 18 zeros of them.</dd></div>
+            </dl>
+          </details>
+          <details class="more wide"><summary>What Flow.Sol is, technically</summary>
+            <p>A single open-source smart contract (Solidity, built on OpenZeppelin) that creates one ERC-20 token per project. The full supply is minted to the contract at deployment and can never grow. Each milestone has its own allocation, price, title and description. Supporters buy from the open milestone at its fixed price. The owner closes a finished milestone, which moves its unsold tokens to the owner, and opens the next one. Everything is recorded on a public, EVM-compatible blockchain.</p>
+          </details>
+          <details class="more wide"><summary>The live deployment</summary>
+            <div class="facts">
+              <div><span>Network</span><strong>Polygon</strong></div>
+              <div><span>Version</span><strong>0.1.68</strong></div>
+              <div><span>Launched</span><strong>April 2025</strong></div>
+              <div><span>Token</span><strong>FlowSol (FLW)</strong></div>
+              <div><span>Total supply</span><strong>360,000 FLW</strong></div>
+              <div><span>Milestone 0</span><strong>90,000 FLW at 2.72 POL</strong></div>
+            </div>
+            <p class="mono">Contract <a href="https://polygonscan.com/address/0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432#code">0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432</a></p>
+            <p class="fine">We verified that the published source compiles to the live contract's bytecode, byte for byte except the metadata hash. Dated lab observation, not live data: at block 97,492,642 the contract held 269,999 FLW, and the open milestone had 29,999 FLW left.</p>
+          </details>
+          <details class="more wide"><summary>Capability map: what works, what's partial, what's missing</summary>
+            <div class="map" role="table" aria-label="Capability status of version 0.1.68">
+              <div class="map-row" role="row"><span role="cell" class="pill pill-done">works</span><span role="cell">Fixed supply · buying at the milestone price · adding and closing milestones · all read functions · standard ERC-20 holding and transfers</span></div>
+              <div class="map-row" role="row"><span role="cell" class="pill pill-active">partial</span><span role="cell">Milestone activation (several can be active at once) · purchases while paused · status and activity texts · guide steps that need Remix and raw wei values</span></div>
+              <div class="map-row" role="row"><span role="cell" class="pill pill-warn">missing</span><span role="cell">Releasing raised funds to the creator · marking the project completed · an inactivity safeguard supporters can trigger</span></div>
+            </div>
+            <p class="fine"><a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/CAPABILITIES.md">Function-by-function capability map</a></p>
+          </details>
+          <details class="more wide"><summary>Next template version (0.2.0, in testing)</summary>
+            <ul>
+              <li><strong>Funds per milestone:</strong> each purchase is credited to the open milestone. Closing it releases that money, and the owner withdraws it.</li>
+              <li><strong>Project completion:</strong> <code>setProjectStatus</code> marks the project Completed or Archived once no milestone is open.</li>
+              <li><strong>Supply check, one open milestone at a time, no buying while paused.</strong></li>
+              <li><strong>Working safeguard:</strong> after 180 days of owner inactivity, anyone can hand ownership to the largest current holder other than the owner. The ranking follows transfers, except those made by whoever runs the project, so a former owner can be ranked by an old balance (FINDINGS F25).</li>
+              <li><strong>Safer refunds</strong> for smart-contract wallets.</li>
+              <li><strong>Worth knowing:</strong> after a handover, the new owner decides when the open milestone is done and receives its money. Money the creator already withdrew stays theirs, but money released and not yet withdrawn goes to the new owner too. <a href="https://yarriva.github.io/FlowSol/app/compare.html#released">See both timelines</a></li>
+              <li><strong>Known gap (a fix is built, not adopted):</strong> the safeguard ranks by current balance, so it can be captured. A creator can move unsold tokens to a second wallet that then wins the handover, and anyone can buy the most tokens at the last moment. A tested fix counts only tokens bought from the project while the creator was active. <a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/SCENARIOS.md">Details</a>. <a href="https://yarriva.github.io/FlowSol/app/compare.html#wallet">See both run it</a></li>
+            </ul>
+            <p class="fine">Tested on a local chain only, never deployed. <a href="https://github.com/yarriva/FlowSol/tree/main/templates">Template source</a> · <a href="https://github.com/yarriva/FlowSol/blob/main/testing/test/template-v0.2.test.js">tests</a></p>
+          </details>
+          <details class="more wide"><summary>Security and quality checks</summary>
+            <ul>
+              <li><strong>84 automated contract tests</strong> run on every change, for both the live contract and the next version. A security scanner also blocks any new medium- or high-severity issue in the next version.</li>
+              <li><strong>The sandbox is checked in a real browser on every change:</strong> every story, every ready-made project link, and an accessibility check of fourteen pages on a desktop and a phone screen.</li>
+              <li><strong>Static analysis (Slither):</strong> no actionable high or medium issue in Flow.Sol's own code. Every flagged item was reviewed, and each is a false positive or intentional.</li>
+              <li><strong>Next version hardening:</strong> the owner can't abandon the contract, and closing a milestone now records how many tokens were really sold, in the event it logs. The milestone's own "sold" counter still shows the full amount, as today.</li>
+              <li><strong>Cost of the safety net:</strong> in the next version, buying is cheaper than today, but sending tokens to someone new costs about twice the fee, because the holder list that powers the safeguard is updated. We cut that extra cost by almost half.</li>
+            </ul>
+            <p class="fine"><a href="https://github.com/yarriva/FlowSol/blob/main/docs/product/SECURITY_REVIEW.md">Full security and quality review</a></p>
+          </details>
+          <details class="more wide" id="walkthrough"><summary>Recorded runs: two scenarios on a test chain</summary>
+            <p class="fine">Real output of automated runs of template 0.2.0 on a local test chain, with fictional projects and wallets.</p>
+            <h3 class="wt-title">A creator delivers two milestones and completes the project</h3><ol class="walkthrough"><li><span class="wt-actor">Entrepreneur</span><span class="wt-action">Deploy the contract with the template constants (360,000 FLW, Milestone 0 &#x27;Contract Launch&#x27;: 90,000 FLW at 2.72)</span><span class="wt-result">Version 0.2.0. All 360,000 FLW are held by the contract. Milestone 0 is open.</span></li><li><span class="wt-actor">Supporter 1</span><span class="wt-action">Buy Milestone 0 tokens for 27.2 coins</span><span class="wt-result">Receives 10 FLW. Milestone 0 has raised 27.2 coins, held in the contract.</span></li><li><span class="wt-actor">Supporter 2</span><span class="wt-action">Buy Milestone 0 tokens for 13.6 coins</span><span class="wt-result">Receives 5 FLW. Milestone 0 has raised 40.8 coins, held in the contract.</span></li><li><span class="wt-actor">Supporter 3</span><span class="wt-action">Buy Milestone 0 tokens for 40.8 coins</span><span class="wt-result">Receives 15 FLW. Milestone 0 has raised 81.6 coins, held in the contract.</span></li><li><span class="wt-actor">Anyone</span><span class="wt-action">Check what the entrepreneur can withdraw while Milestone 0 is open</span><span class="wt-result">Released funds: 0 coins. Nothing is withdrawable yet.</span></li><li><span class="wt-actor">Entrepreneur</span><span class="wt-action">Work delivered. Close Milestone 0</span><span class="wt-result">30 FLW were sold. The 89,970 unsold FLW move to the entrepreneur. 81.6 coins are released.</span></li><li><span class="wt-actor">Entrepreneur</span><span class="wt-action">Withdraw the released funds</span><span class="wt-result">Receives 81.6 coins. Contract balance is now 0.</span></li><li><span class="wt-actor">Entrepreneur</span><span class="wt-action">Publish and open Milestone 1: 30,000 FLW at 3.264</span><span class="wt-result">Unallocated supply left: 240,000 FLW.</span></li><li><span class="wt-actor">Entrepreneur</span><span class="wt-action">Try to publish a 300,000 FLW milestone</span><span class="wt-result">Rejected: allocation exceeds the remaining supply.</span></li><li><span class="wt-actor">Supporter 4</span><span class="wt-action">Buy Milestone 1 tokens for 32.64 coins</span><span class="wt-result">Receives 10 FLW. Milestone 1 holds 32.64 coins.</span></li><li><span class="wt-actor">Entrepreneur</span><span class="wt-action">Close Milestone 1 and withdraw</span><span class="wt-result">Milestone 1&#x27;s 32.64 coins are paid out. Contract balance: 0.</span></li><li><span class="wt-actor">Entrepreneur</span><span class="wt-action">Mark the project Completed</span><span class="wt-result">Status: Completed. No milestone can be reopened.</span></li></ol><h3 class="wt-title">The creator goes silent, and supporters use the safeguard</h3><ol class="walkthrough"><li><span class="wt-actor">Supporters</span><span class="wt-action">Supporter 1 backs Milestone 0 with 27.2 coins, Supporter 2 with 40.8</span><span class="wt-result">They hold 10 and 15 FLW. 68 coins are locked for Milestone 0.</span></li><li><span class="wt-actor">Supporter 2</span><span class="wt-action">Sells all 15 FLW to Supporter 3</span><span class="wt-result">The holder ranking follows the transfer: Supporter 3 now holds the most.</span></li><li><span class="wt-actor">Supporter 1</span><span class="wt-action">Tries to hand over control while the creator is still active</span><span class="wt-result">Refused: the creator isn&#x27;t inactive.</span></li><li><span class="wt-actor">Creator</span><span class="wt-action">Goes silent for 181 days</span><span class="wt-result">The 180-day inactivity threshold has passed.</span></li><li><span class="wt-actor">Supporter 1</span><span class="wt-action">Presses “hand over” (anyone may)</span><span class="wt-result">Control moves to Supporter 3, the largest current holder. The project is paused.</span></li><li><span class="wt-actor">Supporter 4</span><span class="wt-action">Tries to buy while the project is paused</span><span class="wt-result">Refused: no purchases unless the project is Active.</span></li><li><span class="wt-actor">Anyone</span><span class="wt-action">Checks the money</span><span class="wt-result">68 coins are still locked for Milestone 0. Nothing was released, because the silent creator never closed it.</span></li><li><span class="wt-actor">Supporter 3 (new owner)</span><span class="wt-action">Restarts the project</span><span class="wt-result">Status: Active. The new owner now decides when Milestone 0 is done, and would receive its funds when closing it.</span></li></ol>
+            <h3 class="wt-title">Full lifecycle simulation: 3 milestones, 12 supporters, 61 transactions</h3><p class="fine">Raised per milestone (coins): 507.00 · 289.00 · 363.00. Withdrawn by the creator: 1,159.00. Final status: Completed. Money and token-supply checks held at every step (22 checks).</p><ol class="walkthrough"><li><span class="wt-actor">Step 1</span><span class="wt-action">Deploy: 360,000 FLW minted, Milestone 0 open (90,000 FLW at 2.72)</span><span class="wt-result">In the contract 0.00 = locked 0.00 + released 0.00 · withdrawn so far 0.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 2</span><span class="wt-action">20 purchases into Milestone 0</span><span class="wt-result">In the contract 507.00 = locked 507.00 + released 0.00 · withdrawn so far 0.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 3</span><span class="wt-action">A supporter resells half their tokens</span><span class="wt-result">In the contract 507.00 = locked 507.00 + released 0.00 · withdrawn so far 0.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 4</span><span class="wt-action">Creator closes Milestone 0: its funds are released</span><span class="wt-result">In the contract 507.00 = locked 0.00 + released 507.00 · withdrawn so far 0.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 5</span><span class="wt-action">Creator withdraws</span><span class="wt-result">In the contract 0.00 = locked 0.00 + released 0.00 · withdrawn so far 507.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 6</span><span class="wt-action">An over-sized milestone is rejected</span><span class="wt-result">In the contract 0.00 = locked 0.00 + released 0.00 · withdrawn so far 507.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 7</span><span class="wt-action">15 purchases into Milestone 1</span><span class="wt-result">In the contract 289.00 = locked 289.00 + released 0.00 · withdrawn so far 507.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 8</span><span class="wt-action">Creator closes Milestone 1 and withdraws</span><span class="wt-result">In the contract 0.00 = locked 0.00 + released 0.00 · withdrawn so far 796.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 9</span><span class="wt-action">15 purchases into Milestone 2</span><span class="wt-result">In the contract 363.00 = locked 363.00 + released 0.00 · withdrawn so far 796.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 10</span><span class="wt-action">Creator closes Milestone 2 and withdraws</span><span class="wt-result">In the contract 0.00 = locked 0.00 + released 0.00 · withdrawn so far 1,159.00 · money ✓ · supply ✓</span></li><li><span class="wt-actor">Step 11</span><span class="wt-action">Creator marks the project Completed</span><span class="wt-result">In the contract 0.00 = locked 0.00 + released 0.00 · withdrawn so far 1,159.00 · money ✓ · supply ✓</span></li></ol>
+          </details>
+          <details class="more wide"><summary>Sources and the lab's audit archive</summary>
+            <ul class="resources">
+              <li><a href="https://yarriva.com/Projects/FlowSol/">Original project page and guide</a> · yarriva.com</li>
+              <li><a href="https://github.com/yarriva/FlowSol">Source code repository</a> · <a href="https://polygonscan.com/address/0x02c1800c06E183Cb16ae47b1F53eA5eC09Efd432#code">verified contract</a></li>
+              <li>Lab audit archive: <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/provenance-README.txt">provenance notes</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-0.1.68.sol">source 0.1.68</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/FlowToken-abi.json">ABI</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-pinned.hex">pinned bytecode</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-snapshot.json">runtime snapshot</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/runtime-summary.json">runtime summary</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/reserve-snapshot.json">reserve snapshot</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/reserve-summary.json">reserve summary</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/known_call_stack_slice.py">call-stack checker</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/known-call-stack-slice-result.json">result</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/upstream_slice.py">upstream slice</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/dispatcher-result.json">dispatcher</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/wrapper-prefix-result.json">wrapper prefix</a> · <a href="https://yarriva.github.io/yarriva_labs/media/flow-sol/subtraction-prefix-result.json">subtraction prefix</a></li>
+              <li><a href="https://github.com/yarriva/FlowSol/tree/main/docs/project">Project documents: mandate, roadmap, findings</a></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="band" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-h">Questions people ask.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Do I need to understand blockchain to use this?</summary><p>To support a project you need a crypto wallet such as MetaMask and some of the network's coin. Creators today need a developer tool called Remix to deploy for real. To try the whole cycle first, the <a href="https://yarriva.github.io/FlowSol/app/">sandbox</a> needs nothing installed: create a project, back it and play it through, with pretend coins.</p></details>
+          <details><summary>What do supporters get?</summary><p>The project's own tokens, at the fixed price of the open milestone. They go straight to the supporter's wallet and can be held, transferred or traded.</p></details>
+          <details><summary>Where does the money go?</summary><p>In the live version it stays locked in the contract, which is the main known limitation. In the next version, each milestone's money is released to the creator when that milestone is closed.</p></details>
+          <details><summary>Can the creator print more tokens later?</summary><p>No. The total supply is fixed once, when the contract is created.</p></details>
+          <details><summary>Is there a platform fee?</summary><p>No. There's no platform. Blockchain transaction fees still apply.</p></details>
+          <details><summary>Can I use Flow.Sol for my own project?</summary><p>Yes. It's open source. The creator guide explains how to set it up and test it.</p></details>
+          <details><summary>Is this an offer to invest?</summary><p>No. This page explains and simulates the product. It doesn't sell tokens or give financial advice.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Development progress -->
+    <section id="development" aria-labelledby="dev-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Built in the open</p>
+          <h2 id="dev-h">Development at the lab.</h2>
+        </div>
+        <p class="sub center">Cycle 119 · updated <time datetime="2026-12-07T20:55:00Z">07 Dec 2026, 20:55 UTC</time> · <a href="https://yarriva.github.io/FlowSol/feed.xml">follow via RSS</a></p>
+        <div class="approval" role="status">
+          <h3>Awaiting owner decision</h3>
+          <ul><li>No owner actions pending.</li></ul>
+        </div>
+        <p class="fine stage-key">Each stage shows its approval in words and colour: <span class="pill pill-pending">Pending</span> <span class="pill pill-progress">In progress</span> <span class="pill pill-awaiting">Awaiting approval</span> <span class="pill pill-signed">Signed off</span> <span class="pill pill-blocked">Blocked</span>. “Signed off” only where an owner decision covers the stage, named with its scope. Completed work, remaining gaps and the number of cycles are shown separately.</p>
+        <div class="stages">
+<details class="stage stage-signed" id="stage-1"><summary><span class="stage-n">01</span><span class="stage-name">Study: project, vision, need, sources</span><span class="stage-meta"><span class="pill pill-signed" data-label="signed">Signed off</span><span class="work">work done</span><span class="cycles">1 cycle</span></span></summary><div class="stage-body"><p class="stage-approval">Signed off by the owner: <strong>D10</strong>. Scope: The Stage 1 conclusions, as the basis for development, subject to practical verification of the contract findings in the relevant stages (Stage 4 tests).</p><h4>Completed work</h4><ul><li>Read the source site, repository, deployed contract 0.1.68, deployment data and lab page</li><li>Vision, need and mechanics documented with source quotes</li><li>11 gaps and risks identified (F1–F11)</li></ul><h4>Remaining gaps</h4><ul><li>Live on-chain state was not read: no RPC host in this environment (BLOCKERS B4).</li><li>Lab management documents were not available (B2); lab media assets were not downloaded.</li></ul><h4>Conclusions</h4><ul><li>Flow.Sol is a single-file, open-source ERC-20 milestone-funding contract template with one live deployment (Polygon, 0.1.68). The product to mature is the template, its guides and its interface.</li><li>The deployed version has no function that releases purchase proceeds to the entrepreneur, and its investor-takeover safeguard can&#x27;t be triggered by investors. These are the main gaps against the vision.</li><li>The deployed contract stays unchanged. Improvements become a new template version, tested only off mainnet.</li><li>Limitations are disclosed on this page next to the value proposition.</li><li>Entrepreneur and investor journeys should remove Remix and wei-level friction. Reliability work starts with a real test suite.</li><li>Approved by the owner as the basis for development. The contract findings will be verified by tests in Stage 4.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-2"><summary><span class="stage-n">02</span><span class="stage-name">Capability map</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Capability map of the deployed contract: every function and event by role, lifecycle step and status</li><li>The original guide&#x27;s six steps mapped to the functions they rely on</li><li>Five new source-level findings (F12–F16)</li><li>Capability map of the next version: what was added and changed against the live contract, with nothing removed</li></ul><h4>Remaining gaps</h4><ul><li>None recorded.</li></ul><h4>Conclusions</h4><ul><li>Two capabilities that the vision or guide promise are missing in the deployed version: releasing raised funds to the entrepreneur, and marking a project completed (the guide&#x27;s setProjectStatus doesn&#x27;t exist).</li><li>The investor-protection safeguard exists in code but is unreachable in practice. Purchases also continue while a project is paused.</li><li>Most read functions and the core buy, add and close flow work as designed. The gaps are concentrated in the money flow, completion and safeguards.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-3"><summary><span class="stage-n">03</span><span class="stage-name">End-to-end product page</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">4 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Three alternative experience concepts for review: an interactive story where you play the creator or the supporter, a scroll journey along a trail, and a planning workbench</li><li>A fourth concept from the whole-product review: Flow.Sol side by side with a typical crowdfunding campaign on one timeline</li><li>Experience v2: a five-second hero, &quot;How it works&quot; in three pictures, an interactive funding simulator, creator and supporter perspectives, plain-language risks, and all technical detail in collapsible sections</li><li>The simulator: play as a supporter or a creator, compare the live contract with the next version, and see where the money is at every step</li><li>Earlier: FAQ, lab audit archive, accessibility and mobile pass</li></ul><h4>Remaining gaps</h4><ul><li>Live on-chain figures (B4).</li><li>The owner selected the side-by-side experience (D22). Since cycle 115 it opens the main product page (D61); it hasn&#x27;t yet been tried with a real screen reader.</li></ul><h4>Conclusions</h4><ul><li>The current page and three alternative concepts are all kept. Development continues while the owner considers a direction, and new directions can be proposed in the final review.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-4"><summary><span class="stage-n">04</span><span class="stage-name">Review of existing functionality</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Local test toolchain (Hardhat, solc-js 0.8.29) with CI on every contract change</li><li>Provenance: the repository source compiles to the live contract&#x27;s bytecode, byte for byte except the metadata hash</li><li>22 automated tests: every public function, plus one test per contract finding</li><li>Corrected a public claim: only sub-unit rounding is refunded, the rest of a payment buys tokens</li></ul><h4>Remaining gaps</h4><ul><li>None recorded.</li></ul><h4>Conclusions</h4><ul><li>Every source-level finding was confirmed in execution: raised funds have no exit, the investor takeover can&#x27;t be triggered by investors and can pick a former holder, the project can&#x27;t be completed, and purchases continue while it&#x27;s paused.</li><li>Two more limitations surfaced: a 50-coin cap per purchase (about 18 FLW per transaction at the first milestone&#x27;s price), and several milestones can be active at once.</li><li>The code published in the repository is the code running on Polygon. Findings about the source apply to the live contract.</li><li>Two more gaps found: a milestone can be published with more tokens than remain, and transferring ownership keeps the old inactivity clock.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-5"><summary><span class="stage-n">05</span><span class="stage-name">Entrepreneur flow: polish and accessibility</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Entrepreneur journey: 9 steps, today vs. target</li><li>Template 0.2.0 (testing only): per-milestone funds release and withdrawal, project completion, supply check, correct activity countdown</li><li>32 automated tests passing (deployed version and template)</li><li>Configuration table that maps human values to the contract constants, and a pre-flight checklist</li><li>A runnable lifecycle walkthrough of the template, shown step by step on this page</li><li>Options paper on the money release rule, with a tested prototype of a waiting period before withdrawal</li></ul><h4>Remaining gaps</h4><ul><li>The guide for non-developers was moved to Stage 8, where it was written.</li></ul><h4>Conclusions</h4><ul><li>The template fixes the two missing capabilities with small, isolated changes. The live contract is untouched.</li><li>An entrepreneur can now follow every step from planning to completion with a documented, tested way to do it. The plain-language guide is part of Stage 8.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-6"><summary><span class="stage-n">06</span><span class="stage-name">Investor flow: polish and accessibility</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Investor journey: 8 steps, today vs. target, with the remaining risks stated</li><li>Template 0.2.0: a takeover anyone can trigger, a holder ranking that follows transfers, no buying into a paused project, one open milestone, and refunds that work for contract wallets</li><li>37 automated tests passing</li><li>A recorded scenario where the creator goes silent: supporters hand control to the largest holder, buying pauses, and the new owner restarts</li></ul><h4>Remaining gaps</h4><ul><li>The guide to reading milestone data was moved to Stage 8, where it was written.</li></ul><h4>Conclusions</h4><ul><li>The safeguard the original design promised now works in the template: after 180 days of owner inactivity, any supporter can hand ownership to the largest current holder.</li><li>What code can&#x27;t solve stays disclosed: closing a milestone is the owner&#x27;s decision, and nothing on-chain proves delivery.</li><li>A handover has a consequence supporters should know: the new owner decides when the open milestone is done and receives its money. This is now disclosed.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-7"><summary><span class="stage-n">07</span><span class="stage-name">Code quality, reliability and security</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">2 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>Static analysis (Slither) of both contracts, every hit triaged, and a scanner gate in CI for the next version</li><li>Next version hardened: ownership can&#x27;t be renounced, and milestone closing records real sales</li><li>Holder ranking redesigned: transfer cost cut from 197k to 108k gas, and buying is now cheaper than in the live contract</li><li>41 automated tests. Coverage of the next version: 88% of statements</li></ul><h4>Remaining gaps</h4><ul><li>Template branch coverage was 67.8%; moved to Stage 10, which raised it to 82.2%.</li></ul><h4>Conclusions</h4><ul><li>No actionable high or medium security issue in Flow.Sol&#x27;s own code, and CI now prevents new ones in the next version.</li><li>The safeguard has a modest, accepted cost: a transfer to a new holder costs about twice today&#x27;s fee.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-8"><summary><span class="stage-n">08</span><span class="stage-name">Documentation, guides and illustrations</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">3 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>A visual creator guide: six steps from plan to completed project, with a plain-language settings table and checklists</li><li>A visual supporter guide: how to read a milestone, buy, follow progress, use the safeguard, and the risks</li><li>Outdated test networks replaced with current ones</li><li>A money-flow picture: where supporters&#x27; money sits, today and in the next version</li><li>A no-coding guide to a first practice deployment: wallet, practice network, free test coins, compile, deploy and one full milestone cycle</li></ul><h4>Remaining gaps</h4><ul><li>Network and faucet names were not verified live from this environment (flagged in the guide).</li><li>18-decimal amounts were hard to enter; Stage 10 added the amount helper.</li></ul><h4>Conclusions</h4><ul><li>Both sides now have plain-language guides, and creators can practice end to end without real money.</li><li>The hardest remaining step for creators is entering amounts with 18 decimals.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-9"><summary><span class="stage-n">09</span><span class="stage-name">Full project lifecycle simulation</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">1 cycle</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>A full project lifecycle on a test chain: 3 milestones, 12 supporters, a resale, a rejected over-sized milestone, withdrawals and completion</li><li>Money and token-supply checks after every step, run on three random seeds in every build</li><li>The summary is shown under Recorded runs on this page</li></ul><h4>Remaining gaps</h4><ul><li>The interactive simulator was not extended at the time, because of the design freeze (D21).</li></ul><h4>Conclusions</h4><ul><li>In every simulated step, all money in the contract is accounted for as locked or released, and no token is created or lost.</li><li>Under the 50-coin purchase cap, selling a large milestone takes a very large number of purchases, so the cap and the price must be planned together.</li></ul></div></details>
+<details class="stage stage-awaiting" id="stage-10" open><summary><span class="stage-n">10</span><span class="stage-name">Polish the whole and close gaps</span><span class="stage-meta"><span class="pill pill-awaiting" data-label="awaiting">Awaiting approval</span><span class="work">work done, with gaps</span><span class="cycles">3 cycles</span></span></summary><div class="stage-body"><p class="stage-approval">No owner decision covers this stage yet.</p><h4>Completed work</h4><ul><li>A whole-product review: where each part stands, every open gap with its status, and four new experience proposals</li><li>Next version&#x27;s test coverage raised: 82% of decision branches and every function now tested</li><li>An amount helper: type plain numbers, copy the exact values for the contract, and see the purchase-size check</li><li>Plain-language pass: every technical word is explained where it first matters, plus a short glossary on every page</li></ul><h4>Remaining gaps</h4><ul><li>Every remaining gap was accepted, disclosed or assigned (WHOLE_REVIEW §2); development continues in iterations.</li></ul><h4>Conclusions</h4><ul><li>The engineering core is complete and verified. What remains is mostly simplicity for people: plain numbers for creators, plainer words, and a direction for the experience.</li><li>Every remaining gap is fixed, disclosed, accepted or assigned. Development now loops back over the stages with gaps.</li></ul></div></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot-inner"><p class="foot-brand" aria-hidden="true">Flow<span>.Sol</span></p><div class="foot-text"><p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · Product in development. Nothing here is financial advice or an offer of tokens.</p><p><a href="https://yarriva.github.io/FlowSol/kit.html">Try it with someone: a five-minute test kit</a></p><p class="fine" id="page-version">Page v0.5.0</p></div></div></footer>
+  <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("animateMotion").forEach((a) => a.parentNode.remove());</script>
+  <script src="https://yarriva.github.io/FlowSol/assets/sim.js" defer></script>
+  <script src="https://yarriva.github.io/FlowSol/assets/compare.js" defer></script>
+</body>
+</html>

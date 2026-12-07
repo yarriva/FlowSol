@@ -122,6 +122,7 @@
   "urls": {
     "page": "https://yarriva.github.io/FlowSol/",
     "feed": "https://yarriva.github.io/FlowSol/feed.xml",
-    "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/"
+    "lab": "https://yarriva.github.io/yarriva_labs/projects/flow-sol/",
+    "lab_page_source": "https://yarriva.github.io/FlowSol/lab/flow-sol/index.html"
   }
 }
