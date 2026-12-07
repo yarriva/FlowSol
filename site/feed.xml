@@ -5,8 +5,15 @@
     <link>https://yarriva.github.io/FlowSol/</link>
     <description>Progress of Flow.Sol, a milestone-based project funding contract, developed in YARRIVA Experimental Labs.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 20:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 20:55:00 +0000</lastBuildDate>
     <atom:link href="https://yarriva.github.io/FlowSol/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cycle 119: the Flow.Sol coin</title>
+      <link>https://yarriva.github.io/FlowSol/</link>
+      <guid isPermaLink="false">flowsol-cycle-119</guid>
+      <pubDate>Mon, 07 Dec 2026 20:55:00 +0000</pubDate>
+      <description>At the owner's request Flow.Sol has a coin. In its centre the top of a pyramid has come loose, and from where it stood the light runs down in channels to a broad row of equal blocks: control moving from the apex to the people who make the work. The rim carries FLOW.SOL and FLW, the token's symbol. A small version of the same picture is now the mark beside the name in every page's header and the browser-tab icon, and the coin stands at the top of the main page. It is a picture of direction, not a promise about the contract: who can take control, and when, is still exactly as the guides describe. Text, links and the sandbox are unchanged. Page version 0.5.0. Changed files: web/assets/coin.svg, web/assets/favicon.svg, web/assets/style.css, web/index.html.</description>
+    </item>
     <item>
       <title>Cycle 118: a new look, and one shared header and footer for every page</title>
       <link>https://yarriva.github.io/FlowSol/</link>

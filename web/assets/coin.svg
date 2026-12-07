@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Flow.Sol coin: the top of a pyramid comes loose and its power flows down to a broad base of equal blocks">
+<defs>
+<radialGradient id="face" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#2a2e60"/><stop offset=".55" stop-color="#151735"/><stop offset="1" stop-color="#0a0b1c"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e7ff"/><stop offset=".45" stop-color="#8a8fc2"/><stop offset="1" stop-color="#3b3f73"/></linearGradient>
+<linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" y1="86" x2="0" y2="152"><stop offset="0" stop-color="#c6b6ff" stop-opacity=".55"/><stop offset=".5" stop-color="#8fd0ff"/><stop offset="1" stop-color="#74e4c6"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f8f"/><stop offset="1" stop-color="#22254f"/></linearGradient>
+<radialGradient id="halo" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#74e4c6" stop-opacity=".30"/><stop offset=".6" stop-color="#a68cff" stop-opacity=".08"/><stop offset="1" stop-color="#a68cff" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<path id="top" d="M 38,120 A 82,82 0 0 1 202,120"/>
+<path id="bot" d="M 30,120 A 90,90 0 0 0 210,120"/>
+</defs>
+<circle cx="120" cy="120" r="117" fill="url(#face)"/>
+<circle cx="120" cy="120" r="115.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+<circle cx="120" cy="120" r="109" fill="none" stroke="#d0d6ff" stroke-opacity=".16" stroke-width="7" stroke-dasharray="1.3 2.6"/>
+<circle cx="120" cy="120" r="103" fill="none" stroke="#d0d6ff" stroke-opacity=".22" stroke-width="1"/>
+<text font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="15" font-weight="600" letter-spacing="5" fill="#eef0fa" fill-opacity=".85" text-anchor="middle"><textPath href="#top" startOffset="50%">FLOW.SOL</textPath></text>
+<text font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="12" font-style="italic" letter-spacing="4" fill="#74e4c6" fill-opacity=".9" text-anchor="middle" dominant-baseline="hanging"><textPath href="#bot" startOffset="50%">· FLW ·</textPath></text>
+<ellipse cx="120" cy="140" rx="84" ry="56" fill="url(#halo)"/>
+<polyline points="107,87 41,172 199,172 133,87" fill="none" stroke="#b0b5d2" stroke-opacity=".42" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="107" y1="87" x2="133" y2="87" stroke="#b0b5d2" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 3"/>
+<g transform="translate(3 -9) rotate(-12 120 76)"><polygon points="120,58 134,82 106,82" fill="none" stroke="#b0b5d2" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round"/></g>
+<g fill="none" stroke="url(#flow)" stroke-width="5" stroke-linecap="round" filter="url(#blur)" opacity=".7"><path d="M120,90 C120,106 54.0,136 54.0,151"/><path d="M120,90 C120,106 76.0,136 76.0,151"/><path d="M120,90 C120,106 98.0,136 98.0,151"/><path d="M120,90 C120,106 120.0,136 120.0,151"/><path d="M120,90 C120,106 142.0,136 142.0,151"/><path d="M120,90 C120,106 164.0,136 164.0,151"/><path d="M120,90 C120,106 186.0,136 186.0,151"/></g>
+<g fill="none" stroke="url(#flow)" stroke-width="1.6" stroke-linecap="round"><path d="M120,90 C120,106 54.0,136 54.0,151"/><path d="M120,90 C120,106 76.0,136 76.0,151"/><path d="M120,90 C120,106 98.0,136 98.0,151"/><path d="M120,90 C120,106 120.0,136 120.0,151"/><path d="M120,90 C120,106 142.0,136 142.0,151"/><path d="M120,90 C120,106 164.0,136 164.0,151"/><path d="M120,90 C120,106 186.0,136 186.0,151"/></g>
+<rect x="45" y="154" width="18" height="18" rx="2.5" fill="url(#stone)"/><rect x="45" y="154" width="18" height="2.2" rx="1" fill="#a6f1dd" fill-opacity=".85"/><rect x="67" y="154" width="18" height="18" rx="2.5" fill="url(#stone)"/><rect x="67" y="154" width="18" height="2.2" rx="1" fill="#a6f1dd" fill-opacity=".85"/><rect x="89" y="154" width="18" height="18" rx="2.5" fill="url(#stone)"/><rect x="89" y="154" width="18" height="2.2" rx="1" fill="#a6f1dd" fill-opacity=".85"/><rect x="111" y="154" width="18" height="18" rx="2.5" fill="url(#stone)"/><rect x="111" y="154" width="18" height="2.2" rx="1" fill="#a6f1dd" fill-opacity=".85"/><rect x="133" y="154" width="18" height="18" rx="2.5" fill="url(#stone)"/><rect x="133" y="154" width="18" height="2.2" rx="1" fill="#a6f1dd" fill-opacity=".85"/><rect x="155" y="154" width="18" height="18" rx="2.5" fill="url(#stone)"/><rect x="155" y="154" width="18" height="2.2" rx="1" fill="#a6f1dd" fill-opacity=".85"/><rect x="177" y="154" width="18" height="18" rx="2.5" fill="url(#stone)"/><rect x="177" y="154" width="18" height="2.2" rx="1" fill="#a6f1dd" fill-opacity=".85"/>
+<line x1="40" y1="178" x2="200" y2="178" stroke="#74e4c6" stroke-opacity=".45" stroke-width="1.2"/>
+</svg>
