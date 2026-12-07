@@ -1,0 +1,11 @@
+<!-- Shared header (D63): the one source for the header of every page under web/ except /concepts/, which stay frozen as alternatives.
+     infra/build_site.py puts it in place of <!--BUILD:HEADER nav="SET"--> in each page and does not publish this folder.
+     {home} is the brand link, {ctx} the optional context tag, {nav} the page's link set below.
+     Each <nav data-set> holds links written relative to the folder in data-dir. The link to the page itself gets aria-current="page". -->
+<template data-part="header"><header class="top"><div class="wrap top-inner"><a class="brand" href="{home}" aria-label="Flow.Sol home">Flow<span>.Sol</span></a>{ctx}{nav}</div></header></template>
+
+<nav data-set="sections" data-dir="" aria-label="Sections"><a href="#how">How it works</a><a href="#try">Simulator</a><a href="#roles">Guides</a><a href="#risks">Risks</a><a href="#details">Under the hood</a><a href="#development">Progress</a><a class="nav-cta" href="app/">Open the sandbox</a></nav>
+
+<nav data-set="guides" data-dir="" aria-label="Guides"><a href="./">Product</a><a href="guide-creators.html">Creator guide</a><a href="guide-supporters.html">Supporter guide</a><a href="guide-deploy.html">Practice deployment</a><a href="./#try">Try it</a><a class="nav-cta" href="app/">Open the sandbox</a></nav>
+
+<nav data-set="sandbox" data-dir="app/" data-ctx="Sandbox" aria-label="Sandbox"><a href="../">Product</a><a href="./">New<span class="nav-long"> project</span></a><a href="console.html">Creator</a><a href="support.html">Supporter</a><a href="say.html">Say it</a><a href="play.html">Stories</a></nav>

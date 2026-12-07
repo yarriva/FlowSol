@@ -10,6 +10,10 @@ Inputs:
 Outputs (site/ is fully regenerated):
   site/index.html, site/assets/*, site/feed.xml, site/state.json
 
+Shared header and footer (D63): web/_shared/header.html and web/_shared/footer.html are the one source of each.
+  Every built page outside /concepts/ gets them in place of <!--BUILD:HEADER nav="SET"--> and
+  <!--BUILD:FOOTER-->NOTE<!--BUILD:FOOTER-EXTRA-->EXTRA<!--/BUILD:FOOTER-->. web/_shared/ itself is not published.
+
 Markers replaced in web/index.html:
   <!--BUILD:STAGES-->  <!--BUILD:OWNER_ACTIONS-->  <!--BUILD:UPDATED-->  <!--BUILD:CYCLE-->  <!--BUILD:WALKTHROUGH-->
   content/walkthrough-v0.2.json  produced by testing/scripts/walkthrough-v0.2.js
@@ -113,6 +117,54 @@ def check_page_version(progress: dict, fingerprint: str, head_version: str | Non
         return False, f"page_version {v} is lower than the recorded {rv}: versions only go up"
     progress["page_fingerprint"] = {"version": v, "sha256": fingerprint}
     return True, f"page_version {v}: fingerprint recorded"
+
+SHARED = "_shared"
+HEADER_MARK = re.compile(r'<!--BUILD:HEADER nav="([a-z]+)"-->')
+FOOTER_MARK = re.compile(r"<!--BUILD:FOOTER-->(.*?)<!--BUILD:FOOTER-EXTRA-->(.*?)<!--/BUILD:FOOTER-->", re.S)
+
+
+def load_shared(web: Path) -> tuple[str, str, dict]:
+    """The header and footer templates and the header's link sets, from web/_shared/."""
+    def part(text: str, name: str) -> str:
+        m = re.search(rf'<template data-part="{name}">(.*?)</template>', text, re.S)
+        if not m:
+            raise ValueError(f"web/{SHARED}/{name}.html has no <template data-part=\"{name}\">")
+        return m.group(1).strip()
+    head = (web / SHARED / "header.html").read_text(encoding="utf-8")
+    foot = (web / SHARED / "footer.html").read_text(encoding="utf-8")
+    sets = {}
+    for m in re.finditer(r'<nav data-set="([a-z]+)" data-dir="([^"]*)"((?: data-ctx="[^"]*")?) (aria-label="[^"]*")>(.*?)</nav>', head, re.S):
+        ctx = re.search(r'data-ctx="([^"]*)"', m.group(3))
+        sets[m.group(1)] = {"dir": m.group(2), "ctx": ctx.group(1) if ctx else "", "label": m.group(4), "links": m.group(5)}
+    return part(head, "header"), part(foot, "footer"), sets
+
+
+def apply_shared(page: str, rel: str, header: str, footer: str, sets: dict) -> str:
+    """Put the shared header and footer into one page. rel is the page's path under the site root."""
+    folder, _, name = rel.rpartition("/")
+    folder = folder + "/" if folder else ""
+    marks = HEADER_MARK.findall(page)
+    if len(marks) != 1:
+        raise ValueError(f"{rel}: needs exactly one <!--BUILD:HEADER nav=...--> marker, found {len(marks)}")
+    nav = sets.get(marks[0])
+    if nav is None or nav["dir"] != folder:
+        raise ValueError(f"{rel}: nav set {marks[0]!r} is not written for the folder {folder!r}")
+    def mark_current(m: re.Match) -> str:
+        href = m.group(1)
+        own = href == name or (href == "./" and name == "index.html")
+        return m.group(0).replace("<a ", '<a aria-current="page" ', 1) if own else m.group(0)
+    links = re.sub(r'<a (?:class="[^"]*" )?href="([^"]*)"', mark_current, nav["links"])
+    home = "#top" if marks[0] == "sections" else ("../" * folder.count("/") or "./")
+    ctx = f'<span class="ctx">{nav["ctx"]}</span>' if nav["ctx"] else ""
+    built = header.replace("{home}", home).replace("{ctx}", ctx).replace("{nav}", f'<nav {nav["label"]}>{links}</nav>')
+    page = HEADER_MARK.sub(lambda _: built, page)
+    if len(FOOTER_MARK.findall(page)) > 1:
+        raise ValueError(f"{rel}: more than one footer marker")
+    page = FOOTER_MARK.sub(lambda m: footer.replace("{note}", m.group(1).strip()).replace("{extra}", m.group(2).strip()), page)
+    if "<!--BUILD:" in page:
+        raise ValueError(f"{rel}: an unreplaced build marker is left")
+    return page
+
 
 def render_stages(progress: dict) -> str:
     out = []
@@ -257,6 +309,17 @@ def main() -> int:
         shutil.rmtree(SITE)
     shutil.copytree(WEB, SITE)
     (SITE / "index.html").write_text(page, encoding="utf-8")
+    shutil.rmtree(SITE / SHARED)
+    try:
+        header, footer, sets = load_shared(WEB)
+        for f in sorted(SITE.rglob("*.html")):
+            rel = f.relative_to(SITE).as_posix()
+            if rel.startswith("concepts/"):
+                continue
+            f.write_text(apply_shared(f.read_text(encoding="utf-8"), rel, header, footer, sets), encoding="utf-8")
+    except ValueError as e:
+        print(f"shared header/footer: {e}", file=sys.stderr)
+        return 1
     (SITE / "feed.xml").write_text(render_rss(news, updated), encoding="utf-8")
     state = {
         "product": "Flow.Sol",

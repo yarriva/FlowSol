@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "guid": "flowsol-cycle-118",
+      "time": "2026-12-07T20:30:00Z",
+      "title": "Cycle 118: a new look, and one shared header and footer for every page",
+      "description": "At the owner's request the product page, the guides and the sandbox moved from the teal \"Dusk\" look to \"Nocturne\": an indigo night background, a glowing two-colour line under the header and above the footer, a highlighted pill for the page you are on, and a footer with the Flow.Sol name beside its text. Text, links on the pages and the sandbox's behaviour are unchanged, and the status colours (signed off, awaiting approval and the rest) are kept. The header and footer now come from one file each, web/_shared/header.html and web/_shared/footer.html, which the build puts into every page, so one edit changes them everywhere. The guides now share one menu (product, both guides, practice deployment, try it, sandbox) instead of three slightly different ones. The concept pages under /concepts/ are kept as they were. Page version 0.4.0. Changed files: web/assets/style.css, web/_shared/, infra/build_site.py, and the header and footer of web/index.html, the guides, the amounts tool, the kit and web/app/*.html.",
+      "link": "https://yarriva.github.io/FlowSol/"
+    },
+    {
       "guid": "flowsol-cycle-117",
       "time": "2026-12-06T12:00:00Z",
       "title": "Cycle 117: review of the owner's-choices work, and a quieter comparison",

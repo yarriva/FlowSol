@@ -1,0 +1,4 @@
+<!-- Shared footer (D63): the one source for the footer of every page under web/ that has one, except /concepts/.
+     infra/build_site.py puts it in place of <!--BUILD:FOOTER-->NOTE<!--BUILD:FOOTER-EXTRA-->EXTRA<!--/BUILD:FOOTER--> in each page.
+     {note} is the page's own closing sentence and {extra} its own further lines (both may be empty). -->
+<template data-part="footer"><footer><div class="wrap foot-inner"><p class="foot-brand" aria-hidden="true">Flow<span>.Sol</span></p><div class="foot-text"><p>Flow.Sol · open source · developed at <a href="https://yarriva.github.io/yarriva_labs/">YARRIVA Experimental Labs</a> · {note}</p>{extra}</div></div></footer></template>

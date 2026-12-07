@@ -23,6 +23,7 @@ Derived files are not indexed separately: `site/` is built from `web/` and `cont
 | Sandbox: who can end up in control, every known case on 0.1.68, 0.2.0 and P-S1 (I14-1) | `web/app/safeguard.html`, `web/app/safeguard.js` | `/app/safeguard.html` |
 | In-browser EVM engine (real bytecode, D26) | `app/src/`, built to `web/app/engine.js` | — |
 | News feed, machine-readable state | `content/news.json`, `infra/build_site.py` | `/feed.xml`, `/state.json` |
+| Shared header and footer, one source each (D63) | `web/_shared/header.html`, `web/_shared/footer.html`, inserted by `infra/build_site.py` | every page outside `/concepts/` |
 
 ## Contracts
 | Artifact | Path | Note |
